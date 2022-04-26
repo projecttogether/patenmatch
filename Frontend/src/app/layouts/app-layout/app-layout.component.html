@@ -1,18 +1,22 @@
 <div class="flex">
-  <ul class="menu bg-base-100 w-56 p-2 m-10 rounded-box">
+  <ul class="menu bg-base-100 p-2 m-10 rounded-box">
     <a routerLink="/">
       <img src="assets/logo.svg" class="mb-4" />
     </a>
 
     <li><a routerLink="/dashboard" routerLinkActive="active"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+
     <li class="menu-title mt-2">
       <span>Demo</span>
     </li>
     <li><a routerLink="/matchquery" routerLinkActive="active"><i class="fa-solid fa-magnifying-glass"></i>Match-Anfrage</a></li>
+
     <li class="menu-title mt-2">
       <span>Stammdaten</span>
     </li>
-    <li><a routerLinkActive="active"><i class="fa-solid fa-building-columns"></i>Organisationen</a></li>
+    <li><a routerLink="/organizations" routerLinkActive="active"><i class="fa-solid fa-building"></i>Organisationen</a></li>
+    <li><a routerLink="/create-organization" routerLinkActive="active"><i class="fa-solid fa-building-circle-check"></i>Organisation anlegen</a></li>
+
     <li class="mt-2"><a (click)="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>Abmelden</a></li>
   </ul>
 

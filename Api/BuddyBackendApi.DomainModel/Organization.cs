@@ -37,4 +37,9 @@ public class Organization
     /// Location the organization is located at
     /// </summary>
     public GeoPosition Location { get; set; }
+
+    /// <summary>
+    /// Capacity available yet
+    /// </summary>
+    public int Capacity { get; set; } = 0;
 }

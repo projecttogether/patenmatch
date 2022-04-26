@@ -1,0 +1,29 @@
+<h1 class="text-2xl mb-4">Organisationen</h1>
+
+<button class="btn btn-primary" routerLink="/create-organization"><i class="fa-solid fa-plus mr-1"></i>Neue Organisation anlegen</button>
+
+<div class="overflow-x-auto mt-3">
+  <table class="table table-compact w-full">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>E-Mail</th>
+        <th>Ort</th>
+        <th>Kapazität</th>
+        <th>Aktionen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Test Organization</td>
+        <td>test@example.com</td>
+        <td>(123.0, -145.0)</td>
+        <td>100</td>
+        <td class="flex gap-1">
+          <button class="btn btn-sm btn-circle"><i class="fa-solid fa-pencil"></i></button>
+          <button class="btn btn-sm btn-circle btn-error"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

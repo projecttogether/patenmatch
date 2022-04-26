@@ -11,6 +11,8 @@ import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { LoginComponent } from './pages/login/login.component';
 import { MatchQueryComponent } from './pages/match-query/match-query.component';
+import { OrganizationsComponent } from './pages/organizations/organizations.component';
+import { CreateOrganizationComponent } from './pages/create-organization/create-organization.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,9 @@ import { MatchQueryComponent } from './pages/match-query/match-query.component';
     AppLayoutComponent,
     DashboardComponent,
     LoginComponent,
-    MatchQueryComponent
+    MatchQueryComponent,
+    OrganizationsComponent,
+    CreateOrganizationComponent
   ],
   imports: [
     BrowserModule,
