@@ -5,6 +5,7 @@ import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
 
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { LoginComponent } from './pages/login/login.component';
+import { MatchQueryComponent } from './pages/match-query/match-query.component';
 
 const routes: Routes = [
   // App routes (that have a full page layout incl. menus)
@@ -12,7 +13,9 @@ const routes: Routes = [
     path: '',
     component: AppLayoutComponent,
     children: [
-      { path: '', component: DashboardComponent, pathMatch: 'full' },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'matchquery', component: MatchQueryComponent },
     ]
   },
 

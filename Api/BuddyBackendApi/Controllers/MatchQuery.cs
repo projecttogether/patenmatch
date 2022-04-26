@@ -1,3 +1,4 @@
+using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuddyBackendApi.Controllers;
@@ -11,5 +12,11 @@ public class MatchQuery : ControllerBase
     public IActionResult Get()
     {
         return Ok("hello");
+    }
+
+    [HttpPost]
+    public IActionResult CreateMatchQuery(CreateMatchQueryInput queryInput)
+    {
+        return Ok(queryInput);
     }
 }

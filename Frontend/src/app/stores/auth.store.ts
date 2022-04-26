@@ -11,6 +11,11 @@ export class AuthStore {
     this.apiKey = apiKey;
   }
 
+  /** Deletes the api key */
+  clearApiKey() {
+    this.apiKey = undefined;
+  }
+
   /** Returns the currently stored API key. May be undefined. */
   get ApiKey() {
     return this.apiKey;

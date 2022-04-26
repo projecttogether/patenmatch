@@ -10,13 +10,15 @@ import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
 
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { LoginComponent } from './pages/login/login.component';
+import { MatchQueryComponent } from './pages/match-query/match-query.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     AppLayoutComponent,
     DashboardComponent,
-    LoginComponent
+    LoginComponent,
+    MatchQueryComponent
   ],
   imports: [
     BrowserModule,
