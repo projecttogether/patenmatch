@@ -1,11 +1,14 @@
 using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.InfrastructureMongoDB;
 using BuddyBackendApi.InfrastructureMongoDB.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDB>();
+builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
+builder.Services.AddScoped<MongoContext>();
+builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
 
 builder.Services.AddControllers();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);

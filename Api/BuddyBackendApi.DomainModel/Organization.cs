@@ -5,9 +5,8 @@ namespace BuddyBackendApi.DomainModel;
 /// </summary>
 public class Organization
 {
-    public Organization(int id, string name, string eMail, ICollection<Purpose> providedPurposes, GeoPosition location)
+    public Organization(string name, string eMail, ICollection<Purpose> providedPurposes, GeoPosition location)
     {
-        Id = id;
         Name = name;
         EMail = eMail;
         ProvidedPurposes = providedPurposes;
@@ -17,7 +16,7 @@ public class Organization
     /// <summary>
     /// Unique identifier
     /// </summary>
-    public int Id { get; set; }
+    public string Id { get; set; }
 
     /// <summary>
     /// Organization name

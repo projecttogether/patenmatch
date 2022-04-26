@@ -1,0 +1,59 @@
+using BuddyBackendApi.DomainModel;
+using MongoDB.Bson.Serialization;
+using MongoDB.Bson.Serialization.IdGenerators;
+using MongoDB.Driver;
+
+namespace BuddyBackendApi.InfrastructureMongoDB;
+
+/// <summary>
+/// MongoDB database configuration
+/// </summary>
+public class MongoConfig
+{
+    public string Username { get; set; } = null!;
+
+    public string Password { get; set; } = null!;
+
+    public string Host { get; set; } = null!;
+
+    public string Database { get; set; } = null!;
+}
+
+/// <summary>
+/// MongoDB context that holds access to the collections
+/// and configures the tyope mappings
+/// </summary>
+public class MongoContext
+{
+    private readonly MongoClient _client;
+    private readonly IMongoDatabase _database;
+
+    public MongoContext(MongoConfig config)
+    {
+        _client = new MongoClient($"mongodb://{config.Username}:{config.Password}@{config.Host}");
+
+        _database = _client.GetDatabase(config.Database);
+
+        SetupMappings();
+    }
+
+    private void SetupMappings()
+    {
+        RegisterMapping<Organization>(cm =>
+        {
+            cm.AutoMap();
+            cm.MapIdProperty(c => c.Id)
+                .SetIdGenerator(new StringObjectIdGenerator());
+        });
+    }
+
+    private void RegisterMapping<T>(Action<BsonClassMap<T>> classMapInitializer)
+    {
+        if (!BsonClassMap.IsClassMapRegistered(typeof(T)))
+        {
+            BsonClassMap.RegisterClassMap<T>(classMapInitializer);
+        }
+    }
+
+    public IMongoCollection<Organization> OrganizationCollection => _database.GetCollection<Organization>("organizations");
+}

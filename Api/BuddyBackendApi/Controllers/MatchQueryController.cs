@@ -6,7 +6,7 @@ namespace BuddyBackendApi.Controllers;
 [ApiController]
 [Route("v{version:apiVersion}/[controller]")]
 [ApiVersion("1.0")]
-public class MatchQuery : ControllerBase
+public class MatchQueryController : ControllerBase
 {
     [HttpGet]
     public IActionResult Get()
@@ -15,7 +15,7 @@ public class MatchQuery : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult CreateMatchQuery(CreateMatchQueryInput queryInput)
+    public IActionResult Create(CreateMatchQueryInput queryInput)
     {
         return Ok(queryInput);
     }
