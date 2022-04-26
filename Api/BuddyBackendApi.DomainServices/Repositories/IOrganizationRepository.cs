@@ -19,6 +19,12 @@ public interface IOrganizationRepository
         GeoPosition location);
 
     /// <summary>
+    /// Reads all organizations from the database
+    /// </summary>
+    /// <returns></returns>
+    IEnumerable<Organization> FindAll();
+
+    /// <summary>
     /// Updates an existing organization that is identified by `changedOrganization.Id`
     /// </summary>
     /// <param name="changedOrganization">New organization data</param>

@@ -1,5 +1,6 @@
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
+using MongoDB.Driver;
 
 namespace BuddyBackendApi.InfrastructureMongoDB.Repositories;
 
@@ -18,6 +19,11 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
 
         _context.OrganizationCollection.InsertOne(organization);
         return organization;
+    }
+
+    public IEnumerable<Organization> FindAll()
+    {
+        return _context.OrganizationCollection.Find(_ => true).ToList();
     }
 
     public void UpdateOrganization(Organization changedOrganization)

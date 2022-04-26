@@ -22,4 +22,19 @@ public class OrganizationController : ControllerBase
         var organization = _organizationRepository.CreateOrganization(input.Name, input.EMail, input.ProvidedPurposes, input.Location);
         return Ok(organization); // TODO
     }
+
+    [HttpGet]
+    public IActionResult FindAll()
+    {
+        var organizations = _organizationRepository.FindAll();
+        return Ok(organizations.Select(organization => new OrganizationOutput()
+        {
+            Id = organization.Id,
+            Name = organization.Name,
+            EMail = organization.EMail,
+            Location = organization.Location,
+            ProvidedPurposes = organization.ProvidedPurposes,
+            Capacity = organization.Capacity,
+        }));
+    }
 }
