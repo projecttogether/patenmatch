@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace BuddyBackendApi.Dto;
 
-public class GeoPosition
+public class GeoPositionInput
 {
     [JsonPropertyName("longitude")]
     [Required]

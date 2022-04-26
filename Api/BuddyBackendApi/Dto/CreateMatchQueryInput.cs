@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using BuddyBackendApi.Models;
+using BuddyBackendApi.DomainModel;
 
 namespace BuddyBackendApi.Dto;
 
@@ -19,7 +19,7 @@ public class CreateMatchQueryInput
     public string LastName { get; set; }
 
     [JsonPropertyName("geo_position")]
-    public GeoPosition? Position { get; set; }
+    public GeoPositionInput? Position { get; set; }
 
     [JsonPropertyName("purpose")]
     [Required]
