@@ -8,4 +8,14 @@ module.exports = {
   plugins: [
     require('daisyui'),
   ],
+  daisyui: {
+    themes: [
+      {
+        projecttogether: {
+          ...require("daisyui/src/colors/themes")["[data-theme=light]"],
+          primary: "#027cdb",
+        }
+      }
+    ]
+  }
 }
