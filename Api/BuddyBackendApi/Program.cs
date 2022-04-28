@@ -1,9 +1,16 @@
+using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.InfrastructureMongoDB;
 using BuddyBackendApi.InfrastructureMongoDB.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Setup score evaluator
+var scoreEvaluator = new OverallScoreEvaluator();
+scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(100), 1.0);
+scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(100), 10.0);
+builder.Services.AddSingleton(scoreEvaluator);
 
 // Add services to the container.
 builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());

@@ -16,7 +16,7 @@ public interface IOrganizationRepository
     /// <param name="location"></param>
     /// <returns></returns>
     Organization CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location);
+        GeoPosition location, int capacity);
 
     /// <summary>
     /// Reads all organizations from the database

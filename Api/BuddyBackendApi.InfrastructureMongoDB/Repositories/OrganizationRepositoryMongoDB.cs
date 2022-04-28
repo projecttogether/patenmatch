@@ -13,9 +13,10 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
         _context = context;
     }
 
-    public Organization CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes, GeoPosition location)
+    public Organization CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
+        GeoPosition location, int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, location);
+        var organization = new Organization(name, email, providedPurposes, location, capacity);
 
         _context.OrganizationCollection.InsertOne(organization);
         return organization;

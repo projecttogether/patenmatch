@@ -6,12 +6,18 @@ namespace BuddyBackendApi.DomainModel;
 public class GeoPosition
 {
     /// <summary>
+    /// Latitude coordinate
+    /// </summary>
+    public double Latitude { get; set; }
+
+    /// <summary>
     /// Longitude coordinate
     /// </summary>
     public double Longitude { get; set; }
 
-    /// <summary>
-    /// Latitude coordinate
-    /// </summary>
-    public double Latitude { get; set; }
+    public GeoPosition(double latitude, double longitude)
+    {
+        Latitude = latitude;
+        Longitude = longitude;
+    }
 }

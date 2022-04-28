@@ -19,7 +19,7 @@ public class OrganizationController : ControllerBase
     [HttpPost]
     public IActionResult Create(CreateOrganizationInput input)
     {
-        var organization = _organizationRepository.CreateOrganization(input.Name, input.EMail, input.ProvidedPurposes, input.Location);
+        var organization = _organizationRepository.CreateOrganization(input.Name, input.EMail, input.ProvidedPurposes, input.Location, 100);
         return Ok(organization); // TODO
     }
 
