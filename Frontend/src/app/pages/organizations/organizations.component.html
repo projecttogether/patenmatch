@@ -21,7 +21,7 @@
         <td>{{organization.capacity}}</td>
         <td class="flex gap-1">
           <button class="btn btn-sm btn-circle"><i class="fa-solid fa-pencil"></i></button>
-          <button class="btn btn-sm btn-circle btn-error"><i class="fa-solid fa-trash"></i></button>
+          <button class="btn btn-sm btn-circle btn-error" (click)="deleteOrganization(organization)"><i class="fa-solid fa-trash"></i></button>
         </td>
       </tr>
     </tbody>

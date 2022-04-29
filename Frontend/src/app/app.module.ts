@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { OverlayModule } from '@angular/cdk/overlay'
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -15,6 +16,8 @@ import { MatchQueryComponent } from './pages/match-query/match-query.component';
 import { OrganizationsComponent } from './pages/organizations/organizations.component';
 import { CreateOrganizationComponent } from './pages/create-organization/create-organization.component';
 
+import { PromptModalComponent } from './components/prompt-modal/prompt-modal.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -23,7 +26,8 @@ import { CreateOrganizationComponent } from './pages/create-organization/create-
     LoginComponent,
     MatchQueryComponent,
     OrganizationsComponent,
-    CreateOrganizationComponent
+    CreateOrganizationComponent,
+    PromptModalComponent
   ],
   imports: [
     BrowserModule,
@@ -31,6 +35,7 @@ import { CreateOrganizationComponent } from './pages/create-organization/create-
     HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
+    OverlayModule,
   ],
   providers: [
     {
