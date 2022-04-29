@@ -6,8 +6,8 @@ import { AppLayoutComponent } from './layouts/app-layout/app-layout.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { LoginComponent } from './pages/login/login.component';
 import { MatchQueryComponent } from './pages/match-query/match-query.component';
-import { CreateOrganizationComponent } from './pages/create-organization/create-organization.component';
 import { OrganizationsComponent } from './pages/organizations/organizations.component';
+import { CreateEditOrganizationComponent } from './pages/create-edit-organization/create-edit-organization.component';
 
 const routes: Routes = [
   // App routes (that have a full page layout incl. menus)
@@ -19,7 +19,7 @@ const routes: Routes = [
       { path: 'dashboard', component: DashboardComponent },
       { path: 'matchquery', component: MatchQueryComponent },
       { path: 'organizations', component: OrganizationsComponent },
-      { path: 'create-organization', component: CreateOrganizationComponent },
+      { path: 'create-organization', component: CreateEditOrganizationComponent },
     ]
   },
 

@@ -3,6 +3,8 @@ namespace BuddyBackendApi.DomainModel;
 public enum Purpose
 {
     Families,
+    TestPurpose1,
+    TestPurpose2,
 }
 
 /// <summary>
@@ -21,6 +23,8 @@ public static class PurposeNames
         return purpose switch
         {
             Purpose.Families => "Familien",
+            Purpose.TestPurpose1 => "TestPurpose1",
+            Purpose.TestPurpose2 => "TestPurpose2",
             _ => throw new ArgumentOutOfRangeException(nameof(purpose), purpose, null)
         };
     }

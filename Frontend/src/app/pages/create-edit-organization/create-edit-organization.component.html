@@ -1,0 +1,38 @@
+<h1 class="text-2xl mb-4">Neue Organisation anlegen</h1>
+
+<form class="w-96" [formGroup]="form">
+  <div class="form-control">
+    <label class="label"><span class="label-text">Organisationsname</span></label>
+    <input type="text" placeholder="Organisationsname eingeben" formControlName="name" class="input input-bordered">
+  </div>
+
+  <div class="form-control">
+    <label class="label"><span class="label-text">E-Mail</span></label>
+    <input type="email" placeholder="E-Mail eingeben" formControlName="email" class="input input-bordered">
+  </div>
+
+  <div class="form-control">
+    <label class="label"><span class="label-text">Geo-Koordinaten</span></label>
+    <div class="flex gap-2">
+      <input type="number" placeholder="Latitude" formControlName="latitude" class="input input-bordered w-1/2">
+      <input type="number" placeholder="Longitude" formControlName="longitude" class="input input-bordered w-1/2">
+    </div>
+  </div>
+
+  <div class="form-control">
+    <label class="label"><span class="label-text">Kapazität</span></label>
+    <input type="number" placeholder="Kapazität eingeben" formControlName="capacity" class="input input-bordered">
+  </div>
+
+  <div class="form-control">
+    <label class="label"><span class="label-text">Zwecke</span></label>
+    <div class="flex flex-row flex-wrap">
+      <label class="label cursor-pointer w-1/2 justify-start" *ngFor="let purpose of purposes$|async">
+        <input type="checkbox" class="checkbox" app-purpose-checkbox [id]="purpose.id">
+        <span class="label-text pl-1">{{purpose.name}}</span>
+      </label>
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-3 w-full" (click)="save()"><i class="fa-solid fa-save mr-1"></i>Speichern</button>
+</form>
