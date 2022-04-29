@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { GeoPosition } from 'src/app/services/geo-position';
 import { MatchQueryService, MatchResult } from 'src/app/services/match-query.service';
+import { PurposeItem, PurposeService } from 'src/app/services/purpose.service';
 
 @Component({
   selector: 'app-match-query',
@@ -12,19 +13,22 @@ import { MatchQueryService, MatchResult } from 'src/app/services/match-query.ser
 })
 export class MatchQueryComponent implements OnInit {
   matchResults$?: Observable<MatchResult[]>;
+  purposes$?: Observable<PurposeItem[]>;
 
   form: FormGroup;
 
-  constructor(private matchQueryService: MatchQueryService, formBuilder: FormBuilder) {
+  constructor(private matchQueryService: MatchQueryService, private purposeService: PurposeService, formBuilder: FormBuilder) {
     this.form = formBuilder.group({
-      firstName: new FormControl('', [Validators.required]),
-      lastName: new FormControl('', [Validators.required]),
-      latitude: new FormControl(0.0),
-      longitude: new FormControl(0.0),
+      firstName: new FormControl('Max', [Validators.required]),
+      lastName: new FormControl('Mustermann', [Validators.required]),
+      latitude: new FormControl(0.0, [Validators.required]),
+      longitude: new FormControl(0.0, [Validators.required]),
+      purpose: new FormControl(0, [Validators.required]),
     })
   }
 
   ngOnInit(): void {
+    this.purposes$ = this.purposeService.findAll();
   }
 
   search() {
@@ -37,6 +41,6 @@ export class MatchQueryComponent implements OnInit {
       longitude: this.form.value.longitude,
     };
 
-    this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, location, 0);
+    this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, location, this.form.value.purpose);
   }
 }

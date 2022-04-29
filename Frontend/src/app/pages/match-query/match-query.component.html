@@ -18,10 +18,18 @@
     </div>
   </div>
 
+  <div class="form-control">
+    <label class="label"><span class="label-text">Zweck</span></label>
+    <select class="select select-bordered w-full" formControlName="purpose">
+      <option *ngFor="let purpose of purposes$|async" [ngValue]="purpose.id">{{purpose.name}}</option>
+    </select>
+  </div>
+
   <button class="btn btn-primary mt-3 w-full" (click)="search()"><i class="fa-solid fa-magnifying-glass mr-1"></i>Suchen</button>
 </form>
 
 <div class="overflow-x-auto mt-3" *ngIf="matchResults$">
+  <h2 class="text-xl mt-3 mb-2">Ergebnisse</h2>
   <table class="table table-compact w-full">
     <thead>
       <tr>

@@ -14,7 +14,7 @@ public class CapacityScoreEvaluatorTest
 
     private static MatchQuery NewMatchQuery()
     {
-        return new MatchQuery(new GeoPosition(0, 0));
+        return new MatchQuery(new GeoPosition(0, 0), Purpose.Families);
     }
 
     [Theory]

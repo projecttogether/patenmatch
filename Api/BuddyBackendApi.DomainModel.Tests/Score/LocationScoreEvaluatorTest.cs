@@ -14,7 +14,7 @@ public class LocationScoreEvaluatorTest
 
     private static MatchQuery NewMatchQuery(GeoPosition location)
     {
-        return new MatchQuery(location);
+        return new MatchQuery(location, Purpose.Families);
     }
 
     [Theory]

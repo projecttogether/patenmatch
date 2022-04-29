@@ -26,7 +26,9 @@ public class MatchQueryController : ControllerBase
     [HttpPost("result")]
     public IActionResult Create(CreateMatchQueryInput queryInput)
     {
-        var matchQuery = new MatchQuery(new GeoPosition(queryInput.Location.Latitude, queryInput.Location.Longitude));
+        var matchQuery = new MatchQuery(
+            new GeoPosition(queryInput.Location.Latitude, queryInput.Location.Longitude),
+            queryInput.Purpose);
         var matches = _matchService.FindMatches(matchQuery);
 
         return Ok(matches.Select(match => new MatchResultOutput()
