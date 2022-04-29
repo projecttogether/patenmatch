@@ -29,4 +29,16 @@ public class OrganizationController : ControllerBase
         var organizations = _organizationRepository.FindAll();
         return Ok(organizations.Select(OrganizationOutput.From));
     }
+
+    /// <summary>
+    /// Idempotently deletes an organization
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns></returns>
+    [HttpDelete("{id}")]
+    public IActionResult Delete(string id)
+    {
+        _organizationRepository.DeleteOrganization(id);
+        return Ok();
+    }
 }

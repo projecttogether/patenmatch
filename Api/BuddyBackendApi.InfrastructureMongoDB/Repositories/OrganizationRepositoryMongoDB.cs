@@ -32,8 +32,8 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
         throw new NotImplementedException();
     }
 
-    public void DeleteOrganization(Organization organization)
+    public void DeleteOrganization(string id)
     {
-        throw new NotImplementedException();
+        _context.OrganizationCollection.DeleteOne(o => o.Id == id);
     }
 }

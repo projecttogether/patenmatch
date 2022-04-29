@@ -33,6 +33,6 @@ public interface IOrganizationRepository
     /// <summary>
     /// Deletes an organization
     /// </summary>
-    /// <param name="organization"></param>
-    void DeleteOrganization(Organization organization);
+    /// <param name="id"></param>
+    void DeleteOrganization(string id);
 }

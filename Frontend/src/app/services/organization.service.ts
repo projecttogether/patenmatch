@@ -12,7 +12,20 @@ export class OrganizationService {
 
   constructor(private http: HttpClient) { }
 
+  /**
+   * Returns all organizations
+   * @returns Observable array of organizations
+   */
   findAll() {
     return this.http.get<Organization[]>(`${environment.API_URL}/v1/organization`);
+  }
+
+  /**
+   * Deletes an organization by its ID
+   * @param organizationId Organization id
+   * @returns Observable http result
+   */
+  delete(organizationId: string) {
+    return this.http.delete<Organization[]>(`${environment.API_URL}/v1/organization/${organizationId}`);
   }
 }
