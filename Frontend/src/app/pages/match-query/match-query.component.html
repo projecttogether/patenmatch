@@ -34,12 +34,16 @@
     <thead>
       <tr>
         <th>Name</th>
+        <th>Ort</th>
+        <th>Kapazität</th>
         <th>Score</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let match of matchResults$|async">
         <td>{{match.organization.name}}</td>
+        <td><app-geo-position [position]="match.organization.location"></app-geo-position></td>
+        <td>{{match.organization.capacity}}</td>
         <td>{{match.score}}</td>
       </tr>
     </tbody>

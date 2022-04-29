@@ -17,7 +17,7 @@
       <tr *ngFor="let organization of organizations$|async">
         <td>{{organization.name}}</td>
         <td>{{organization.email}}</td>
-        <td>({{organization.location.latitude}}, {{organization.location.longitude}})</td>
+        <td><app-geo-position [position]="organization.location"></app-geo-position></td>
         <td>{{organization.capacity}}</td>
         <td class="flex gap-1">
           <button class="btn btn-sm btn-circle"><i class="fa-solid fa-pencil"></i></button>

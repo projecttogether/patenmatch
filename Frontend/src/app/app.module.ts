@@ -17,6 +17,7 @@ import { OrganizationsComponent } from './pages/organizations/organizations.comp
 import { CreateOrganizationComponent } from './pages/create-organization/create-organization.component';
 
 import { PromptModalComponent } from './components/prompt-modal/prompt-modal.component';
+import { GeoPositionComponent } from './components/geo-position/geo-position.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import { PromptModalComponent } from './components/prompt-modal/prompt-modal.com
     MatchQueryComponent,
     OrganizationsComponent,
     CreateOrganizationComponent,
-    PromptModalComponent
+    PromptModalComponent,
+    GeoPositionComponent
   ],
   imports: [
     BrowserModule,
