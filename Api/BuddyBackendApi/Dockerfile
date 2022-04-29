@@ -9,7 +9,7 @@ COPY ["BuddyBackendApi/BuddyBackendApi.csproj", "BuddyBackendApi/"]
 RUN dotnet restore "BuddyBackendApi/BuddyBackendApi.csproj"
 COPY . .
 WORKDIR "/src/BuddyBackendApi"
-RUN dotnet build "BuddyBackendApi.csproj" -c Release -o /app/build
+RUN dotnet build "BuddyBackendApi.csproj" -c Release -o /app/build && dotnet test -t
 
 FROM build AS publish
 RUN dotnet publish "BuddyBackendApi.csproj" -c Release -o /app/publish
