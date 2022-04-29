@@ -26,6 +26,13 @@ builder.Services.AddApiVersioning(options =>
 {
     options.DefaultApiVersion = new ApiVersion(1, 0);
 });
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsApi", builder =>
+        builder.WithOrigins("http://localhost:4200")
+        .AllowAnyHeader()
+        .AllowAnyMethod());
+});
 
 var app = builder.Build();
 
@@ -39,6 +46,8 @@ if (app.Environment.IsDevelopment())
 //app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseCors("CorsApi");
 
 app.MapControllers();
 
