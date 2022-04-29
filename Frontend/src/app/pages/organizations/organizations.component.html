@@ -14,11 +14,11 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>Test Organization</td>
-        <td>test@example.com</td>
-        <td>(123.0, -145.0)</td>
-        <td>100</td>
+      <tr *ngFor="let organization of organizations$|async">
+        <td>{{organization.name}}</td>
+        <td>{{organization.email}}</td>
+        <td>({{organization.location.latitude}}, {{organization.location.longitude}})</td>
+        <td>{{organization.capacity}}</td>
         <td class="flex gap-1">
           <button class="btn btn-sm btn-circle"><i class="fa-solid fa-pencil"></i></button>
           <button class="btn btn-sm btn-circle btn-error"><i class="fa-solid fa-trash"></i></button>

@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
+
+import { Organization, OrganizationService } from 'src/app/services/organization.service';
 
 @Component({
   selector: 'app-organizations',
@@ -6,10 +9,12 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./organizations.component.scss']
 })
 export class OrganizationsComponent implements OnInit {
+  organizations$?: Observable<Organization[]>;
 
-  constructor() { }
+  constructor(private organizationService: OrganizationService) { }
 
   ngOnInit(): void {
+    this.organizations$ = this.organizationService.findAll();
   }
 
 }
