@@ -1,22 +1,39 @@
 <h1 class="text-2xl mb-4">Match-Anfrage</h1>
-<form class="w-96">
+<form class="w-96" [formGroup]="form">
   <div class="form-control">
     <label class="label"><span class="label-text">Vorname</span></label>
-    <input type="text" placeholder="Vorname eingeben" class="input input-bordered">
+    <input type="text" placeholder="Vorname eingeben" formControlName="firstName" class="input input-bordered">
   </div>
 
   <div class="form-control">
     <label class="label"><span class="label-text">Nachname</span></label>
-    <input type="text" placeholder="Nachname eingeben" class="input input-bordered">
+    <input type="text" placeholder="Nachname eingeben" formControlName="lastName" class="input input-bordered">
   </div>
 
   <div class="form-control">
     <label class="label"><span class="label-text">Geo-Koordinaten</span></label>
     <div class="flex gap-2">
-      <input type="number" placeholder="Longitude" class="input input-bordered w-1/2">
-      <input type="number" placeholder="Latitude" class="input input-bordered w-1/2">
+      <input type="number" placeholder="Latitude" formControlName="latitude" class="input input-bordered w-1/2">
+      <input type="number" placeholder="Longitude" formControlName="longitude" class="input input-bordered w-1/2">
     </div>
   </div>
 
-  <button class="btn btn-primary mt-3 w-full"><i class="fa-solid fa-magnifying-glass mr-1"></i>Suchen</button>
+  <button class="btn btn-primary mt-3 w-full" (click)="search()"><i class="fa-solid fa-magnifying-glass mr-1"></i>Suchen</button>
 </form>
+
+<div class="overflow-x-auto mt-3" *ngIf="matchResults$">
+  <table class="table table-compact w-full">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let match of matchResults$|async">
+        <td>{{match.organization.name}}</td>
+        <td>{{match.score}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

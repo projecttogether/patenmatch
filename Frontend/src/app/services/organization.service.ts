@@ -3,16 +3,7 @@ import { HttpClient } from '@angular/common/http';
 
 import { environment } from 'src/environments/environment';
 
-export interface Organization {
-  id: string;
-  name: string;
-  email: string;
-  location: {
-    latitude: number;
-    longitude: number;
-  };
-  capacity: number;
-}
+import { Organization } from './organization';
 
 @Injectable({
   providedIn: 'root'

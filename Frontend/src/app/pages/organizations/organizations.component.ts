@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { Organization, OrganizationService } from 'src/app/services/organization.service';
+import { OrganizationService } from 'src/app/services/organization.service';
+import { Organization } from 'src/app/services/organization';
 
 @Component({
   selector: 'app-organizations',

@@ -22,4 +22,17 @@ public class OrganizationOutput
 
     [JsonPropertyName("capacity")]
     public int Capacity { get; set; }
+
+    public static OrganizationOutput From(Organization organization)
+    {
+        return new OrganizationOutput()
+        {
+            Id = organization.Id,
+            Name = organization.Name,
+            EMail = organization.EMail,
+            Location = organization.Location,
+            ProvidedPurposes = organization.ProvidedPurposes,
+            Capacity = organization.Capacity,
+        };
+    }
 }

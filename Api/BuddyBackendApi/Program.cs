@@ -1,5 +1,6 @@
 using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.InfrastructureMongoDB;
 using BuddyBackendApi.InfrastructureMongoDB.Repositories;
 using Microsoft.AspNetCore.Mvc;
@@ -16,6 +17,7 @@ builder.Services.AddSingleton(scoreEvaluator);
 builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
 builder.Services.AddScoped<MongoContext>();
 builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
+builder.Services.AddScoped<MatchService>();
 
 builder.Services.AddControllers();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);

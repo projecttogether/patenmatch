@@ -27,14 +27,6 @@ public class OrganizationController : ControllerBase
     public IActionResult FindAll()
     {
         var organizations = _organizationRepository.FindAll();
-        return Ok(organizations.Select(organization => new OrganizationOutput()
-        {
-            Id = organization.Id,
-            Name = organization.Name,
-            EMail = organization.EMail,
-            Location = organization.Location,
-            ProvidedPurposes = organization.ProvidedPurposes,
-            Capacity = organization.Capacity,
-        }));
+        return Ok(organizations.Select(OrganizationOutput.From));
     }
 }
