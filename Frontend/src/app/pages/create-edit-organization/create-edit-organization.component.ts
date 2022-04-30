@@ -1,4 +1,4 @@
-import { Component, Directive, ElementRef, OnInit, QueryList, ViewChildren, Input, AfterViewInit } from '@angular/core';
+import { Component, Directive, ElementRef, OnInit, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -42,7 +42,8 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
   private purposesCheckboxes!: QueryList<PurposeCheckboxDirective>;
 
   constructor(private purposeService: PurposeService, private organizationService: OrganizationService,
-    private router: Router, private activatedRoute: ActivatedRoute, formBuilder: FormBuilder) {
+    private router: Router, private activatedRoute: ActivatedRoute, formBuilder: FormBuilder,
+    private changeDetector: ChangeDetectorRef) {
 
     this.form = formBuilder.group({
       name: new FormControl('', [Validators.required]),
@@ -60,6 +61,7 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     this.activatedRoute.params.subscribe(params => {
       this.changedOrganizationId = params['id'];
+      this.changeDetector.detectChanges(); // Run change detector to mitigate ExpressionChangedAfterItHasBeenCheckedError
 
       if (this.changedOrganizationId !== undefined) {
         this.loadOrganization(this.changedOrganizationId);
