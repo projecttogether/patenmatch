@@ -15,12 +15,12 @@
     </thead>
     <tbody>
       <tr *ngFor="let organization of organizations$|async">
-        <td>{{organization.name}}</td>
+        <td class="cursor-pointer" [routerLink]="['/organization', organization.id]">{{organization.name}}</td>
         <td>{{organization.email}}</td>
         <td><app-geo-position [position]="organization.location"></app-geo-position></td>
         <td>{{organization.capacity}}</td>
         <td class="flex gap-1">
-          <button class="btn btn-sm btn-circle"><i class="fa-solid fa-pencil"></i></button>
+          <button class="btn btn-sm btn-circle" [routerLink]="['/organization', organization.id]"><i class="fa-solid fa-pencil"></i></button>
           <button class="btn btn-sm btn-circle btn-error" (click)="deleteOrganization(organization)"><i class="fa-solid fa-trash"></i></button>
         </td>
       </tr>

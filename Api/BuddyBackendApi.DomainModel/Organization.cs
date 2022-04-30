@@ -18,7 +18,7 @@ public class Organization
     /// <summary>
     /// Unique identifier
     /// </summary>
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     /// <summary>
     /// Organization name

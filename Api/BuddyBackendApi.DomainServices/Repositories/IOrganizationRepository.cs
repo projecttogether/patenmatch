@@ -14,6 +14,7 @@ public interface IOrganizationRepository
     /// <param name="email"></param>
     /// <param name="providedPurposes"></param>
     /// <param name="location"></param>
+    /// <param name="capacity"></param>
     /// <returns></returns>
     Organization CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
         GeoPosition location, int capacity);
@@ -25,10 +26,23 @@ public interface IOrganizationRepository
     IEnumerable<Organization> FindAll();
 
     /// <summary>
+    /// Finds an organization by its ID
+    /// </summary>
+    /// <param name="id"></param>
+    /// <returns>Organization or null if not exists</returns>
+    Organization? FindById(string id);
+
+    /// <summary>
     /// Updates an existing organization that is identified by `changedOrganization.Id`
     /// </summary>
-    /// <param name="changedOrganization">New organization data</param>
-    void UpdateOrganization(Organization changedOrganization);
+    /// <param name="id"></param>
+    /// <param name="name"></param>
+    /// <param name="email"></param>
+    /// <param name="providedPurposes"></param>
+    /// <param name="location"></param>
+    /// <param name="capacity"></param>
+    Organization UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
+        GeoPosition location, int capacity);
 
     /// <summary>
     /// Deletes an organization

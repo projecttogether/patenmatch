@@ -27,9 +27,20 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
         return _context.OrganizationCollection.Find(_ => true).ToList();
     }
 
-    public void UpdateOrganization(Organization changedOrganization)
+    public Organization? FindById(string id)
     {
-        throw new NotImplementedException();
+        return _context.OrganizationCollection.Find(o => o.Id == id).FirstOrDefault();
+    }
+
+    public Organization UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
+        GeoPosition location, int capacity)
+    {
+        var organization = new Organization(name, email, providedPurposes, location, capacity)
+        {
+            Id = id
+        };
+        _context.OrganizationCollection.ReplaceOne(o => o.Id == id, organization);
+        return organization;
     }
 
     public void DeleteOrganization(string id)

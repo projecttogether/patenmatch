@@ -6,4 +6,5 @@ export interface Organization {
   email: string;
   location: GeoPosition;
   capacity: number;
+  provided_purposes: number[];
 }

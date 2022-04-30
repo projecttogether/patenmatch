@@ -20,6 +20,7 @@ const routes: Routes = [
       { path: 'matchquery', component: MatchQueryComponent },
       { path: 'organizations', component: OrganizationsComponent },
       { path: 'create-organization', component: CreateEditOrganizationComponent },
+      { path: 'organization/:id', component: CreateEditOrganizationComponent },
     ]
   },
 

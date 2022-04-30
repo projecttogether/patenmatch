@@ -21,4 +21,8 @@ public class CreateOrganizationInput
     [JsonPropertyName("location")]
     [Required]
     public GeoPosition Location { get; set; }
+
+    [JsonPropertyName("capacity")]
+    [Required]
+    public int Capacity { get; set; }
 }
