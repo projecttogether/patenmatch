@@ -2,7 +2,15 @@
   <div class="card w-96 bg-base-100 shadow-xl">
     <div class="card-body">
       <img src="assets/logo.svg" />
-      <h2 class="card-title">Passwort</h2>
+
+      <div *ngIf="incorrectCreds" class="alert alert-warning shadow-lg">
+        <div>
+          <i class="fa-solid fa-warning"></i>
+          <span>Der eingegebene API Key ist falsch.</span>
+        </div>
+      </div>
+
+      <h2 class="card-title">API Key</h2>
       <input type="password" placeholder="API Key hier eingeben" class="input input-bordered w-full" #passwordInput />
 
       <button class="btn btn-primary mt-2" (click)="login(passwordInput.value)">Einloggen</button>

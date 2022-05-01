@@ -7,6 +7,7 @@ namespace BuddyBackendApi.Controllers;
 [ApiController]
 [Route("v{version:apiVersion}/[controller]")]
 [ApiVersion("1.0")]
+[ApiKey]
 public class OrganizationController : ControllerBase
 {
     private readonly IOrganizationRepository _organizationRepository;

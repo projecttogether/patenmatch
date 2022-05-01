@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { AuthService } from 'src/app/services/auth.service';
 import { AuthStore } from 'src/app/stores/auth.store';
 
 @Component({
@@ -9,15 +10,20 @@ import { AuthStore } from 'src/app/stores/auth.store';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
+  incorrectCreds = false;
 
-  constructor(private authStore: AuthStore, private router: Router) { }
+  constructor(private authStore: AuthStore, private authService: AuthService, private router: Router) { }
 
   ngOnInit(): void {
   }
 
-  login(apiKey: string) {
+  async login(apiKey: string) {
     this.authStore.storeApiKey(apiKey);
 
-    this.router.navigateByUrl('/dashboard');
+    if (await this.authService.verifyAuth()) {
+      this.router.navigateByUrl('/dashboard');
+    } else {
+      this.incorrectCreds = true;
+    }
   }
 }
