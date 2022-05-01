@@ -69,7 +69,7 @@ Sei $max\_capacity = 50$.
 S_{Capacity} = \frac{min\{5, 50\}}{50} = \frac{5}{50} = 0.1
 ```
 
-**Fall 2:** Eine Organisation hat eine $capacity=70$ und liegt damit überhalb der max. Kapazität. Dann ergibt sich:
+**Fall 2:** Eine Organisation hat eine $capacity=70$ und liegt damit oberhalb der max. Kapazität. Dann ergibt sich:
 ```math
 S_{Capacity} = \frac{min\{70, 50\}}{50} = \frac{50}{50} = 1.0
 ```
@@ -92,7 +92,7 @@ Sei $max\_distance=60$.
 S_{Distance} = 1 - \frac{min\{5, 60\}}{60} = 1 - \frac{5}{60} \approx 0.917
 ```
 
-**Fall 2:** Eine Organisation hat eine Entfernung von $d=100$ und liegt damit überhalb der max. Entfernung. Dann ergibt sich:
+**Fall 2:** Eine Organisation hat eine Entfernung von $d=100$ und liegt damit oberhalb der max. Entfernung. Dann ergibt sich:
 ```math
 S_{Distance} = 1 - \frac{min\{100, 60\}}{60} = 1 - \frac{60}{60} = 0
 ```
