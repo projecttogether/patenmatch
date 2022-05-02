@@ -51,7 +51,7 @@ on:
 
 env:
   PROJECT_ID: civic-matrix-348915
-  GAR_LOCATION: europe-west3-docker.pkg.dev/civic-matrix-348915/buddyapp-docker-registry
+  GAR_LOCATION: europe-west3
   SERVICE: testqa-frontend
   REGION: europe-west3
 
