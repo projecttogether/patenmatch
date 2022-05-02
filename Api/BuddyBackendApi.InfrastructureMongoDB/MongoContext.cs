@@ -5,7 +5,7 @@ using MongoDB.Bson.Serialization.IdGenerators;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 
-namespace BuddyBackendApi.InfrastructureMongoDB;
+namespace BuddyBackendApi.Infrastructure.MongoDB;
 
 /// <summary>
 /// MongoDB database configuration

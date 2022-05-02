@@ -10,6 +10,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.DomainServi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.DomainModel.Tests", "BuddyBackendApi.DomainModel.Tests\BuddyBackendApi.DomainModel.Tests.csproj", "{7AF5E012-EE4A-4660-8BF8-198F34F68C2D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.GCloudDatastore", "BuddyBackendApi.Infrastructure.GCloudDatastore\BuddyBackendApi.Infrastructure.GCloudDatastore.csproj", "{83DAAEEE-1904-4A4C-AF36-A36CE470F1A5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +38,9 @@ Global
 		{7AF5E012-EE4A-4660-8BF8-198F34F68C2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7AF5E012-EE4A-4660-8BF8-198F34F68C2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7AF5E012-EE4A-4660-8BF8-198F34F68C2D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83DAAEEE-1904-4A4C-AF36-A36CE470F1A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83DAAEEE-1904-4A4C-AF36-A36CE470F1A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83DAAEEE-1904-4A4C-AF36-A36CE470F1A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83DAAEEE-1904-4A4C-AF36-A36CE470F1A5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

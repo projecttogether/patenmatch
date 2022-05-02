@@ -16,21 +16,21 @@ public interface IOrganizationRepository
     /// <param name="location"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    Organization CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
+    Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
         GeoPosition location, int capacity);
 
     /// <summary>
     /// Reads all organizations from the database
     /// </summary>
     /// <returns></returns>
-    IEnumerable<Organization> FindAll();
+    Task<IEnumerable<Organization>> FindAll();
 
     /// <summary>
     /// Finds an organization by its ID
     /// </summary>
     /// <param name="id"></param>
     /// <returns>Organization or null if not exists</returns>
-    Organization? FindById(string id);
+    Task<Organization?> FindById(string id);
 
     /// <summary>
     /// Updates an existing organization that is identified by `changedOrganization.Id`
@@ -41,12 +41,12 @@ public interface IOrganizationRepository
     /// <param name="providedPurposes"></param>
     /// <param name="location"></param>
     /// <param name="capacity"></param>
-    Organization UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
+    Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
         GeoPosition location, int capacity);
 
     /// <summary>
     /// Deletes an organization
     /// </summary>
     /// <param name="id"></param>
-    void DeleteOrganization(string id);
+    Task DeleteOrganization(string id);
 }

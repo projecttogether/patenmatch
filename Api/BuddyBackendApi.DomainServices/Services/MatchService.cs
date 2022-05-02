@@ -17,9 +17,9 @@ public class MatchService
         _scoreEvaluator = scoreEvaluator;
     }
 
-    public IEnumerable<MatchResult> FindMatches(MatchQuery matchQuery)
+    public async Task<IEnumerable<MatchResult>> FindMatches(MatchQuery matchQuery)
     {
-        var organizations = _organizationRepository.FindAll();
+        var organizations = await _organizationRepository.FindAll();
         return organizations.Select(organization =>
         {
             var score = _scoreEvaluator.Evaluate(matchQuery, organization);

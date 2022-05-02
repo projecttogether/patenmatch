@@ -18,17 +18,17 @@ public class OrganizationController : ControllerBase
     }
 
     [HttpPost]
-    public IActionResult Create(CreateOrganizationInput input)
+    public async Task<IActionResult> Create(CreateOrganizationInput input)
     {
-        var organization = _organizationRepository.CreateOrganization(input.Name, input.EMail, input.ProvidedPurposes,
+        var organization = await _organizationRepository.CreateOrganization(input.Name, input.EMail, input.ProvidedPurposes,
             input.Location, input.Capacity);
         return Ok(OrganizationOutput.From(organization));
     }
 
     [HttpGet]
-    public IActionResult FindAll()
+    public async Task<IActionResult> FindAll()
     {
-        var organizations = _organizationRepository.FindAll();
+        var organizations = await _organizationRepository.FindAll();
         return Ok(organizations.Select(OrganizationOutput.From));
     }
 
@@ -38,9 +38,9 @@ public class OrganizationController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpGet("{id}")]
-    public IActionResult FindById(string id)
+    public async Task<IActionResult> FindById(string id)
     {
-        var organization = _organizationRepository.FindById(id);
+        var organization = await _organizationRepository.FindById(id);
         if (organization == null)
             return NotFound();
 
@@ -53,16 +53,16 @@ public class OrganizationController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpDelete("{id}")]
-    public IActionResult Delete(string id)
+    public async Task<IActionResult> Delete(string id)
     {
-        _organizationRepository.DeleteOrganization(id);
+        await _organizationRepository.DeleteOrganization(id);
         return Ok();
     }
 
     [HttpPut("{id}")]
-    public IActionResult Update(string id, CreateOrganizationInput input)
+    public async Task<IActionResult> Update(string id, CreateOrganizationInput input)
     {
-        var organization = _organizationRepository.UpdateOrganization(id, input.Name, input.EMail,
+        var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.EMail,
             input.ProvidedPurposes, input.Location, input.Capacity);
 
         return Ok(organization);

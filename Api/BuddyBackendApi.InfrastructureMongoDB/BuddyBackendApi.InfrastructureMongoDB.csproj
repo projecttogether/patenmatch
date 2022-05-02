@@ -4,6 +4,8 @@
         <TargetFramework>net6.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <AssemblyName>BuddyBackendApi.Infrastructure.MongoDB</AssemblyName>
+        <RootNamespace>BuddyBackendApi.Infrastructure.MongoDB</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>

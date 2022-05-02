@@ -1,8 +1,10 @@
 using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.InfrastructureMongoDB;
-using BuddyBackendApi.InfrastructureMongoDB.Repositories;
+using BuddyBackendApi.Infrastructure.GCloudDatastore;
+using BuddyBackendApi.Infrastructure.GCloudDatastore.Repositories;
+using BuddyBackendApi.Infrastructure.MongoDB;
+using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,9 +16,22 @@ scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(100), 10.0);
 builder.Services.AddSingleton(scoreEvaluator);
 
 // Add services to the container.
-builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
-builder.Services.AddScoped<MongoContext>();
-builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
+var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
+switch (databaseType)
+{
+    case "MongoDB":
+        builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
+        builder.Services.AddScoped<MongoContext>();
+        builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
+        break;
+    case "Firestore":
+        builder.Services.AddSingleton(builder.Configuration.GetSection("Firestore").Get<DatastoreConfig>());
+        builder.Services.AddScoped<DatastoreContext>();
+        builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryGCloudDatastore>();
+        break;
+    default:
+        throw new InvalidDataException("Unknown database type");
+}
 builder.Services.AddScoped<MatchService>();
 
 builder.Services.AddControllers();
