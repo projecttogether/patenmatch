@@ -3,30 +3,24 @@ kind: Service
 metadata:
   name: frontend
   namespace: '1044930586837'
-  selfLink: /apis/serving.knative.dev/v1/namespaces/1044930586837/services/frontend
-  uid: 638e93a6-1c92-4436-b363-00541fd2c4c5
-  resourceVersion: AAXeIF8F0+A
   generation: 1
-  creationTimestamp: '2022-05-03T19:18:08.223749Z'
   labels:
     cloud.googleapis.com/location: europe-west3
   annotations:
     run.googleapis.com/client-name: cloud-console
-    client.knative.dev/user-image: europe-west3-docker.pkg.dev/civic-matrix-348915/buddyapp/frontend@staging
+    client.knative.dev/user-image: europe-west3-docker.pkg.dev/civic-matrix-348915/buddyapp/frontend:staging
     run.googleapis.com/ingress: all
 spec:
   template:
     metadata:
-      name: frontend-00001-luc
       annotations:
         run.googleapis.com/client-name: cloud-console
         autoscaling.knative.dev/maxScale: '2'
     spec:
       containerConcurrency: 80
       timeoutSeconds: 300
-      serviceAccountName: 1044930586837-compute@developer.gserviceaccount.com
       containers:
-      - image: europe-west3-docker.pkg.dev/civic-matrix-348915/buddyapp/frontend@staging
+      - image: europe-west3-docker.pkg.dev/civic-matrix-348915/buddyapp/frontend:staging
         ports:
         - name: http1
           containerPort: 80
