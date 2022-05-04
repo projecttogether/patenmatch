@@ -18,10 +18,11 @@ export class MatchQueryService {
 
   constructor(private http: HttpClient) { }
 
-  getMatchResults(firstName: string, lastName: string, location: GeoPosition, purpose: number) {
+  getMatchResults(firstName: string, lastName: string, email: string, location: GeoPosition, purpose: number) {
     return this.http.post<MatchResult[]>(`${environment.API_URL}/v1/matchquery/result`, {
       first_name: firstName,
       last_name: lastName,
+      email,
       location,
       purpose,
     });

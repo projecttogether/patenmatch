@@ -18,8 +18,13 @@ public class CreateMatchQueryInput
     [MaxLength(50)]
     public string LastName { get; set; }
 
+    [JsonPropertyName("email")]
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; }
+
     [JsonPropertyName("location")]
-    public GeoPositionInput? Location { get; set; }
+    public GeoPositionInput Location { get; set; }
 
     [JsonPropertyName("purpose")]
     [Required]

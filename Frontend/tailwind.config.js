@@ -3,7 +3,11 @@ module.exports = {
     "./src/**/*.{html,ts}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        error: 'red',
+      }
+    },
   },
   plugins: [
     require('daisyui'),

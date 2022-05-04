@@ -21,8 +21,9 @@ export class MatchQueryComponent implements OnInit {
     this.form = formBuilder.group({
       firstName: new FormControl('Max', [Validators.required]),
       lastName: new FormControl('Mustermann', [Validators.required]),
-      latitude: new FormControl(0.0, [Validators.required]),
-      longitude: new FormControl(0.0, [Validators.required]),
+      email: new FormControl('test@example.com', [Validators.required, Validators.email]),
+      latitude: new FormControl(0.0, [Validators.required, Validators.min(-90), Validators.max(90)]),
+      longitude: new FormControl(0.0, [Validators.required, Validators.min(-180), Validators.max(180)]),
       purpose: new FormControl(0, [Validators.required]),
     })
   }
@@ -41,6 +42,7 @@ export class MatchQueryComponent implements OnInit {
       longitude: this.form.value.longitude,
     };
 
-    this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, location, this.form.value.purpose);
+    this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, this.form.value.email,
+      location, this.form.value.purpose);
   }
 }

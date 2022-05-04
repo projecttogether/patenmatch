@@ -1,13 +1,49 @@
 namespace BuddyBackendApi.DomainModel;
 
+/// <summary>
+/// Represents a match query that was typed
+/// into the system by a refugee
+/// </summary>
 public class MatchQuery
 {
+    /// <summary>
+    /// First name
+    /// </summary>
+    public string FirstName { get; init; }
+
+    /// <summary>
+    /// Surname
+    /// </summary>
+    public string LastName { get; init; }
+
+    /// <summary>
+    /// Email address
+    /// </summary>
+    public string Email { get; init; }
+
+    /// <summary>
+    /// Location of the person that is matched against
+    /// </summary>
     public GeoPosition Location { get; init; }
 
+    /// <summary>
+    /// Purpose the person is primarly looking for
+    /// </summary>
     public Purpose Purpose { get; init; }
 
-    public MatchQuery(GeoPosition location, Purpose purpose)
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <param name="firstName">First name</param>
+    /// <param name="lastName">Surname</param>
+    /// <param name="email">Email address</param>
+    /// <param name="location">Location of the person</param>
+    /// <param name="purpose">Purpose the person is looking for</param>
+    public MatchQuery(string firstName, string lastName, string email, GeoPosition location, Purpose purpose)
     {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
         Location = location;
         Purpose = purpose;
     }

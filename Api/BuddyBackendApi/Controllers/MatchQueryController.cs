@@ -24,11 +24,11 @@ public class MatchQueryController : ControllerBase
     }
 
     [HttpPost("result")]
-    public async Task<IActionResult> Create(CreateMatchQueryInput queryInput)
+    public async Task<IActionResult> Create(CreateMatchQueryInput input)
     {
-        var matchQuery = new MatchQuery(
-            new GeoPosition(queryInput.Location.Latitude, queryInput.Location.Longitude),
-            queryInput.Purpose);
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email,
+            new GeoPosition(input.Location.Latitude, input.Location.Longitude),
+            input.Purpose);
         var matches = await _matchService.FindMatches(matchQuery);
 
         return Ok(matches.Select(match => new MatchResultOutput()
