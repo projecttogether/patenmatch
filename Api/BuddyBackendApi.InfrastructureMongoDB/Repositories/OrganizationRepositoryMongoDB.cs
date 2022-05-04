@@ -18,18 +18,18 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
     {
         var organization = new Organization(name, email, providedPurposes, location, capacity);
 
-        _context.OrganizationCollection.InsertOne(organization);
+        await _context.OrganizationCollection.InsertOneAsync(organization);
         return organization;
     }
 
     public async Task<IEnumerable<Organization>> FindAll()
     {
-        return _context.OrganizationCollection.Find(_ => true).ToList();
+        return (await _context.OrganizationCollection.FindAsync(_ => true)).ToList();
     }
 
     public async Task<Organization?> FindById(string id)
     {
-        return _context.OrganizationCollection.Find(o => o.Id == id).FirstOrDefault();
+        return (await _context.OrganizationCollection.FindAsync(o => o.Id == id)).FirstOrDefault();
     }
 
     public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
@@ -39,12 +39,12 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
         {
             Id = id
         };
-        _context.OrganizationCollection.ReplaceOne(o => o.Id == id, organization);
+        await _context.OrganizationCollection.ReplaceOneAsync(o => o.Id == id, organization);
         return organization;
     }
 
     public async Task DeleteOrganization(string id)
     {
-        _context.OrganizationCollection.DeleteOne(o => o.Id == id);
+        await _context.OrganizationCollection.DeleteOneAsync(o => o.Id == id);
     }
 }

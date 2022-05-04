@@ -20,7 +20,7 @@ public class OrganizationController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create(CreateOrganizationInput input)
     {
-        var organization = await _organizationRepository.CreateOrganization(input.Name, input.EMail, input.ProvidedPurposes,
+        var organization = await _organizationRepository.CreateOrganization(input.Name, input.Email, input.ProvidedPurposes,
             input.Location, input.Capacity);
         return Ok(OrganizationOutput.From(organization));
     }
@@ -62,7 +62,7 @@ public class OrganizationController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, CreateOrganizationInput input)
     {
-        var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.EMail,
+        var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.Email,
             input.ProvidedPurposes, input.Location, input.Capacity);
 
         return Ok(organization);

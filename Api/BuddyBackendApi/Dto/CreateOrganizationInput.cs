@@ -8,19 +8,19 @@ public class CreateOrganizationInput
 {
     [JsonPropertyName("name")]
     [Required]
-    public string Name { get; set; }
+    public string Name { get; set; } = null!;
 
     [JsonPropertyName("email")]
     [Required]
-    public string EMail { get; set; }
+    public string Email { get; set; } = null!;
 
     [JsonPropertyName("provided_purposes")]
     [Required]
-    public ICollection<Purpose> ProvidedPurposes { get; set; }
+    public ICollection<Purpose> ProvidedPurposes { get; set; } = null!;
 
     [JsonPropertyName("location")]
     [Required]
-    public GeoPosition Location { get; set; }
+    public GeoPosition Location { get; set; } = null!;
 
     [JsonPropertyName("capacity")]
     [Required]
