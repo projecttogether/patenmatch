@@ -21,8 +21,6 @@ public class DatastoreContext
         {
             if (!string.IsNullOrEmpty(config.CredentialsPath))
                 Environment.SetEnvironmentVariable("GOOGLE_APPLICATION_CREDENTIALS", config.CredentialsPath);
-            else
-                throw new InvalidOperationException("Missing GOOGLE_APPLICATION_CREDENTIALS");
         }
 
         Database = FirestoreDb.Create(config.ProjectId);
