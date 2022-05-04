@@ -10,10 +10,12 @@
         </div>
       </div>
 
-      <h2 class="card-title">API Key</h2>
-      <input type="password" placeholder="API Key hier eingeben" class="input input-bordered w-full" #passwordInput />
+      <form>
+        <h2 class="card-title">API Key</h2>
+        <input type="password" placeholder="API Key hier eingeben" class="input input-bordered w-full" #passwordInput />
 
-      <button class="btn btn-primary mt-2" (click)="login(passwordInput.value)">Einloggen</button>
+        <button type="submit" class="btn btn-primary mt-2" (click)="login(passwordInput.value)">Einloggen</button>
+      </form>
     </div>
   </div>
 </div>
