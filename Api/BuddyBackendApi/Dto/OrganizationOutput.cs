@@ -12,7 +12,7 @@ public class OrganizationOutput
     public string? Name { get; set; }
 
     [JsonPropertyName("email")]
-    public string? EMail { get; set; }
+    public string? Email { get; set; }
 
     [JsonPropertyName("provided_purposes")]
     public ICollection<Purpose>? ProvidedPurposes { get; set; }
@@ -29,7 +29,7 @@ public class OrganizationOutput
         {
             Id = organization.Id,
             Name = organization.Name,
-            EMail = organization.EMail,
+            Email = organization.Email,
             Location = organization.Location,
             ProvidedPurposes = organization.ProvidedPurposes,
             Capacity = organization.Capacity,

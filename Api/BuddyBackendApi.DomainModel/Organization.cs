@@ -5,11 +5,11 @@ namespace BuddyBackendApi.DomainModel;
 /// </summary>
 public class Organization
 {
-    public Organization(string name, string eMail, ICollection<Purpose> providedPurposes, GeoPosition location,
+    public Organization(string name, string email, ICollection<Purpose> providedPurposes, GeoPosition location,
         int capacity)
     {
         Name = name;
-        EMail = eMail;
+        Email = email;
         ProvidedPurposes = providedPurposes;
         Location = location;
         Capacity = capacity;
@@ -28,7 +28,7 @@ public class Organization
     /// <summary>
     /// E-Mail address the organization can be reached at
     /// </summary>
-    public string EMail { get; set; }
+    public string Email { get; set; }
 
     /// <summary>
     /// Purposes the organization provides

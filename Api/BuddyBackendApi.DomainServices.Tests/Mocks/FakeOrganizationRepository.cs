@@ -43,7 +43,7 @@ public class FakeOrganizationRepository : IOrganizationRepository
         }
 
         organization.Name = name;
-        organization.EMail = email;
+        organization.Email = email;
         organization.ProvidedPurposes = providedPurposes;
         organization.Location = location;
         organization.Capacity = capacity;
