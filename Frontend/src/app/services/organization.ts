@@ -5,6 +5,7 @@ export interface Organization {
   name: string;
   email: string;
   location: GeoPosition;
+  max_distance: number;
   capacity: number;
   provided_purposes: number[];
 }

@@ -21,7 +21,7 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Create(CreateOrganizationInput input)
     {
         var organization = await _organizationRepository.CreateOrganization(input.Name, input.Email, input.ProvidedPurposes,
-            input.Location, input.Capacity);
+            input.Location, input.MaxDistance, input.Capacity);
         return Ok(OrganizationOutput.From(organization));
     }
 
@@ -63,7 +63,7 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Update(string id, CreateOrganizationInput input)
     {
         var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.Email,
-            input.ProvidedPurposes, input.Location, input.Capacity);
+            input.ProvidedPurposes, input.Location, input.MaxDistance, input.Capacity);
 
         return Ok(organization);
     }

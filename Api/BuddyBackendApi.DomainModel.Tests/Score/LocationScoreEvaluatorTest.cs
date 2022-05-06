@@ -9,7 +9,7 @@ public class LocationScoreEvaluatorTest
     private static Organization NewOrganization(GeoPosition location)
     {
         return new Organization("Test", "test@example.com",
-            new List<Purpose>(), location, 100);
+            new List<Purpose>(), location, 50, 100);
     }
 
     private static MatchQuery NewMatchQuery(GeoPosition location)

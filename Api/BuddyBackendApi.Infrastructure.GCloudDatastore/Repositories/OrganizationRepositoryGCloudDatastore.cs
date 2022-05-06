@@ -24,6 +24,9 @@ public class FsOrganization
     public LatLng Location { get; set; } = new LatLng() { Latitude = 0, Longitude = 0 };
 
     [FirestoreProperty]
+    public double MaxDistanceKm { get; set; }
+
+    [FirestoreProperty]
     public int Capacity { get; set; }
 }
 
@@ -36,8 +39,8 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
         _context = context;
     }
 
-    public async Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> purposes, GeoPosition location,
-        int capacity)
+    public async Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> purposes,
+        GeoPosition location, double maxDistanceKm, int capacity)
     {
         var organization = new FsOrganization()
         {
@@ -45,6 +48,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
             EMail = email,
             Purposes = purposes,
             Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude },
+            MaxDistanceKm = maxDistanceKm,
             Capacity = capacity,
         };
 
@@ -66,7 +70,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
     }
 
     public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> purposes,
-        GeoPosition location, int capacity)
+        GeoPosition location, double maxDistanceKm, int capacity)
     {
         var organization = new FsOrganization()
         {
@@ -74,6 +78,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
             EMail = email,
             Purposes = purposes,
             Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude },
+            MaxDistanceKm = maxDistanceKm,
             Capacity = capacity,
         };
         await _context.OrganizationCollection.Document(id).SetAsync(organization);
@@ -89,7 +94,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
     private static Organization MapToOrganization(FsOrganization org)
     {
         return new Organization(org.Name, org.EMail, org.Purposes,
-            new GeoPosition(org.Location.Latitude, org.Location.Longitude), org.Capacity)
+            new GeoPosition(org.Location.Latitude, org.Location.Longitude), org.MaxDistanceKm, org.Capacity)
         {
             Id = org.Id
         };

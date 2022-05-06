@@ -6,12 +6,13 @@ namespace BuddyBackendApi.DomainModel;
 public class Organization
 {
     public Organization(string name, string email, ICollection<Purpose> providedPurposes, GeoPosition location,
-        int capacity)
+        double maxDistanceKm, int capacity)
     {
         Name = name;
         Email = email;
         ProvidedPurposes = providedPurposes;
         Location = location;
+        MaxDistanceKm = maxDistanceKm;
         Capacity = capacity;
     }
 
@@ -39,6 +40,11 @@ public class Organization
     /// Location the organization is located at
     /// </summary>
     public GeoPosition Location { get; set; }
+
+    /// <summary>
+    /// Maximum distance in kilo metres that the organization is available for
+    /// </summary>
+    public double MaxDistanceKm { get; set; }
 
     /// <summary>
     /// Capacity available yet

@@ -22,6 +22,10 @@ public class CreateOrganizationInput
     [Required]
     public GeoPosition Location { get; set; } = null!;
 
+    [JsonPropertyName("max_distance")]
+    [Required]
+    public double MaxDistance { get; set; }
+
     [JsonPropertyName("capacity")]
     [Required]
     public int Capacity { get; set; }

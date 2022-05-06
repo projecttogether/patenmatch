@@ -14,10 +14,11 @@ public interface IOrganizationRepository
     /// <param name="email"></param>
     /// <param name="providedPurposes"></param>
     /// <param name="location"></param>
+    /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
     Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, int capacity);
+        GeoPosition location, double maxDistanceKm, int capacity);
 
     /// <summary>
     /// Reads all organizations from the database
@@ -40,9 +41,10 @@ public interface IOrganizationRepository
     /// <param name="email"></param>
     /// <param name="providedPurposes"></param>
     /// <param name="location"></param>
+    /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
     Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, int capacity);
+        GeoPosition location, double maxDistanceKm, int capacity);
 
     /// <summary>
     /// Deletes an organization

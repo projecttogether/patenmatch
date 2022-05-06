@@ -9,7 +9,8 @@ public class OverallScoreEvaluatorTest
     private static Organization NewOrganization()
     {
         return new Organization("Test", "test@example.com",
-            new List<Purpose>(), new GeoPosition(0, 0), 100);
+            new List<Purpose>(), new GeoPosition(0, 0),
+            50, 100);
     }
 
     private static MatchQuery NewMatchQuery()

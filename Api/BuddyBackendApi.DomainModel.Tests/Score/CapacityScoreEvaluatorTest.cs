@@ -9,7 +9,7 @@ public class CapacityScoreEvaluatorTest
     private static Organization NewOrganization(int capacity)
     {
         return new Organization("Test", "test@example.com",
-            new List<Purpose>(), new GeoPosition(0, 0), capacity);
+            new List<Purpose>(), new GeoPosition(0, 0), 50, capacity);
     }
 
     private static MatchQuery NewMatchQuery()

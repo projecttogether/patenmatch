@@ -15,10 +15,12 @@ public class MatchServiceTest
     private static async Task CreateTestOrgs(IOrganizationRepository organizationRepository)
     {
         await organizationRepository.CreateOrganization("TestOrg1", "t@e.com",
-            new List<Purpose>(), new GeoPosition(0, 0), 100);
+            new List<Purpose>(), new GeoPosition(0, 0),
+            50, 100);
 
         await organizationRepository.CreateOrganization("TestOrg2", "t@e.com",
-            new List<Purpose>(), new GeoPosition(1, 0), 10);
+            new List<Purpose>(), new GeoPosition(1, 0),
+            40, 10);
     }
 
     private static OverallScoreEvaluator SetupScoreEvaluator()

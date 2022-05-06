@@ -16,9 +16,9 @@ public class FakeOrganizationRepository : IOrganizationRepository
 
 #region IOrganizationRepo implementation
     public Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, int capacity)
+        GeoPosition location, double maxDistanceKm, int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, location, capacity);
+        var organization = new Organization(name, email, providedPurposes, location, maxDistanceKm, capacity);
         _organizations.Add(organization);
         return Task.FromResult(organization);
     }
@@ -34,7 +34,7 @@ public class FakeOrganizationRepository : IOrganizationRepository
     }
 
     public async Task<Organization> UpdateOrganization(string id, string name, string email,
-        ICollection<Purpose> providedPurposes, GeoPosition location, int capacity)
+        ICollection<Purpose> providedPurposes, GeoPosition location, double maxDistanceKm, int capacity)
     {
         var organization = await FindById(id);
         if (organization == null)
@@ -46,6 +46,7 @@ public class FakeOrganizationRepository : IOrganizationRepository
         organization.Email = email;
         organization.ProvidedPurposes = providedPurposes;
         organization.Location = location;
+        organization.MaxDistanceKm = maxDistanceKm;
         organization.Capacity = capacity;
         return organization;
     }

@@ -50,6 +50,7 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
       email: new FormControl('', [Validators.required, Validators.email]),
       latitude: new FormControl(0.0, [Validators.required]),
       longitude: new FormControl(0.0, [Validators.required]),
+      maxDistance: new FormControl(0.0, [Validators.required]),
       capacity: new FormControl(0, [Validators.required]),
     });
   }
@@ -90,6 +91,7 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
         email: organization.email,
         latitude: organization.location.latitude,
         longitude: organization.location.longitude,
+        maxDistance: organization.max_distance,
         capacity: organization.capacity,
       });
 
@@ -106,12 +108,12 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
 
     if (this.changedOrganizationId === undefined) {
       this.organizationService.create(this.form.value.name, this.form.value.email, purposes, location,
-        this.form.value.capacity).subscribe(() => {
+        this.form.value.maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     } else {
       this.organizationService.update(this.changedOrganizationId, this.form.value.name, this.form.value.email,
-        purposes, location, this.form.value.capacity).subscribe(() => {
+        purposes, location, this.form.value.maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     }

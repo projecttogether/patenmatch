@@ -20,6 +20,9 @@ public class OrganizationOutput
     [JsonPropertyName("location")]
     public GeoPosition? Location { get; set; }
 
+    [JsonPropertyName("max_distance")]
+    public double MaxDistance { get; set; }
+
     [JsonPropertyName("capacity")]
     public int Capacity { get; set; }
 
@@ -31,6 +34,7 @@ public class OrganizationOutput
             Name = organization.Name,
             Email = organization.Email,
             Location = organization.Location,
+            MaxDistance = organization.MaxDistanceKm,
             ProvidedPurposes = organization.ProvidedPurposes,
             Capacity = organization.Capacity,
         };

@@ -14,9 +14,9 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
     }
 
     public async Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, int capacity)
+        GeoPosition location, double maxDistanceKm, int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, location, capacity);
+        var organization = new Organization(name, email, providedPurposes, location, maxDistanceKm, capacity);
 
         await _context.OrganizationCollection.InsertOneAsync(organization);
         return organization;
@@ -33,9 +33,9 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
     }
 
     public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, int capacity)
+        GeoPosition location, double maxDistanceKm, int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, location, capacity)
+        var organization = new Organization(name, email, providedPurposes, location, maxDistanceKm, capacity)
         {
             Id = id
         };
