@@ -47,7 +47,8 @@ public class MatchQueryController : ControllerBase
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email,
             new GeoPosition(input.Location.Latitude, input.Location.Longitude),
             input.Purpose);
-        var matches = await _matchService.FindMatches(matchQuery);
+        var matches = (await _matchService.FindMatches(matchQuery))
+            .OrderByDescending(match => match.Score);
 
         return Ok(matches.Select(match => new MatchResultOutput()
         {
