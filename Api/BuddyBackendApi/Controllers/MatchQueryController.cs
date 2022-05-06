@@ -23,8 +23,26 @@ public class MatchQueryController : ControllerBase
         return Ok("hello");
     }
 
+    [HttpPost]
+    public async Task<IActionResult> MakeMatch(CreateMatchQueryInput input)
+    {
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email,
+            new GeoPosition(input.Location.Latitude, input.Location.Longitude),
+            input.Purpose);
+
+        var topMatch = await _matchService.FindTopMatch(matchQuery);
+
+        // TODO: Send email
+
+        return Ok(new MatchOutput()
+        {
+            MatchFound = (topMatch != null),
+        });
+    }
+
     [HttpPost("result")]
-    public async Task<IActionResult> Create(CreateMatchQueryInput input)
+    [ApiKey]
+    public async Task<IActionResult> MakeMatchResult(CreateMatchQueryInput input)
     {
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email,
             new GeoPosition(input.Location.Latitude, input.Location.Longitude),

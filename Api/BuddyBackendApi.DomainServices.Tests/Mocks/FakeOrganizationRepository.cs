@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainServices.Repositories;
+
+namespace BuddyBackendApi.DomainServices.Tests.Mocks;
+
+/// <summary>
+/// Fake implementation of an organization repository that doesn't use the database
+/// </summary>
+public class FakeOrganizationRepository : IOrganizationRepository
+{
+    private readonly ICollection<Organization> _organizations = new List<Organization>();
+
+#region IOrganizationRepo implementation
+    public Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
+        GeoPosition location, int capacity)
+    {
+        var organization = new Organization(name, email, providedPurposes, location, capacity);
+        _organizations.Add(organization);
+        return Task.FromResult(organization);
+    }
+
+    public Task<IEnumerable<Organization>> FindAll()
+    {
+        return Task.FromResult<IEnumerable<Organization>>(_organizations);
+    }
+
+    public Task<Organization?> FindById(string id)
+    {
+        return Task.FromResult(_organizations.FirstOrDefault(org => org.Id == id));
+    }
+
+    public async Task<Organization> UpdateOrganization(string id, string name, string email,
+        ICollection<Purpose> providedPurposes, GeoPosition location, int capacity)
+    {
+        var organization = await FindById(id);
+        if (organization == null)
+        {
+            throw new InvalidDataException();
+        }
+
+        organization.Name = name;
+        organization.EMail = email;
+        organization.ProvidedPurposes = providedPurposes;
+        organization.Location = location;
+        organization.Capacity = capacity;
+        return organization;
+    }
+
+    public async Task DeleteOrganization(string id)
+    {
+        var organization = await FindById(id);
+        if (organization != null)
+        {
+            _organizations.Remove(organization);
+        }
+    }
+#endregion
+
+#region Additional fake methods
+
+    public void Clear()
+    {
+        _organizations.Clear();
+    }
+
+#endregion
+}
