@@ -16,11 +16,11 @@ public class MatchServiceTest
     {
         await organizationRepository.CreateOrganization("TestOrg1", "t@e.com",
             new List<Purpose>(), new GeoPosition(0, 0),
-            50, 100);
+            200, 100);
 
         await organizationRepository.CreateOrganization("TestOrg2", "t@e.com",
             new List<Purpose>(), new GeoPosition(1, 0),
-            40, 10);
+            200, 10);
     }
 
     private static OverallScoreEvaluator SetupScoreEvaluator()

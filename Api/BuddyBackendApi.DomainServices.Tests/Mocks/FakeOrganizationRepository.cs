@@ -28,6 +28,12 @@ public class FakeOrganizationRepository : IOrganizationRepository
         return Task.FromResult<IEnumerable<Organization>>(_organizations);
     }
 
+    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation)
+    {
+        return Task.FromResult<IEnumerable<Organization>>(_organizations
+            .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm));
+    }
+
     public Task<Organization?> FindById(string id)
     {
         return Task.FromResult(_organizations.FirstOrDefault(org => org.Id == id));

@@ -33,7 +33,7 @@ public class MatchService
     /// <returns>An enumerable of matches</returns>
     public async Task<IEnumerable<MatchResult>> FindMatches(MatchQuery matchQuery)
     {
-        var organizations = await _organizationRepository.FindAll();
+        var organizations = await _organizationRepository.FindByMandatoryCriteria(matchQuery.Location);
         return organizations.Select(organization =>
         {
             var score = _scoreEvaluator.Evaluate(matchQuery, organization);

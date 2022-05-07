@@ -5,7 +5,7 @@ namespace BuddyBackendApi.DomainModel.Score;
 /// </summary>
 public class LocationScoreEvaluator : ISubScoreEvaluator
 {
-    private double _maxDistanceKm;
+    private readonly double _maxDistanceKm;
 
     /// <summary>
     /// Constructor
@@ -19,31 +19,12 @@ public class LocationScoreEvaluator : ISubScoreEvaluator
     public double Evaluate(MatchQuery matchQuery, Organization organization)
     {
         // Calculate distance and limit it by the max. distance
-        var distance = Math.Min(DistanceBetweenTwoGeoPositions(matchQuery.Location, organization.Location),
-            _maxDistanceKm);
+        var distance = Math.Min(matchQuery.Location.DistanceTo(organization.Location), _maxDistanceKm);
 
         // Normalize distance to [0.0, 1.0]
         var normDistance = distance / _maxDistanceKm;
 
         // It's inversely proportional
         return 1.0 - normDistance;
-    }
-
-    public static double DistanceBetweenTwoGeoPositions(GeoPosition pos1, GeoPosition pos2)
-    {
-        // See https://www.movable-type.co.uk/scripts/latlong.html
-        var R = 6371e3; // metres
-        var φ1 = pos1.Latitude * Math.PI/180; // φ, λ in radians
-        var φ2 = pos2.Latitude * Math.PI/180;
-        var Δφ = (pos2.Latitude-pos1.Latitude) * Math.PI/180;
-        var Δλ = (pos2.Longitude-pos1.Longitude) * Math.PI/180;
-
-        var a = Math.Sin(Δφ/2) * Math.Sin(Δφ/2) +
-            Math.Cos(φ1) * Math.Cos(φ2) *
-            Math.Sin(Δλ/2) * Math.Sin(Δλ/2);
-        var c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1-a));
-
-        var d = R * c; // in metres
-        return d / 1000.0;
     }
 }

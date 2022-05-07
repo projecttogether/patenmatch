@@ -27,6 +27,12 @@ public interface IOrganizationRepository
     Task<IEnumerable<Organization>> FindAll();
 
     /// <summary>
+    /// Reads all organizations from the database that fulfill the given mandatory criteria
+    /// </summary>
+    /// <returns></returns>
+    Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation);
+
+    /// <summary>
     /// Finds an organization by its ID
     /// </summary>
     /// <param name="id"></param>
