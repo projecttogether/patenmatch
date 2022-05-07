@@ -29,13 +29,15 @@ public interface IOrganizationRepository
     /// <summary>
     /// Reads all organizations from the database that fulfill the given mandatory criteria
     /// </summary>
+    /// <param name="userLocation">Location of the user</param>
+    /// <param name="purpose">Requested purpose</param>
     /// <returns></returns>
-    Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation);
+    Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, Purpose purpose);
 
     /// <summary>
     /// Finds an organization by its ID
     /// </summary>
-    /// <param name="id"></param>
+    /// <param name="id">Organization ID</param>
     /// <returns>Organization or null if not exists</returns>
     Task<Organization?> FindById(string id);
 

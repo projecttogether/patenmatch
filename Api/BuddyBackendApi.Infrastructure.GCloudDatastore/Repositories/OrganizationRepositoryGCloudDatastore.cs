@@ -64,9 +64,12 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
             .Select(document => MapToOrganization(document.ConvertTo<FsOrganization>()));
     }
 
-    public async Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation)
+    public async Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, Purpose purpose)
     {
-        return (await FindAll())
+        var query = _context.OrganizationCollection.WhereArrayContains("Purposes", purpose);
+        var snapshot = await query.GetSnapshotAsync();
+
+        return snapshot.Documents.Select(document => MapToOrganization(document.ConvertTo<FsOrganization>()))
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm);
     }
 
