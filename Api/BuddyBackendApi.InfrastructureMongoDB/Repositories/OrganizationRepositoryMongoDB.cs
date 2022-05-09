@@ -42,10 +42,18 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
     public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
         GeoPosition location, double maxDistanceKm, int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, location, maxDistanceKm, capacity)
-        {
-            Id = id
-        };
+        var organization = await FindById(id);
+        if (organization == null)
+            throw new OrganizationNotFoundException();
+
+        organization.UpdatedAt = DateTime.UtcNow;
+        organization.Name = name;
+        organization.Email = email;
+        organization.ProvidedPurposes = providedPurposes;
+        organization.Location = location;
+        organization.MaxDistanceKm = maxDistanceKm;
+        organization.Capacity = capacity;
+        
         await _context.OrganizationCollection.ReplaceOneAsync(o => o.Id == id, organization);
         return organization;
     }

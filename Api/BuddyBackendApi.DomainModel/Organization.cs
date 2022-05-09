@@ -9,6 +9,8 @@ public class Organization
         double maxDistanceKm, int capacity)
     {
         Name = name;
+        CreatedAt = DateTime.UtcNow;
+        UpdatedAt = CreatedAt;
         Email = email;
         ProvidedPurposes = providedPurposes;
         Location = location;
@@ -20,6 +22,16 @@ public class Organization
     /// Unique identifier
     /// </summary>
     public string? Id { get; set; }
+
+    /// <summary>
+    /// Creation timestamp
+    /// </summary>
+    public DateTime CreatedAt { get; set; }
+
+    /// <summary>
+    /// Last updated timestamp
+    /// </summary>
+    public DateTime UpdatedAt { get; set; }
 
     /// <summary>
     /// Organization name

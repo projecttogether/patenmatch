@@ -62,9 +62,16 @@ public class OrganizationController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, CreateOrganizationInput input)
     {
-        var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.Email,
-            input.ProvidedPurposes, input.Location, input.MaxDistance, input.Capacity);
+        try
+        {
+            var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.Email,
+                input.ProvidedPurposes, input.Location, input.MaxDistance, input.Capacity);
 
-        return Ok(organization);
+            return Ok(organization);
+        }
+        catch (OrganizationNotFoundException)
+        {
+            return NotFound();
+        }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -49,6 +50,7 @@ public class FakeOrganizationRepository : IOrganizationRepository
             throw new InvalidDataException();
         }
 
+        organization.UpdatedAt = DateTime.UtcNow;
         organization.Name = name;
         organization.Email = email;
         organization.ProvidedPurposes = providedPurposes;

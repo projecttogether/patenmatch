@@ -2,6 +2,7 @@
 using BuddyBackendApi.DomainServices.Repositories;
 using Google.Cloud.Firestore;
 using Google.Type;
+using DateTime = System.DateTime;
 
 namespace BuddyBackendApi.Infrastructure.GCloudDatastore.Repositories;
 
@@ -10,6 +11,12 @@ public class FsOrganization
 {
     [FirestoreDocumentId]
     public string? Id { get; set; }
+
+    [FirestoreProperty]
+    public DateTime CreatedAt { get; set; }
+
+    [FirestoreProperty]
+    public DateTime UpdatedAt { get; set; }
 
     [FirestoreProperty]
     public string Name { get; set; } = "";
@@ -44,6 +51,8 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
     {
         var organization = new FsOrganization()
         {
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow,
             Name = name,
             EMail = email,
             Purposes = purposes,
@@ -73,27 +82,35 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm);
     }
 
-    public async Task<Organization?> FindById(string id)
+    private async Task<FsOrganization?> FindByIdFs(string id)
     {
         var snapshot = await _context.OrganizationCollection.Document(id).GetSnapshotAsync();
-        return MapToOrganization(snapshot.ConvertTo<FsOrganization>());
+        return snapshot.ConvertTo<FsOrganization>();
+    }
+
+    public async Task<Organization?> FindById(string id)
+    {
+        var fsOrg = await FindByIdFs(id);
+        return fsOrg != null ? MapToOrganization(fsOrg) : null;
     }
 
     public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> purposes,
         GeoPosition location, double maxDistanceKm, int capacity)
     {
-        var organization = new FsOrganization()
-        {
-            Name = name,
-            EMail = email,
-            Purposes = purposes,
-            Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude },
-            MaxDistanceKm = maxDistanceKm,
-            Capacity = capacity,
-        };
-        await _context.OrganizationCollection.Document(id).SetAsync(organization);
+        var fsOrg = await FindByIdFs(id);
+        if (fsOrg == null)
+            throw new OrganizationNotFoundException();
 
-        return await FindById(id) ?? throw new InvalidOperationException();
+        fsOrg.UpdatedAt = DateTime.UtcNow;
+        fsOrg.Name = name;
+        fsOrg.EMail = email;
+        fsOrg.Purposes = purposes;
+        fsOrg.Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude };
+        fsOrg.MaxDistanceKm = maxDistanceKm;
+        fsOrg.Capacity = capacity;
+        await _context.OrganizationCollection.Document(id).SetAsync(fsOrg);
+
+        return MapToOrganization(fsOrg);
     }
 
     public async Task DeleteOrganization(string id)

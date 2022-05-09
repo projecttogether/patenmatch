@@ -3,6 +3,13 @@ using BuddyBackendApi.DomainModel;
 namespace BuddyBackendApi.DomainServices.Repositories;
 
 /// <summary>
+/// Thrown to indicate that an organization has not been found
+/// </summary>
+public class OrganizationNotFoundException : Exception
+{
+}
+
+/// <summary>
 /// Abstracts access to the database
 /// </summary>
 public interface IOrganizationRepository
