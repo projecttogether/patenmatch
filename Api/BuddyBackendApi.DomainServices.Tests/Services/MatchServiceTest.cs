@@ -14,19 +14,21 @@ public class MatchServiceTest
 {
     private static async Task CreateTestOrgs(IOrganizationRepository organizationRepository)
     {
+        var purposes = new List<Purpose>() { Purpose.Families };
+
         await organizationRepository.CreateOrganization("TestOrg1", "t@e.com",
-            new List<Purpose>(), new GeoPosition(0, 0),
-            200, 100);
+            purposes, new GeoPosition(0, 0),
+            200, 3);
 
         await organizationRepository.CreateOrganization("TestOrg2", "t@e.com",
-            new List<Purpose>(), new GeoPosition(1, 0),
-            200, 10);
+            purposes, new GeoPosition(1, 0),
+            200, 1);
     }
 
     private static OverallScoreEvaluator SetupScoreEvaluator()
     {
         var evaluator = new OverallScoreEvaluator();
-        evaluator.AddEvaluator(new CapacityScoreEvaluator(50), 1.0);
+        evaluator.AddEvaluator(new CapacityScoreEvaluator(), 1.0);
         evaluator.AddEvaluator(new LocationScoreEvaluator(50), 10.0);
         return evaluator;
     }

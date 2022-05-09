@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Setup score evaluator
 var scoreEvaluator = new OverallScoreEvaluator();
-scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(100), 1.0);
+scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 1.0);
 scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(100), 10.0);
 builder.Services.AddSingleton(scoreEvaluator);
 

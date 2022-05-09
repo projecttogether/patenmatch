@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using BuddyBackendApi.DomainModel.Score;
 using Xunit;
@@ -19,13 +20,12 @@ public class CapacityScoreEvaluatorTest
     }
 
     [Theory]
-    [InlineData(0, 100)]
-    [InlineData(100, 100)]
-    [InlineData(200, 100)]
-    [InlineData(10, 10)]
-    public void ShouldEvaluateBetweenZeroAndOne(int capacity, int maxCapacity)
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(5)]
+    public void ShouldEvaluateBetweenZeroAndOne(int capacity)
     {
-        var evaluator = new CapacityScoreEvaluator(maxCapacity);
+        var evaluator = new CapacityScoreEvaluator();
         var score = evaluator.Evaluate(NewMatchQuery(), NewOrganization(capacity));
 
         Assert.True(score >= 0.0);
@@ -35,20 +35,18 @@ public class CapacityScoreEvaluatorTest
     [Fact]
     public void ShouldEvaluateHigherScoreForHigherCapacity()
     {
-        var evaluator = new CapacityScoreEvaluator(100);
-        var scoreLow = evaluator.Evaluate(NewMatchQuery(), NewOrganization(10));
-        var scoreHigh = evaluator.Evaluate(NewMatchQuery(), NewOrganization(20));
+        var evaluator = new CapacityScoreEvaluator();
+        var scoreLow = evaluator.Evaluate(NewMatchQuery(), NewOrganization(1));
+        var scoreHigh = evaluator.Evaluate(NewMatchQuery(), NewOrganization(2));
 
         Assert.True(scoreHigh > scoreLow);
     }
 
     [Fact]
-    public void ShouldReturnSameScoreIfHigherThanMaxCapacity()
+    public void ShouldThrowForInvalidCapacity()
     {
-        var evaluator = new CapacityScoreEvaluator(50);
-        var scoreLow = evaluator.Evaluate(NewMatchQuery(), NewOrganization(50));
-        var scoreHigh = evaluator.Evaluate(NewMatchQuery(), NewOrganization(80));
+        var evaluator = new CapacityScoreEvaluator();
 
-        Assert.Equal(scoreHigh, scoreLow);
+        Assert.Throws<ArgumentException>(() => evaluator.Evaluate(NewMatchQuery(), NewOrganization(10)));
     }
 }

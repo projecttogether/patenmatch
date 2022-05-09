@@ -51,27 +51,24 @@ Jeder Teilscore liegt im normierten Intervall $[0.0, 1.0]$. Dies ermöglicht auf
 Bisher implementiert sind die im Folgenden beschriebenen Teilscores.
 
 ### Teilscore: Kapazität
-Je höher die Kapazität, desto höher der Teilscore.
+Je höher die Kapazität, desto höher der Teilscore. Die Kapazität ist auf einen Bereich zwischen 1 und 5 begrenzt und ist ein Schätzwert, der einmalig beim Anlegen der Organisation auf Basis von Werten aus Vorjahren eingetragen wird.
 
-Sei $capacity$ die Kapazität einer Organisation und $max\_capacity$ die maximale Kapazität, die einen positiven Einfluss auf den Teilscore hat, dann ist der Teilscore $S_{Capacity}$ definiert als:
+Sei $capacity$ die Kapazität einer Organisation, dann ist der Teilscore $S_{Capacity}$ definiert als:
 
 ```math
-S_{Capacity} = \frac{\min\{capacity, max\_capacity\}}{max\_capacity}
+S_{Capacity} = \frac{capacity - 1}{5 - 1}
 ```
-$max\_capacity$ ist notwendig, um den Score nach oben zu deckeln, da sonst eine beliebig hohe Kapazität einen beliebig hohen Score zur Folge haben kann. Die Division durch die maximale Kapazität normiert den Teilscore auf das Intervall $[0.0, 1.0]$.  
-Die maximale Kapazität ist dabei eine global festgelegte Konstante.
+Die Subtraktion verschiebt das Intervall von $[1,5]$ auf $[0,4]$. Die Division durch die Intervalllänge normiert auf das Intervall $[0.0,1.0]$.
 
 #### Beispiele
-Sei $max\_capacity = 50$.
-
 **Fall 1:** Eine Organisation hat eine $capacity=5$ und liegt damit unterhalb der max. Kapazität. Dann ergibt sich:
 ```math
-S_{Capacity} = \frac{min\{5, 50\}}{50} = \frac{5}{50} = 0.1
+S_{Capacity} = \frac{5 - 1}{5 - 1} = 1.0
 ```
 
-**Fall 2:** Eine Organisation hat eine $capacity=70$ und liegt damit oberhalb der max. Kapazität. Dann ergibt sich:
+**Fall 2:** Eine Organisation hat eine $capacity=3$ und liegt damit oberhalb der max. Kapazität. Dann ergibt sich:
 ```math
-S_{Capacity} = \frac{min\{70, 50\}}{50} = \frac{50}{50} = 1.0
+S_{Capacity} = \frac{3 - 1}{5 - 1} = \frac{2}{4} = 0.5
 ```
 
 ### Teilscore: Entfernung

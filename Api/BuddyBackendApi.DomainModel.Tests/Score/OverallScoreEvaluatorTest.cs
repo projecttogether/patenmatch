@@ -10,7 +10,7 @@ public class OverallScoreEvaluatorTest
     {
         return new Organization("Test", "test@example.com",
             new List<Purpose>(), new GeoPosition(0, 0),
-            50, 100);
+            50, 2);
     }
 
     private static MatchQuery NewMatchQuery()
@@ -23,11 +23,11 @@ public class OverallScoreEvaluatorTest
     public void ShouldHaveGreaterScoreForGreaterWeight()
     {
         var scoreEvaluatorLow = new OverallScoreEvaluator();
-        scoreEvaluatorLow.AddEvaluator(new CapacityScoreEvaluator(100), 2);
+        scoreEvaluatorLow.AddEvaluator(new CapacityScoreEvaluator(), 2);
         var scoreLow = scoreEvaluatorLow.Evaluate(NewMatchQuery(), NewOrganization());
 
         var scoreEvaluatorHigh = new OverallScoreEvaluator();
-        scoreEvaluatorHigh.AddEvaluator(new CapacityScoreEvaluator(100), 3);
+        scoreEvaluatorHigh.AddEvaluator(new CapacityScoreEvaluator(), 3);
         var scoreHigh = scoreEvaluatorHigh.Evaluate(NewMatchQuery(), NewOrganization());
 
         Assert.True(scoreHigh > scoreLow);
@@ -37,10 +37,10 @@ public class OverallScoreEvaluatorTest
     public void ShouldHaveGreaterScoreForTwoEvaluators()
     {
         var scoreEvaluator = new OverallScoreEvaluator();
-        scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(100), 2);
+        scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 2);
         var scoreLow = scoreEvaluator.Evaluate(NewMatchQuery(), NewOrganization());
 
-        scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(100), 1);
+        scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 1);
         var scoreHigh = scoreEvaluator.Evaluate(NewMatchQuery(), NewOrganization());
 
         Assert.True(scoreHigh > scoreLow);

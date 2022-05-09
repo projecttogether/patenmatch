@@ -5,24 +5,32 @@ namespace BuddyBackendApi.DomainModel.Score;
 /// </summary>
 public class CapacityScoreEvaluator : ISubScoreEvaluator
 {
-    private readonly int _maxCapacity;
+    /// <summary>
+    /// Lower capacity interval bound
+    /// </summary>
+    private const int MinCapacity = 1;
+
+    /// <summary>
+    /// Upper capacity interval bound
+    /// </summary>
+    private const int MaxCapacity = 5;
 
     /// <summary>
     /// Constructor
     /// </summary>
-    /// <param name="maxCapacity">Maximum capacity that leads to a score other than 1.0</param>
-    public CapacityScoreEvaluator(int maxCapacity)
+    public CapacityScoreEvaluator()
     {
-        _maxCapacity = maxCapacity;
     }
 
     public double Evaluate(MatchQuery matchQuery, Organization organization)
     {
-        // Limit capacity by the max capacity
-        var capacity = Math.Min(organization.Capacity, _maxCapacity);
+        if (organization.Capacity is < MinCapacity or > MaxCapacity)
+            throw new ArgumentException();
 
-        // Normalize capacity to [0.0, 1.0]
-        var normCapacity = (double)capacity / _maxCapacity;
+        var intervalLength = MaxCapacity - MinCapacity;
+
+        // Normalize interval [MinCapacity,MaxCapacity] to [0.0, 1.0]
+        var normCapacity = (double)(organization.Capacity - MinCapacity) / intervalLength;
 
         // It's fully proportional, so just return the normalized capacity
         return normCapacity;
