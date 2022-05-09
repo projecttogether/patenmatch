@@ -17,12 +17,6 @@ public class MatchQueryController : ControllerBase
         _matchService = matchService;
     }
 
-    [HttpGet]
-    public IActionResult Get()
-    {
-        return Ok("hello");
-    }
-
     [HttpPost]
     public async Task<IActionResult> MakeMatch(CreateMatchQueryInput input)
     {
