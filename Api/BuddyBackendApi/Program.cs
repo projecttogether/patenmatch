@@ -35,7 +35,7 @@ switch (databaseType)
 }
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<IEmailService, StubEmailService>();
-builder.Services.AddScoped<IGeoResolveService, PlzGeoResolveService>();
+builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddScoped<MatchProcessService>();
 
 builder.Services.AddControllers();
