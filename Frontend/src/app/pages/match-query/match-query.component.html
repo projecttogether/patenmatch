@@ -42,7 +42,8 @@
     <thead>
       <tr>
         <th>Name</th>
-        <th>Ort</th>
+        <th>PLZ</th>
+        <th>Geo-Koordinaten</th>
         <th>Max. Distanz</th>
         <th>Kapazität</th>
         <th>Score</th>
@@ -51,6 +52,7 @@
     <tbody>
       <tr *ngFor="let match of matchResults$|async">
         <td>{{match.organization.name}}</td>
+        <td>{{match.organization.address}}</td>
         <td><app-geo-position [position]="match.organization.location"></app-geo-position></td>
         <td>{{match.organization.max_distance}} km</td>
         <td>{{match.organization.capacity}}</td>

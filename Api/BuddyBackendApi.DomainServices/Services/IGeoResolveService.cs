@@ -2,6 +2,10 @@ using BuddyBackendApi.DomainModel;
 
 namespace BuddyBackendApi.DomainServices.Services;
 
+public class InvalidPostalAddressException : Exception
+{
+}
+
 /// <summary>
 /// Resolves addresses into geo coordinates
 /// </summary>
@@ -12,6 +16,7 @@ public interface IGeoResolveService
     /// </summary>
     /// <param name="address">Address in a format that is understood by the specific geo resolve service</param>
     /// <returns>Geo coordinates of the geographical middle</returns>
+    /// <exception cref="InvalidPostalAddressException">If the passed address was invalid in some way</exception>
     Task<GeoPosition> ResolveAddress(string address);
 }
 

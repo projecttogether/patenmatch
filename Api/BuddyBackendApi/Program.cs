@@ -3,6 +3,7 @@ using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.GCloudDatastore;
 using BuddyBackendApi.Infrastructure.GCloudDatastore.Repositories;
+using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
 using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
 using Microsoft.AspNetCore.Mvc;
@@ -34,7 +35,7 @@ switch (databaseType)
 }
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<IEmailService, StubEmailService>();
-builder.Services.AddScoped<IGeoResolveService, StubGeoResolveService>();
+builder.Services.AddScoped<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddScoped<MatchProcessService>();
 
 builder.Services.AddControllers();

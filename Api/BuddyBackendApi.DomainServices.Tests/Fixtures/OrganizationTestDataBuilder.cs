@@ -14,11 +14,11 @@ public static class OrganizationTestDataBuilder
         var purposes = new List<Purpose>() { Purpose.Families };
 
         await fakeOrganizationRepository.CreateOrganization("TestOrg1", "t@e.com",
-            purposes, new GeoPosition(0, 0),
+            purposes, new GeoPosition(0, 0), "00000",
             200, 3);
 
         await fakeOrganizationRepository.CreateOrganization("TestOrg2", "t@e.com",
-            purposes, new GeoPosition(1, 0),
+            purposes, new GeoPosition(1, 0), "00000",
             200, 1);
 
         return fakeOrganizationRepository;

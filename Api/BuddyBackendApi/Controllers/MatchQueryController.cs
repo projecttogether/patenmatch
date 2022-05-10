@@ -27,7 +27,7 @@ public class MatchQueryController : ControllerBase
         // If we have no positional data, output error in the ASP.NET format
         var position = await ValidateAndResolveLocation(input);
         if (position == null)
-            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+           return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose);
         var matchFound = await _matchProcessService.RunMatchProcess(matchQuery);
@@ -64,8 +64,16 @@ public class MatchQueryController : ControllerBase
         if (input.Location != null)
             return new GeoPosition(input.Location.Latitude, input.Location.Longitude);
 
-        if (input.Address != null)
-            return await _matchProcessService.ResolveAddress(input.Address);
+        try
+        {
+            if (input.Address != null)
+                return await _matchProcessService.ResolveAddress(input.Address);
+        }
+        catch (InvalidPostalAddressException)
+        {
+            ModelState.AddModelError(nameof(input.Location), "Invalid postal address");
+            return null;
+        }
 
         ModelState.AddModelError(nameof(input.Location), "Either location or address need to be filled");
         return null;

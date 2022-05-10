@@ -1,6 +1,8 @@
 using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace BuddyBackendApi.Controllers;
 
@@ -11,18 +13,33 @@ namespace BuddyBackendApi.Controllers;
 public class OrganizationController : ControllerBase
 {
     private readonly IOrganizationRepository _organizationRepository;
+    private readonly IGeoResolveService _geoResolveService;
 
-    public OrganizationController(IOrganizationRepository organizationRepository)
+    public OrganizationController(IOrganizationRepository organizationRepository, IGeoResolveService geoResolveService)
     {
         _organizationRepository = organizationRepository;
+        _geoResolveService = geoResolveService;
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(CreateOrganizationInput input)
+    public async Task<IActionResult> Create(CreateOrganizationInput input,
+        [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
-        var organization = await _organizationRepository.CreateOrganization(input.Name, input.Email, input.ProvidedPurposes,
-            input.Location, input.MaxDistance, input.Capacity);
-        return Ok(OrganizationOutput.From(organization));
+        try
+        {
+            // Resolve address into geo coordinates
+            var location = await _geoResolveService.ResolveAddress(input.Address);
+
+            // Create organization
+            var organization = await _organizationRepository.CreateOrganization(input.Name, input.Email,
+                input.ProvidedPurposes, location, input.Address, input.MaxDistance, input.Capacity);
+            return Ok(OrganizationOutput.From(organization));
+        }
+        catch (InvalidPostalAddressException)
+        {
+            ModelState.AddModelError(nameof(input.Address), "Invalid postal address");
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+        }
     }
 
     [HttpGet]
@@ -60,18 +77,28 @@ public class OrganizationController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(string id, CreateOrganizationInput input)
+    public async Task<IActionResult> Update(string id, CreateOrganizationInput input,
+        [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         try
         {
+            // Resolve address into geo coordinates
+            var location = await _geoResolveService.ResolveAddress(input.Address);
+
+            // Create organization
             var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.Email,
-                input.ProvidedPurposes, input.Location, input.MaxDistance, input.Capacity);
+                input.ProvidedPurposes, location, input.Address, input.MaxDistance, input.Capacity);
 
             return Ok(organization);
         }
         catch (OrganizationNotFoundException)
         {
             return NotFound();
+        }
+        catch (InvalidPostalAddressException)
+        {
+            ModelState.AddModelError(nameof(input.Address), "Invalid postal address");
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
         }
     }
 }

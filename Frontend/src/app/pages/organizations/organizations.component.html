@@ -8,7 +8,8 @@
       <tr>
         <th>Name</th>
         <th>E-Mail</th>
-        <th>Ort</th>
+        <th>PLZ</th>
+        <th>Geo-Koordinaten</th>
         <th>Max. Distanz</th>
         <th>Kapazität</th>
         <th>Aktionen</th>
@@ -18,6 +19,7 @@
       <tr *ngFor="let organization of organizations$|async" [routerLink]="['/organization', organization.id]" class="cursor-pointer">
         <td>{{organization.name}}</td>
         <td>{{organization.email}}</td>
+        <td>{{organization.address}}</td>
         <td><app-geo-position [position]="organization.location"></app-geo-position></td>
         <td>{{organization.max_distance}} km</td>
         <td>{{organization.capacity}}</td>

@@ -9,7 +9,7 @@ public class OverallScoreEvaluatorTest
     private static Organization NewOrganization()
     {
         return new Organization("Test", "test@example.com",
-            new List<Purpose>(), new GeoPosition(0, 0),
+            new List<Purpose>(), new GeoPosition(0, 0), "00000",
             50, 2);
     }
 

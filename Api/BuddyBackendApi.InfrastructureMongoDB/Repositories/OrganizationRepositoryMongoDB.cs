@@ -14,9 +14,9 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
     }
 
     public async Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, double maxDistanceKm, int capacity)
+        GeoPosition location, string address, double maxDistanceKm, int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, location, maxDistanceKm, capacity);
+        var organization = new Organization(name, email, providedPurposes, location, address, maxDistanceKm, capacity);
 
         await _context.OrganizationCollection.InsertOneAsync(organization);
         return organization;
@@ -40,7 +40,7 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
     }
 
     public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, double maxDistanceKm, int capacity)
+        GeoPosition location, string address, double maxDistanceKm, int capacity)
     {
         var organization = await FindById(id);
         if (organization == null)
@@ -51,9 +51,10 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
         organization.Email = email;
         organization.ProvidedPurposes = providedPurposes;
         organization.Location = location;
+        organization.Address = address;
         organization.MaxDistanceKm = maxDistanceKm;
         organization.Capacity = capacity;
-        
+
         await _context.OrganizationCollection.ReplaceOneAsync(o => o.Id == id, organization);
         return organization;
     }

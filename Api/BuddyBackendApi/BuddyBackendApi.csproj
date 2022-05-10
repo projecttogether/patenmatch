@@ -15,6 +15,7 @@
     <ItemGroup>
       <ProjectReference Include="..\BuddyBackendApi.DomainServices\BuddyBackendApi.DomainServices.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.GCloudDatastore\BuddyBackendApi.Infrastructure.GCloudDatastore.csproj" />
+      <ProjectReference Include="..\BuddyBackendApi.Infrastructure.GeoPlzDB\BuddyBackendApi.Infrastructure.GeoPlzDB.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.InfrastructureMongoDB\BuddyBackendApi.InfrastructureMongoDB.csproj" />
     </ItemGroup>
 

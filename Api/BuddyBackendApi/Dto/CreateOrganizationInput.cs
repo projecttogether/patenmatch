@@ -18,9 +18,9 @@ public class CreateOrganizationInput
     [Required]
     public ICollection<Purpose> ProvidedPurposes { get; set; } = null!;
 
-    [JsonPropertyName("location")]
+    [JsonPropertyName("address")]
     [Required]
-    public GeoPosition Location { get; set; } = null!;
+    public string Address { get; set; } = null!;
 
     [JsonPropertyName("max_distance")]
     [Required]

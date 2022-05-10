@@ -31,6 +31,9 @@ public class FsOrganization
     public LatLng Location { get; set; } = new LatLng() { Latitude = 0, Longitude = 0 };
 
     [FirestoreProperty]
+    public string Address { get; set; } = "";
+
+    [FirestoreProperty]
     public double MaxDistanceKm { get; set; }
 
     [FirestoreProperty]
@@ -47,7 +50,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
     }
 
     public async Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> purposes,
-        GeoPosition location, double maxDistanceKm, int capacity)
+        GeoPosition location, string address, double maxDistanceKm, int capacity)
     {
         var organization = new FsOrganization()
         {
@@ -57,6 +60,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
             EMail = email,
             Purposes = purposes,
             Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude },
+            Address = address,
             MaxDistanceKm = maxDistanceKm,
             Capacity = capacity,
         };
@@ -95,7 +99,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
     }
 
     public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> purposes,
-        GeoPosition location, double maxDistanceKm, int capacity)
+        GeoPosition location, string address, double maxDistanceKm, int capacity)
     {
         var fsOrg = await FindByIdFs(id);
         if (fsOrg == null)
@@ -106,6 +110,7 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
         fsOrg.EMail = email;
         fsOrg.Purposes = purposes;
         fsOrg.Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude };
+        fsOrg.Address = address;
         fsOrg.MaxDistanceKm = maxDistanceKm;
         fsOrg.Capacity = capacity;
         await _context.OrganizationCollection.Document(id).SetAsync(fsOrg);
@@ -121,7 +126,8 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
     private static Organization MapToOrganization(FsOrganization org)
     {
         return new Organization(org.Name, org.EMail, org.Purposes,
-            new GeoPosition(org.Location.Latitude, org.Location.Longitude), org.MaxDistanceKm, org.Capacity)
+            new GeoPosition(org.Location.Latitude, org.Location.Longitude), org.Address,
+            org.MaxDistanceKm, org.Capacity)
         {
             Id = org.Id
         };
