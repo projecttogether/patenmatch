@@ -26,7 +26,7 @@ public class MatchProcessService
     /// <returns>Geo coordinates</returns>
     public Task<GeoPosition> ResolveAddress(string address)
     {
-        return _geoResolveService.ResolvePlz(int.Parse(address));
+        return _geoResolveService.ResolveAddress(address);
     }
 
     /// <summary>

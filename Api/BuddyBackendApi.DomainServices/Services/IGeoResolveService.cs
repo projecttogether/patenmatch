@@ -8,17 +8,17 @@ namespace BuddyBackendApi.DomainServices.Services;
 public interface IGeoResolveService
 {
     /// <summary>
-    /// Resolves a postal code (PLZ)
+    /// Resolves an address into geo coordinates
     /// </summary>
-    /// <param name="plz">Postal code (PLZ)</param>
+    /// <param name="address">Address in a format that is understood by the specific geo resolve service</param>
     /// <returns>Geo coordinates of the geographical middle</returns>
-    Task<GeoPosition> ResolvePlz(int plz);
+    Task<GeoPosition> ResolveAddress(string address);
 }
 
 // TODO: Remove once there's a working implementation
 public class StubGeoResolveService : IGeoResolveService
 {
-    public Task<GeoPosition> ResolvePlz(int plz)
+    public Task<GeoPosition> ResolveAddress(string address)
     {
         return Task.FromResult(new GeoPosition(0, 0));
     }
