@@ -24,8 +24,10 @@ public class CreateMatchQueryInput
     public string Email { get; set; } = null!;
 
     [JsonPropertyName("location")]
-    [Required]
-    public GeoPositionInput Location { get; set; } = null!;
+    public GeoPositionInput? Location { get; set; } // TODO: Rename?
+
+    [JsonPropertyName("address")]
+    public string? Address { get; set; } // TODO: Rename?
 
     [JsonPropertyName("purpose")]
     [Required]

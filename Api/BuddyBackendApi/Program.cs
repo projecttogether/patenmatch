@@ -33,6 +33,9 @@ switch (databaseType)
         throw new InvalidDataException("Unknown database type");
 }
 builder.Services.AddScoped<MatchService>();
+builder.Services.AddScoped<IEmailService, StubEmailService>();
+builder.Services.AddScoped<IGeoResolveService, StubGeoResolveService>();
+builder.Services.AddScoped<MatchProcessService>();
 
 builder.Services.AddControllers();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);

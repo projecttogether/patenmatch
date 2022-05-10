@@ -1,30 +1,14 @@
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Score;
-using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.DomainServices.Tests.Mocks;
+using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using Xunit;
 
 namespace BuddyBackendApi.DomainServices.Tests.Services;
 
 public class MatchServiceTest
 {
-    private static async Task CreateTestOrgs(IOrganizationRepository organizationRepository)
-    {
-        var purposes = new List<Purpose>() { Purpose.Families };
-
-        await organizationRepository.CreateOrganization("TestOrg1", "t@e.com",
-            purposes, new GeoPosition(0, 0),
-            200, 3);
-
-        await organizationRepository.CreateOrganization("TestOrg2", "t@e.com",
-            purposes, new GeoPosition(1, 0),
-            200, 1);
-    }
-
     private static OverallScoreEvaluator SetupScoreEvaluator()
     {
         var evaluator = new OverallScoreEvaluator();
@@ -36,9 +20,8 @@ public class MatchServiceTest
     [Fact]
     public async void ShouldTestOrg1ShouldHaveHigherScore()
     {
-        var fakeOrganizationRepository = new FakeOrganizationRepository();
-        await CreateTestOrgs(fakeOrganizationRepository);
-        var matchService = new MatchService(fakeOrganizationRepository, SetupScoreEvaluator());
+        var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
+        var matchService = new MatchService(organizationRepository, SetupScoreEvaluator());
 
         var matchQuery = new MatchQuery("Max", "Mustermann", "test@eample.com",
             new GeoPosition(0, 0), Purpose.Families);
@@ -54,9 +37,8 @@ public class MatchServiceTest
     [Fact]
     public async void ShouldFindCorrectTopMatch()
     {
-        var fakeOrganizationRepository = new FakeOrganizationRepository();
-        await CreateTestOrgs(fakeOrganizationRepository);
-        var matchService = new MatchService(fakeOrganizationRepository, new OverallScoreEvaluator());
+        var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
+        var matchService = new MatchService(organizationRepository, new OverallScoreEvaluator());
 
         var matchQuery = new MatchQuery("Max", "Mustermann", "test@eample.com",
             new GeoPosition(0, 0), Purpose.Families);

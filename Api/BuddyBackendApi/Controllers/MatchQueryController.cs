@@ -2,6 +2,7 @@ using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace BuddyBackendApi.Controllers;
 
@@ -11,36 +12,43 @@ namespace BuddyBackendApi.Controllers;
 public class MatchQueryController : ControllerBase
 {
     private readonly MatchService _matchService;
+    private readonly MatchProcessService _matchProcessService;
 
-    public MatchQueryController(MatchService matchService)
+    public MatchQueryController(MatchService matchService, MatchProcessService matchProcessService)
     {
         _matchService = matchService;
+        _matchProcessService = matchProcessService;
     }
 
     [HttpPost]
-    public async Task<IActionResult> MakeMatch(CreateMatchQueryInput input)
+    public async Task<IActionResult> MakeMatch(CreateMatchQueryInput input,
+        [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
-        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email,
-            new GeoPosition(input.Location.Latitude, input.Location.Longitude),
-            input.Purpose);
+        // If we have no positional data, output error in the ASP.NET format
+        var position = await ValidateAndResolveLocation(input);
+        if (position == null)
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
-        var topMatch = await _matchService.FindTopMatch(matchQuery);
-
-        // TODO: Send email
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose);
+        var matchFound = await _matchProcessService.RunMatchProcess(matchQuery);
 
         return Ok(new MatchOutput()
         {
-            MatchFound = (topMatch != null),
+            MatchFound = matchFound,
         });
     }
 
     [HttpPost("result")]
     [ApiKey]
-    public async Task<IActionResult> MakeMatchResult(CreateMatchQueryInput input)
+    public async Task<IActionResult> MakeMatchResult(CreateMatchQueryInput input,
+        [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
-        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email,
-            new GeoPosition(input.Location.Latitude, input.Location.Longitude),
-            input.Purpose);
+        // If we have no positional data, output error in the ASP.NET format
+        var position = await ValidateAndResolveLocation(input);
+        if (position == null)
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose);
         var matches = (await _matchService.FindMatches(matchQuery))
             .OrderByDescending(match => match.Score);
 
@@ -49,5 +57,17 @@ public class MatchQueryController : ControllerBase
             Organization = OrganizationOutput.From(match.Organization),
             Score = match.Score,
         }));
+    }
+
+    private async Task<GeoPosition?> ValidateAndResolveLocation(CreateMatchQueryInput input)
+    {
+        if (input.Location != null)
+            return new GeoPosition(input.Location.Latitude, input.Location.Longitude);
+
+        if (input.Address != null)
+            return await _matchProcessService.ResolveAddress(input.Address);
+
+        ModelState.AddModelError(nameof(input.Location), "Either location or address need to be filled");
+        return null;
     }
 }
