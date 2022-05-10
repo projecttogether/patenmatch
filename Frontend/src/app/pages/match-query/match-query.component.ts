@@ -22,8 +22,9 @@ export class MatchQueryComponent implements OnInit {
       firstName: new FormControl('Max', [Validators.required]),
       lastName: new FormControl('Mustermann', [Validators.required]),
       email: new FormControl('test@example.com', [Validators.required, Validators.email]),
-      latitude: new FormControl(0.0, [Validators.required, Validators.min(-90), Validators.max(90)]),
-      longitude: new FormControl(0.0, [Validators.required, Validators.min(-180), Validators.max(180)]),
+      address: new FormControl(''),
+      latitude: new FormControl(0.0, [Validators.min(-90), Validators.max(90)]),
+      longitude: new FormControl(0.0, [Validators.min(-180), Validators.max(180)]),
       purpose: new FormControl(0, [Validators.required]),
     })
   }
@@ -37,12 +38,19 @@ export class MatchQueryComponent implements OnInit {
       return;
     }
 
-    const location: GeoPosition = {
-      latitude: this.form.value.latitude,
-      longitude: this.form.value.longitude,
-    };
+    // Prefer address if available
+    let address: string|null = null;
+    let location: GeoPosition|null = null;
+    if (this.form.value.address != '') {
+      address = this.form.value.address;
+    } else {
+      location = {
+        latitude: this.form.value.latitude,
+        longitude: this.form.value.longitude,
+      };
+    }
 
     this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, this.form.value.email,
-      location, this.form.value.purpose);
+      location, address, this.form.value.purpose);
   }
 }
