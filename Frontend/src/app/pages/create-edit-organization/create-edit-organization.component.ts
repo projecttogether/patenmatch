@@ -3,7 +3,6 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 
-import { GeoPosition } from 'src/app/services/geo-position';
 import { OrganizationService } from 'src/app/services/organization.service';
 import { PurposeItem, PurposeService } from 'src/app/services/purpose.service';
 
@@ -48,8 +47,8 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
     this.form = formBuilder.group({
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
-      address: new FormControl('', [Validators.required]),
-      maxDistance: new FormControl(0.0, [Validators.required]),
+      address: new FormControl(''),
+      maxDistance: new FormControl(0.0),
       capacity: new FormControl(0, [Validators.required]),
     });
   }
@@ -93,6 +92,11 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
         capacity: organization.capacity,
       });
 
+      if (organization.address == null) {
+        this.form.controls['address'].disable();
+        this.form.controls['maxDistance'].disable();
+      }
+
       this.setSelectedPurposes(organization.provided_purposes);
     });
   }
@@ -100,16 +104,46 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
   save() {
     const purposes = this.getSelectedPurposes();
 
+    let address = this.form.value.address;
+    let maxDistance = this.form.value.maxDistance;
+    if (this.GloballyActive) {
+      address = null;
+      maxDistance = null;
+    }
+
+    // Manually validate address and maxDistance if it's a local organization
+    if (!this.GloballyActive && (!address || !maxDistance)) {
+      return;
+    }
+
     if (this.changedOrganizationId === undefined) {
-      this.organizationService.create(this.form.value.name, this.form.value.email, purposes, this.form.value.address,
-        this.form.value.maxDistance, this.form.value.capacity).subscribe(() => {
+      this.organizationService.create(this.form.value.name, this.form.value.email, purposes, address,
+        maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     } else {
       this.organizationService.update(this.changedOrganizationId, this.form.value.name, this.form.value.email,
-        purposes, this.form.value.address, this.form.value.maxDistance, this.form.value.capacity).subscribe(() => {
+        purposes, address, maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     }
+  }
+
+  changedGloballyActive() {
+    const addressControl = this.form.controls['address'];
+    const maxDistanceControl = this.form.controls['maxDistance'];
+    if (addressControl.enabled) {
+      addressControl.disable();
+      maxDistanceControl.disable();
+      addressControl.reset();
+      maxDistanceControl.reset();
+    } else {
+      addressControl.enable();
+      maxDistanceControl.enable();
+    }
+  }
+
+  get GloballyActive() {
+    return !this.form.controls['address'].enabled;
   }
 }

@@ -13,26 +13,32 @@ namespace BuddyBackendApi.Controllers;
 public class OrganizationController : ControllerBase
 {
     private readonly IOrganizationRepository _organizationRepository;
-    private readonly IGeoResolveService _geoResolveService;
+    private readonly OrganizationService _organizationService;
 
-    public OrganizationController(IOrganizationRepository organizationRepository, IGeoResolveService geoResolveService)
+    public OrganizationController(IOrganizationRepository organizationRepository,
+        OrganizationService organizationService)
     {
         _organizationRepository = organizationRepository;
-        _geoResolveService = geoResolveService;
+        _organizationService = organizationService;
     }
 
     [HttpPost]
     public async Task<IActionResult> Create(CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
+        // If address and maxDistance are not passed, create a global organization
+        if (input.Address == null || input.MaxDistance == null)
+        {
+            var organization = await _organizationService.CreateGlobalOrganization(input.Name, input.Email,
+                input.ProvidedPurposes, input.Capacity);
+            return Ok(OrganizationOutput.From(organization));
+        }
+
+        // Otherwise, create a local organization
         try
         {
-            // Resolve address into geo coordinates
-            var location = await _geoResolveService.ResolveAddress(input.Address);
-
-            // Create organization
-            var organization = await _organizationRepository.CreateOrganization(input.Name, input.Email,
-                input.ProvidedPurposes, location, input.Address, input.MaxDistance, input.Capacity);
+            var organization = await _organizationService.CreateLocalOrganization(input.Name, input.Email,
+                input.ProvidedPurposes, input.Address, input.MaxDistance.Value, input.Capacity);
             return Ok(OrganizationOutput.From(organization));
         }
         catch (InvalidPostalAddressException)
@@ -80,16 +86,21 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Update(string id, CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
+        // If address and maxDistance are not passed, update as a global organization
+        if (input.Address == null || input.MaxDistance == null)
+        {
+            var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Name, input.Email,
+                input.ProvidedPurposes, input.Capacity);
+            return Ok(OrganizationOutput.From(organization));
+        }
+
+        // Otherwise, update as a local organization
         try
         {
-            // Resolve address into geo coordinates
-            var location = await _geoResolveService.ResolveAddress(input.Address);
+            var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Name, input.Email,
+                input.ProvidedPurposes, input.Address, input.MaxDistance.Value, input.Capacity);
 
-            // Create organization
-            var organization = await _organizationRepository.UpdateOrganization(id, input.Name, input.Email,
-                input.ProvidedPurposes, location, input.Address, input.MaxDistance, input.Capacity);
-
-            return Ok(organization);
+            return Ok(OrganizationOutput.From(organization));
         }
         catch (OrganizationNotFoundException)
         {

@@ -20,8 +20,8 @@
         <td>{{organization.name}}</td>
         <td>{{organization.email}}</td>
         <td>{{organization.address}}</td>
-        <td><app-geo-position [position]="organization.location"></app-geo-position></td>
-        <td>{{organization.max_distance}} km</td>
+        <td><app-geo-position [position]="organization.location" *ngIf="organization.location"></app-geo-position></td>
+        <td><span *ngIf="organization.max_distance != null">{{organization.max_distance}} km</span></td>
         <td>{{organization.capacity}}</td>
         <td class="flex gap-1">
           <button class="btn btn-sm btn-circle" [routerLink]="['/organization', organization.id]"><i class="fa-solid fa-pencil"></i></button>

@@ -24,7 +24,7 @@ public class OrganizationOutput
     public string? Address { get; set; }
 
     [JsonPropertyName("max_distance")]
-    public double MaxDistance { get; set; }
+    public double? MaxDistance { get; set; }
 
     [JsonPropertyName("capacity")]
     public int Capacity { get; set; }
@@ -36,9 +36,9 @@ public class OrganizationOutput
             Id = organization.Id,
             Name = organization.Name,
             Email = organization.Email,
-            Location = organization.Location,
-            Address = organization.Address,
-            MaxDistance = organization.MaxDistanceKm,
+            Location = !organization.IsGlobal() ? organization.Location : null,
+            Address = !organization.IsGlobal() ? organization.Address : null,
+            MaxDistance = !organization.IsGlobal() ? organization.MaxDistanceKm : null,
             ProvidedPurposes = organization.ProvidedPurposes,
             Capacity = organization.Capacity,
         };

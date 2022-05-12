@@ -54,8 +54,8 @@
       <tr *ngFor="let match of matchResults$|async">
         <td>{{match.organization.name}}</td>
         <td>{{match.organization.address}}</td>
-        <td><app-geo-position [position]="match.organization.location"></app-geo-position></td>
-        <td>{{match.organization.max_distance}} km</td>
+        <td><app-geo-position [position]="match.organization.location" *ngIf="match.organization.location"></app-geo-position></td>
+        <td><span *ngIf="match.organization.max_distance != null">{{match.organization.max_distance}} km</span></td>
         <td>{{match.organization.capacity}}</td>
         <td>{{match.score}}</td>
       </tr>

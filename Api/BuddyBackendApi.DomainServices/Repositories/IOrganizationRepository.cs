@@ -14,19 +14,7 @@ public class OrganizationNotFoundException : Exception
 /// </summary>
 public interface IOrganizationRepository
 {
-    /// <summary>
-    /// Creates a new organization
-    /// </summary>
-    /// <param name="name"></param>
-    /// <param name="email"></param>
-    /// <param name="providedPurposes"></param>
-    /// <param name="location"></param>
-    /// <param name="address"></param>
-    /// <param name="maxDistanceKm"></param>
-    /// <param name="capacity"></param>
-    /// <returns></returns>
-    Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, string address, double maxDistanceKm, int capacity);
+    Task PersistOrganization(Organization organization);
 
     /// <summary>
     /// Reads all organizations from the database
@@ -48,20 +36,6 @@ public interface IOrganizationRepository
     /// <param name="id">Organization ID</param>
     /// <returns>Organization or null if not exists</returns>
     Task<Organization?> FindById(string id);
-
-    /// <summary>
-    /// Updates an existing organization that is identified by `changedOrganization.Id`
-    /// </summary>
-    /// <param name="id"></param>
-    /// <param name="name"></param>
-    /// <param name="email"></param>
-    /// <param name="providedPurposes"></param>
-    /// <param name="location"></param>
-    /// <param name="address"></param>
-    /// <param name="maxDistanceKm"></param>
-    /// <param name="capacity"></param>
-    Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, string address, double maxDistanceKm, int capacity);
 
     /// <summary>
     /// Deletes an organization

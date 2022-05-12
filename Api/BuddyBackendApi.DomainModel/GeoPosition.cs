@@ -8,12 +8,12 @@ public class GeoPosition
     /// <summary>
     /// Latitude coordinate
     /// </summary>
-    public double Latitude { get; set; }
+    public double Latitude { get; init; }
 
     /// <summary>
     /// Longitude coordinate
     /// </summary>
-    public double Longitude { get; set; }
+    public double Longitude { get; init; }
 
     public GeoPosition(double latitude, double longitude)
     {
@@ -42,5 +42,21 @@ public class GeoPosition
 
         var d = R * c; // in metres
         return d / 1000.0;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is GeoPosition other)
+        {
+            return Math.Abs(Latitude - other.Latitude) < double.Epsilon
+                && Math.Abs(Longitude - other.Longitude) < double.Epsilon;
+        }
+
+        return false;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Latitude, Longitude);
     }
 }

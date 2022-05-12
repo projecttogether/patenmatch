@@ -49,25 +49,30 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
         _context = context;
     }
 
-    public async Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> purposes,
-        GeoPosition location, string address, double maxDistanceKm, int capacity)
+    public async Task PersistOrganization(Organization organization)
     {
-        var organization = new FsOrganization()
+        var fsOrg = new FsOrganization()
         {
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow,
-            Name = name,
-            EMail = email,
-            Purposes = purposes,
-            Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude },
-            Address = address,
-            MaxDistanceKm = maxDistanceKm,
-            Capacity = capacity,
+            Name = organization.Name,
+            EMail = organization.Email,
+            Purposes = organization.ProvidedPurposes,
+            Location = new LatLng() { Latitude = organization.Location.Latitude, Longitude = organization.Location.Longitude },
+            Address = organization.Address,
+            MaxDistanceKm = organization.MaxDistanceKm,
+            Capacity = organization.Capacity,
         };
 
-        var document = await _context.OrganizationCollection.AddAsync(organization);
-
-        return MapToOrganization(organization);
+        if (organization.Id == null)
+        {
+            await _context.OrganizationCollection.AddAsync(fsOrg);
+            organization.Id = fsOrg.Id;
+        }
+        else
+        {
+            await _context.OrganizationCollection.Document(organization.Id).SetAsync(fsOrg);
+        }
     }
 
     public async Task<IEnumerable<Organization>> FindAll()
@@ -96,26 +101,6 @@ public class OrganizationRepositoryGCloudDatastore : IOrganizationRepository
     {
         var fsOrg = await FindByIdFs(id);
         return fsOrg != null ? MapToOrganization(fsOrg) : null;
-    }
-
-    public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> purposes,
-        GeoPosition location, string address, double maxDistanceKm, int capacity)
-    {
-        var fsOrg = await FindByIdFs(id);
-        if (fsOrg == null)
-            throw new OrganizationNotFoundException();
-
-        fsOrg.UpdatedAt = DateTime.UtcNow;
-        fsOrg.Name = name;
-        fsOrg.EMail = email;
-        fsOrg.Purposes = purposes;
-        fsOrg.Location = new LatLng() { Latitude = location.Latitude, Longitude = location.Longitude };
-        fsOrg.Address = address;
-        fsOrg.MaxDistanceKm = maxDistanceKm;
-        fsOrg.Capacity = capacity;
-        await _context.OrganizationCollection.Document(id).SetAsync(fsOrg);
-
-        return MapToOrganization(fsOrg);
     }
 
     public async Task DeleteOrganization(string id)

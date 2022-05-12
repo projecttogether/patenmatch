@@ -37,6 +37,7 @@ builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<IEmailService, StubEmailService>();
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddScoped<MatchProcessService>();
+builder.Services.AddScoped<OrganizationService>();
 
 builder.Services.AddControllers();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);

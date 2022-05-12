@@ -13,8 +13,13 @@
   </div>
 
   <div class="form-control">
+    <label class="label"><span class="label-text">Bundesweit aktiv</span></label>
+    <input type="checkbox" class="toggle" (change)="changedGloballyActive()" [checked]="GloballyActive" />
+  </div>
+
+  <div class="form-control">
     <label class="label"><span class="label-text">Postleitzahl (PLZ)</span></label>
-    <input type="text" placeholder="PLZ eingeben" formControlName="address" class="input input-bordered">
+    <input type="text" placeholder="PLZ eingeben" formControlName="address" class="input input-bordered" />
   </div>
 
   <div class="form-control">

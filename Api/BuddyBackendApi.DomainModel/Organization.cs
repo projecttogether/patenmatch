@@ -5,6 +5,23 @@ namespace BuddyBackendApi.DomainModel;
 /// </summary>
 public class Organization
 {
+    /// <summary>
+    /// A globally active organization is defined by its location at (0,0) at a high distance
+    /// </summary>
+    private static readonly GeoPosition GlobalOrganizationLocation = new GeoPosition(0, 0);
+    private static readonly string GlobalOrganizationAddress = "n/a";
+    private static readonly double GlobalOrganizationMaxDistance = 1000000;
+
+    /// <summary>
+    /// Constructs a local organization
+    /// </summary>
+    /// <param name="name"></param>
+    /// <param name="email"></param>
+    /// <param name="providedPurposes"></param>
+    /// <param name="location"></param>
+    /// <param name="address"></param>
+    /// <param name="maxDistanceKm"></param>
+    /// <param name="capacity"></param>
     public Organization(string name, string email, ICollection<Purpose> providedPurposes, GeoPosition location,
         string address, double maxDistanceKm, int capacity)
     {
@@ -16,6 +33,22 @@ public class Organization
         Location = location;
         Address = address;
         MaxDistanceKm = maxDistanceKm;
+        Capacity = capacity;
+    }
+
+    /**
+     * Constructs a global organization
+     */
+    public Organization(string name, string email, ICollection<Purpose> providedPurposes, int capacity)
+    {
+        Name = name;
+        CreatedAt = DateTime.UtcNow;
+        UpdatedAt = CreatedAt;
+        Email = email;
+        ProvidedPurposes = providedPurposes;
+        Location = GlobalOrganizationLocation;
+        Address = GlobalOrganizationAddress;
+        MaxDistanceKm = GlobalOrganizationMaxDistance;
         Capacity = capacity;
     }
 
@@ -68,4 +101,14 @@ public class Organization
     /// Capacity available yet
     /// </summary>
     public int Capacity { get; set; } = 0;
+
+    /// <summary>
+    /// Checks whether an organization is globally active
+    /// </summary>
+    /// <returns>true if globally active, false otherwise</returns>
+    public bool IsGlobal()
+    {
+        return Location.Equals(GlobalOrganizationLocation)
+               && Address == GlobalOrganizationAddress;
+    }
 }

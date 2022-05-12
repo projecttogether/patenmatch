@@ -13,13 +13,10 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
         _context = context;
     }
 
-    public async Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, string address, double maxDistanceKm, int capacity)
+    public async Task PersistOrganization(Organization organization)
     {
-        var organization = new Organization(name, email, providedPurposes, location, address, maxDistanceKm, capacity);
-
-        await _context.OrganizationCollection.InsertOneAsync(organization);
-        return organization;
+        await _context.OrganizationCollection.ReplaceOneAsync(org => org.Id == organization.Id,
+            organization, new ReplaceOptions() { IsUpsert = true });
     }
 
     public async Task<IEnumerable<Organization>> FindAll()
@@ -37,26 +34,6 @@ public class OrganizationRepositoryMongoDb : IOrganizationRepository
     public async Task<Organization?> FindById(string id)
     {
         return (await _context.OrganizationCollection.FindAsync(o => o.Id == id)).FirstOrDefault();
-    }
-
-    public async Task<Organization> UpdateOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
-        GeoPosition location, string address, double maxDistanceKm, int capacity)
-    {
-        var organization = await FindById(id);
-        if (organization == null)
-            throw new OrganizationNotFoundException();
-
-        organization.UpdatedAt = DateTime.UtcNow;
-        organization.Name = name;
-        organization.Email = email;
-        organization.ProvidedPurposes = providedPurposes;
-        organization.Location = location;
-        organization.Address = address;
-        organization.MaxDistanceKm = maxDistanceKm;
-        organization.Capacity = capacity;
-
-        await _context.OrganizationCollection.ReplaceOneAsync(o => o.Id == id, organization);
-        return organization;
     }
 
     public async Task DeleteOrganization(string id)

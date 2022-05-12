@@ -13,7 +13,7 @@ namespace BuddyBackendApi.DomainServices.Tests.Mocks;
 /// </summary>
 public class FakeOrganizationRepository : IOrganizationRepository
 {
-    private readonly ICollection<Organization> _organizations = new List<Organization>();
+    private ICollection<Organization> _organizations = new List<Organization>();
 
 #region IOrganizationRepo implementation
     public Task<Organization> CreateOrganization(string name, string email, ICollection<Purpose> providedPurposes,
@@ -22,6 +22,22 @@ public class FakeOrganizationRepository : IOrganizationRepository
         var organization = new Organization(name, email, providedPurposes, location, address, maxDistanceKm, capacity);
         _organizations.Add(organization);
         return Task.FromResult(organization);
+    }
+
+    public Task PersistOrganization(Organization organization)
+    {
+        if (organization.Id == null)
+        {
+            organization.Id = Guid.NewGuid().ToString();
+            _organizations.Add(organization);
+        }
+        else
+        {
+            _organizations = _organizations.Select(org => organization.Id == org.Id ? organization : org)
+                                           .ToList();
+        }
+
+        return Task.CompletedTask;
     }
 
     public Task<IEnumerable<Organization>> FindAll()
@@ -39,26 +55,6 @@ public class FakeOrganizationRepository : IOrganizationRepository
     public Task<Organization?> FindById(string id)
     {
         return Task.FromResult(_organizations.FirstOrDefault(org => org.Id == id));
-    }
-
-    public async Task<Organization> UpdateOrganization(string id, string name, string email,
-        ICollection<Purpose> providedPurposes, GeoPosition location, string address, double maxDistanceKm, int capacity)
-    {
-        var organization = await FindById(id);
-        if (organization == null)
-        {
-            throw new InvalidDataException();
-        }
-
-        organization.UpdatedAt = DateTime.UtcNow;
-        organization.Name = name;
-        organization.Email = email;
-        organization.ProvidedPurposes = providedPurposes;
-        organization.Location = location;
-        organization.Address = address;
-        organization.MaxDistanceKm = maxDistanceKm;
-        organization.Capacity = capacity;
-        return organization;
     }
 
     public async Task DeleteOrganization(string id)

@@ -19,12 +19,10 @@ public class CreateOrganizationInput
     public ICollection<Purpose> ProvidedPurposes { get; set; } = null!;
 
     [JsonPropertyName("address")]
-    [Required]
-    public string Address { get; set; } = null!;
+    public string? Address { get; set; }
 
     [JsonPropertyName("max_distance")]
-    [Required]
-    public double MaxDistance { get; set; }
+    public double? MaxDistance { get; set; }
 
     [JsonPropertyName("capacity")]
     [Required]
