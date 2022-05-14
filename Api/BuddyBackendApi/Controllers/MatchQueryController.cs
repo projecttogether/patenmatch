@@ -30,12 +30,19 @@ public class MatchQueryController : ControllerBase
            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose);
-        var matchFound = await _matchProcessService.RunMatchProcess(matchQuery);
+        _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery);
 
-        return Ok(new MatchOutput()
-        {
-            MatchFound = matchFound,
-        });
+        return Ok();
+    }
+
+    [HttpGet("by-token")]
+    public async Task<IActionResult> DoMatchProcessByToken([FromQuery(Name = "token")] string token,
+        [FromQuery(Name = "redirect_url")] string redirectUrl)
+    {
+        var matchFound = await _matchProcessService.RunMatchProcessByToken(token);
+        var fullRedirectUrl = MatchProcessService.BuildMatchRedirectUrl(redirectUrl, matchFound);
+
+        return Redirect(fullRedirectUrl);
     }
 
     [HttpPost("result")]

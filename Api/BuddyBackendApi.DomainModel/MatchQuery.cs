@@ -4,7 +4,7 @@ namespace BuddyBackendApi.DomainModel;
 /// Represents a match query that was typed
 /// into the system by a refugee
 /// </summary>
-public class MatchQuery
+public record MatchQuery
 {
     /// <summary>
     /// First name
@@ -27,7 +27,7 @@ public class MatchQuery
     public GeoPosition Location { get; init; }
 
     /// <summary>
-    /// Purpose the person is primarly looking for
+    /// Purpose the person is primarily looking for
     /// </summary>
     public Purpose Purpose { get; init; }
 

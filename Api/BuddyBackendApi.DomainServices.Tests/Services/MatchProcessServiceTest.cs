@@ -16,9 +16,16 @@ public class MatchProcessServiceTest
         var evaluator = new OverallScoreEvaluator();
         evaluator.AddEvaluator(new CapacityScoreEvaluator(), 1);
         var matchService = new MatchService(organizationRepository, evaluator);
+        var matchQueryTokenService = new MatchQueryTokenService(new JwtOptions()
+        {
+            Secret = "asdfasjdfjasdjfajksdf",
+            Issuer = "test",
+            HoursValid = 1,
+        });
 
         var spyEmailService = new SpyEmailService();
-        return (new MatchProcessService(matchService, new StubGeoResolveService(), spyEmailService), spyEmailService);
+        return (new MatchProcessService(matchService, matchQueryTokenService, new StubGeoResolveService(),
+            spyEmailService), spyEmailService);
     }
 
     [Fact]
@@ -43,5 +50,22 @@ public class MatchProcessServiceTest
 
         Assert.False(matchFound);
         Assert.False(spyEmailService.EmailSent);
+    }
+
+    [Fact]
+    public void ShouldBuildCorrectMatchRedirectUrlNoExistingParams()
+    {
+        var redirectUrl = MatchProcessService.BuildMatchRedirectUrl("https://example.com/some", true);
+
+        Assert.Equal("https://example.com:443/some?match_found=true", redirectUrl);
+    }
+
+    [Fact]
+    public void ShouldBuildCorrectMatchRedirectUrlComplexExistingParams()
+    {
+        var redirectUrl = MatchProcessService.BuildMatchRedirectUrl("http://example.com/some?test=abc",
+            false);
+
+        Assert.Equal("http://example.com:80/some?test=abc&match_found=false", redirectUrl);
     }
 }

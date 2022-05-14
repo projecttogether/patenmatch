@@ -1,3 +1,4 @@
+using System.Web;
 using BuddyBackendApi.DomainModel;
 
 namespace BuddyBackendApi.DomainServices.Services;
@@ -8,13 +9,15 @@ namespace BuddyBackendApi.DomainServices.Services;
 public class MatchProcessService
 {
     private readonly MatchService _matchService;
+    private readonly MatchQueryTokenService _matchQueryTokenService;
     private readonly IGeoResolveService _geoResolveService;
     private readonly IEmailService _emailService;
 
-    public MatchProcessService(MatchService matchService, IGeoResolveService geoResolveService,
-        IEmailService emailService)
+    public MatchProcessService(MatchService matchService, MatchQueryTokenService matchQueryTokenService,
+        IGeoResolveService geoResolveService, IEmailService emailService)
     {
         _matchService = matchService;
+        _matchQueryTokenService = matchQueryTokenService;
         _geoResolveService = geoResolveService;
         _emailService = emailService;
     }
@@ -27,6 +30,17 @@ public class MatchProcessService
     public Task<GeoPosition> ResolveAddress(string address)
     {
         return _geoResolveService.ResolveAddress(address);
+    }
+
+    /// <summary>
+    /// Sends a confirmation email to verify the email address. The token that is sent via email
+    /// contains all information about the MatchQuery
+    /// </summary>
+    /// <param name="matchQuery">MatchQuery you want to send the confirm email for</param>
+    public void SendMatchQueryConfirmationEmail(MatchQuery matchQuery)
+    {
+        var token = _matchQueryTokenService.EncodeTokenForMatchQuery(matchQuery);
+        _emailService.SendMatchQueryConfirmationToUser(token, matchQuery);
     }
 
     /// <summary>
@@ -44,5 +58,34 @@ public class MatchProcessService
         // Send mail in case of a successful match
         _emailService.SendMatchResultToOrganization(matchQuery, topMatch.Organization);
         return true;
+    }
+
+    /// <summary>
+    /// Runs the match process based on a confirmation token from an email
+    /// </summary>
+    /// <param name="token">Confirmation token</param>
+    /// <returns></returns>
+    public Task<bool> RunMatchProcessByToken(string token)
+    {
+        var matchQuery = _matchQueryTokenService.DecodeTokenForMatchQuery(token);
+        return RunMatchProcess(matchQuery);
+    }
+
+    /// <summary>
+    /// Builds a redirect url for a match result with additional parameters
+    /// </summary>
+    /// <param name="baseRedirectUrl">Base redirect url</param>
+    /// <param name="matchFound">true if a match was found, false otherwise</param>
+    /// <returns></returns>
+    public static string BuildMatchRedirectUrl(string baseRedirectUrl, bool matchFound)
+    {
+        // Build redirect url and append match_found to communicate that a match has been found
+        // and the redirected site can show a result depending on that
+        var uriBuilder = new UriBuilder(baseRedirectUrl);
+        var query = HttpUtility.ParseQueryString(uriBuilder.Query);
+        query["match_found"] = matchFound ? "true" : "false";
+        uriBuilder.Query = query.ToString();
+
+        return uriBuilder.ToString();
     }
 }

@@ -31,11 +31,13 @@ switch (databaseType)
         builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryGCloudDatastore>();
         break;
     default:
-        throw new InvalidDataException("Unknown database type");
+        throw new ArgumentException("Unknown database type");
 }
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<IEmailService, StubEmailService>();
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
+builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
+builder.Services.AddScoped<MatchQueryTokenService>();
 builder.Services.AddScoped<MatchProcessService>();
 builder.Services.AddScoped<OrganizationService>();
 
