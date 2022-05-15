@@ -6,6 +6,11 @@ import { GeoPosition } from 'src/app/services/geo-position';
 import { MatchQueryService, MatchResult } from 'src/app/services/match-query.service';
 import { PurposeItem, PurposeService } from 'src/app/services/purpose.service';
 
+enum QueryType {
+  OnlyResults,
+  FullWorkflow,
+}
+
 @Component({
   selector: 'app-match-query',
   templateUrl: './match-query.component.html',
@@ -14,11 +19,16 @@ import { PurposeItem, PurposeService } from 'src/app/services/purpose.service';
 export class MatchQueryComponent implements OnInit {
   matchResults$?: Observable<MatchResult[]>;
   purposes$?: Observable<PurposeItem[]>;
+  showSuccessfullySent = false;
 
   form: FormGroup;
 
+  // Expose enum to template
+  QueryType = QueryType;
+
   constructor(private matchQueryService: MatchQueryService, private purposeService: PurposeService, formBuilder: FormBuilder) {
     this.form = formBuilder.group({
+      queryType: new FormControl(QueryType.OnlyResults, [Validators.required]),
       firstName: new FormControl('Max', [Validators.required]),
       lastName: new FormControl('Mustermann', [Validators.required]),
       email: new FormControl('test@example.com', [Validators.required, Validators.email]),
@@ -34,6 +44,8 @@ export class MatchQueryComponent implements OnInit {
   }
 
   search() {
+    this.showSuccessfullySent = false;
+
     if (this.form.invalid) {
       return;
     }
@@ -50,7 +62,13 @@ export class MatchQueryComponent implements OnInit {
       };
     }
 
-    this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, this.form.value.email,
-      location, address, this.form.value.purpose);
+    if (this.form.value.queryType == QueryType.OnlyResults) {
+      this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, this.form.value.email,
+        location, address, this.form.value.purpose);
+    } else if (this.form.value.queryType == QueryType.FullWorkflow) {
+      this.matchResults$ = undefined;
+      this.matchQueryService.doMatchProcess(this.form.value.firstName, this.form.value.lastName, this.form.value.email,
+        location, address, this.form.value.purpose).subscribe(() => this.showSuccessfullySent = true);
+    }
   }
 }
