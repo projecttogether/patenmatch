@@ -30,7 +30,7 @@ public class MatchQueryController : ControllerBase
            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose);
-        _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery);
+        await _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery);
 
         return Ok();
     }

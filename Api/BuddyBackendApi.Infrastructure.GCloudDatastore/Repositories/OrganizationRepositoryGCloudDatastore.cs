@@ -7,7 +7,7 @@ using DateTime = System.DateTime;
 namespace BuddyBackendApi.Infrastructure.GCloudDatastore.Repositories;
 
 [FirestoreData]
-public class FsOrganization
+internal class FsOrganization
 {
     [FirestoreDocumentId]
     public string? Id { get; set; }

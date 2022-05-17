@@ -1,6 +1,9 @@
 using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.Infrastructure.AWS;
+using BuddyBackendApi.Infrastructure.AWS.Repositories;
+using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.GCloudDatastore;
 using BuddyBackendApi.Infrastructure.GCloudDatastore.Repositories;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
@@ -16,6 +19,8 @@ scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 1.0);
 scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(100), 10.0);
 builder.Services.AddSingleton(scoreEvaluator);
 
+builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<EmailConfig>());
+
 // Add services to the container.
 var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
 switch (databaseType)
@@ -24,17 +29,26 @@ switch (databaseType)
         builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
         builder.Services.AddScoped<MongoContext>();
         builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
+        builder.Services.AddScoped<IEmailService, StubEmailService>();
         break;
     case "Firestore":
         builder.Services.AddSingleton(builder.Configuration.GetSection("Firestore").Get<DatastoreConfig>());
         builder.Services.AddScoped<DatastoreContext>();
         builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryGCloudDatastore>();
+        builder.Services.AddScoped<IEmailService, StubEmailService>();
+        break;
+    case "AWS":
+        var context = new DynamoDbContext(builder.Configuration.GetSection("AWS").Get<AwsConfig>());
+        await context.InitTables();
+        builder.Services.AddSingleton(context);
+        builder.Services.AddScoped<IOrganizationRepository, AwsDynamoDbOrganizationRepository>();
+        builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
         break;
     default:
         throw new ArgumentException("Unknown database type");
 }
+
 builder.Services.AddScoped<MatchService>();
-builder.Services.AddScoped<IEmailService, StubEmailService>();
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
 builder.Services.AddScoped<MatchQueryTokenService>();

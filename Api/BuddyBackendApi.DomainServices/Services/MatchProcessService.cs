@@ -37,10 +37,10 @@ public class MatchProcessService
     /// contains all information about the MatchQuery
     /// </summary>
     /// <param name="matchQuery">MatchQuery you want to send the confirm email for</param>
-    public void SendMatchQueryConfirmationEmail(MatchQuery matchQuery)
+    public Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery)
     {
         var token = _matchQueryTokenService.EncodeTokenForMatchQuery(matchQuery);
-        _emailService.SendMatchQueryConfirmationToUser(token, matchQuery);
+        return _emailService.SendMatchQueryConfirmationToUser(token, matchQuery);
     }
 
     /// <summary>
@@ -56,7 +56,7 @@ public class MatchProcessService
             return false;
 
         // Send mail in case of a successful match
-        _emailService.SendMatchResultToOrganization(matchQuery, topMatch.Organization);
+        await _emailService.SendMatchResultToOrganization(matchQuery, topMatch.Organization);
         return true;
     }
 

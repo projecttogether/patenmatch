@@ -18,6 +18,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastruct
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.GeoPlzDB.Tests", "BuddyBackendApi.Infrastructure.GeoPlzDB.Tests\BuddyBackendApi.Infrastructure.GeoPlzDB.Tests.csproj", "{8D1D0DF1-8BD5-40B5-A3D4-A4F9253BAF80}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.AWS", "BuddyBackendApi.Infrastructure.AWS\BuddyBackendApi.Infrastructure.AWS.csproj", "{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -60,5 +62,9 @@ Global
 		{8D1D0DF1-8BD5-40B5-A3D4-A4F9253BAF80}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8D1D0DF1-8BD5-40B5-A3D4-A4F9253BAF80}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8D1D0DF1-8BD5-40B5-A3D4-A4F9253BAF80}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

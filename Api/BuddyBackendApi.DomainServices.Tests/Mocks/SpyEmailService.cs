@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Services;
 
@@ -7,13 +8,15 @@ class SpyEmailService : IEmailService
 {
     public bool EmailSent { get; set; }
 
-    public void SendMatchQueryConfirmationToUser(string token, MatchQuery matchQuery)
+    public Task SendMatchQueryConfirmationToUser(string token, MatchQuery matchQuery)
     {
         EmailSent = true;
+        return Task.CompletedTask;
     }
 
-    public void SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
+    public Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
     {
         EmailSent = true;
+        return Task.CompletedTask;
     }
 }
