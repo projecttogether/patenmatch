@@ -26,5 +26,7 @@
         "FARGATE"
     ],
     "cpu": "256",
-    "memory": "512"
+    "memory": "512",
+    "taskRoleArn": "arn:aws:iam::530181806177:instance-profile/buddyAppApiRole",
+    "executionRoleArn": "arn:aws:iam::530181806177:role/ecsTaskExecutionRole"
 }
