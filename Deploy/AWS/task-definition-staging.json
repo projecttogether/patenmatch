@@ -27,6 +27,6 @@
     ],
     "cpu": "256",
     "memory": "512",
-    "taskRoleArn": "buddyAppApiRole",
-    "executionRoleArn": "ecsTaskExecutionRole"
+    "taskRoleArn": "arn:aws:iam::530181806177:role/buddyAppApiRole",
+    "executionRoleArn": "arn:aws:iam::530181806177:role/ecsTaskExecutionRole"
 }
