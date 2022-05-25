@@ -23,15 +23,18 @@ public class DynamoDbContext
 
     public DynamoDbContext(AwsConfig config)
     {
-        AWSCredentials? credentials = null;
-        if (!string.IsNullOrEmpty(config.AccessKeyId))
-            credentials = new BasicAWSCredentials(config.AccessKeyId, config.SecretAccessKey);
-
-        _client = new AmazonDynamoDBClient(credentials, new AmazonDynamoDBConfig()
+        if (string.IsNullOrEmpty(config.Region))
         {
-            ServiceURL = string.IsNullOrEmpty(config.Region) ? "http://localhost:8000" : null,
-            AuthenticationRegion = config.Region,
-        });
+            _client = new AmazonDynamoDBClient(new BasicAWSCredentials(config.AccessKeyId, config.SecretAccessKey), new AmazonDynamoDBConfig()
+            {
+                ServiceURL = "http://localhost:8000",
+                AuthenticationRegion = config.Region,
+            });
+        }
+        else
+        {
+            _client = new AmazonDynamoDBClient(RegionEndpoint.GetBySystemName(config.Region));
+        }
 
         DbContext = new DynamoDBContext(_client);
     }
