@@ -23,7 +23,10 @@ public class DynamoDbContext
 
     public DynamoDbContext(AwsConfig config)
     {
-        var credentials = new BasicAWSCredentials(config.AccessKeyId, config.SecretAccessKey);
+        AWSCredentials? credentials = null;
+        if (!string.IsNullOrEmpty(config.AccessKeyId))
+            credentials = new BasicAWSCredentials(config.AccessKeyId, config.SecretAccessKey);
+
         _client = new AmazonDynamoDBClient(credentials, new AmazonDynamoDBConfig()
         {
             ServiceURL = string.IsNullOrEmpty(config.Region) ? "http://localhost:8000" : null,
