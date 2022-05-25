@@ -71,6 +71,7 @@ builder.Services.AddCors(options =>
         .AllowAnyHeader()
         .AllowAnyMethod());
 });
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
@@ -88,5 +89,6 @@ app.UseAuthorization();
 app.UseCors("CorsApi");
 
 app.MapControllers();
+app.MapHealthChecks("/healthz");
 
 app.Run();
