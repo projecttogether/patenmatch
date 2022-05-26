@@ -14,16 +14,19 @@ internal class MatchConfirmationQueryTemplateParams
 
 public class AwsSesEmailService : IEmailService, IDisposable
 {
-    private readonly EmailConfig _config;
+    private readonly EmailConfig _emailConfig;
+    private readonly AwsConfig _awsConfig;
 
-    private readonly AmazonSimpleEmailServiceClient
-        _client = new AmazonSimpleEmailServiceClient(RegionEndpoint.EUWest1);
+    private readonly AmazonSimpleEmailServiceClient _client;
 
-    private const string MatchQueryConfirmationSubject = "Match query confirmation mail (TODO)";
+    private const string MatchQueryConfirmationSubject = "Match query confirmation"; // TODO
 
-    public AwsSesEmailService(EmailConfig config)
+    public AwsSesEmailService(EmailConfig emailConfig, AwsConfig awsConfig)
     {
-        _config = config;
+        _emailConfig = emailConfig;
+        _awsConfig = awsConfig;
+
+        _client = new AmazonSimpleEmailServiceClient(RegionEndpoint.GetBySystemName(_awsConfig.Region));
     }
 
     public void Dispose()
@@ -33,14 +36,14 @@ public class AwsSesEmailService : IEmailService, IDisposable
 
     public async Task SendMatchQueryConfirmationToUser(string token, MatchQuery matchQuery)
     {
-        var templateParams = new MatchConfirmationQueryTemplateParams()
+        /*var templateParams = new MatchConfirmationQueryTemplateParams()
         {
             // TODO
         };
 
         var sendRequest = new SendTemplatedEmailRequest()
         {
-            Source = _config.FromAddress,
+            Source = _emailConfig.FromAddress,
             Destination =
             {
                 ToAddresses = new List<string>() { matchQuery.Email },
@@ -50,11 +53,35 @@ public class AwsSesEmailService : IEmailService, IDisposable
             ConfigurationSetName = "TODO",
         };
 
-        await _client.SendTemplatedEmailAsync(sendRequest);
+        await _client.SendTemplatedEmailAsync(sendRequest);*/
+
+        await SendEmail(matchQuery.Email, MatchQueryConfirmationSubject,
+            $"Match query confirmation: https://api.buddyapp.do-not.press/v1/matchquery/by-token?token={token}");
     }
 
-    public Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
+    public async Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
     {
-        throw new NotImplementedException();
+        await SendEmail(matchQuery.Email, "Match from buddyapp",
+            $"You've got a match: {JsonSerializer.Serialize(matchQuery)}");
+    }
+
+    private async Task SendEmail(string to, string subject, string body)
+    {
+        var sendRequest = new SendEmailRequest()
+        {
+            Source = _emailConfig.FromAddress,
+            Destination = new Destination()
+            {
+                ToAddresses = new List<string>() { to },
+            },
+            ConfigurationSetName = "api-emails",
+            Message = new Message()
+            {
+                Body = new Body(new Content(body)),
+                Subject = new Content(subject),
+            },
+        };
+
+        await _client.SendEmailAsync(sendRequest);
     }
 }
