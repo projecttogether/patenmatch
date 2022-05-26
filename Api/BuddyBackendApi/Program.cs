@@ -4,8 +4,6 @@ using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Repositories;
 using BuddyBackendApi.Infrastructure.AWS.Services;
-using BuddyBackendApi.Infrastructure.GCloudDatastore;
-using BuddyBackendApi.Infrastructure.GCloudDatastore.Repositories;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
 using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
@@ -29,12 +27,6 @@ switch (databaseType)
         builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
         builder.Services.AddScoped<MongoContext>();
         builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
-        builder.Services.AddScoped<IEmailService, StubEmailService>();
-        break;
-    case "Firestore":
-        builder.Services.AddSingleton(builder.Configuration.GetSection("Firestore").Get<DatastoreConfig>());
-        builder.Services.AddScoped<DatastoreContext>();
-        builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryGCloudDatastore>();
         builder.Services.AddScoped<IEmailService, StubEmailService>();
         break;
     case "AWS":
