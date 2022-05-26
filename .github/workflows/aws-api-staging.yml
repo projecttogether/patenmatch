@@ -24,7 +24,7 @@
 #    See the documentation for each action used below for the recommended IAM policies for this IAM user,
 #    and best practices on handling the access key credentials.
 
-name: Deploy to Amazon ECS
+name: Deploy API to Amazon ECS
 
 on:
   push:
@@ -35,8 +35,8 @@ env:
   AWS_REGION: eu-central-1
   ECR_REPOSITORY: projecttogether-buddy-matching
   ECS_SERVICE: staging-api
-  ECS_CLUSTER: projecttogether-buddy-matching
-  ECS_TASK_DEFINITION: Deploy/AWS/task-definition-staging.json
+  ECS_CLUSTER: buddy-matching
+  ECS_TASK_DEFINITION: Deploy/AWS/task-definition-api-staging.json
   CONTAINER_NAME: api
 
 permissions:

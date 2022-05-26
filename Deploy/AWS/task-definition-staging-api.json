@@ -20,7 +20,7 @@
                     "awslogs-group": "buddyapp-container",
                     "awslogs-region": "eu-central-1",
                     "awslogs-create-group": "true",
-                    "awslogs-stream-prefix": "buddyapp"
+                    "awslogs-stream-prefix": "buddyapp-api"
                 }
             }
         }
