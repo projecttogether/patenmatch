@@ -38,9 +38,11 @@ switch (databaseType)
         builder.Services.AddScoped<IEmailService, StubEmailService>();
         break;
     case "AWS":
-        var context = new DynamoDbContext(builder.Configuration.GetSection("AWS").Get<AwsConfig>());
+        var awsConfig = builder.Configuration.GetSection("AWS").Get<AwsConfig>();
+        var context = new DynamoDbContext(awsConfig);
         await context.InitTables();
         builder.Services.AddSingleton(context);
+        builder.Services.AddSingleton(awsConfig);
         builder.Services.AddScoped<IOrganizationRepository, AwsDynamoDbOrganizationRepository>();
         builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
         break;
