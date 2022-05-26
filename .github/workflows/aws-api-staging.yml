@@ -29,7 +29,7 @@ name: Deploy API to Amazon ECS
 on:
   push:
     branches:
-      - staging-aws
+      - staging
 
 env:
   AWS_REGION: eu-central-1
