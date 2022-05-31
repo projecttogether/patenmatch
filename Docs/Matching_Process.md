@@ -1,5 +1,5 @@
 # Matching-Prozess
-Dieses Dokument beschreibt die technische Umsetzung des Matching-Prozesses ausgehend von der Anfrage über die API bis zur Auswahl der am besten passenden Organisation.
+Dieses Dokument beschreibt die technische Umsetzung des Matching-Prozesses ausgehend von der verifizerten Anfrage bis zur Auswahl der am besten passenden Organisation.
 
 Der Prozess besteht aus mehreren Phasen, die sich wie folgt zusammensetzen und im Weiteren erklärt sind.
 ```plantuml
@@ -22,8 +22,7 @@ Der Prozess besteht aus mehreren Phasen, die sich wie folgt zusammensetzen und i
 ## Klassifizierung der Kriterien
 ### Mandatory Kriterien
 Einige Kriterien sind für ein Match zwingend erforderlich. Dazu gehören z.B.:
-* Entfernung zwischen Organisation und Standort des Geflüchteten ist nicht sehr groß
-* Organisation hat noch freie Plätze ($Kapazität > 0$)
+* Entfernung zwischen Organisation und Standort des Geflüchteten ist kleiner als eingestellte max. Distanz (pro Organisation)
 * Organisation bietet ausgewählten Zweck/Handlungsfeld an
 
 ### Gewichtete Kriterien
@@ -79,7 +78,7 @@ Sei $d$ die Distanz zwischen Organisation und dem Standort des Geflüchteten, da
 ```math
 S_{Distance} = 1 - \frac{min\{d, max\_distance\}}{max\_distance}
 ```
-Die Subtraktion von $1$ sorgt dabei für den anti-proportionalen Zusammenhang.
+Die Subtraktion von $1$ sorgt dabei für den anti-proportionalen Zusammenhang. $max\_distance$ ist die maximale Entfernung, die noch zu einem Score größer als 0 führt und ist fest und global definiert.
 
 #### Beispiele
 Sei $max\_distance=60$.
@@ -134,9 +133,8 @@ Aus den im vorherigen Schritt berechneten Gesamtscores pro Organisation wird die
 ## Festzulegende Parameter
 Für die in dem Dokument beschriebene Implementierungen, sind folgende Parameter festzulegen:
 
-| Parameter       | Beschreibung                                                                       | Wert |
-|-----------------|------------------------------------------------------------------------------------|------|
-| $w_{Capacity}$  | Gewicht für die Kapazität                                                          | 1.0  |
-| $max\_capacity$ | Höchste Kapazität für positiven Einfluss auf Score                                 | ?    |
-| $w_{Distance}$  | Gewicht für die Distanz                                                            | ?    |
-| $max\_distance$ | Höchste zulässige Distanz, die zu Ergebnis führt (für Mandatory-Kriterium + Score) | ?    |
+| Parameter       | Beschreibung                                                                       | Aktueller Wert |
+|-----------------|------------------------------------------------------------------------------------|----------------|
+| $w_{Capacity}$  | Gewicht für die Kapazität                                                          | 6.5            |
+| $w_{Distance}$  | Gewicht für die Distanz                                                            | 3.5            |
+| $max\_distance$ | Höchste zulässige Distanz, die zu Ergebnis führt (für Mandatory-Kriterium + Score) | 40 km          |

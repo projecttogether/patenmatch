@@ -13,8 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Setup score evaluator
 var scoreEvaluator = new OverallScoreEvaluator();
-scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 1.0);
-scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(100), 10.0);
+scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 6.5);
+scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
 builder.Services.AddSingleton(scoreEvaluator);
 
 builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<EmailConfig>());
