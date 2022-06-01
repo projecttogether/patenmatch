@@ -38,7 +38,11 @@ switch (databaseType)
         builder.Services.AddSingleton(awsConfig);
         builder.Services.AddScoped<IOrganizationRepository, AwsDynamoDbOrganizationRepository>();
         builder.Services.AddScoped<IMatchStatRepository, AwsDynamoDbMatchStatRepository>();
-        builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
+
+        if (builder.Environment.IsProduction())
+            builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
+        else
+            builder.Services.AddScoped<IEmailService, StubEmailService>();
         break;
     default:
         throw new ArgumentException("Unknown database type");
