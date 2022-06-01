@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
@@ -10,7 +9,7 @@ namespace BuddyBackendApi.DomainServices.Tests.Services;
 
 public class MatchProcessServiceTest
 {
-    private async Task<(MatchProcessService, SpyEmailService)> NewMatchProcessService()
+    private async Task<(MatchProcessService, SpyEmailService, FakeMatchStatRepository)> NewMatchProcessService()
     {
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
         var evaluator = new OverallScoreEvaluator();
@@ -23,18 +22,21 @@ public class MatchProcessServiceTest
             HoursValid = 1,
         });
 
+        var fakeMatchStatRepo = new FakeMatchStatRepository();
+        var matchStatService = new MatchStatService(fakeMatchStatRepo);
+
         var spyEmailService = new SpyEmailService();
-        return (new MatchProcessService(matchService, matchQueryTokenService, new StubGeoResolveService(),
-            spyEmailService), spyEmailService);
+        return (new MatchProcessService(matchService, matchQueryTokenService, matchStatService,
+            new StubGeoResolveService(), spyEmailService), spyEmailService, fakeMatchStatRepo);
     }
 
     [Fact]
     public async Task ShouldSendEmailInCaseOfSuccessfulMatch()
     {
-        var (matchProcessService, spyEmailService) = await NewMatchProcessService();
+        var (matchProcessService, spyEmailService, _) = await NewMatchProcessService();
 
-        var matchFound = await matchProcessService.RunMatchProcess(new MatchQuery("Max", "Mustermann",
-            "test@example.com", new GeoPosition(0, 0), Purpose.Families));
+        var matchFound = await matchProcessService.RunMatchProcess(
+            OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch());
 
         Assert.True(matchFound);
         Assert.True(spyEmailService.EmailSent);
@@ -43,13 +45,43 @@ public class MatchProcessServiceTest
     [Fact]
     public async Task ShouldNotSendEmailInCaseOfNoMatch()
     {
-        var (matchProcessService, spyEmailService) = await NewMatchProcessService();
+        var (matchProcessService, spyEmailService, _) = await NewMatchProcessService();
 
-        var matchFound = await matchProcessService.RunMatchProcess(new MatchQuery("Max", "Mustermann",
-            "test@example.com", new GeoPosition(90, 100), Purpose.TestPurpose1));
+        var matchFound = await matchProcessService.RunMatchProcess(
+            OrganizationTestDataBuilder.NewMatchQueryNoMatch());
 
         Assert.False(matchFound);
         Assert.False(spyEmailService.EmailSent);
+    }
+
+    [Fact]
+    public async Task ShouldStoreAMatchStatForSuccessfulMatch()
+    {
+        // Given a match process service
+        var (matchProcessService, _, matchStatRepository) = await NewMatchProcessService();
+
+        // When a match process is run with match data that leads to a successful match
+        var matchFound = await matchProcessService.RunMatchProcess(
+            OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch());
+        Assert.True(matchFound);
+
+        // Then there should be a match stat
+        Assert.Single(await matchStatRepository.FindAll());
+    }
+
+    [Fact]
+    public async Task ShouldStoreAMatchStatForNoMatch()
+    {
+        // Given a match process service
+        var (matchProcessService, _, matchStatRepository) = await NewMatchProcessService();
+
+        // When a match process is run with match data that leads to a successful match
+        var matchFound = await matchProcessService.RunMatchProcess(
+            OrganizationTestDataBuilder.NewMatchQueryNoMatch());
+        Assert.False(matchFound);
+
+        // Then there should be a match stat
+        Assert.Single(await matchStatRepository.FindAll());
     }
 
     [Fact]

@@ -24,4 +24,24 @@ public static class OrganizationTestDataBuilder
         return fakeOrganizationRepository;
     }
 
+    /// <summary>
+    /// Constructs a match query that leads to a successful match with the organization created here
+    /// </summary>
+    /// <returns></returns>
+    public static MatchQuery NewMatchQuerySuccessfulMatch()
+    {
+        return new MatchQuery("Max", "Mustermann",
+            "test@example.com", new GeoPosition(0, 0), Purpose.Families);
+    }
+
+    /// <summary>
+    /// Constructs a match query that leads to no match with the organization created here
+    /// </summary>
+    /// <returns></returns>
+    public static MatchQuery NewMatchQueryNoMatch()
+    {
+        return new MatchQuery("Max", "Mustermann",
+            "test@example.com", new GeoPosition(90, 100), Purpose.TestPurpose1);
+    }
+
 }

@@ -10,14 +10,16 @@ public class MatchProcessService
 {
     private readonly MatchService _matchService;
     private readonly MatchQueryTokenService _matchQueryTokenService;
+    private readonly MatchStatService _matchStatService;
     private readonly IGeoResolveService _geoResolveService;
     private readonly IEmailService _emailService;
 
     public MatchProcessService(MatchService matchService, MatchQueryTokenService matchQueryTokenService,
-        IGeoResolveService geoResolveService, IEmailService emailService)
+        MatchStatService matchStatService, IGeoResolveService geoResolveService, IEmailService emailService)
     {
         _matchService = matchService;
         _matchQueryTokenService = matchQueryTokenService;
+        _matchStatService = matchStatService;
         _geoResolveService = geoResolveService;
         _emailService = emailService;
     }
@@ -51,12 +53,19 @@ public class MatchProcessService
     /// <exception cref="ArgumentException">If both matchQuery.Location and matchQuery.Address are invalid</exception>
     public async Task<bool> RunMatchProcess(MatchQuery matchQuery)
     {
+        // Find best match
         var topMatch = await _matchService.FindTopMatch(matchQuery);
+
+        // Store some (anonymized) statistics
+        await _matchStatService.StoreMatchStat(matchQuery, topMatch?.Organization);
+
+        // If there's no match, we stop here
         if (topMatch == null)
             return false;
 
         // Send mail in case of a successful match
         await _emailService.SendMatchResultToOrganization(matchQuery, topMatch.Organization);
+
         return true;
     }
 

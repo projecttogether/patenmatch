@@ -59,4 +59,6 @@ public class MongoContext
     }
 
     public IMongoCollection<Organization> OrganizationCollection => _database.GetCollection<Organization>("organizations");
+
+    public IMongoCollection<MatchStat> MatchStatCollection => _database.GetCollection<MatchStat>("match_stats");
 }

@@ -27,6 +27,7 @@ switch (databaseType)
         builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
         builder.Services.AddScoped<MongoContext>();
         builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
+        builder.Services.AddScoped<IMatchStatRepository, MongoDbMatchStatRepository>();
         builder.Services.AddScoped<IEmailService, StubEmailService>();
         break;
     case "AWS":
@@ -36,6 +37,7 @@ switch (databaseType)
         builder.Services.AddSingleton(context);
         builder.Services.AddSingleton(awsConfig);
         builder.Services.AddScoped<IOrganizationRepository, AwsDynamoDbOrganizationRepository>();
+        builder.Services.AddScoped<IMatchStatRepository, AwsDynamoDbMatchStatRepository>();
         builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
         break;
     default:
@@ -46,6 +48,7 @@ builder.Services.AddScoped<MatchService>();
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
 builder.Services.AddScoped<MatchQueryTokenService>();
+builder.Services.AddScoped<MatchStatService>();
 builder.Services.AddScoped<MatchProcessService>();
 builder.Services.AddScoped<OrganizationService>();
 

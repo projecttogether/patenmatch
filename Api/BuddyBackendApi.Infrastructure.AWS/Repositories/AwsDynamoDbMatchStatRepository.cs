@@ -1,0 +1,54 @@
+using Amazon.DynamoDBv2.DataModel;
+using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainServices.Repositories;
+
+namespace BuddyBackendApi.Infrastructure.AWS.Repositories;
+
+[DynamoDBTable("MatchStat")]
+internal class DynamoMatchStat
+{
+    [DynamoDBHashKey]
+    public string? Id { get; set; }
+
+    [DynamoDBProperty]
+    public DateTime CreatedAt { get; set; }
+
+    [DynamoDBProperty]
+    public double Latitude { get; set; }
+
+    [DynamoDBProperty]
+    public double Longitude { get; set; }
+
+    [DynamoDBProperty]
+    public Purpose Purpose { get; set; }
+
+    [DynamoDBProperty]
+    public string? MatchedOrganizationId { get; set; }
+}
+
+public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
+{
+    private readonly DynamoDbContext _context;
+
+    public AwsDynamoDbMatchStatRepository(DynamoDbContext context)
+    {
+        _context = context;
+    }
+
+    public async Task PersistMatchStat(MatchStat matchStat)
+    {
+        matchStat.Id = Guid.NewGuid().ToString();
+
+        var dynamoMatchStat = new DynamoMatchStat
+        {
+            Id = matchStat.Id,
+            CreatedAt = matchStat.CreatedAt,
+            Latitude = matchStat.Location.Latitude,
+            Longitude = matchStat.Location.Longitude,
+            Purpose = matchStat.Purpose,
+            MatchedOrganizationId = matchStat.MatchedOrganizationId
+        };
+
+        await _context.DbContext.SaveAsync(dynamoMatchStat);
+    }
+}

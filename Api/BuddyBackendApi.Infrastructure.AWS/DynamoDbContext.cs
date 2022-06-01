@@ -59,5 +59,21 @@ public class DynamoDbContext
             // ignore exception, because there already is a table
         }
 
+        try
+        {
+            await _client.CreateTableAsync("MatchStat", new List<KeySchemaElement>()
+            {
+                new("Id", KeyType.HASH)
+            }, new List<AttributeDefinition>() {
+                new("Id", ScalarAttributeType.S)
+            }, new ProvisionedThroughput()
+            {
+                ReadCapacityUnits = 1,
+                WriteCapacityUnits = 1,
+            });
+        }
+        catch (ResourceInUseException)
+        {
+        }
     }
 }
