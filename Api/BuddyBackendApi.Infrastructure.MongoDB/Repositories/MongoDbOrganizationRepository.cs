@@ -4,11 +4,11 @@ using MongoDB.Driver;
 
 namespace BuddyBackendApi.Infrastructure.MongoDB.Repositories;
 
-public class OrganizationRepositoryMongoDb : IOrganizationRepository
+public class MongoDbOrganizationRepository : IOrganizationRepository
 {
     private readonly MongoContext _context;
 
-    public OrganizationRepositoryMongoDb(MongoContext context)
+    public MongoDbOrganizationRepository(MongoContext context)
     {
         _context = context;
     }

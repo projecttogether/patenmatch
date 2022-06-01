@@ -26,7 +26,7 @@ switch (databaseType)
     case "MongoDB":
         builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
         builder.Services.AddScoped<MongoContext>();
-        builder.Services.AddScoped<IOrganizationRepository, OrganizationRepositoryMongoDb>();
+        builder.Services.AddScoped<IOrganizationRepository, MongoDbOrganizationRepository>();
         builder.Services.AddScoped<IMatchStatRepository, MongoDbMatchStatRepository>();
         builder.Services.AddScoped<IEmailService, StubEmailService>();
         break;

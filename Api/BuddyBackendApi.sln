@@ -2,7 +2,7 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi", "BuddyBackendApi\BuddyBackendApi.csproj", "{AB3C7700-3E0F-4966-801A-2C04EED1F08F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.InfrastructureMongoDB", "BuddyBackendApi.InfrastructureMongoDB\BuddyBackendApi.InfrastructureMongoDB.csproj", "{F9165B79-0764-41D9-90B7-7631E3A6FFBB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.MongoDB", "BuddyBackendApi.Infrastructure.MongoDB\BuddyBackendApi.Infrastructure.MongoDB.csproj", "{F9165B79-0764-41D9-90B7-7631E3A6FFBB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.DomainModel", "BuddyBackendApi.DomainModel\BuddyBackendApi.DomainModel.csproj", "{EEEEE151-5DCE-426D-B8B1-0ECF9B045487}"
 EndProject
