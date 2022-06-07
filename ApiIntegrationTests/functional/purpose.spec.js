@@ -4,7 +4,7 @@ const config = require('../config');
 const endpoint = '/v1/purpose';
 
 describe('Purposes V1 API', () => {
-  it('should return valid purposes', async () => {
+  it('should return valid purposes without a language', async () => {
     const response = await request(config.API_URL).get(endpoint);
     expect(response.statusCode).toBe(200);
     expect(Array.isArray(response.body)).toBeTruthy();
@@ -13,5 +13,11 @@ describe('Purposes V1 API', () => {
       expect(item).toHaveProperty('id');
       expect(item).toHaveProperty('name');
     }
+  });
+
+  it('should return success with language=de', async () => {
+    const response = await request(config.API_URL).get(endpoint)
+      .query({ language: 'de' });
+    expect(response.statusCode).toBe(200);
   });
 });

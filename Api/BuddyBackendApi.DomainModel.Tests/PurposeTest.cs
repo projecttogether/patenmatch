@@ -1,3 +1,4 @@
+using System;
 using Xunit;
 
 namespace BuddyBackendApi.DomainModel.Tests;
@@ -10,12 +11,21 @@ public class PurposeTest
     [Fact]
     public void ShouldReturnCorrectPurposeName()
     {
-        Assert.Equal(ExpectedPurposeName, PurposeNames.Get(CheckedPurpose));
+        Assert.Equal(ExpectedPurposeName, PurposeNames.Get(CheckedPurpose, Language.German));
     }
 
     [Fact]
     public void ShouldReturnAtLeastOneCorrectPurposeName()
     {
-        Assert.Contains((Purpose.Families, ExpectedPurposeName), PurposeNames.GetAll());
+        Assert.Contains((Purpose.Families, ExpectedPurposeName), PurposeNames.GetAll(Language.German));
+    }
+
+    [Fact]
+    public void ShouldHaveATranslationForAllPurposesAndLanguages()
+    {
+        foreach (var language in Enum.GetValues<Language>())
+        {
+            Assert.NotEmpty(PurposeNames.GetAll(language));
+        }
     }
 }

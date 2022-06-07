@@ -22,7 +22,11 @@ export class PurposeService {
    * Finds all available purposes
    * @returns Purposes incl. their textual name
    */
-  findAll() {
-    return this.http.get<PurposeItem[]>(`${environment.API_URL}/v1/purpose`);
+  findAll(language = 'de') {
+    return this.http.get<PurposeItem[]>(`${environment.API_URL}/v1/purpose`, {
+      params: {
+        language
+      }
+    });
   }
 }
