@@ -41,7 +41,7 @@ public static class OrganizationTestDataBuilder
     public static MatchQuery NewMatchQueryNoMatch()
     {
         return new MatchQuery("Max", "Mustermann",
-            "test@example.com", new GeoPosition(90, 100), Purpose.TestPurpose1);
+            "test@example.com", new GeoPosition(90, 100), Purpose.Children);
     }
 
 }
