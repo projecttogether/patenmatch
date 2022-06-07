@@ -42,7 +42,7 @@ switch (databaseType)
         if (builder.Environment.IsProduction())
             builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
         else
-            builder.Services.AddScoped<IEmailService, StubEmailService>();
+            builder.Services.AddSingleton<IEmailService, StubEmailService>(); // This is a singleton, because it has state for testing purposes
         break;
     default:
         throw new ArgumentException("Unknown database type");

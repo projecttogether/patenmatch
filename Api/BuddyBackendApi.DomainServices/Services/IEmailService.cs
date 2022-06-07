@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using BuddyBackendApi.DomainModel;
 
 namespace BuddyBackendApi.DomainServices.Services;
@@ -27,18 +28,48 @@ public interface IEmailService
     Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization);
 }
 
-// TODO: Remove once there's a working implementation
+// TODO: Move this to a different place
 public class StubEmailService : IEmailService
 {
+    public class LastEmailT
+    {
+        [JsonPropertyName("type")]
+        public string? Type { get; set; }
+
+        [JsonPropertyName("recipient")]
+        public string? Recipient { get; set; }
+
+        [JsonPropertyName("data")]
+        public object Data { get; set; }
+    }
+
+    public LastEmailT? LastEmail { get; set; }
+
     public Task SendMatchQueryConfirmationToUser(string token, MatchQuery matchQuery)
     {
         Console.WriteLine($"SendMatchQueryConfirmationToUser({token}) --> {matchQuery.Email}");
+
+        LastEmail = new LastEmailT()
+        {
+            Type = "confirm-match-query",
+            Recipient = matchQuery.Email,
+            Data = token,
+        };
+
         return Task.CompletedTask;
     }
 
     public Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
     {
-        Console.WriteLine($"SendMatchQueryConfirmationToUser({matchQuery.Email}) --> {organization.Email}");
+        Console.WriteLine($"SendMatchResultToOrganization({matchQuery.Email}) --> {organization.Email}");
+
+        LastEmail = new LastEmailT()
+        {
+            Type = "match-result",
+            Recipient = organization.Email,
+            Data = matchQuery.Email,
+        };
+
         return Task.CompletedTask;
     }
 }
