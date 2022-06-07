@@ -1,0 +1,29 @@
+const request = require('supertest');
+const config = require('../config');
+
+describe('MatchQuery V1 API', () => {
+  it('should return successfully with postal address', async () => {
+    const response = await request(config.API_URL).post('/v1/matchquery').send({
+      first_name: 'Max',
+      last_name: 'Mustermann',
+      email: 'test@example.com',
+      address: '23564',
+      purpose: 0,
+    });
+    expect(response.statusCode).toBe(200);
+  });
+
+  it('should return successfully with geo position', async () => {
+    const response = await request(config.API_URL).post('/v1/matchquery').send({
+      first_name: 'Max',
+      last_name: 'Mustermann',
+      email: 'test@example.com',
+      location: {
+        latitude: 0.0,
+        longitude: 10.0,
+      },
+      purpose: 0,
+    });
+    expect(response.statusCode).toBe(200);
+  });
+});

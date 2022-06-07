@@ -1,0 +1,16 @@
+{
+  "name": "buddyapp-api-integration-tests",
+  "version": "1.0.0",
+  "license": "proprietary",
+  "private": true,
+  "scripts": {
+    "test": "jest --verbose **/*.spec.js"
+  },
+  "dependencies": {
+    "jest": "^28.1.0",
+    "supertest": "^6.2.3"
+  },
+  "devDependencies": {
+    "@types/jest": "^28.1.0"
+  }
+}
