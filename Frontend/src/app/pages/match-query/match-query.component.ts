@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Observable } from 'rxjs';
 
 import { GeoPosition } from 'src/app/services/geo-position';
@@ -21,22 +21,22 @@ export class MatchQueryComponent implements OnInit {
   purposes$?: Observable<PurposeItem[]>;
   showSuccessfullySent = false;
 
-  form: FormGroup;
+  form: UntypedFormGroup;
 
   // Expose enum to template
   QueryType = QueryType;
 
-  constructor(private matchQueryService: MatchQueryService, private purposeService: PurposeService, formBuilder: FormBuilder) {
+  constructor(private matchQueryService: MatchQueryService, private purposeService: PurposeService, formBuilder: UntypedFormBuilder) {
     this.form = formBuilder.group({
-      queryType: new FormControl(QueryType.OnlyResults, [Validators.required]),
-      firstName: new FormControl('Max', [Validators.required]),
-      lastName: new FormControl('Mustermann', [Validators.required]),
-      email: new FormControl('test@example.com', [Validators.required, Validators.email]),
-      address: new FormControl(''),
-      latitude: new FormControl(0.0, [Validators.min(-90), Validators.max(90)]),
-      longitude: new FormControl(0.0, [Validators.min(-180), Validators.max(180)]),
-      purpose: new FormControl(0, [Validators.required]),
-      language: new FormControl('de', [Validators.required]),
+      queryType: new UntypedFormControl(QueryType.OnlyResults, [Validators.required]),
+      firstName: new UntypedFormControl('Max', [Validators.required]),
+      lastName: new UntypedFormControl('Mustermann', [Validators.required]),
+      email: new UntypedFormControl('test@example.com', [Validators.required, Validators.email]),
+      address: new UntypedFormControl(''),
+      latitude: new UntypedFormControl(0.0, [Validators.min(-90), Validators.max(90)]),
+      longitude: new UntypedFormControl(0.0, [Validators.min(-180), Validators.max(180)]),
+      purpose: new UntypedFormControl(0, [Validators.required]),
+      language: new UntypedFormControl('de', [Validators.required]),
     })
   }
 

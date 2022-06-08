@@ -1,5 +1,5 @@
 import { Component, Directive, ElementRef, OnInit, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 
@@ -31,7 +31,7 @@ export class PurposeCheckboxDirective {
   styleUrls: ['./create-edit-organization.component.scss']
 })
 export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
-  form: FormGroup;
+  form: UntypedFormGroup;
 
   purposes$?: Observable<PurposeItem[]>;
 
@@ -41,15 +41,15 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
   private purposesCheckboxes!: QueryList<PurposeCheckboxDirective>;
 
   constructor(private purposeService: PurposeService, private organizationService: OrganizationService,
-    private router: Router, private activatedRoute: ActivatedRoute, formBuilder: FormBuilder,
+    private router: Router, private activatedRoute: ActivatedRoute, formBuilder: UntypedFormBuilder,
     private changeDetector: ChangeDetectorRef) {
 
     this.form = formBuilder.group({
-      name: new FormControl('', [Validators.required]),
-      email: new FormControl('', [Validators.required, Validators.email]),
-      address: new FormControl(''),
-      maxDistance: new FormControl(0.0),
-      capacity: new FormControl(0, [Validators.required]),
+      name: new UntypedFormControl('', [Validators.required]),
+      email: new UntypedFormControl('', [Validators.required, Validators.email]),
+      address: new UntypedFormControl(''),
+      maxDistance: new UntypedFormControl(0.0),
+      capacity: new UntypedFormControl(0, [Validators.required]),
     });
   }
 
