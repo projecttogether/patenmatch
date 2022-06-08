@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Xunit;
@@ -24,7 +23,7 @@ public class MatchStatServiceTest
         // Given a match service, a match query and a matched organization
         var (matchStatService, repo) = NewMatchStatService();
         var matchQuery = new MatchQuery("Max", "Mustermann", "test@example.com",
-            new GeoPosition(10, 20), Purpose.Families);
+            new GeoPosition(10, 20), Purpose.Families, Language.English);
         var matchedOrg = new Organization("test org", "test@example.com", new List<Purpose>() { }, 10);
 
         // When a match stat is stored

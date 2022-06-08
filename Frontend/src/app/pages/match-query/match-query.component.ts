@@ -3,7 +3,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { Observable } from 'rxjs';
 
 import { GeoPosition } from 'src/app/services/geo-position';
-import { MatchQueryService, MatchResult } from 'src/app/services/match-query.service';
+import { MatchQuery, MatchQueryService, MatchResult } from 'src/app/services/match-query.service';
 import { PurposeItem, PurposeService } from 'src/app/services/purpose.service';
 
 enum QueryType {
@@ -36,6 +36,7 @@ export class MatchQueryComponent implements OnInit {
       latitude: new FormControl(0.0, [Validators.min(-90), Validators.max(90)]),
       longitude: new FormControl(0.0, [Validators.min(-180), Validators.max(180)]),
       purpose: new FormControl(0, [Validators.required]),
+      language: new FormControl('de', [Validators.required]),
     })
   }
 
@@ -62,13 +63,21 @@ export class MatchQueryComponent implements OnInit {
       };
     }
 
+    const matchQuery: MatchQuery = {
+      firstName: this.form.value.firstName,
+      lastName: this.form.value.lastName,
+      email: this.form.value.email,
+      location,
+      address,
+      purpose: this.form.value.purpose,
+      language: this.form.value.language,
+    };
+
     if (this.form.value.queryType == QueryType.OnlyResults) {
-      this.matchResults$ = this.matchQueryService.getMatchResults(this.form.value.firstName, this.form.value.lastName, this.form.value.email,
-        location, address, this.form.value.purpose);
+      this.matchResults$ = this.matchQueryService.getMatchResults(matchQuery);
     } else if (this.form.value.queryType == QueryType.FullWorkflow) {
       this.matchResults$ = undefined;
-      this.matchQueryService.doMatchProcess(this.form.value.firstName, this.form.value.lastName, this.form.value.email,
-        location, address, this.form.value.purpose).subscribe(() => this.showSuccessfullySent = true);
+      this.matchQueryService.doMatchProcess(matchQuery).subscribe(() => this.showSuccessfullySent = true);
     }
   }
 }

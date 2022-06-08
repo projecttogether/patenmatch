@@ -6,6 +6,16 @@ import { environment } from 'src/environments/environment';
 import { GeoPosition } from './geo-position';
 import { Organization } from './organization';
 
+export interface MatchQuery {
+  firstName: string;
+  lastName: string;
+  email: string;
+  location: GeoPosition|null;
+  address: string|null;
+  purpose: number;
+  language: string;
+}
+
 export interface MatchResult {
   organization: Organization;
   score: number;
@@ -21,28 +31,30 @@ export class MatchQueryService {
   /**
    * Returns the results for a match query
    */
-  getMatchResults(firstName: string, lastName: string, email: string, location: GeoPosition|null, address: string|null, purpose: number) {
+  getMatchResults(matchQuery: MatchQuery) {
     return this.http.post<MatchResult[]>(`${environment.API_URL}/v1/matchquery/result`, {
-      first_name: firstName,
-      last_name: lastName,
-      email,
-      location,
-      address,
-      purpose,
+      first_name: matchQuery.firstName,
+      last_name: matchQuery.lastName,
+      email: matchQuery.email,
+      location: matchQuery.location,
+      address: matchQuery.address,
+      purpose: matchQuery.purpose,
+      language: matchQuery.language,
     });
   }
 
   /**
    * Starts the full match workflow (incl. sending emails)
    */
-  doMatchProcess(firstName: string, lastName: string, email: string, location: GeoPosition|null, address: string|null, purpose: number) {
+  doMatchProcess(matchQuery: MatchQuery) {
     return this.http.post<MatchResult[]>(`${environment.API_URL}/v1/matchquery`, {
-      first_name: firstName,
-      last_name: lastName,
-      email,
-      location,
-      address,
-      purpose,
+      first_name: matchQuery.firstName,
+      last_name: matchQuery.lastName,
+      email: matchQuery.email,
+      location: matchQuery.location,
+      address: matchQuery.address,
+      purpose: matchQuery.purpose,
+      language: matchQuery.language,
     });
   }
 }

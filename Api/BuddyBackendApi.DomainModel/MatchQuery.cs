@@ -32,6 +32,11 @@ public record MatchQuery
     public Purpose Purpose { get; init; }
 
     /// <summary>
+    /// Language the person speaks (e.g. used in mails)
+    /// </summary>
+    public Language Language { get; init; }
+
+    /// <summary>
     /// Constructor
     /// </summary>
     /// <param name="firstName">First name</param>
@@ -39,12 +44,15 @@ public record MatchQuery
     /// <param name="email">Email address</param>
     /// <param name="location">Location of the person</param>
     /// <param name="purpose">Purpose the person is looking for</param>
-    public MatchQuery(string firstName, string lastName, string email, GeoPosition location, Purpose purpose)
+    /// <param name="language">Language e.g. used in mails</param>
+    public MatchQuery(string firstName, string lastName, string email, GeoPosition location, Purpose purpose,
+        Language language)
     {
         FirstName = firstName;
         LastName = lastName;
         Email = email;
         Location = location;
         Purpose = purpose;
+        Language = language;
     }
 }

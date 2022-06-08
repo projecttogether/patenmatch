@@ -42,6 +42,14 @@
     </select>
   </div>
 
+  <div class="form-control">
+    <label class="label"><span class="label-text">Sprache für Bestätigungsmail</span></label>
+    <select class="select select-bordered w-full" formControlName="language">
+      <option value="de">Deutsch</option>
+      <option value="en">Englisch</option>
+    </select>
+  </div>
+
   <button class="btn btn-primary mt-3 w-full" (click)="search()"><i class="fa-solid fa-magnifying-glass mr-1"></i>Suchen</button>
 
   <div *ngIf="showSuccessfullySent" class="alert alert-success shadow-lg mt-3">

@@ -47,7 +47,7 @@ public class StubEmailService : IEmailService
 
     public Task SendMatchQueryConfirmationToUser(string token, MatchQuery matchQuery)
     {
-        Console.WriteLine($"SendMatchQueryConfirmationToUser({token}) --> {matchQuery.Email}");
+        Console.WriteLine($"SendMatchQueryConfirmationToUser({token}) --> {matchQuery.Email} (lang: {matchQuery.Language})");
 
         LastEmail = new LastEmailT()
         {
@@ -61,7 +61,7 @@ public class StubEmailService : IEmailService
 
     public Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
     {
-        Console.WriteLine($"SendMatchResultToOrganization({matchQuery.Email}) --> {organization.Email}");
+        Console.WriteLine($"SendMatchResultToOrganization({matchQuery.Email}) --> {organization.Email} (lang: {matchQuery.Language})");
 
         LastEmail = new LastEmailT()
         {

@@ -32,4 +32,7 @@ public class CreateMatchQueryInput
     [JsonPropertyName("purpose")]
     [Required]
     public Purpose Purpose { get; set; }
+
+    [JsonPropertyName("language")]
+    public string? Language { get; set; }
 }

@@ -19,7 +19,7 @@ public class MatchQueryTokenServiceTest
     private MatchQuery NewMatchQuery()
     {
         return new MatchQuery("Max", "Mustermann", "test@example.com",
-            new GeoPosition(10, 11), Purpose.Families);
+            new GeoPosition(10, 11), Purpose.Families, Language.English);
     }
 
     [Fact]
