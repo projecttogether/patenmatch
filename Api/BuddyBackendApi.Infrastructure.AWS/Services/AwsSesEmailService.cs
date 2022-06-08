@@ -3,6 +3,7 @@ using Amazon;
 using Amazon.SimpleEmail;
 using Amazon.SimpleEmail.Model;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainServices.ApplicationServices;
 using BuddyBackendApi.DomainServices.Services;
 
 namespace BuddyBackendApi.Infrastructure.AWS.Services;

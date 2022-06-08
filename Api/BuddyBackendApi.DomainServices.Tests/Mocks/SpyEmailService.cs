@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.DomainServices.ApplicationServices;
 
 namespace BuddyBackendApi.DomainServices.Tests.Mocks;
 

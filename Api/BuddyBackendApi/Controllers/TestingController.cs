@@ -1,4 +1,4 @@
-using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.DomainServices.ApplicationServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuddyBackendApi.Controllers;

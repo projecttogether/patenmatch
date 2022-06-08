@@ -1,4 +1,5 @@
 using BuddyBackendApi.DomainModel.Score;
+using BuddyBackendApi.DomainServices.ApplicationServices;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.AWS;

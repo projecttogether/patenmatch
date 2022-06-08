@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using BuddyBackendApi.DomainModel;
 
-namespace BuddyBackendApi.DomainServices.Services;
+namespace BuddyBackendApi.DomainServices.ApplicationServices;
 
 public class EmailConfig
 {

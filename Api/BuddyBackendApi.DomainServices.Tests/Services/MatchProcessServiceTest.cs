@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel.Score;
+using BuddyBackendApi.DomainServices.ApplicationServices;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;

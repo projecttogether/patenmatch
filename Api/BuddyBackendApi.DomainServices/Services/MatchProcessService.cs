@@ -1,5 +1,6 @@
 using System.Web;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainServices.ApplicationServices;
 
 namespace BuddyBackendApi.DomainServices.Services;
 
