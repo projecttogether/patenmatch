@@ -36,7 +36,7 @@
   </div>
 
   <div class="form-control">
-    <label class="label"><span class="label-text">Zweck</span></label>
+    <label class="label"><span class="label-text">Wer möchte am Patenschaftsprogramm teilnehmen?</span></label>
     <select class="select select-bordered w-full" formControlName="purpose">
       <option *ngFor="let purpose of purposes$|async" [ngValue]="purpose.id">{{purpose.name}}</option>
     </select>
