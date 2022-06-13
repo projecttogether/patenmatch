@@ -14,6 +14,15 @@ internal class DynamoMatchStat
     public DateTime CreatedAt { get; set; }
 
     [DynamoDBProperty]
+    public string FirstName { get; set; } = "";
+
+    [DynamoDBProperty]
+    public string LastName { get; init; } = "";
+
+    [DynamoDBProperty]
+    public string Email { get; set; } = "";
+
+    [DynamoDBProperty]
     public double Latitude { get; set; }
 
     [DynamoDBProperty]
@@ -37,12 +46,15 @@ public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
 
     public async Task PersistMatchStat(MatchStat matchStat)
     {
-        matchStat.Id = Guid.NewGuid().ToString();
+        matchStat.Id ??= Guid.NewGuid().ToString();
 
         var dynamoMatchStat = new DynamoMatchStat
         {
             Id = matchStat.Id,
             CreatedAt = matchStat.CreatedAt,
+            FirstName = matchStat.FirstName,
+            LastName = matchStat.LastName,
+            Email = matchStat.Email,
             Latitude = matchStat.Location.Latitude,
             Longitude = matchStat.Location.Longitude,
             Purpose = matchStat.Purpose,

@@ -16,6 +16,21 @@ public record MatchStat
     public DateTime CreatedAt { get; init; }
 
     /// <summary>
+    /// First name
+    /// </summary>
+    public string FirstName { get; init; }
+
+    /// <summary>
+    /// Surname
+    /// </summary>
+    public string LastName { get; init; }
+
+    /// <summary>
+    /// Email address
+    /// </summary>
+    public string Email { get; init; }
+
+    /// <summary>
     /// Location of the person that is matched against
     /// </summary>
     public GeoPosition Location { get; init; }
@@ -33,11 +48,17 @@ public record MatchStat
     /// <summary>
     /// Constructor
     /// </summary>
+    /// <param name="firstName">First name</param>
+    /// <param name="lastName">Last name</param>
+    /// <param name="email">Email</param>
     /// <param name="location">Fuzzed location of the person (only pass a fuzzy location here)</param>
     /// <param name="purpose">Purpose the person is looking for</param>
     /// <param name="matchedOrganizationId">Matched organization ID</param>
-    public MatchStat(GeoPosition location, Purpose purpose, string? matchedOrganizationId)
+    public MatchStat(string firstName, string lastName, string email, GeoPosition location, Purpose purpose, string? matchedOrganizationId)
     {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
         CreatedAt = DateTime.UtcNow;
         Location = location;
         Purpose = purpose;

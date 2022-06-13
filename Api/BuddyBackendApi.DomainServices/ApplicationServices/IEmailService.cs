@@ -40,7 +40,7 @@ public class StubEmailService : IEmailService
         public string? Recipient { get; set; }
 
         [JsonPropertyName("data")]
-        public object Data { get; set; }
+        public object? Data { get; set; }
     }
 
     public LastEmailT? LastEmail { get; set; }

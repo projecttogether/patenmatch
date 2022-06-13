@@ -24,7 +24,8 @@ public class MatchStatService
     public async Task StoreMatchStat(MatchQuery matchQuery, Organization? matchedOrganization)
     {
         var randomizedLocation = RandomizeLocation(matchQuery.Location);
-        var matchStat = new MatchStat(randomizedLocation, matchQuery.Purpose, matchedOrganization?.Id);
+        var matchStat = new MatchStat(matchQuery.FirstName, matchQuery.LastName, matchQuery.Email,
+            randomizedLocation, matchQuery.Purpose, matchedOrganization?.Id);
 
         await _matchStatRepository.PersistMatchStat(matchStat);
     }
