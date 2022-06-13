@@ -51,27 +51,24 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
 
     public async Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
     {
-        await SendEmail(matchQuery.Email, "Match from buddyapp",
-            $"You've got a match: {JsonSerializer.Serialize(matchQuery)}");
-    }
-
-    private async Task SendEmail(string to, string subject, string body)
-    {
-        var sendRequest = new SendEmailRequest()
+        var sendRequest = new SendTemplatedEmailRequest()
         {
             Source = _emailConfig.FromAddress,
             Destination = new Destination()
             {
-                ToAddresses = new List<string>() { to },
+                ToAddresses = new List<string>() { organization.Email },
             },
             ConfigurationSetName = "api-emails",
-            Message = new Message()
+            Template = "confirm-email-de",
+            TemplateData = JsonSerializer.Serialize(new
             {
-                Body = new Body(new Content(body)),
-                Subject = new Content(subject),
-            },
+                organization_name = organization.Name,
+                first_name = matchQuery.FirstName,
+                last_name = matchQuery.LastName,
+                email = matchQuery.Email,
+            }),
         };
 
-        await _client.SendEmailAsync(sendRequest);
+        await _client.SendTemplatedEmailAsync(sendRequest);
     }
 }

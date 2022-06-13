@@ -1,0 +1,14 @@
+Liebes Team von {{organization_name}},
+
+über BuddyApp habt ihr eine neue Anfrage von einem Mentee für die Teilnahme an Eurem Patenprogramm erhalten.
+
+Hier die Kontaktdaten der Person:
+{{first_name}} {{last_name}}
+{{email}}
+
+Bitte schreibt direkt proaktiv an diese Mailadresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.
+
+Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit bei Freddi Lange von ProjectTogether.
+
+Danke für Eure großartige Arbeit und herzliche Grüße
+das Team von ProjectTogether

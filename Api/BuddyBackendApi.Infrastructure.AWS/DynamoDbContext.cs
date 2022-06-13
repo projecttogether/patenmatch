@@ -13,7 +13,7 @@ public class AwsConfig
     public string? Region { get; set; }
 }
 
-public class DynamoDbContext
+public sealed class DynamoDbContext : IDisposable
 {
     private readonly AmazonDynamoDBClient _client;
 
@@ -37,6 +37,12 @@ public class DynamoDbContext
         }
 
         DbContext = new DynamoDBContext(_client);
+    }
+
+    public void Dispose()
+    {
+        DbContext.Dispose();
+        _client.Dispose();
     }
 
     public async Task InitTables()
