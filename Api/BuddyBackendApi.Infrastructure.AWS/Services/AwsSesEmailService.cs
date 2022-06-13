@@ -32,7 +32,7 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
         var sendRequest = new SendTemplatedEmailRequest()
         {
             Source = _emailConfig.FromAddress,
-            Destination =
+            Destination = new Destination()
             {
                 ToAddresses = new List<string>() { matchQuery.Email },
             },
