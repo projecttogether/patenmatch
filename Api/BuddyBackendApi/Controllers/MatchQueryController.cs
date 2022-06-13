@@ -23,6 +23,7 @@ public class MatchQueryController : ControllerBase
 
     [HttpPost]
     public async Task<IActionResult> MakeMatch(CreateMatchQueryInput input,
+        [FromQuery(Name = "redirect_url")] string redirectUrl,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         // If we have no positional data, output error in the ASP.NET format
@@ -33,7 +34,7 @@ public class MatchQueryController : ControllerBase
         var language = LanguageHelpers.ParseFromCode(input.Language);
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose,
                                         language);
-        await _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery);
+        await _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery, redirectUrl);
 
         return Ok();
     }

@@ -4,30 +4,20 @@ using Amazon.SimpleEmail;
 using Amazon.SimpleEmail.Model;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.ApplicationServices;
-using BuddyBackendApi.DomainServices.Services;
 
 namespace BuddyBackendApi.Infrastructure.AWS.Services;
 
-internal class MatchConfirmationQueryTemplateParams
-{
-
-}
-
-public class AwsSesEmailService : IEmailService, IDisposable
+public sealed class AwsSesEmailService : IEmailService, IDisposable
 {
     private readonly EmailConfig _emailConfig;
-    private readonly AwsConfig _awsConfig;
 
     private readonly AmazonSimpleEmailServiceClient _client;
-
-    private const string MatchQueryConfirmationSubject = "Match query confirmation"; // TODO
 
     public AwsSesEmailService(EmailConfig emailConfig, AwsConfig awsConfig)
     {
         _emailConfig = emailConfig;
-        _awsConfig = awsConfig;
 
-        _client = new AmazonSimpleEmailServiceClient(RegionEndpoint.GetBySystemName(_awsConfig.Region));
+        _client = new AmazonSimpleEmailServiceClient(RegionEndpoint.GetBySystemName(awsConfig.Region));
     }
 
     public void Dispose()
@@ -35,12 +25,9 @@ public class AwsSesEmailService : IEmailService, IDisposable
         _client.Dispose();
     }
 
-    public async Task SendMatchQueryConfirmationToUser(string token, MatchQuery matchQuery)
+    public async Task SendMatchQueryConfirmationToUser(string confirmUrl, MatchQuery matchQuery)
     {
-        /*var templateParams = new MatchConfirmationQueryTemplateParams()
-        {
-            // TODO
-        };
+        var languageCode = LanguageHelpers.ToCode(matchQuery.Language);
 
         var sendRequest = new SendTemplatedEmailRequest()
         {
@@ -49,15 +36,17 @@ public class AwsSesEmailService : IEmailService, IDisposable
             {
                 ToAddresses = new List<string>() { matchQuery.Email },
             },
-            Template = "TODO_TEMPLATE",
-            TemplateData = JsonSerializer.Serialize(templateParams),
-            ConfigurationSetName = "TODO",
+            ConfigurationSetName = "api-emails",
+            Template = $"confirm-email-{languageCode}",
+            TemplateData = JsonSerializer.Serialize(new
+            {
+                first_name = matchQuery.FirstName,
+                last_name = matchQuery.LastName,
+                confirm_url = confirmUrl,
+            }),
         };
 
-        await _client.SendTemplatedEmailAsync(sendRequest);*/
-
-        await SendEmail(matchQuery.Email, MatchQueryConfirmationSubject,
-            $"Match query confirmation: https://api.buddyapp.do-not.press/v1/matchquery/by-token?token={token}");
+        await _client.SendTemplatedEmailAsync(sendRequest);
     }
 
     public async Task SendMatchResultToOrganization(MatchQuery matchQuery, Organization organization)

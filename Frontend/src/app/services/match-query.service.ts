@@ -55,6 +55,10 @@ export class MatchQueryService {
       address: matchQuery.address,
       purpose: matchQuery.purpose,
       language: matchQuery.language,
+    }, {
+      params: {
+        redirect_url: window.location.href,
+      }
     });
   }
 }

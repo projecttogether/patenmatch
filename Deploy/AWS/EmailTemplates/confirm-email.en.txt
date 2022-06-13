@@ -1,0 +1,8 @@
+Hello {{first_name}} {{last_name}},
+
+thanks for you interest.
+
+Please click here to confirm:
+{{confirm_url}}
+
+This is an automatically sent email. Therefore, you unfortunately cannot reply to it.

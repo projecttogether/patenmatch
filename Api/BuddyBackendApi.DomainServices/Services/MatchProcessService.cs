@@ -14,15 +14,18 @@ public class MatchProcessService
     private readonly MatchStatService _matchStatService;
     private readonly IGeoResolveService _geoResolveService;
     private readonly IEmailService _emailService;
+    private readonly IUrlGenerator _urlGenerator;
 
     public MatchProcessService(MatchService matchService, MatchQueryTokenService matchQueryTokenService,
-        MatchStatService matchStatService, IGeoResolveService geoResolveService, IEmailService emailService)
+        MatchStatService matchStatService, IGeoResolveService geoResolveService, IEmailService emailService,
+        IUrlGenerator urlGenerator)
     {
         _matchService = matchService;
         _matchQueryTokenService = matchQueryTokenService;
         _matchStatService = matchStatService;
         _geoResolveService = geoResolveService;
         _emailService = emailService;
+        _urlGenerator = urlGenerator;
     }
 
     /// <summary>
@@ -40,10 +43,12 @@ public class MatchProcessService
     /// contains all information about the MatchQuery
     /// </summary>
     /// <param name="matchQuery">MatchQuery you want to send the confirm email for</param>
-    public Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery)
+    public Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery, string redirectUrl)
     {
         var token = _matchQueryTokenService.EncodeTokenForMatchQuery(matchQuery);
-        return _emailService.SendMatchQueryConfirmationToUser(token, matchQuery);
+        var confirmUrl = _urlGenerator.GenerateMatchConfirmUrl(token, redirectUrl);
+
+        return _emailService.SendMatchQueryConfirmationToUser(confirmUrl, matchQuery);
     }
 
     /// <summary>

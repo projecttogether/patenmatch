@@ -12,4 +12,12 @@ public class LanguageTest
     {
         Assert.Equal(language, LanguageHelpers.ParseFromCode(code));
     }
+
+    [Theory]
+    [InlineData(Language.English, "en")]
+    [InlineData(Language.German, "de")]
+    public void ShouldConvertToLanguageCode(Language language, string code)
+    {
+        Assert.Equal(code, LanguageHelpers.ToCode(language));
+    }
 }

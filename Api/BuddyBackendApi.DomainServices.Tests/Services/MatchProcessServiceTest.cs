@@ -25,10 +25,11 @@ public class MatchProcessServiceTest
 
         var fakeMatchStatRepo = new FakeMatchStatRepository();
         var matchStatService = new MatchStatService(fakeMatchStatRepo);
+        var stubUrlGenerator = new StubUrlGenerator();
 
         var spyEmailService = new SpyEmailService();
         return (new MatchProcessService(matchService, matchQueryTokenService, matchStatService,
-            new StubGeoResolveService(), spyEmailService), spyEmailService, fakeMatchStatRepo);
+            new StubGeoResolveService(), spyEmailService, stubUrlGenerator), spyEmailService, fakeMatchStatRepo);
     }
 
     [Fact]

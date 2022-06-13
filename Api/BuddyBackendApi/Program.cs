@@ -1,3 +1,4 @@
+using BuddyBackendApi;
 using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.ApplicationServices;
 using BuddyBackendApi.DomainServices.Repositories;
@@ -8,9 +9,15 @@ using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
 using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
+using BuddyBackendApi.Services;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add configuration singletons
+builder.Services.AddSingleton(builder.Configuration.GetSection("Api").Get<ApiConfig>());
+builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<EmailConfig>());
+builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
 
 // Setup score evaluator
 var scoreEvaluator = new OverallScoreEvaluator();
@@ -18,9 +25,7 @@ scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 6.5);
 scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
 builder.Services.AddSingleton(scoreEvaluator);
 
-builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<EmailConfig>());
-
-// Add services to the container.
+// Add repositories
 var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
 switch (databaseType)
 {
@@ -49,9 +54,12 @@ switch (databaseType)
         throw new ArgumentException("Unknown database type");
 }
 
-builder.Services.AddScoped<MatchService>();
+// Add application services
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
-builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
+builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
+
+// Add domain services
+builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<MatchQueryTokenService>();
 builder.Services.AddScoped<MatchStatService>();
 builder.Services.AddScoped<MatchProcessService>();

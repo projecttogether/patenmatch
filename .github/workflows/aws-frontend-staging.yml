@@ -36,7 +36,7 @@ env:
   ECR_REPOSITORY: projecttogether-buddy-matching
   ECS_SERVICE: staging-frontend
   ECS_CLUSTER: buddy-matching
-  ECS_TASK_DEFINITION: Deploy/AWS/task-definition-staging-frontend.json
+  ECS_TASK_DEFINITION: Deploy/AWS/TaskDefinitions/task-definition-staging-frontend.json
   CONTAINER_NAME: frontend
 
 permissions:

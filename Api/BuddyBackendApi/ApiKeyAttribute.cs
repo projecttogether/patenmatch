@@ -21,10 +21,9 @@ public class ApiKeyAttribute : Attribute, IAsyncActionFilter
             return;
         }
 
-        var configuration = context.HttpContext.RequestServices.GetRequiredService<IConfiguration>();
-        var apiKey = configuration.GetValue<string>("ApiKey");
+        var apiConfig = context.HttpContext.RequestServices.GetRequiredService<ApiConfig>();
 
-        if (!apiKey.Equals(extractedApiKey))
+        if (!apiConfig.ApiKey.Equals(extractedApiKey))
         {
             context.Result = new ContentResult()
             {

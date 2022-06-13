@@ -8,7 +8,7 @@ class SpyEmailService : IEmailService
 {
     public bool EmailSent { get; set; }
 
-    public Task SendMatchQueryConfirmationToUser(string token, MatchQuery matchQuery)
+    public Task SendMatchQueryConfirmationToUser(string confirmUrl, MatchQuery matchQuery)
     {
         EmailSent = true;
         return Task.CompletedTask;
