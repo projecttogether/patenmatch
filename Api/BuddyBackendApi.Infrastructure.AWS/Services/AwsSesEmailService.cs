@@ -59,7 +59,7 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
                 ToAddresses = new List<string>() { organization.Email },
             },
             ConfigurationSetName = "api-emails",
-            Template = "confirm-email-de",
+            Template = "match-result-de",
             TemplateData = JsonSerializer.Serialize(new
             {
                 organization_name = organization.Name,
