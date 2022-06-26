@@ -1,0 +1,8 @@
+@startuml matching_process
+
+(*) -> "Vorauswahl der\nOrganisationen"
+-> "Berechnung eines Scores\npro Organisation"
+-> "Auswahl der Organisation\nmit höchstem Score"
+-> (*)
+
+@enduml

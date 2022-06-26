@@ -2,16 +2,8 @@
 Dieses Dokument beschreibt die technische Umsetzung des Matching-Prozesses ausgehend von der verifizerten Anfrage bis zur Auswahl der am besten passenden Organisation.
 
 Der Prozess besteht aus mehreren Phasen, die sich wie folgt zusammensetzen und im Weiteren erklärt sind.
-```plantuml
-@startuml
 
-(*) -> "Vorauswahl der\nOrganisationen"
--> "Berechnung eines Scores\npro Organisation"
--> "Auswahl der Organisation\nmit höchstem Score"
--> (*)
-
-@enduml
-```
+![Matching Prozess Aktivitätsdiagramm](./Diagrams/matching_process.svg)
 
 ## Designziele
 **Änderbarkeit:** Da in Zukunft Änderungen bei den Kriterien zu erwarten sind, soll der Match-Prozess möglichst generisch gehalten werden.

@@ -65,21 +65,7 @@ Teil der Anwendung ist die Backend API selbst. Außerdem wird ein Admin Frontend
 
 Nicht Teil der Anwendung ist die Integration. Diese ist Aufgabe anderer Stakeholder (z.B. für die Integration in die App des BMI).
 
-```plantuml
-@startuml
-actor Staff
-actor Refugee
-
-frame "BuddyApp Scope" {
-  [BuddyApp Admin Frontend] --> [BuddyApp API]
-  Staff --> [BuddyApp Admin Frontend]
-}
-
-Refugee --> [API Client Integration]
-[API Client Integration] --> [BuddyApp API]
-
-@enduml
-```
+![Fachlicher Kontext](./Diagrams/domain_scope.svg)
 
 ### 3.2 Technischer Kontext
 _TODO_

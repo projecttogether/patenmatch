@@ -1,0 +1,14 @@
+@startuml domain_scope
+
+actor Staff
+actor Refugee
+
+frame "BuddyApp Scope" {
+  [BuddyApp Admin Frontend] --> [BuddyApp API]
+  Staff --> [BuddyApp Admin Frontend]
+}
+
+Refugee --> [API Client Integration]
+[API Client Integration] --> [BuddyApp API]
+
+@enduml
