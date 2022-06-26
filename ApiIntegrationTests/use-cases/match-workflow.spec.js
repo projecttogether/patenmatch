@@ -9,12 +9,13 @@ describe('Match workflow use case', () => {
     // TODO
 
     // When a match query is sent
-    const response = await request(config.API_URL).post('/v1/matchquery').send({
+    const response = await request(config.API_URL).post('/v1/matchquery?redirect_url=https://projecttogether.org').send({
       first_name: 'Max',
       last_name: 'Mustermann',
       email: 'test@example.com',
-      address: '23564',
+      postal_address: '23564',
       purpose: 0,
+      language: 'en'
     });
     expect(response.statusCode).toBe(200);
 
@@ -24,10 +25,8 @@ describe('Match workflow use case', () => {
     expect(lastEmail.recipient).toBe('test@example.com');
 
     // When we then confirm the email
-    const confirmResponse = await request(config.API_URL).get('/v1/matchquery/by-token').query({
-      token: lastEmail.data,
-      redirect_url: 'https://projecttogether.org',
-    });
+    const confirmationLinkFromEmail = lastEmail.data;
+    const confirmResponse = await request('').get(confirmationLinkFromEmail);
     expect(confirmResponse.statusCode).toBe(302);
     expect(confirmResponse.get('Location')).toContain('https://projecttogether.org');
 

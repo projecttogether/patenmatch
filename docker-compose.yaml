@@ -19,5 +19,25 @@ services:
       - "dynamodb:/home/dynamodblocal/data"
     user: root
 
+  api:
+    image: api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      AWS__DynamoDbDevServiceUrl: http://dynamodb_local:8000
+    ports:
+      - 5076:80
+    profiles:
+      - with-api
+
+  api_integration_tests:
+    image: node:lts
+    volumes:
+      - "./ApiIntegrationTests:/tests"
+    working_dir: /tests
+    command: "bash -c \"yarn && yarn test\""
+    network_mode: "host"
+    profiles:
+      - integration-tests
+
 volumes:
   dynamodb:

@@ -11,6 +11,7 @@ public class AwsConfig
     public string AccessKeyId { get; set; } = null!;
     public string SecretAccessKey { get; set; } = null!;
     public string? Region { get; set; }
+    public string? DynamoDbDevServiceUrl { get; set; }
 }
 
 public sealed class DynamoDbContext : IDisposable
@@ -27,7 +28,7 @@ public sealed class DynamoDbContext : IDisposable
         {
             _client = new AmazonDynamoDBClient(new BasicAWSCredentials(config.AccessKeyId, config.SecretAccessKey), new AmazonDynamoDBConfig()
             {
-                ServiceURL = "http://localhost:8000",
+                ServiceURL = config.DynamoDbDevServiceUrl,
                 AuthenticationRegion = config.Region,
             });
         }

@@ -9,7 +9,7 @@ Match Ukranian refugees with regional buddy programs
 - [Frontend](./Frontend/): Admin frontend
 
 ## Domain Workflow Overview
-The following activity diagram illustration what domain problem the application tries to solve:
+The following activity diagram illustrates what domain problem the application tries to solve:
 ![Domain Workflow Activity Diagram](./Docs/Diagrams/workflow.svg)
 
 Further information can be found in the [architecture documentation](./Docs/Architecture.md).
