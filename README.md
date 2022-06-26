@@ -8,7 +8,15 @@ Match Ukranian refugees with regional buddy programs
 - [Docs](./Docs/): Detailed documentation
 - [Frontend](./Frontend/): Admin frontend
 
-## Overall Architecture
+## Domain Workflow Overview
+The following activity diagram illustration what domain problem the application tries to solve:
+![Domain Workflow Activity Diagram](./Docs/Diagrams/workflow.svg)
+
+Further information can be found in the [architecture documentation](./Docs/Architecture.md).
+
+## Architecture Overview
+For the full architecture documentation, [see here](./Docs/Architecture.md).
+
 *TODO*
 
 ## Test Strategy
