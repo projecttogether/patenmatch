@@ -8,4 +8,20 @@ module.exports = {
     return response.body;
   },
 
+  createOrganization: async (name, email, postalAddress, maxDistance, capacity, purposes) => {
+    const response = await request(config.API_URL).post('/v1/organization').set('API_KEY', config.API_KEY).send({
+      name,
+      email,
+      provided_purposes: purposes,
+      address: postalAddress,
+      max_distance: maxDistance,
+      capacity,
+    });
+    return response.body;
+  },
+
+  deleteOrganization: async (organization) => {
+    await request(config.API_URL).delete(`/v1/organization/${organization.id}`);
+  },
+
 };

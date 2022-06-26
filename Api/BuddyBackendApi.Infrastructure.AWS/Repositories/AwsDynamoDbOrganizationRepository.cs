@@ -60,8 +60,9 @@ public class AwsDynamoDbOrganizationRepository : IOrganizationRepository
             dynamoOrg = await _context.DbContext.LoadAsync<DynamoOrganization>(organization.Id);
 
         dynamoOrg ??= new DynamoOrganization();
+        organization.Id ??= Guid.NewGuid().ToString();
 
-        dynamoOrg.Id = organization.Id ?? Guid.NewGuid().ToString();
+        dynamoOrg.Id = organization.Id;
         if (organization.Id == null)
             dynamoOrg.CreatedAt = organization.CreatedAt;
         dynamoOrg.UpdatedAt = organization.UpdatedAt;
