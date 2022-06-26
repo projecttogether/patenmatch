@@ -7,7 +7,7 @@ describe('Match workflow use case', () => {
 
   beforeAll(async () => {
     // Given an organization database with the given set
-    organization = await helper.createOrganization('Test Org', 'test@example.com', '23564', 100, 5, [1]);
+    organization = await helper.createOrganization('Test Org', 'test@example.com', '23564', 100, 5, [0, 1]);
     expect(organization).toHaveProperty('id');
   });
 
