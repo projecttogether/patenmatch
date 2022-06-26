@@ -4,7 +4,7 @@
   "license": "proprietary",
   "private": true,
   "scripts": {
-    "test": "jest --verbose **/*.spec.js"
+    "test": "jest --verbose --runInBand **/*.spec.js"
   },
   "dependencies": {
     "jest": "^28.1.0",
