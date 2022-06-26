@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>BuddyApp Example: Match Result</title>
+
+  <style type="text/css">
+    #buddyapp-result-box {
+      display: block;
+      padding: 2rem;
+      border: 1px dotted black;
+      background-color: aquamarine;
+      width: 30rem;
+    }
+  </style>
+
+  <script>
+    const MATCH_TEXT_SUCCESS = 'Das Matching war erfolgreich. Die Organisation wird sich in den nächsten Tagen bei dir melden!';
+    const MATCH_TEXT_NO_MATCH = 'Leider gibt es zurzeit keine passende Organisation für dich. Bitte versuche es in ein paar Wochen erneut!';
+
+    // When all elements on the page are loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const matchFound = urlParams.get('match_found');
+
+      const resultBox = document.getElementById('buddyapp-result-box');
+      if (matchFound === 'true') {
+        resultBox.innerText = MATCH_TEXT_SUCCESS;
+      } else if (matchFound === 'false') {
+        resultBox.innerText = MATCH_TEXT_NO_MATCH;
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <h1>Match Ergebnis</h1>
+  <div id="buddyapp-result-box">Kein Ergebnis geladen. Kein <code>match_found</code> Query Parameter gefunden.</div>
+</body>
+
+</html>

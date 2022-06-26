@@ -9,7 +9,8 @@ Die API ist nach [Semantic Versioning](https://semver.org) versioniert. Daher ka
 ## Beispiel
 Ein Integrationsbeispiel ist im Unterordner `IntegrationExample` zu finden.
 
-* `api-example.html`: Anfrageformular mit Durchführung des REST Requests
+* [make-match-query.html](./IntegrationExample/make-match-query.html): Anfrageformular mit Durchführung des REST Requests
+* [match-result.html](./IntegrationExample/match-result.html): Anzeige des Match-Ergebnisses nach Rückkehr
 
 ## Integrationsschritte
 Im Folgenden sind die Bestandteile einer vollständigen Integration näher beschrieben.

@@ -1,7 +1,7 @@
 @startuml workflow
 start
 
-:Geflüchteter gibt Daten\nin Anfrageformular ein;
+:Geflüchtete:r gibt Daten\nin Anfrageformular ein;
 :E-Mail mit Bestätigungslink\nwird verschickt;
 #LightSkyBlue:Durchführung des Match-Prozesses\nbei Bestätigung des Links;
 if (Match gefunden?) then (Ja)

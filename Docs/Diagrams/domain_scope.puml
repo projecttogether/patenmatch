@@ -8,7 +8,9 @@ frame "BuddyApp Scope" {
   Staff --> [BuddyApp Admin Frontend]
 }
 
-Refugee --> [API Client Integration]
-[API Client Integration] --> [BuddyApp API]
+frame "External Integration Scope" {
+  Refugee --> [API Client Integration]
+  [API Client Integration] --> [BuddyApp API]
+}
 
 @enduml
