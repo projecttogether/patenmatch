@@ -7,9 +7,9 @@ namespace BuddyBackendApi;
  * Protects an API route against an API_KEY header
  */
 [AttributeUsage(validOn: AttributeTargets.Class | AttributeTargets.Method)]
-public class ApiKeyAttribute : Attribute, IAsyncActionFilter
+public class ApiKeyAttribute : Attribute, IAsyncAuthorizationFilter
 {
-    public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
+    public Task OnAuthorizationAsync(AuthorizationFilterContext context)
     {
         if (!context.HttpContext.Request.Headers.TryGetValue("API_KEY", out var extractedApiKey))
         {
@@ -18,7 +18,7 @@ public class ApiKeyAttribute : Attribute, IAsyncActionFilter
                 StatusCode = 401,
                 Content = "API_KEY header not set"
             };
-            return;
+            return Task.CompletedTask;
         }
 
         var apiConfig = context.HttpContext.RequestServices.GetRequiredService<ApiConfig>();
@@ -30,9 +30,9 @@ public class ApiKeyAttribute : Attribute, IAsyncActionFilter
                 StatusCode = 401,
                 Content = "Invalid API_KEY",
             };
-            return;
+            return Task.CompletedTask;
         }
 
-        await next();
+        return Task.CompletedTask;
     }
 }
