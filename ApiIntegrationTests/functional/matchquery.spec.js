@@ -7,7 +7,7 @@ describe('MatchQuery V1 API', () => {
       first_name: 'Max',
       last_name: 'Mustermann',
       email: 'test@example.com',
-      address: '23564',
+      postal_address: '23564',
       purpose: 0,
     });
     expect(response.statusCode).toBe(200);
@@ -18,7 +18,7 @@ describe('MatchQuery V1 API', () => {
       first_name: 'Max',
       last_name: 'Mustermann',
       email: 'test@example.com',
-      location: {
+      geo_position: {
         latitude: 0.0,
         longitude: 10.0,
       },

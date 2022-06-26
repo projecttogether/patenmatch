@@ -1,17 +1,26 @@
 openapi: 3.0.0
 info:
-  title: ProjectTogether Buddy Matching API
-  version: 1.0.0
+  title: ProjectTogether Buddy Matching Public API
+  version: 1.0.0-rc1
 servers:
-  - url: https://api-krsho7xfqq-ey.a.run.app/v1
+  - url: https://api.buddyapp.do-not.press
     description: Staging API server
-  - url: http://localhost:5076/v1
+  - url: http://localhost:5076
     description: Local development
 paths:
-  /matchquery:
+  /v1/matchquery:
     post:
       summary: Launches the match process
-      description: Tries to match the user with the organization database and sends an email to the organization on success
+      description: Sends a confirmation email to the user. After confirmation, an email is sent to the most appropriate organization.
+      tags:
+        - MatchQuery
+      parameters:
+        - in: query
+          name: redirect_url
+          description: URL to redirect to after match has been confirmed via email (see integration guide for more details)
+          required: true
+          schema:
+            type: string
       requestBody:
         content:
           'application/json':
@@ -29,32 +38,40 @@ paths:
                 email:
                   type: string
                   format: email
-                location:
-                  $ref: "#/components/schemas/GeoPosition"
+                geo_position:
+                  $ref: '#/components/schemas/GeoPosition'
+                  description: 'Geo coordinates (e.g. as retrieved via GPS)'
+                postal_address:
+                  type: string
+                  description: Postal address (currently only postal codes are supported)
                 purpose:
                   type: number
-              required: ["first_name", "last_name", "email", "location", "purpose"]
+                language:
+                  $ref: '#/components/schemas/Language'
+                  description: Language the user is able to speak
+                  default: en
+              required: ['first_name', 'last_name', 'email', 'purpose']
       responses:
         '200':
-          description: A JSON object containing the match result status
-          content:
-            application/json:
-              schema: 
-                type: object
-                properties:
-                  match_found:
-                    type: boolean
-                    description: true if the match was successfull, false otherwise
+          description: Message indicating the confirmation email has been sent successfully
         '400':
           description: Request contained invalid data
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorBadRequest"
-  /purpose:
+                $ref: '#/components/schemas/ErrorBadRequest'
+  /v1/purpose:
     get:
       summary: Retrieves all available purposes
       description: Retrieves information about all available purposes that can be used to build a selection field
+      tags:
+        - Purpose
+      parameters:
+        - in: query
+          name: language
+          description: Localization language
+          schema:
+            $ref: '#/components/schemas/Language'
       responses:
         '200':
           description: A JSON array containing information about the purposes
@@ -96,3 +113,9 @@ components:
         longitude:
           type: number
           description: Longitude coordinate
+    Language:
+      type: string
+      description: Language code
+      enum:
+        - en
+        - de

@@ -10,8 +10,8 @@ export interface MatchQuery {
   firstName: string;
   lastName: string;
   email: string;
-  location: GeoPosition|null;
-  address: string|null;
+  geo_position: GeoPosition|null;
+  postal_address: string|null;
   purpose: number;
   language: string;
 }
@@ -36,8 +36,8 @@ export class MatchQueryService {
       first_name: matchQuery.firstName,
       last_name: matchQuery.lastName,
       email: matchQuery.email,
-      location: matchQuery.location,
-      address: matchQuery.address,
+      geo_position: matchQuery.geo_position,
+      postal_address: matchQuery.postal_address,
       purpose: matchQuery.purpose,
       language: matchQuery.language,
     });
@@ -51,8 +51,8 @@ export class MatchQueryService {
       first_name: matchQuery.firstName,
       last_name: matchQuery.lastName,
       email: matchQuery.email,
-      location: matchQuery.location,
-      address: matchQuery.address,
+      geo_position: matchQuery.geo_position,
+      postal_address: matchQuery.postal_address,
       purpose: matchQuery.purpose,
       language: matchQuery.language,
     }, {

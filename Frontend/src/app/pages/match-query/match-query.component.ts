@@ -67,8 +67,8 @@ export class MatchQueryComponent implements OnInit {
       firstName: this.form.value.firstName,
       lastName: this.form.value.lastName,
       email: this.form.value.email,
-      location,
-      address,
+      geo_position: location,
+      postal_address: address,
       purpose: this.form.value.purpose,
       language: this.form.value.language,
     };

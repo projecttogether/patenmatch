@@ -2,23 +2,7 @@
 Dieses Dokument beschreibt den Ablauf des Matching-Workflows.
 
 ## Ablauf des Workflows
-```plantuml
-@startuml
-start
-
-:Geflüchteter gibt Daten\nin Anfrageformular ein;
-:E-Mail mit Bestätigungslink\nwird verschickt;
-#LightSkyBlue:Durchführung des Match-Prozesses\nbei Bestätigung des Links;
-if (Match gefunden?) then (Ja)
-    :Organisation wird per\nE-Mail benachrichtigt;
-    :Weiterleitung auf\nErfolgsseite;
-else (Nein)
-    :Weiterleitung auf\nFehlerseite;
-endif
-
-stop
-@enduml
-```
+![Workflow Aktivitätsdiagramm](./Diagrams/workflow.svg)
 
 ## Bestätigung der Anfrage via E-Mail
 Um Missbrauch vorzubeugen und insbesondere keine Anfragen mit ungültigen E-Mails an die Organisationen zu versenden,

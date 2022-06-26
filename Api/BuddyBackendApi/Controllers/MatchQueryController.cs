@@ -74,21 +74,21 @@ public class MatchQueryController : ControllerBase
 
     private async Task<GeoPosition?> ValidateAndResolveLocation(CreateMatchQueryInput input)
     {
-        if (input.Location != null)
-            return new GeoPosition(input.Location.Latitude, input.Location.Longitude);
+        if (input.GeoPosition != null)
+            return new GeoPosition(input.GeoPosition.Latitude, input.GeoPosition.Longitude);
 
         try
         {
-            if (input.Address != null)
-                return await _matchProcessService.ResolveAddress(input.Address);
+            if (input.PostalAddress != null)
+                return await _matchProcessService.ResolveAddress(input.PostalAddress);
         }
         catch (InvalidPostalAddressException)
         {
-            ModelState.AddModelError(nameof(input.Location), "Invalid postal address");
+            ModelState.AddModelError(nameof(input.GeoPosition), "Invalid postal address");
             return null;
         }
 
-        ModelState.AddModelError(nameof(input.Location), "Either location or address need to be filled");
+        ModelState.AddModelError(nameof(input.GeoPosition), "Either location or address need to be filled");
         return null;
     }
 }
