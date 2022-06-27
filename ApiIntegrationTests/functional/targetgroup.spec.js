@@ -1,10 +1,10 @@
 const request = require('supertest');
 const config = require('../config');
 
-const endpoint = '/v1/purpose';
+const endpoint = '/v1/targetgroup';
 
-describe('Purposes V1 API', () => {
-  it('should return valid purposes without a language', async () => {
+describe('TargetGroup V1 API', () => {
+  it('should return valid target groups without a language', async () => {
     const response = await request(config.API_URL).get(endpoint);
     expect(response.statusCode).toBe(200);
     expect(Array.isArray(response.body)).toBeTruthy();

@@ -8,11 +8,11 @@ module.exports = {
     return response.body;
   },
 
-  createOrganization: async (name, email, postalAddress, maxDistance, capacity, purposes) => {
+  createOrganization: async (name, email, postalAddress, maxDistance, capacity, targetGroups) => {
     const response = await request(config.API_URL).post('/v1/organization').set('API_KEY', config.API_KEY).send({
       name,
       email,
-      provided_purposes: purposes,
+      target_groups: targetGroups,
       address: postalAddress,
       max_distance: maxDistance,
       capacity,

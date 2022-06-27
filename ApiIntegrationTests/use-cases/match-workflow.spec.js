@@ -23,7 +23,7 @@ describe('Match workflow use case', () => {
       last_name: 'Mustermann',
       email: 'test@example.com',
       postal_address: '23564',
-      purpose: 0,
+      target_group: 0,
       language: 'en'
     });
     expect(response.statusCode).toBe(200);

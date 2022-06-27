@@ -8,7 +8,7 @@ describe('MatchQuery V1 API', () => {
       last_name: 'Mustermann',
       email: 'test@example.com',
       postal_address: '23564',
-      purpose: 0,
+      target_group: 0,
     });
     expect(response.statusCode).toBe(200);
   });
@@ -22,7 +22,7 @@ describe('MatchQuery V1 API', () => {
         latitude: 0.0,
         longitude: 10.0,
       },
-      purpose: 0,
+      target_group: 0,
     });
     expect(response.statusCode).toBe(200);
   });
