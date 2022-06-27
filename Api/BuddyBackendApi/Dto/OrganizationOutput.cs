@@ -14,8 +14,8 @@ public class OrganizationOutput
     [JsonPropertyName("email")]
     public string? Email { get; set; }
 
-    [JsonPropertyName("provided_purposes")]
-    public ICollection<Purpose>? ProvidedPurposes { get; set; }
+    [JsonPropertyName("target_groups")]
+    public ICollection<TargetGroup>? TargetGroups { get; set; }
 
     [JsonPropertyName("location")]
     public GeoPosition? Location { get; set; }
@@ -39,7 +39,7 @@ public class OrganizationOutput
             Location = !organization.IsGlobal() ? organization.Location : null,
             Address = !organization.IsGlobal() ? organization.Address : null,
             MaxDistance = !organization.IsGlobal() ? organization.MaxDistanceKm : null,
-            ProvidedPurposes = organization.ProvidedPurposes,
+            TargetGroups = organization.TargetGroups,
             Capacity = organization.Capacity,
         };
     }

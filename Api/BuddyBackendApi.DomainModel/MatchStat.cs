@@ -36,9 +36,9 @@ public record MatchStat
     public GeoPosition Location { get; init; }
 
     /// <summary>
-    /// Purpose the person is primarily looking for
+    /// Target group the person identifies with
     /// </summary>
-    public Purpose Purpose { get; init; }
+    public TargetGroup TargetGroup { get; init; }
 
     /// <summary>
     /// Matched organization ID
@@ -52,16 +52,16 @@ public record MatchStat
     /// <param name="lastName">Last name</param>
     /// <param name="email">Email</param>
     /// <param name="location">Fuzzed location of the person (only pass a fuzzy location here)</param>
-    /// <param name="purpose">Purpose the person is looking for</param>
+    /// <param name="targetGroup">Target group the person identifies with</param>
     /// <param name="matchedOrganizationId">Matched organization ID</param>
-    public MatchStat(string firstName, string lastName, string email, GeoPosition location, Purpose purpose, string? matchedOrganizationId)
+    public MatchStat(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup, string? matchedOrganizationId)
     {
         FirstName = firstName;
         LastName = lastName;
         Email = email;
         CreatedAt = DateTime.UtcNow;
         Location = location;
-        Purpose = purpose;
+        TargetGroup = targetGroup;
         MatchedOrganizationId = matchedOrganizationId;
     }
 }

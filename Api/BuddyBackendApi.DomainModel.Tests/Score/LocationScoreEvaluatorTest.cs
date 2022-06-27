@@ -9,12 +9,12 @@ public class LocationScoreEvaluatorTest
     private static Organization NewOrganization(GeoPosition location)
     {
         return new Organization("Test", "test@example.com",
-            new List<Purpose>(), location, "00000",50, 100);
+            new List<TargetGroup>(), location, "00000",50, 100);
     }
 
     private static MatchQuery NewMatchQuery(GeoPosition location)
     {
-        return new MatchQuery("Max", "Mustermann", "test@example.com", location, Purpose.Families,
+        return new MatchQuery("Max", "Mustermann", "test@example.com", location, TargetGroup.Families,
             Language.English);
     }
 

@@ -29,9 +29,9 @@ public class CreateMatchQueryInput
     [JsonPropertyName("postal_address")]
     public string? PostalAddress { get; set; }
 
-    [JsonPropertyName("purpose")]
+    [JsonPropertyName("target_group")]
     [Required]
-    public Purpose Purpose { get; set; }
+    public TargetGroup TargetGroup { get; set; }
 
     [JsonPropertyName("language")]
     public string? Language { get; set; }

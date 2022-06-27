@@ -11,14 +11,14 @@ public static class OrganizationTestDataBuilder
     public static async Task<IOrganizationRepository> TwoWithDifferentLocationAndCapacity()
     {
         var fakeOrganizationRepository = new FakeOrganizationRepository();
-        var purposes = new List<Purpose>() { Purpose.Families };
+        var targetGroups = new List<TargetGroup>() { TargetGroup.Families };
 
         await fakeOrganizationRepository.CreateOrganization("TestOrg1", "t@e.com",
-            purposes, new GeoPosition(0, 0), "00000",
+            targetGroups, new GeoPosition(0, 0), "00000",
             200, 3);
 
         await fakeOrganizationRepository.CreateOrganization("TestOrg2", "t@e.com",
-            purposes, new GeoPosition(1, 0), "00000",
+            targetGroups, new GeoPosition(1, 0), "00000",
             200, 1);
 
         return fakeOrganizationRepository;
@@ -31,7 +31,7 @@ public static class OrganizationTestDataBuilder
     public static MatchQuery NewMatchQuerySuccessfulMatch()
     {
         return new MatchQuery("Max", "Mustermann",
-            "test@example.com", new GeoPosition(0, 0), Purpose.Families, Language.English);
+            "test@example.com", new GeoPosition(0, 0), TargetGroup.Families, Language.English);
     }
 
     /// <summary>
@@ -41,7 +41,7 @@ public static class OrganizationTestDataBuilder
     public static MatchQuery NewMatchQueryNoMatch()
     {
         return new MatchQuery("Max", "Mustermann",
-            "test@example.com", new GeoPosition(90, 100), Purpose.Children,
+            "test@example.com", new GeoPosition(90, 100), TargetGroup.Children,
             Language.English);
     }
 

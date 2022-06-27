@@ -14,9 +14,9 @@ public class CreateOrganizationInput
     [Required]
     public string Email { get; set; } = null!;
 
-    [JsonPropertyName("provided_purposes")]
+    [JsonPropertyName("target_groups")]
     [Required]
-    public ICollection<Purpose> ProvidedPurposes { get; set; } = null!;
+    public ICollection<TargetGroup> TargetGroups { get; set; } = null!;
 
     [JsonPropertyName("address")]
     public string? Address { get; set; }

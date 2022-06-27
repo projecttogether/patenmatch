@@ -34,7 +34,7 @@ public class MatchService
     public async Task<IEnumerable<MatchResult>> FindMatches(MatchQuery matchQuery)
     {
         var organizations = await _organizationRepository.FindByMandatoryCriteria(matchQuery.Location,
-            matchQuery.Purpose);
+            matchQuery.TargetGroup);
 
         return organizations.Select(organization =>
         {

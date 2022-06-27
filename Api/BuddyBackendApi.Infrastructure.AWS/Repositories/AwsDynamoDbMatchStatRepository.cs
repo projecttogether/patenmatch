@@ -29,7 +29,7 @@ internal class DynamoMatchStat
     public double Longitude { get; set; }
 
     [DynamoDBProperty]
-    public Purpose Purpose { get; set; }
+    public TargetGroup TargetGroup { get; set; }
 
     [DynamoDBProperty]
     public string? MatchedOrganizationId { get; set; }
@@ -57,7 +57,7 @@ public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
             Email = matchStat.Email,
             Latitude = matchStat.Location.Latitude,
             Longitude = matchStat.Location.Longitude,
-            Purpose = matchStat.Purpose,
+            TargetGroup = matchStat.TargetGroup,
             MatchedOrganizationId = matchStat.MatchedOrganizationId
         };
 

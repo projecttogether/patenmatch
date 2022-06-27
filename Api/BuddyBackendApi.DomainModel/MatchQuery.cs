@@ -27,9 +27,9 @@ public record MatchQuery
     public GeoPosition Location { get; init; }
 
     /// <summary>
-    /// Purpose the person is primarily looking for
+    /// Target groups the person identifies with
     /// </summary>
-    public Purpose Purpose { get; init; }
+    public TargetGroup TargetGroup { get; init; }
 
     /// <summary>
     /// Language the person speaks (e.g. used in mails)
@@ -43,16 +43,16 @@ public record MatchQuery
     /// <param name="lastName">Surname</param>
     /// <param name="email">Email address</param>
     /// <param name="location">Location of the person</param>
-    /// <param name="purpose">Purpose the person is looking for</param>
+    /// <param name="targetGroup">Target group identifies with</param>
     /// <param name="language">Language e.g. used in mails</param>
-    public MatchQuery(string firstName, string lastName, string email, GeoPosition location, Purpose purpose,
+    public MatchQuery(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
         Language language)
     {
         FirstName = firstName;
         LastName = lastName;
         Email = email;
         Location = location;
-        Purpose = purpose;
+        TargetGroup = targetGroup;
         Language = language;
     }
 }

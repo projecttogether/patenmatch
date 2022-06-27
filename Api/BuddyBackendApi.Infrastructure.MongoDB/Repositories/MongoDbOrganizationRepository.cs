@@ -24,11 +24,11 @@ public class MongoDbOrganizationRepository : IOrganizationRepository
         return (await _context.OrganizationCollection.FindAsync(_ => true)).ToEnumerable();
     }
 
-    public async Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, Purpose purpose)
+    public async Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, TargetGroup targetGroup)
     {
         return (await FindAll())
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm)
-            .Where(org => org.ProvidedPurposes.Contains(purpose));
+            .Where(org => org.TargetGroups.Contains(targetGroup));
     }
 
     public async Task<Organization?> FindById(string id)

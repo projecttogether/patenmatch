@@ -20,18 +20,18 @@ public class OrganizationService
     /// </summary>
     /// <param name="name"></param>
     /// <param name="email"></param>
-    /// <param name="providedPurposes"></param>
+    /// <param name="targetGroups"></param>
     /// <param name="address"></param>
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
     public async Task<Organization> CreateLocalOrganization(string name, string email,
-        ICollection<Purpose> providedPurposes, string address, double maxDistanceKm, int capacity)
+        ICollection<TargetGroup> targetGroups, string address, double maxDistanceKm, int capacity)
     {
         // Resolve address into geo coordinates
         var location = await _geoResolveService.ResolveAddress(address);
 
-        var organization = new Organization(name, email, providedPurposes, location, address, maxDistanceKm, capacity);
+        var organization = new Organization(name, email, targetGroups, location, address, maxDistanceKm, capacity);
         await _organizationRepository.PersistOrganization(organization);
         return organization;
     }
@@ -41,13 +41,13 @@ public class OrganizationService
     /// </summary>
     /// <param name="name"></param>
     /// <param name="email"></param>
-    /// <param name="providedPurposes"></param>
+    /// <param name="targetGroups"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
     public async Task<Organization> CreateGlobalOrganization(string name, string email,
-        ICollection<Purpose> providedPurposes, int capacity)
+        ICollection<TargetGroup> targetGroups, int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, capacity);
+        var organization = new Organization(name, email, targetGroups, capacity);
         await _organizationRepository.PersistOrganization(organization);
         return organization;
     }
@@ -58,18 +58,18 @@ public class OrganizationService
     /// <param name="id"></param>
     /// <param name="name"></param>
     /// <param name="email"></param>
-    /// <param name="providedPurposes"></param>
+    /// <param name="targetGroups"></param>
     /// <param name="address"></param>
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
     public async Task<Organization> UpdateAsLocalOrganization(string id, string name, string email,
-        ICollection<Purpose> providedPurposes, string address, double maxDistanceKm, int capacity)
+        ICollection<TargetGroup> targetGroups, string address, double maxDistanceKm, int capacity)
     {
         // Resolve address into geo coordinates
         var location = await _geoResolveService.ResolveAddress(address);
 
-        var organization = new Organization(name, email, providedPurposes, location, address, maxDistanceKm, capacity)
+        var organization = new Organization(name, email, targetGroups, location, address, maxDistanceKm, capacity)
         {
             Id = id
         };
@@ -84,13 +84,13 @@ public class OrganizationService
     /// <param name="id"></param>
     /// <param name="name"></param>
     /// <param name="email"></param>
-    /// <param name="providedPurposes"></param>
+    /// <param name="targetGroups"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    public async Task<Organization> UpdateAsGlobalOrganization(string id, string name, string email, ICollection<Purpose> providedPurposes,
+    public async Task<Organization> UpdateAsGlobalOrganization(string id, string name, string email, ICollection<TargetGroup> targetGroups,
         int capacity)
     {
-        var organization = new Organization(name, email, providedPurposes, capacity)
+        var organization = new Organization(name, email, targetGroups, capacity)
         {
             Id = id
         };

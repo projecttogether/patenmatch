@@ -10,14 +10,14 @@ public class CapacityScoreEvaluatorTest
     private static Organization NewOrganization(int capacity)
     {
         return new Organization("Test", "test@example.com",
-            new List<Purpose>(), new GeoPosition(0, 0), "00000",
+            new List<TargetGroup>(), new GeoPosition(0, 0), "00000",
             50, capacity);
     }
 
     private static MatchQuery NewMatchQuery()
     {
         return new MatchQuery("Max", "Mustermann", "test@example.com",
-            new GeoPosition(0, 0), Purpose.Families, Language.English);
+            new GeoPosition(0, 0), TargetGroup.Families, Language.English);
     }
 
     [Theory]

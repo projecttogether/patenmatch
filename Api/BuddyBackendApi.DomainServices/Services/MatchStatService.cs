@@ -25,7 +25,7 @@ public class MatchStatService
     {
         var randomizedLocation = RandomizeLocation(matchQuery.Location);
         var matchStat = new MatchStat(matchQuery.FirstName, matchQuery.LastName, matchQuery.Email,
-            randomizedLocation, matchQuery.Purpose, matchedOrganization?.Id);
+            randomizedLocation, matchQuery.TargetGroup, matchedOrganization?.Id);
 
         await _matchStatRepository.PersistMatchStat(matchStat);
     }

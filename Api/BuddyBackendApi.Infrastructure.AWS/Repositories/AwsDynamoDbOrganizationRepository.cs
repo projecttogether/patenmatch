@@ -24,7 +24,7 @@ internal class DynamoOrganization
     public string Email { get; set; } = "";
 
     [DynamoDBProperty]
-    public List<Purpose> Purposes { get; set; } = new List<Purpose>();
+    public List<TargetGroup> TargetGroups { get; set; } = new();
 
     [DynamoDBProperty]
     public double Latitude { get; set; }
@@ -68,7 +68,7 @@ public class AwsDynamoDbOrganizationRepository : IOrganizationRepository
         dynamoOrg.UpdatedAt = organization.UpdatedAt;
         dynamoOrg.Name = organization.Name;
         dynamoOrg.Email = organization.Email;
-        dynamoOrg.Purposes = organization.ProvidedPurposes.ToList();
+        dynamoOrg.TargetGroups = organization.TargetGroups.ToList();
         dynamoOrg.Latitude = organization.Location.Latitude;
         dynamoOrg.Longitude = organization.Location.Longitude;
         dynamoOrg.Address = organization.Address;
@@ -87,11 +87,11 @@ public class AwsDynamoDbOrganizationRepository : IOrganizationRepository
         return organizations.Select(MapToOrganization);
     }
 
-    public async Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, Purpose purpose)
+    public async Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, TargetGroup targetGroup)
     {
         var conditions = new List<ScanCondition>
         {
-            new("Purposes", ScanOperator.Contains, purpose)
+            new("TargetGroups", ScanOperator.Contains, targetGroup)
         };
 
         var organizations = await _context.DbContext
@@ -120,7 +120,7 @@ public class AwsDynamoDbOrganizationRepository : IOrganizationRepository
     private static Organization MapToOrganization(DynamoOrganization dynamoOrg)
     {
         return new Organization(dynamoOrg.Name, dynamoOrg.Email,
-            dynamoOrg.Purposes, new GeoPosition(dynamoOrg.Latitude, dynamoOrg.Longitude), dynamoOrg.Address,
+            dynamoOrg.TargetGroups, new GeoPosition(dynamoOrg.Latitude, dynamoOrg.Longitude), dynamoOrg.Address,
             dynamoOrg.MaxDistanceKm, dynamoOrg.Capacity)
         {
             Id = dynamoOrg.Id,

@@ -8,14 +8,14 @@ public class OrganizationTest
     [Fact]
     public void ShouldGlobalConstructedOrganizationBeGlobal()
     {
-        var org = new Organization("", "", new List<Purpose>() { }, 1);
+        var org = new Organization("", "", new List<TargetGroup>() { }, 1);
         Assert.True(org.IsGlobal());
     }
 
     [Fact]
     public void ShouldGlobalConstructedOrganizationBeLocal()
     {
-        var org = new Organization("", "", new List<Purpose>() { },
+        var org = new Organization("", "", new List<TargetGroup>() { },
             new GeoPosition(0, 0), "", 10, 1);
         Assert.False(org.IsGlobal());
     }

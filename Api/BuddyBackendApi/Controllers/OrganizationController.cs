@@ -31,7 +31,7 @@ public class OrganizationController : ControllerBase
         if (input.Address == null || input.MaxDistance == null)
         {
             var organization = await _organizationService.CreateGlobalOrganization(input.Name, input.Email,
-                input.ProvidedPurposes, input.Capacity);
+                input.TargetGroups, input.Capacity);
             return Ok(OrganizationOutput.From(organization));
         }
 
@@ -39,7 +39,7 @@ public class OrganizationController : ControllerBase
         try
         {
             var organization = await _organizationService.CreateLocalOrganization(input.Name, input.Email,
-                input.ProvidedPurposes, input.Address, input.MaxDistance.Value, input.Capacity);
+                input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
             return Ok(OrganizationOutput.From(organization));
         }
         catch (InvalidPostalAddressException)
@@ -91,7 +91,7 @@ public class OrganizationController : ControllerBase
         if (input.Address == null || input.MaxDistance == null)
         {
             var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Name, input.Email,
-                input.ProvidedPurposes, input.Capacity);
+                input.TargetGroups, input.Capacity);
             return Ok(OrganizationOutput.From(organization));
         }
 
@@ -99,7 +99,7 @@ public class OrganizationController : ControllerBase
         try
         {
             var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Name, input.Email,
-                input.ProvidedPurposes, input.Address, input.MaxDistance.Value, input.Capacity);
+                input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
 
             return Ok(OrganizationOutput.From(organization));
         }

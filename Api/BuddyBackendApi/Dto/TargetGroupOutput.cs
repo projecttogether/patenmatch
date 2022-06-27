@@ -3,10 +3,10 @@ using BuddyBackendApi.DomainModel;
 
 namespace BuddyBackendApi.Dto;
 
-public class PurposeOutput
+public class TargetGroupOutput
 {
     [JsonPropertyName("id")]
-    public Purpose Id { get; init; }
+    public TargetGroup Id { get; init; }
 
     [JsonPropertyName("name")]
     public string? Name { get; init; }

@@ -26,9 +26,9 @@ public interface IOrganizationRepository
     /// Reads all organizations from the database that fulfill the given mandatory criteria
     /// </summary>
     /// <param name="userLocation">Location of the user</param>
-    /// <param name="purpose">Requested purpose</param>
+    /// <param name="targetGroup"></param>
     /// <returns></returns>
-    Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, Purpose purpose);
+    Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, TargetGroup targetGroup);
 
     /// <summary>
     /// Finds an organization by its ID

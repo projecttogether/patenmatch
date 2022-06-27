@@ -17,19 +17,19 @@ public class Organization
     /// </summary>
     /// <param name="name"></param>
     /// <param name="email"></param>
-    /// <param name="providedPurposes"></param>
+    /// <param name="targetGroups"></param>
     /// <param name="location"></param>
     /// <param name="address"></param>
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
-    public Organization(string name, string email, ICollection<Purpose> providedPurposes, GeoPosition location,
+    public Organization(string name, string email, ICollection<TargetGroup> targetGroups, GeoPosition location,
         string address, double maxDistanceKm, int capacity)
     {
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         Email = email;
-        ProvidedPurposes = providedPurposes;
+        TargetGroups = targetGroups;
         Location = location;
         Address = address;
         MaxDistanceKm = maxDistanceKm;
@@ -39,13 +39,13 @@ public class Organization
     /**
      * Constructs a global organization
      */
-    public Organization(string name, string email, ICollection<Purpose> providedPurposes, int capacity)
+    public Organization(string name, string email, ICollection<TargetGroup> targetGroups, int capacity)
     {
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         Email = email;
-        ProvidedPurposes = providedPurposes;
+        TargetGroups = targetGroups;
         Location = GlobalOrganizationLocation;
         Address = GlobalOrganizationAddress;
         MaxDistanceKm = GlobalOrganizationMaxDistance;
@@ -78,9 +78,9 @@ public class Organization
     public string Email { get; set; }
 
     /// <summary>
-    /// Purposes the organization provides
+    /// Target groups the organization provides
     /// </summary>
-    public ICollection<Purpose> ProvidedPurposes { get; set; }
+    public ICollection<TargetGroup> TargetGroups { get; set; }
 
     /// <summary>
     /// Location the organization is located at

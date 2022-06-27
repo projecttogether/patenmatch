@@ -32,7 +32,7 @@ public class MatchQueryController : ControllerBase
            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
-        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose,
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,
                                         language);
         await _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery, redirectUrl);
 
@@ -60,7 +60,7 @@ public class MatchQueryController : ControllerBase
             return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
-        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.Purpose,
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,
                                         language);
         var matches = (await _matchService.FindMatches(matchQuery))
             .OrderByDescending(match => match.Score);

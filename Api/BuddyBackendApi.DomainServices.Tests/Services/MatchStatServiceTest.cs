@@ -23,8 +23,8 @@ public class MatchStatServiceTest
         // Given a match service, a match query and a matched organization
         var (matchStatService, repo) = NewMatchStatService();
         var matchQuery = new MatchQuery("Max", "Mustermann", "test@example.com",
-            new GeoPosition(10, 20), Purpose.Families, Language.English);
-        var matchedOrg = new Organization("test org", "test@example.com", new List<Purpose>() { }, 10);
+            new GeoPosition(10, 20), TargetGroup.Families, Language.English);
+        var matchedOrg = new Organization("test org", "test@example.com", new List<TargetGroup>() { }, 10);
 
         // When a match stat is stored
         await matchStatService.StoreMatchStat(matchQuery, matchedOrg);
