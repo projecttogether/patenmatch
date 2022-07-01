@@ -14,22 +14,24 @@ public class MatchQueryController : ControllerBase
 {
     private readonly MatchService _matchService;
     private readonly MatchProcessService _matchProcessService;
+    private readonly IOptions<ApiBehaviorOptions> _apiBehaviorOptions;
 
-    public MatchQueryController(MatchService matchService, MatchProcessService matchProcessService)
+    public MatchQueryController(MatchService matchService, MatchProcessService matchProcessService,
+        IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         _matchService = matchService;
         _matchProcessService = matchProcessService;
+        _apiBehaviorOptions = apiBehaviorOptions;
     }
 
     [HttpPost]
     public async Task<IActionResult> MakeMatch(CreateMatchQueryInput input,
-        [FromQuery(Name = "redirect_url")] string redirectUrl,
-        [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
+        [FromQuery(Name = "redirect_url")] string redirectUrl)
     {
         // If we have no positional data, output error in the ASP.NET format
         var position = await ValidateAndResolveLocation(input);
         if (position == null)
-           return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+           return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,
@@ -43,21 +45,28 @@ public class MatchQueryController : ControllerBase
     public async Task<IActionResult> DoMatchProcessByToken([FromQuery(Name = "token")] string token,
         [FromQuery(Name = "redirect_url")] string redirectUrl)
     {
-        var matchFound = await _matchProcessService.RunMatchProcessByToken(token);
-        var fullRedirectUrl = MatchProcessService.BuildMatchRedirectUrl(redirectUrl, matchFound);
+        try
+        {
+            var matchFound = await _matchProcessService.RunMatchProcessByToken(token);
+            var fullRedirectUrl = MatchProcessService.BuildMatchRedirectUrl(redirectUrl, matchFound);
 
-        return Redirect(fullRedirectUrl);
+            return Redirect(fullRedirectUrl);
+        }
+        catch (InvalidTokenException)
+        {
+            ModelState.AddModelError(nameof(token), "Invalid token");
+            return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+        }
     }
 
     [HttpPost("result")]
     [ApiKey]
-    public async Task<IActionResult> MakeMatchResult(CreateMatchQueryInput input,
-        [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
+    public async Task<IActionResult> MakeMatchResult(CreateMatchQueryInput input)
     {
         // If we have no positional data, output error in the ASP.NET format
         var position = await ValidateAndResolveLocation(input);
         if (position == null)
-            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+            return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,

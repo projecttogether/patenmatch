@@ -80,6 +80,7 @@ public class MatchProcessService
     /// </summary>
     /// <param name="token">Confirmation token</param>
     /// <returns></returns>
+    /// <exception cref="InvalidTokenException">Thrown if token is invalid in some way</exception>
     public Task<bool> RunMatchProcessByToken(string token)
     {
         var matchQuery = _matchQueryTokenService.DecodeTokenForMatchQuery(token);

@@ -11,16 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-## [1.0.0-rc1] - 2022-06-26
+## [1.0.0-rc1] - 2022-07-01
 Initial release candidate. We don't expect larger changes in the public API before the product launch.
 
 ### Added
 - Add integration guide and provide initial public api specification in OpenAPI format
 - Add `integration_name` field to match query endpoint and store it in stats
+- Execute integration tests via CI
 
 ### Changed
 - Rename match query address fields to be more convinient (`location` is now `geo_position` and `address` is now `postal_address`)
-- Renamed endpoint `/v1/matchquery` to `/v1/match_query` and `/v1/purpose` to `/v1/target_group`
+- Rename endpoint `/v1/matchquery` to `/v1/match_query` and `/v1/purpose` to `/v1/target_group`
 - Rename everything that is related to _purpose_ to _target_group_
+- Fix invalid token not leading HTTP 500 rather than HTTP 400
 
 ### Removed

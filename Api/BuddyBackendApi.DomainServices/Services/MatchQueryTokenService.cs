@@ -18,6 +18,15 @@ public class JwtOptions
 }
 
 /// <summary>
+/// Exception occuring when an invalid token was passed
+/// </summary>
+public class InvalidTokenException : ArgumentException
+{
+    public InvalidTokenException(string? message) : base(message)
+    {}
+}
+
+/// <summary>
 /// Encodes/decodes a MatchQuery into a token that is self-contained and can be sent via email
 /// and delay a match query to be executed when confirming the email
 /// </summary>
@@ -54,7 +63,7 @@ public class MatchQueryTokenService
     /// </summary>
     /// <param name="token">JWT token</param>
     /// <returns>A MatchQuery</returns>
-    /// <exception cref="ArgumentException">Thrown if token is invalid in some way</exception>
+    /// <exception cref="InvalidTokenException">Thrown if token is invalid in some way</exception>
     public MatchQuery DecodeTokenForMatchQuery(string token)
     {
         var validationParams = new TokenValidationParameters()
@@ -67,16 +76,23 @@ public class MatchQueryTokenService
             ValidateAudience = false,
         };
 
-        var claims = new JwtSecurityTokenHandler().ValidateToken(token, validationParams, out var validatedToken);
-        var matchQueryJson = claims.FindFirstValue("match_query");
-        if (matchQueryJson == null)
-            throw new ArgumentException("Token does not contain match_query");
+        try
+        {
+            var claims = new JwtSecurityTokenHandler().ValidateToken(token, validationParams, out var validatedToken);
+            var matchQueryJson = claims.FindFirstValue("match_query");
+            if (matchQueryJson == null)
+                throw new InvalidTokenException("Token does not contain match_query");
 
-        var matchQuery = JsonSerializer.Deserialize<MatchQuery>(matchQueryJson);
-        if (matchQuery == null)
-            throw new ArgumentException("Could not deserialize match_query JSON");
+            var matchQuery = JsonSerializer.Deserialize<MatchQuery>(matchQueryJson);
+            if (matchQuery == null)
+                throw new InvalidTokenException("Could not deserialize match_query JSON");
 
-        return matchQuery;
+            return matchQuery;
+        }
+        catch (ArgumentException e)
+        {
+            throw new InvalidTokenException(e.Message);
+        }
     }
 
     private SymmetricSecurityKey MakeSecurityKey()
