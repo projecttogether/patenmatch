@@ -20,7 +20,7 @@
     
     /** Fetches the available target groups and returns them as an array */
     async function fetchTargetGroups() {
-      const response = await window.fetch(`${API_URL}/v1/purpose?language=${LANGUAGE}`);
+      const response = await window.fetch(`${API_URL}/v1/target_group?language=${LANGUAGE}`);
       return response.json();
     }
 
@@ -37,7 +37,7 @@
 
     /** Sends a match request with the given data */
     async function sendMatchRequest(firstName, lastName, email, postalCode, targetGroup) {
-      const response = await window.fetch(`${API_URL}/v1/matchquery?redirect_url=${REDIRECT_URL}`, {
+      const response = await window.fetch(`${API_URL}/v1/match_query?redirect_url=${REDIRECT_URL}`, {
         method: 'POST',
         headers: {
           'Accept': 'application/json',

@@ -8,7 +8,7 @@ servers:
   - url: http://localhost:5076
     description: Local development
 paths:
-  /v1/matchquery:
+  /v1/match_query:
     post:
       summary: Launches the match process
       description: Sends a confirmation email to the user. After confirmation, an email is sent to the most appropriate organization.
@@ -60,10 +60,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorBadRequest'
-  /v1/purpose:
+  /v1/target_group:
     get:
-      summary: Retrieves all available purposes
-      description: Retrieves information about all available purposes that can be used to build a selection field
+      summary: Retrieves all available target groups
+      description: Retrieves information about all available target groups that can be used to build a selection field
       tags:
         - Purpose
       parameters:
@@ -74,7 +74,7 @@ paths:
             $ref: '#/components/schemas/Language'
       responses:
         '200':
-          description: A JSON array containing information about the purposes
+          description: A JSON array containing information about the target groups
           content:
             application/json:
               schema:
@@ -84,7 +84,7 @@ paths:
                   properties:
                     id:
                       type: integer
-                      description: An ID that uniquely identifies the purpose and that is passed to the /matchquery purpose field
+                      description: An ID that uniquely identifies the target groups and that is passed to the /match-query target_group field
                     name:
                       type: string
                       description: Human-friendly localized name of the purpose

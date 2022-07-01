@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 namespace BuddyBackendApi.Controllers;
 
 [ApiController]
-[Route("v{version:apiVersion}/[controller]")]
+[Route("v{version:apiVersion}/match_query")]
 [ApiVersion("1.0")]
 public class MatchQueryController : ControllerBase
 {
@@ -39,7 +39,7 @@ public class MatchQueryController : ControllerBase
         return Ok();
     }
 
-    [HttpGet("by-token")]
+    [HttpGet("by_token")]
     public async Task<IActionResult> DoMatchProcessByToken([FromQuery(Name = "token")] string token,
         [FromQuery(Name = "redirect_url")] string redirectUrl)
     {

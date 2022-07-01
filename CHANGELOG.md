@@ -19,5 +19,7 @@ Initial release candidate. We don't expect larger changes in the public API befo
 
 ### Changed
 - Rename match query address fields to be more convinient (`location` is now `geo_position` and `address` is now `postal_address`)
+- Renamed endpoint `/v1/matchquery` to `/v1/match_query` and `/v1/purpose` to `/v1/target_group`
+- Rename everything that is related to _purpose_ to _target_group_
 
 ### Removed

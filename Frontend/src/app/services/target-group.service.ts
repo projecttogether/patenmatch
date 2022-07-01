@@ -23,7 +23,7 @@ export class TargetGroupService {
    * @returns Target groups incl. their textual name
    */
   findAll(language = 'de') {
-    return this.http.get<TargetGroup[]>(`${environment.API_URL}/v1/targetgroup`, {
+    return this.http.get<TargetGroup[]>(`${environment.API_URL}/v1/target_group`, {
       params: {
         language
       }

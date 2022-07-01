@@ -13,6 +13,6 @@ public class UrlGenerator : IUrlGenerator
 
     public string GenerateMatchConfirmUrl(string token, string redirectUrl)
     {
-        return $"{_apiConfig.BaseUrl}/v1/matchquery/by-token?token={token}&redirect_url={redirectUrl}";
+        return $"{_apiConfig.BaseUrl}/v1/matchquery/by_token?token={token}&redirect_url={redirectUrl}";
     }
 }

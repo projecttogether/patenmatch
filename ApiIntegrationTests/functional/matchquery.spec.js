@@ -3,7 +3,7 @@ const config = require('../config');
 
 describe('MatchQuery V1 API', () => {
   it('should return successfully with postal address', async () => {
-    const response = await request(config.API_URL).post('/v1/matchquery?redirect_url=http://example.com').send({
+    const response = await request(config.API_URL).post('/v1/match_query?redirect_url=http://example.com').send({
       first_name: 'Max',
       last_name: 'Mustermann',
       email: 'test@example.com',
@@ -14,7 +14,7 @@ describe('MatchQuery V1 API', () => {
   });
 
   it('should return successfully with geo position', async () => {
-    const response = await request(config.API_URL).post('/v1/matchquery?redirect_url=http://example.com').send({
+    const response = await request(config.API_URL).post('/v1/match_query?redirect_url=http://example.com').send({
       first_name: 'Max',
       last_name: 'Mustermann',
       email: 'test@example.com',

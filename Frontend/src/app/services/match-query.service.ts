@@ -32,7 +32,7 @@ export class MatchQueryService {
    * Returns the results for a match query
    */
   getMatchResults(matchQuery: MatchQuery) {
-    return this.http.post<MatchResult[]>(`${environment.API_URL}/v1/matchquery/result`, {
+    return this.http.post<MatchResult[]>(`${environment.API_URL}/v1/match_query/result`, {
       first_name: matchQuery.firstName,
       last_name: matchQuery.lastName,
       email: matchQuery.email,
@@ -47,7 +47,7 @@ export class MatchQueryService {
    * Starts the full match workflow (incl. sending emails)
    */
   doMatchProcess(matchQuery: MatchQuery) {
-    return this.http.post<MatchResult[]>(`${environment.API_URL}/v1/matchquery`, {
+    return this.http.post<MatchResult[]>(`${environment.API_URL}/v1/match_query`, {
       first_name: matchQuery.firstName,
       last_name: matchQuery.lastName,
       email: matchQuery.email,

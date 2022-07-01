@@ -1,7 +1,7 @@
 const request = require('supertest');
 const config = require('../config');
 
-const endpoint = '/v1/targetgroup';
+const endpoint = '/v1/target_group';
 
 describe('TargetGroup V1 API', () => {
   it('should return valid target groups without a language', async () => {

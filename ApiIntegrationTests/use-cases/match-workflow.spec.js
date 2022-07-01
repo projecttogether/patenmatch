@@ -18,7 +18,7 @@ describe('Match workflow use case', () => {
   it('should run the full workflow successfully with a postal code', async () => {
 
     // When a match query is sent
-    const response = await request(config.API_URL).post('/v1/matchquery?redirect_url=https://projecttogether.org').send({
+    const response = await request(config.API_URL).post('/v1/match_query?redirect_url=https://projecttogether.org').send({
       first_name: 'Max',
       last_name: 'Mustermann',
       email: 'test@example.com',
