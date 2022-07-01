@@ -1,6 +1,9 @@
 # Integration Guide
 Diese Anleitung beschreibt die Integration der REST-Schnittstelle in eine externe Anwendung.
 
+## Termininologie
+* Integration: Mit _Integration_ ist die Anwendung gemeint, die die API nutzt.
+
 ## Spezifikation und Versionierung
 Die öffentliche REST-API der Anwendung ist unter [public-api-spec.yaml](./public-api-spec.yaml) im OpenAPI 3 Format spezifiziert.
 
@@ -16,12 +19,12 @@ Ein Integrationsbeispiel ist im Unterordner `IntegrationExample` zu finden.
 Im Folgenden sind die Bestandteile einer vollständigen Integration näher beschrieben.
 
 ### Aufbau des Anfrageformulars
-Das Anfrageformular enthält mit der Zielgruppe ein dynamisches Element, das typischerweise als Dropdown-Auswahlmenü angezeigt wird. Hintergrund ist hier, dass es schnell möglich sein muss, weitere Zielgruppen hinzuzufügen -- ohne die Notwendigkeit einer Anpassung der Integration.
+Das Anfrageformular enthält mit der Zielgruppe ein dynamisches Element, das typischerweise als Dropdown-Auswahlmenü angezeigt wird. Hintergrund ist hier, dass es schnell möglich sein muss, weitere Zielgruppen hinzuzufügen -- ohne die Notwendigkeit der Anpassung der Integration.
 
-Dazu wird der Endpunkt `GET /v1/purpose` genutzt. Beispielhaft führt (für Details sei auf die Spezifikation verwiesen):
+Dazu wird der Endpunkt `GET /v1/target_group` genutzt. Beispielhaft führt (für Details sei auf die Spezifikation verwiesen):
 
 ```
-GET {{API_URL}}/v1/purpose?language=de
+GET {{API_URL}}/v1/target_group?language=de
 ```
 
 zu der Antwort
@@ -47,17 +50,17 @@ zu der Antwort
 ]
 ```
 
-`name` bildet die anzuzeigende und lokalisierte Zielgruppe ab. `id` ist eine deutige ID zum Verweis in nachfolgenden Anfragen.
+`name` bildet die anzuzeigende und lokalisierte Zielgruppe ab (abhängig vom Query-Parameter `language`). `id` ist eine eindeutige ID zum Verweis in nachfolgenden Anfragen.
 
 ### Durchführung einer Anfrage
 Sobald von der Integration eine Anfrage versandt wurde, wird der Match-Prozess gestartet. Dabei wird zunächst eine Bestätigungsemail verschickt. Nach Bestätigung wird das Matching durchgeführt und bei Erfolg die Organisation per E-Mail benachrichtigt.
 
 ![Workflow Aktivitätsdiagramm](./Diagrams/workflow.svg)
 
-Dazu wird der Endpunkt `POST /v1/matchquery` verwendet. Beispielhaft (Details, siehe Spezifikation):
+Dazu wird der Endpunkt `POST /v1/match_query` verwendet. Beispielhaft (Details, siehe Spezifikation):
 
 ```json
-POST {{API_URL}}/v1/matchquery?redirect_url=https://my-integration.tld/match-result
+POST {{API_URL}}/v1/match_query?redirect_url=https://my-integration.tld/match-result
 Content-Type: application/json
 
 {
@@ -65,17 +68,18 @@ Content-Type: application/json
   "last_name": "Mustermann",
   "email": "test@example.com",
   "postal_address": "10245",
-  "purpose": 0,
-  "language": "de"
+  "target_group": 0,
+  "language": "de",
+  "integration_name": "name-of-my-website"
 }
 ```
 
-Beim Feld `purpose` handelt es sich um die `id` des zuvor angefragten Zielgruppen.
+Beim Feld `target_group` handelt es sich um die `id` des zuvor angefragten Zielgruppen. `integration_name` bezeichnet den Namen der Integration, also typischerweise den Namen Ihrer Organisation/Initiative.
 
 Alternativ zu `postal_address` können Geo-Koordinaten angegeben werden, die zuvor per GPS ermittelt wurden.
 
 ```json
-POST {{API_URL}}/v1/matchquery?redirect_url=https://my-integration.tld/match-result
+POST {{API_URL}}/v1/match_query?redirect_url=https://my-integration.tld/match-result
 Content-Type: application/json
 
 {
@@ -86,8 +90,9 @@ Content-Type: application/json
     "latitude": 52.51202,
     "longitude": 13.46248
   },
-  "purpose": 0,
-  "language": "de"
+  "target_group": 0,
+  "language": "de",
+  "integration_name": "name-of-my-website"
 }
 ```
 

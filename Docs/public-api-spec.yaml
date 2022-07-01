@@ -40,12 +40,16 @@ paths:
                 email:
                   type: string
                   format: email
+                  minLength: 2
+                  maxLength: 70
                   description: Email address of the refugee
                 geo_position:
                   $ref: '#/components/schemas/GeoPosition'
-                  description: 'Geo coordinates (e.g. as retrieved via GPS)'. Either of geo_position and postal_address must be defined.
+                  description: Geo coordinates (e.g. as retrieved via GPS). Either of geo_position and postal_address must be defined.
                 postal_address:
                   type: string
+                  minLength: 2
+                  maxLength: 50
                   description: Postal address (currently only postal codes are supported). Either of geo_position and postal_address must be defined.
                 target_group:
                   type: number
@@ -56,6 +60,8 @@ paths:
                   default: en
                 integration_name:
                   type: string
+                  minLength: 2
+                  maxLength: 20
                   description: Name identifying the integrating organization (your organization name)
               required: ['first_name', 'last_name', 'email', 'purpose', 'integration_name']
       responses:
