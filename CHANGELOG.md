@@ -16,6 +16,7 @@ Initial release candidate. We don't expect larger changes in the public API befo
 
 ### Added
 - Add integration guide and provide initial public api specification in OpenAPI format
+- Add `integration_name` field to match query endpoint and store it in stats
 
 ### Changed
 - Rename match query address fields to be more convinient (`location` is now `geo_position` and `address` is now `postal_address`)
