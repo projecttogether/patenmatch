@@ -31,7 +31,8 @@ public static class OrganizationTestDataBuilder
     public static MatchQuery NewMatchQuerySuccessfulMatch()
     {
         return new MatchQuery("Max", "Mustermann",
-            "test@example.com", new GeoPosition(0, 0), TargetGroup.Families, Language.English);
+            "test@example.com", new GeoPosition(0, 0), TargetGroup.Families,
+            Language.English, "tests");
     }
 
     /// <summary>
@@ -42,7 +43,7 @@ public static class OrganizationTestDataBuilder
     {
         return new MatchQuery("Max", "Mustermann",
             "test@example.com", new GeoPosition(90, 100), TargetGroup.Children,
-            Language.English);
+            Language.English, "tests");
     }
 
 }

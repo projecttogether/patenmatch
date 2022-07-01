@@ -33,7 +33,7 @@ public class MatchQueryController : ControllerBase
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,
-                                        language);
+                                        language, input.IntegrationName);
         await _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery, redirectUrl);
 
         return Ok();
@@ -61,7 +61,7 @@ public class MatchQueryController : ControllerBase
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
         var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,
-                                        language);
+                                        language, input.IntegrationName);
         var matches = (await _matchService.FindMatches(matchQuery))
             .OrderByDescending(match => match.Score);
 

@@ -9,6 +9,7 @@ describe('MatchQuery V1 API', () => {
       email: 'test@example.com',
       postal_address: '23564',
       target_group: 0,
+      integration_name: 'integration-tests',
     });
     expect(response.statusCode).toBe(200);
   });
@@ -23,6 +24,7 @@ describe('MatchQuery V1 API', () => {
         longitude: 10.0,
       },
       target_group: 0,
+      integration_name: 'integration-tests',
     });
     expect(response.statusCode).toBe(200);
   });

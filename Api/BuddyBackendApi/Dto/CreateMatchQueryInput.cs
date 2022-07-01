@@ -35,4 +35,10 @@ public class CreateMatchQueryInput
 
     [JsonPropertyName("language")]
     public string? Language { get; set; }
+
+    [JsonPropertyName("integration_name")]
+    [Required]
+    [MinLength(2)]
+    [MaxLength(20)]
+    public string IntegrationName { get; set; } = null!;
 }

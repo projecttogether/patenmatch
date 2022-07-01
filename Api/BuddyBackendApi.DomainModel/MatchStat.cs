@@ -41,6 +41,11 @@ public record MatchStat
     public TargetGroup TargetGroup { get; init; }
 
     /// <summary>
+    /// Name of the integrating organization
+    /// </summary>
+    public string IntegrationName { get; init; }
+
+    /// <summary>
     /// Matched organization ID
     /// </summary>
     public string? MatchedOrganizationId { get; init; }
@@ -53,8 +58,10 @@ public record MatchStat
     /// <param name="email">Email</param>
     /// <param name="location">Fuzzed location of the person (only pass a fuzzy location here)</param>
     /// <param name="targetGroup">Target group the person identifies with</param>
+    /// <param name="integrationName">Name of the integrating organization</param>
     /// <param name="matchedOrganizationId">Matched organization ID</param>
-    public MatchStat(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup, string? matchedOrganizationId)
+    public MatchStat(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
+        string integrationName, string? matchedOrganizationId)
     {
         FirstName = firstName;
         LastName = lastName;
@@ -62,6 +69,7 @@ public record MatchStat
         CreatedAt = DateTime.UtcNow;
         Location = location;
         TargetGroup = targetGroup;
+        IntegrationName = integrationName;
         MatchedOrganizationId = matchedOrganizationId;
     }
 }

@@ -24,7 +24,8 @@ describe('Match workflow use case', () => {
       email: 'test@example.com',
       postal_address: '23564',
       target_group: 0,
-      language: 'en'
+      language: 'en',
+      integration_name: 'integration-tests',
     });
     expect(response.statusCode).toBe(200);
 

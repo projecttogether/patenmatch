@@ -40,6 +40,7 @@ export class MatchQueryService {
       postal_address: matchQuery.postal_address,
       target_group: matchQuery.tartet_group,
       language: matchQuery.language,
+      integration_name: 'admin-frontend',
     });
   }
 
@@ -55,6 +56,7 @@ export class MatchQueryService {
       postal_address: matchQuery.postal_address,
       target_group: matchQuery.tartet_group,
       language: matchQuery.language,
+      integration_name: 'admin-frontend',
     }, {
       params: {
         redirect_url: window.location.href,

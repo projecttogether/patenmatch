@@ -32,6 +32,9 @@ internal class DynamoMatchStat
     public TargetGroup TargetGroup { get; set; }
 
     [DynamoDBProperty]
+    public string IntegrationName { get; init; } = "";
+
+    [DynamoDBProperty]
     public string? MatchedOrganizationId { get; set; }
 }
 
@@ -58,6 +61,7 @@ public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
             Latitude = matchStat.Location.Latitude,
             Longitude = matchStat.Location.Longitude,
             TargetGroup = matchStat.TargetGroup,
+            IntegrationName = matchStat.IntegrationName,
             MatchedOrganizationId = matchStat.MatchedOrganizationId
         };
 

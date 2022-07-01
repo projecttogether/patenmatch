@@ -37,6 +37,11 @@ public record MatchQuery
     public Language Language { get; init; }
 
     /// <summary>
+    /// Name of the integrating organization
+    /// </summary>
+    public string IntegrationName { get; init; }
+
+    /// <summary>
     /// Constructor
     /// </summary>
     /// <param name="firstName">First name</param>
@@ -45,8 +50,9 @@ public record MatchQuery
     /// <param name="location">Location of the person</param>
     /// <param name="targetGroup">Target group identifies with</param>
     /// <param name="language">Language e.g. used in mails</param>
+    /// <param name="integrationName">Name of the integrating organization</param>
     public MatchQuery(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
-        Language language)
+        Language language, string integrationName)
     {
         FirstName = firstName;
         LastName = lastName;
@@ -54,5 +60,6 @@ public record MatchQuery
         Location = location;
         TargetGroup = targetGroup;
         Language = language;
+        IntegrationName = integrationName;
     }
 }

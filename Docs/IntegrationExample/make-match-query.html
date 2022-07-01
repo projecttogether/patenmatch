@@ -16,6 +16,7 @@
   <script>
     const API_URL = 'https://api.buddyapp.do-not.press';
     const LANGUAGE = 'de'; // Currently supported: de, en
+    const INTEGRATION_NAME = 'integration-example';
     const REDIRECT_URL = window.location.href; // URL to redirect to after the email has been confirmed. Currently redirects back to the current page
     
     /** Fetches the available target groups and returns them as an array */
@@ -50,6 +51,7 @@
           postal_address: postalCode,
           purpose: parseInt(targetGroup),
           language: LANGUAGE,
+          integration_name: INTEGRATION_NAME,
         })
       });
 
