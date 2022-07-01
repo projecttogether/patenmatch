@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 
 import { OrganizationService } from 'src/app/services/organization.service';
-import { PurposeItem, PurposeService } from 'src/app/services/purpose.service';
+import { TargetGroup, TargetGroupService } from 'src/app/services/target-group.service';
 
 @Directive({
   selector: '[app-purpose-checkbox]',
@@ -33,14 +33,14 @@ export class PurposeCheckboxDirective {
 export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
   form: UntypedFormGroup;
 
-  purposes$?: Observable<PurposeItem[]>;
+  targetGroups$?: Observable<TargetGroup[]>;
 
   changedOrganizationId?: string;
 
   @ViewChildren(PurposeCheckboxDirective)
-  private purposesCheckboxes!: QueryList<PurposeCheckboxDirective>;
+  private targetGroupsCheckboxes!: QueryList<PurposeCheckboxDirective>;
 
-  constructor(private purposeService: PurposeService, private organizationService: OrganizationService,
+  constructor(private targetGroupService: TargetGroupService, private organizationService: OrganizationService,
     private router: Router, private activatedRoute: ActivatedRoute, formBuilder: UntypedFormBuilder,
     private changeDetector: ChangeDetectorRef) {
 
@@ -54,7 +54,7 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.purposes$ = this.purposeService.findAll();
+    this.targetGroups$ = this.targetGroupService.findAll();
   }
 
   ngAfterViewInit() {
@@ -68,13 +68,13 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
     });
   }
 
-  private getSelectedPurposes() {
-    return this.purposesCheckboxes?.filter(item => item.Checked)
+  private getSelectedTargetGroups() {
+    return this.targetGroupsCheckboxes?.filter(item => item.Checked)
                                    .map(item => item.id);
   }
 
-  private setSelectedPurposes(purposes: number[]) {
-    this.purposesCheckboxes?.filter(checkbox => purposes.includes(checkbox.id))
+  private setSelectedTargetGroups(targetGroups: number[]) {
+    this.targetGroupsCheckboxes?.filter(checkbox => targetGroups.includes(checkbox.id))
                             .forEach(checkbox => checkbox.Checked = true);
   }
 
@@ -97,12 +97,12 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
         this.form.controls['maxDistance'].disable();
       }
 
-      this.setSelectedPurposes(organization.provided_purposes);
+      this.setSelectedTargetGroups(organization.target_groups);
     });
   }
 
   save() {
-    const purposes = this.getSelectedPurposes();
+    const targetGroups = this.getSelectedTargetGroups();
 
     let address = this.form.value.address;
     let maxDistance = this.form.value.maxDistance;
@@ -117,13 +117,13 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
     }
 
     if (this.changedOrganizationId === undefined) {
-      this.organizationService.create(this.form.value.name, this.form.value.email, purposes, address,
+      this.organizationService.create(this.form.value.name, this.form.value.email, targetGroups, address,
         maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     } else {
       this.organizationService.update(this.changedOrganizationId, this.form.value.name, this.form.value.email,
-        purposes, address, maxDistance, this.form.value.capacity).subscribe(() => {
+        targetGroups, address, maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     }

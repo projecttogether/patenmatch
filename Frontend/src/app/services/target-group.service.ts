@@ -3,27 +3,27 @@ import { HttpClient } from '@angular/common/http';
 
 import { environment } from 'src/environments/environment';
 
-export interface PurposeItem {
+export interface TargetGroup {
   id: number;
   name: string;
 }
 
 /**
- * Provides access to the available purposes
+ * Provides access to the available target groups
  */
 @Injectable({
   providedIn: 'root'
 })
-export class PurposeService {
+export class TargetGroupService {
 
   constructor(private http: HttpClient) { }
 
   /**
-   * Finds all available purposes
-   * @returns Purposes incl. their textual name
+   * Finds all available target groups
+   * @returns Target groups incl. their textual name
    */
   findAll(language = 'de') {
-    return this.http.get<PurposeItem[]>(`${environment.API_URL}/v1/purpose`, {
+    return this.http.get<TargetGroup[]>(`${environment.API_URL}/v1/targetgroup`, {
       params: {
         language
       }

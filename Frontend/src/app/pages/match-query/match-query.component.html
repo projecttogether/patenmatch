@@ -37,8 +37,8 @@
 
   <div class="form-control">
     <label class="label"><span class="label-text">Wer möchte am Patenschaftsprogramm teilnehmen?</span></label>
-    <select class="select select-bordered w-full" formControlName="purpose">
-      <option *ngFor="let purpose of purposes$|async" [ngValue]="purpose.id">{{purpose.name}}</option>
+    <select class="select select-bordered w-full" formControlName="targetGroup">
+      <option *ngFor="let targetGroup of targetGroups$|async" [ngValue]="targetGroup.id">{{targetGroup.name}}</option>
     </select>
   </div>
 

@@ -12,7 +12,7 @@ export interface MatchQuery {
   email: string;
   geo_position: GeoPosition|null;
   postal_address: string|null;
-  purpose: number;
+  tartet_group: number;
   language: string;
 }
 
@@ -38,7 +38,7 @@ export class MatchQueryService {
       email: matchQuery.email,
       geo_position: matchQuery.geo_position,
       postal_address: matchQuery.postal_address,
-      purpose: matchQuery.purpose,
+      target_group: matchQuery.tartet_group,
       language: matchQuery.language,
     });
   }
@@ -53,7 +53,7 @@ export class MatchQueryService {
       email: matchQuery.email,
       geo_position: matchQuery.geo_position,
       postal_address: matchQuery.postal_address,
-      purpose: matchQuery.purpose,
+      target_group: matchQuery.tartet_group,
       language: matchQuery.language,
     }, {
       params: {

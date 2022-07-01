@@ -8,5 +8,5 @@ export interface Organization {
   address: string;
   max_distance: number;
   capacity: number;
-  provided_purposes: number[];
+  target_groups: number[];
 }

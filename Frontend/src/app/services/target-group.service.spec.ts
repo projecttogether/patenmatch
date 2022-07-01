@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PurposeService } from './purpose.service';
+import { TargetGroupService } from './target-group.service';
 
-describe('PurposeService', () => {
-  let service: PurposeService;
+describe('TargetGroupService', () => {
+  let service: TargetGroupService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(PurposeService);
+    service = TestBed.inject(TargetGroupService);
   });
 
   it('should be created', () => {

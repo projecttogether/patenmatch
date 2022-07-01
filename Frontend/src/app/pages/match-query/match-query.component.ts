@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { GeoPosition } from 'src/app/services/geo-position';
 import { MatchQuery, MatchQueryService, MatchResult } from 'src/app/services/match-query.service';
-import { PurposeItem, PurposeService } from 'src/app/services/purpose.service';
+import { TargetGroup, TargetGroupService } from 'src/app/services/target-group.service';
 
 enum QueryType {
   OnlyResults,
@@ -18,7 +18,7 @@ enum QueryType {
 })
 export class MatchQueryComponent implements OnInit {
   matchResults$?: Observable<MatchResult[]>;
-  purposes$?: Observable<PurposeItem[]>;
+  targetGroups$?: Observable<TargetGroup[]>;
   showSuccessfullySent = false;
 
   form: UntypedFormGroup;
@@ -26,7 +26,7 @@ export class MatchQueryComponent implements OnInit {
   // Expose enum to template
   QueryType = QueryType;
 
-  constructor(private matchQueryService: MatchQueryService, private purposeService: PurposeService, formBuilder: UntypedFormBuilder) {
+  constructor(private matchQueryService: MatchQueryService, private targetGroupService: TargetGroupService, formBuilder: UntypedFormBuilder) {
     this.form = formBuilder.group({
       queryType: new UntypedFormControl(QueryType.OnlyResults, [Validators.required]),
       firstName: new UntypedFormControl('Max', [Validators.required]),
@@ -35,13 +35,13 @@ export class MatchQueryComponent implements OnInit {
       address: new UntypedFormControl(''),
       latitude: new UntypedFormControl(0.0, [Validators.min(-90), Validators.max(90)]),
       longitude: new UntypedFormControl(0.0, [Validators.min(-180), Validators.max(180)]),
-      purpose: new UntypedFormControl(0, [Validators.required]),
+      targetGroup: new UntypedFormControl(0, [Validators.required]),
       language: new UntypedFormControl('de', [Validators.required]),
     })
   }
 
   ngOnInit(): void {
-    this.purposes$ = this.purposeService.findAll();
+    this.targetGroups$ = this.targetGroupService.findAll();
   }
 
   search() {
@@ -69,7 +69,7 @@ export class MatchQueryComponent implements OnInit {
       email: this.form.value.email,
       geo_position: location,
       postal_address: address,
-      purpose: this.form.value.purpose,
+      tartet_group: this.form.value.targetGroup,
       language: this.form.value.language,
     };
 
