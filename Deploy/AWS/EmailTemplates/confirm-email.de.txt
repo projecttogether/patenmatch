@@ -1,10 +1,32 @@
 Hallo {{first_name}} {{last_name}},
 
-vielen Dank für Deine Anmeldung für ein Patenschaftsprogramm und das damit verbundene Interesse mit der für Dich passenden Patenschaftsorganisation verbunden zu werden. Damit dies passiert, bestätige in dieser Mail einmal Deine Anmeldung, sodass wir dann die für Dich passende Organisation finden können und diese sich daraufhin bei Dir meldet.
+vielen Dank für Dein Interesse, einen passende Buddy über ein Patenschaftsprogramm zu finden. Bevor wir Deine Anfrage an eine Patenschaftsorganisation in Deiner Nähe weiterleiten können, musst Du noch Deine Anmeldung bestätigen.
 
-Klicke hier, um Dich fertig anzumelden:
+Bitte bestätige hier Deine Anmeldung:
+
 {{confirm_url}}
+Wie geht es dann weiter?
 
-Bitte berücksichtige, dass es teilweise auch passieren kann, dass die Organisationen aktuell nicht genug Kapazitäten haben, um Deine Anfrage nach einem Paten zu erfüllen. Zudem beachte bitte, dass Du über grundlegende Englisch- oder Deutschkenntnisse verfügen musst, da wir aktuell unzureichend Paten haben, die andere Sprachen sprechen.
+Wir suchen nach einer passenden Patenschaftsorganisation in Deiner Nähe und leiten Deine Anfrage weiter. Es kann bis zu 4 Wochen dauern, bis Du eine Rückmeldung erhältst.
 
-Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten.
+Bitte berücksichtige, dass die Organisationen aktuell nicht alle Anfragen nach einem Buddy erfüllen können. Zudem beachte bitte, dass Du über grundlegende Englisch- oder Deutschkenntnisse verfügen musst, da wir aktuell unzureichend Paten haben, die andere Sprachen sprechen.
+
+Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter: xxx@xxx.de. Leider können wir nicht alle Anfragen zeitnah beantworten.
+
+
+
+--
+
+Dies ist ein Service von ProjectTogether im Rahmen der <a href="http://alliance4ukraine.org">Alliance4Ukraine</a>.
+
+Zur Verarbeitung personenbezogener Daten siehe unsere <a href="">Datenschutzerklärung</a>.
+
+
+ProjectTogether gGmbH
+im FREIRAUM in der Box
+Boxhagener Str. 96 (im Garten), 10245 Berlin
+http://projecttogether.org
+
+Sitz der Gesellschaft: München
+Registergericht: Amtsgericht München, HRB 218414
+Geschäftsführung: Philipp von der Wippel, Henrike Schlottmann
