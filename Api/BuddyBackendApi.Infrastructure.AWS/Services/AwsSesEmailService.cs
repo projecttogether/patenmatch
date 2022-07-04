@@ -43,6 +43,7 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
                 first_name = matchQuery.FirstName,
                 last_name = matchQuery.LastName,
                 confirm_url = confirmUrl,
+                integration_name = matchQuery.IntegrationName,
             }),
         };
 
