@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+## [1.0.0-rc4]
+### Added
+- Add production API url to API spec
+
+### Changed
+- Frontend now redirects to the login page if not logged in
+- Change URLs to point to *.patenmatch.de
+
 ## [1.0.0-rc3]
 ### Added
 - Add project prefix to AWS email templates (`AWS__ProjectPrefix` environment variable)
