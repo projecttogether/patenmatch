@@ -6,12 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
-- Expose `integration_name` field to AWS email template
-- Add missing email templates for Ukranian and English
 
 ### Changed
 
 ### Removed
+
+## [1.0.0-rc3]
+### Added
+- Add project prefix to AWS email templates (`AWS__ProjectPrefix` environment variable)
+
+### Changed
+- Optimize Terraform configuration
+
+## [1.0.0-rc2]
+### Added
+- Expose `integration_name` field to AWS email template
+- Add missing email templates for Ukranian and English
+- Add Terraform configuration for AWS Cloud infrastructure
+
+### Removed
+- Unused AWS ECS task definitions (they're not part of the Terraform config)
 
 ## [1.0.0-rc1] - 2022-07-01
 Initial release candidate. We don't expect larger changes in the public API before the product launch.
