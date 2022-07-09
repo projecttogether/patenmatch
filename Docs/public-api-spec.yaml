@@ -3,8 +3,10 @@ info:
   title: ProjectTogether Buddy Matching Public API
   version: 1.0.0-rc1
 servers:
-  - url: https://api.buddyapp.do-not.press
-    description: Staging API server
+  - url: https://api.patenmatch.de
+    description: Production
+  - url: https://api.staging.patenmatch.de
+    description: Staging
   - url: http://localhost:5076
     description: Local development
 paths:
