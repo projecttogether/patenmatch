@@ -9,11 +9,14 @@ import { MatchQueryComponent } from './pages/match-query/match-query.component';
 import { OrganizationsComponent } from './pages/organizations/organizations.component';
 import { CreateEditOrganizationComponent } from './pages/create-edit-organization/create-edit-organization.component';
 
+import { AuthGuard } from './auth.guard';
+
 const routes: Routes = [
   // App routes (that have a full page layout incl. menus)
   {
     path: '',
     component: AppLayoutComponent,
+    canActivate: [AuthGuard],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
