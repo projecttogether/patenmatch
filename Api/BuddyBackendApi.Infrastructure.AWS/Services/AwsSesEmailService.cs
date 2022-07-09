@@ -10,12 +10,14 @@ namespace BuddyBackendApi.Infrastructure.AWS.Services;
 public sealed class AwsSesEmailService : IEmailService, IDisposable
 {
     private readonly EmailConfig _emailConfig;
+    private readonly AwsConfig _awsConfig;
 
     private readonly AmazonSimpleEmailServiceClient _client;
 
     public AwsSesEmailService(EmailConfig emailConfig, AwsConfig awsConfig)
     {
         _emailConfig = emailConfig;
+        _awsConfig = awsConfig;
 
         _client = new AmazonSimpleEmailServiceClient(RegionEndpoint.GetBySystemName(awsConfig.Region));
     }
@@ -37,7 +39,7 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
                 ToAddresses = new List<string>() { matchQuery.Email },
             },
             ConfigurationSetName = "api-emails",
-            Template = $"confirm-email-{languageCode}",
+            Template = $"{_awsConfig.ProjectPrefix}-confirm-email-{languageCode}",
             TemplateData = JsonSerializer.Serialize(new
             {
                 first_name = matchQuery.FirstName,
@@ -60,7 +62,7 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
                 ToAddresses = new List<string>() { organization.Email },
             },
             ConfigurationSetName = "api-emails",
-            Template = "match-result-de",
+            Template = $"{_awsConfig.ProjectPrefix}-match-result-de",
             TemplateData = JsonSerializer.Serialize(new
             {
                 organization_name = organization.Name,

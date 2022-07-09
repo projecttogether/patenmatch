@@ -12,6 +12,7 @@ public class AwsConfig
     public string SecretAccessKey { get; set; } = null!;
     public string? Region { get; set; }
     public string? DynamoDbDevServiceUrl { get; set; }
+    public string ProjectPrefix { get; set; } = null!;
 }
 
 public sealed class DynamoDbContext : IDisposable
