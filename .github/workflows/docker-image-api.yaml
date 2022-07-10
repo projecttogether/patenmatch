@@ -14,7 +14,7 @@ jobs:
     steps:
     - uses: actions/checkout@v2
     - name: Build the Docker image
-      run: cd Api && docker build . -t $IMAGE_NAME -f BuddyBackendApi/Dockerfile
+      run: cd Api && docker build . -t $IMAGE_NAME -f BuddyBackendApi/Dockerfile --build-arg app_version=${{ github.ref_name }}
     - name: Run API integration tests
       run: |
         docker-compose --profile with-api up -d

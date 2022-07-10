@@ -19,6 +19,26 @@ For the full architecture documentation, [see here](./Docs/Architecture.md).
 
 *TODO*
 
+## Development
+### Launch dependencies
+There is a `docker-compose.yaml` in the top-level directory that launches the external dependencies (especially the database server).
+
+**Initial setup:**
+```
+docker-compose up -d
+```
+
+**On each start:**
+```
+docker-compose start
+```
+
+### Launch components
+Check the README in the corresponding folders:
+- [Api](./Api/)
+- [ApiIntegrationTests](./ApiIntegrationTests/)
+- [Frontend](./Frontend/)
+
 ## Test Strategy
 Since the admin frontend is not exposed to users and also only uses the REST API, there are no automated tests for the frontend.
 
