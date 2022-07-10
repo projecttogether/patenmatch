@@ -81,10 +81,55 @@ _TODO_
 _TODO:_ Verweise auf Details ergänzen
 
 ## 5 Bausteinsicht
-TODO
+### Level 1
+Das unten liegende Diagramm stellt die interne Struktur des API Backends dar. Es folgt dabei dem Architekturmuster [Onion Architektur](https://www.innoq.com/de/blog/ddd-mit-onion-architecture-umsetzen/). Das bedeutet, es gibt ein technologiefreies Domänenmodell und die Infrastruktur befindet sich im äußeren Rin. Abhängigkeiten sind nur nach Innen zulässig.
+
+Dies sorgt dafür, dass die Infrastruktur (e.g. Cloud-Plattform, Auswahl der Datenbankdienste) leicht austauschbar ist und sorgt gleichzeitig für eine gute Erweiterbarkeit und Testbarkeit.
+
+![Level 1](./Diagrams/level1.svg)
+
+### Level 2
+#### Domain Model
+Das Domänenmodell ist hinreichend einfach, daher sei hier auf den Code verwiesen. Im Wesentlichen enthält es:
+
+* reine Datenmodelle der Entitäten
+* Geschäftslogik für Berechnung der Match-Scores
+
+#### Domain Services
+![Level 2 Domain Services](./Diagrams/level2_domain_services.svg)
+
+Die Domänenservices können in zwei Ebenen klassifiziert werden. Auf der unteren Ebene liegen Services, die am Matchprozess beteiligt sind:
+* **Match Stats Service:** Speichert Statistiken über durchgeführte Matchces
+* **Match Query Token Service:** Generiert und verarbeitet Tokens aus E-Mail Bestätigungslinks
+* **Match Service:** Führt Matching durch (berechnet mithilfe des Domänenmodells die Scores und wählt dann die passende Organisation aus)
+
+Auf der oberen Ebene befinden sich Services, die die Daten aus der unteren Ebene aggregieren:
+* **Match Process Service:** Führt "Match-Workflow" durch (siehe dazu _Laufzeitsicht_). Dies schließt unter anderem auch das Verschicken der E-Mails und Auflösen von Postadressen mit ein.
+* **Organization Service:** Bildet die Prozesse rund um Organisationen ab (CRUD-Operationen + Anreicherung mit weiteren Daten aus Auflösen der eingegebenen Adressen in Geo-Koordinaten)
+
+#### Application Services
+Gemäß des Onion Architekturmusters bilden die Application Services das Bindeglied zwischen den Domain Services und der Infrastruktur. Sie implementieren daher u.a. die Repositories.
+
+Eine Besonderheit stellt hier der _GeoPlzDB_ Service dar. Hier wird zurzeit keine 3rd Party Infrastruktur angebunden, sondern die Schnittstelle ist direkt mit einem PLZ zu Geo-Koordinaten aus einer CSV-Datei implementiert. In Zukunft wäre es aber denkbar, dass hier ein externer Dienst (e.g. Google Maps) Anwendung findet, sodass ganze Postadressen aufgelöst werden können.
+
+#### Infrastruktur
+In der Infrastrukturschale befinden sich u.a.:
+* ASP.NET 6 Web API zur Implementierung der REST-API
+* AWS SES (Simple Email Service) zum Versand von E-Mails
+* AWS DynamoDB als Datenbank
+* MongoDB als alternative Datenbank (zurzeit nicht genutzt, aber funktionsfähig)
+* Integrationstests
 
 ## 6 Laufzeitsicht
-TODO
+### Matching Prozess
+Der Matching Prozess beschreibt die Auswahl der passenden Organisation und ist weiterführend in [Matching_Process.md](./Matching_Process.md) dokumentiert.
+
+![Match Prozess](./Diagrams/matching_process.svg)
+
+### Workflow
+Der Workflow schließt den ganzen Ablauf in der Anwendung aus Sicht eines Nutzers/einer Nutzerin ein.
+![Workflow](./Diagrams/workflow.svg)
+Weitere Information unter [Workflow.md](./Workflow.md).
 
 ## 7 Verteilungssicht
 TODO

@@ -1,0 +1,20 @@
+@startuml level1
+
+component "BuddyApp API" {
+    [Domain Model] <- [Domain Services]
+    [Domain Services] <-- [AWS Application Service]
+    [Domain Services] <-- [GeoPlzDB Application Service]
+    [Domain Services] <-- [Web API Application Service]
+
+    [Web API Application Service] <-- [Web API Infrastructure]
+}
+
+interface "AWS Services" as AWSServices
+interface "Admin Frontend" as AdmFrontend
+interface "Integration Frontend 1..N" as IntegrFrontend
+
+AWSServices <..up- [AWS Application Service]
+AdmFrontend .up-> [Web API Infrastructure]
+IntegrFrontend .up-> [Web API Infrastructure]
+
+@enduml

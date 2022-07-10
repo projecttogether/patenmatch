@@ -50,4 +50,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-### Removed
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc4...HEAD
+[1.0.0-rc4]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc3...v1.0.0-rc4
+[1.0.0-rc3]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc2...v1.0.0-rc3
+[1.0.0-rc2]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc1...v1.0.0-rc2
+[1.0.0-rc1]: https://github.com/jushar/projecttogether-buddy-matching/releases/tag/v1.0.0-rc1

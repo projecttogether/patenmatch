@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="396px" preserveAspectRatio="none" style="width:702px;height:396px;background:#FFFFFF;" version="1.1" viewBox="0 0 702 396" width="702px" zoomAndPan="magnify"><defs/><g><!--MD5=[111ca4973361291a7d669e15bccef8d1]
+cluster Domain Services--><g id="cluster_Domain Services"><rect height="212" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;fill:none;" width="631" x="7" y="68"/><rect height="10" style="stroke:#181818;stroke-width:1.0;fill:none;" width="15" x="618" y="73"/><rect height="2" style="stroke:#181818;stroke-width:1.0;fill:none;" width="4" x="616" y="75"/><rect height="2" style="stroke:#181818;stroke-width:1.0;fill:none;" width="4" x="616" y="79"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="114" x="265.5" y="95.9659">Domain Services</text></g><!--MD5=[149e083bc46cd7963e4a62d212decf2f]
+entity Organization Service--><g id="elem_Organization Service"><rect fill="#F1F1F1" height="49.0679" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="180" x="382" y="106"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="542" y="111"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="540" y="113"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="540" y="117"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="140" x="397" y="140.9659">Organization Service</text></g><!--MD5=[918211e70de4f63fc881b2598f443f03]
+entity Match Process Service--><g id="elem_Match Process Service"><rect fill="#F1F1F1" height="49.0679" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="189" x="157.5" y="106"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="326.5" y="111"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="324.5" y="113"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="324.5" y="117"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="149" x="172.5" y="140.9659">Match Process Service</text></g><!--MD5=[cff8756ca5e4e3a30a1504b97130ad3e]
+entity Match Query Token Service--><g id="elem_Match Query Token Service"><rect fill="#F1F1F1" height="49.0679" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="223" x="229.5" y="215"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="432.5" y="220"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="430.5" y="222"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="430.5" y="226"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="183" x="244.5" y="249.9659">Match Query Token Service</text></g><!--MD5=[ead8c7eb154b2d56ecae9682781314e9]
+entity Match Service--><g id="elem_Match Service"><rect fill="#F1F1F1" height="49.0679" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="134" x="488" y="215"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="602" y="220"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="600" y="222"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="600" y="226"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="94" x="503" y="249.9659">Match Service</text></g><!--MD5=[bc1ab48e47cbf59eaab725f35def8d09]
+entity Match Stats Service--><g id="elem_Match Stats Service"><rect fill="#F1F1F1" height="49.0679" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="171" x="23.5" y="215"/><rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="174.5" y="220"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="172.5" y="222"/><rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="172.5" y="226"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="131" x="38.5" y="249.9659">Match Stats Service</text></g><!--MD5=[a1f8689b067394b567efae2a0fb300e4]
+entity MatchStatRepo--><g id="elem_MatchStatRepo"><ellipse cx="109" cy="356" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="154" x="32" y="387.9659">Match Stats Repository</text></g><!--MD5=[376b4261de6a8725b63985de01672275]
+entity OrgRepo--><g id="elem_OrgRepo"><ellipse cx="614" cy="14" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="163" x="532.5" y="45.9659">Organization Repository</text></g><!--MD5=[e3c229b526fa442e5a91218dd2452e63]
+entity EmailService--><g id="elem_EmailService"><ellipse cx="252" cy="14" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="89" x="207.5" y="45.9659">Email Service</text></g><!--MD5=[b8cd0e2e8daf33493fa3b2a8ee6fe28e]
+entity GeoService--><g id="elem_GeoService"><ellipse cx="415" cy="14" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="133" x="348.5" y="45.9659">Geo Resolve Service</text></g><!--MD5=[83d73f558736e7c586ede14ee87ecfa7]
+link Match Process Service to Match Query Token Service--><g id="link_Match Process Service_Match Query Token Service"><path d="M271.75,155.25 C285.35,171.59 303.46,193.37 317.76,210.56 " fill="none" id="Match Process Service-to-Match Query Token Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="321.3,214.82,318.6355,205.3384,318.1089,210.9707,312.4767,210.4441,321.3,214.82" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[6efb8173e085b148b3ada02ed25675f4]
+link Match Process Service to Match Service--><g id="link_Match Process Service_Match Service"><path d="M318.87,155.11 C367.66,172.34 433.7,195.66 483.53,213.26 " fill="none" id="Match Process Service-to-Match Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="488.3,214.95,481.154,208.1725,483.5874,213.2792,478.4807,215.7126,488.3,214.95" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[8bc6397157603456a3bab5c6d644c182]
+link Match Process Service to Match Stats Service--><g id="link_Match Process Service_Match Stats Service"><path d="M220.26,155.25 C197.95,171.94 168.07,194.3 144.89,211.64 " fill="none" id="Match Process Service-to-Match Stats Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="140.65,214.82,150.2537,212.6364,144.6551,211.8268,145.4647,206.2282,140.65,214.82" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[20bfb10dc9d8212d72797f874f90950b]
+link Match Stats Service to MatchStatRepo--><g id="link_Match Stats Service_MatchStatRepo"><path d="M109,264.22 C109,287.61 109,322.53 109,341.52 " fill="none" id="Match Stats Service-to-MatchStatRepo" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="109,346.87,113,337.87,109,341.87,105,337.87,109,346.87" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[89004d35f986059fe76b50b226fd5bea]
+reverse link OrgRepo to Organization Service--><g id="link_OrgRepo_Organization Service"><path d="M600.75,25.68 C578.17,43.89 531.69,81.37 501.2,105.96 " fill="none" id="OrgRepo-backto-Organization Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="604.68,22.51,595.1669,25.0598,600.7924,25.6543,600.1979,31.2799,604.68,22.51" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[8ff862a522a48188f49772b19e217c21]
+reverse link OrgRepo to Match Service--><g id="link_OrgRepo_Match Service"><path d="M611,28.37 C605.34,53.35 592.53,108.76 580,155 C574.5,175.3 567.6,198.17 562.45,214.84 " fill="none" id="OrgRepo-backto-Match Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="612.16,23.24,606.2759,31.1379,611.0587,28.1172,614.0794,32.9,612.16,23.24" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[603cf7cf54804057b08e65fa2c43cf67]
+reverse link EmailService to Match Process Service--><g id="link_EmailService_Match Process Service"><path d="M252,28.59 C252,47.57 252,82.3 252,105.65 " fill="none" id="EmailService-backto-Match Process Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="252,23.23,248,32.23,252,28.23,256,32.23,252,23.23" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[a1ef113542380e7b9251296cae64a66f]
+reverse link GeoService to Match Process Service--><g id="link_GeoService_Match Process Service"><path d="M401.41,24.54 C376.18,42.27 321.41,80.74 285.66,105.86 " fill="none" id="GeoService-backto-Match Process Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="405.77,21.48,396.1066,23.3824,401.6792,24.355,400.7066,29.9276,405.77,21.48" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[0446ea2af395c9de368039b9fbf892f5]
+reverse link GeoService to Organization Service--><g id="link_GeoService_Organization Service"><path d="M421.52,28.1 C430.91,46.97 448.4,82.1 460.12,105.65 " fill="none" id="GeoService-backto-Organization Service" style="stroke:#181818;stroke-width:1.0;"/><polygon fill="#181818" points="419.1,23.23,419.5346,33.0693,421.3303,27.705,426.6946,29.5007,419.1,23.23" style="stroke:#181818;stroke-width:1.0;"/></g><!--MD5=[eac3e8626b68154b56eaa5c0a4b0d36b]
+@startuml level2_domain_services
+
+interface "Match Stats Repository" as MatchStatRepo
+interface "Organization Repository" as OrgRepo
+interface "Email Service" as EmailService
+interface "Geo Resolve Service" as GeoService
+
+component "Domain Services" {
+    [Organization Service]
+    [Match Process Service] - -> [Match Query Token Service]
+    [Match Process Service] - -> [Match Service]
+    [Match Process Service] - -> [Match Stats Service]
+
+    MatchStatRepo <-up- [Match Stats Service]
+
+    OrgRepo <- - [Organization Service]
+    OrgRepo <- - [Match Service]
+
+    EmailService <- - [Match Process Service]
+
+    GeoService <- - [Match Process Service]
+    GeoService <- - [Organization Service]
+}
+
+@enduml
+
+PlantUML version 1.2022.6(Tue Jun 21 19:34:49 CEST 2022)
+(LGPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

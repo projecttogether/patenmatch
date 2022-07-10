@@ -2,15 +2,17 @@
 
 actor Staff
 actor Refugee
+actor IntegrationDeveloper
 
 frame "BuddyApp Scope" {
-  [BuddyApp Admin Frontend] --> [BuddyApp API]
-  Staff --> [BuddyApp Admin Frontend]
+  [BuddyApp Admin Frontend] --> [BuddyApp API] : Forwards data
+  Staff --> [BuddyApp Admin Frontend] : Manages core data
 }
 
 frame "External Integration Scope" {
-  Refugee --> [API Client Integration]
-  [API Client Integration] --> [BuddyApp API]
+  Refugee --> [API Client Integration 1] : Fills and sends match form
+  [API Client Integration 1] --> [BuddyApp API] : Forwards data
+  IntegrationDeveloper --> [API Client Integration 1] : Develops API client
 }
 
 @enduml
