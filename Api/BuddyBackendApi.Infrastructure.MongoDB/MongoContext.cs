@@ -1,8 +1,7 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.Infrastructure.MongoDB.Serializers;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
-using MongoDB.Bson.Serialization.IdGenerators;
-using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 
 namespace BuddyBackendApi.Infrastructure.MongoDB;
@@ -46,6 +45,7 @@ public class MongoContext
         {
             cm.AutoMap();
             cm.MapIdProperty(c => c.Id);
+            cm.MapProperty(c => c.Location).SetSerializer(new GeoPositionSerializer());
         });
     }
 
