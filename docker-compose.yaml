@@ -24,6 +24,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       AWS__DynamoDbDevServiceUrl: http://dynamodb_local:8000
+      MongoDB__Host: mongodb
     ports:
       - 5076:80
     profiles:
