@@ -14,7 +14,19 @@ public class OrganizationNotFoundException : Exception
 /// </summary>
 public interface IOrganizationRepository
 {
-    Task PersistOrganization(Organization organization);
+    /// <summary>
+    /// Creates an Organization entity in the database
+    /// </summary>
+    /// <param name="organization"></param>
+    /// <returns></returns>
+    Task Create(Organization organization);
+
+    /// <summary>
+    /// Updates an Organization entity in the database
+    /// </summary>
+    /// <param name="organization"></param>
+    /// <returns></returns>
+    Task Update(Organization organization);
 
     /// <summary>
     /// Reads all organizations from the database
@@ -35,11 +47,11 @@ public interface IOrganizationRepository
     /// </summary>
     /// <param name="id">Organization ID</param>
     /// <returns>Organization or null if not exists</returns>
-    Task<Organization?> FindById(string id);
+    Task<Organization?> FindById(Guid id);
 
     /// <summary>
     /// Deletes an organization
     /// </summary>
     /// <param name="id"></param>
-    Task DeleteOrganization(string id);
+    Task DeleteOrganization(Guid id);
 }

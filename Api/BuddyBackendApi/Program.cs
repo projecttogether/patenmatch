@@ -18,6 +18,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton(builder.Configuration.GetSection("Api").Get<ApiConfig>());
 builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<EmailConfig>());
 builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
+var awsConfig = builder.Configuration.GetSection("AWS").Get<AwsConfig>();
+builder.Services.AddSingleton(awsConfig);
 
 // Setup score evaluator
 var scoreEvaluator = new OverallScoreEvaluator();
@@ -37,18 +39,11 @@ switch (databaseType)
         builder.Services.AddScoped<IEmailService, StubEmailService>();
         break;
     case "AWS":
-        var awsConfig = builder.Configuration.GetSection("AWS").Get<AwsConfig>();
         var context = new DynamoDbContext(awsConfig);
         await context.InitTables();
         builder.Services.AddSingleton(context);
-        builder.Services.AddSingleton(awsConfig);
         builder.Services.AddScoped<IOrganizationRepository, AwsDynamoDbOrganizationRepository>();
         builder.Services.AddScoped<IMatchStatRepository, AwsDynamoDbMatchStatRepository>();
-
-        if (builder.Environment.IsProduction())
-            builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
-        else
-            builder.Services.AddSingleton<IEmailService, StubEmailService>(); // This is a singleton, because it has state for testing purposes
         break;
     default:
         throw new ArgumentException("Unknown database type");
@@ -57,6 +52,10 @@ switch (databaseType)
 // Add application services
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
+if (builder.Environment.IsProduction())
+    builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
+else
+    builder.Services.AddSingleton<IEmailService, StubEmailService>(); // Singleton, because it has state for testing purposes
 
 // Add domain services
 builder.Services.AddScoped<MatchService>();

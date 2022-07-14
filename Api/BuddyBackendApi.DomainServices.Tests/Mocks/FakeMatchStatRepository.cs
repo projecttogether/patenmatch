@@ -10,9 +10,8 @@ public class FakeMatchStatRepository : IMatchStatRepository
 {
     private readonly ICollection<MatchStat> _matchStats = new List<MatchStat>();
 
-    public Task PersistMatchStat(MatchStat matchStat)
+    public Task Create(MatchStat matchStat)
     {
-        matchStat.Id = Guid.NewGuid().ToString();
         _matchStats.Add(matchStat);
         return Task.CompletedTask;
     }

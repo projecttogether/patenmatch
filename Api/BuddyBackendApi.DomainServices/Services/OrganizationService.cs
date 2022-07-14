@@ -32,7 +32,7 @@ public class OrganizationService
         var location = await _geoResolveService.ResolveAddress(address);
 
         var organization = new Organization(name, email, targetGroups, location, address, maxDistanceKm, capacity);
-        await _organizationRepository.PersistOrganization(organization);
+        await _organizationRepository.Create(organization);
         return organization;
     }
 
@@ -48,7 +48,7 @@ public class OrganizationService
         ICollection<TargetGroup> targetGroups, int capacity)
     {
         var organization = new Organization(name, email, targetGroups, capacity);
-        await _organizationRepository.PersistOrganization(organization);
+        await _organizationRepository.Create(organization);
         return organization;
     }
 
@@ -63,18 +63,27 @@ public class OrganizationService
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    public async Task<Organization> UpdateAsLocalOrganization(string id, string name, string email,
+    public async Task<Organization> UpdateAsLocalOrganization(Guid id, string name, string email,
         ICollection<TargetGroup> targetGroups, string address, double maxDistanceKm, int capacity)
     {
         // Resolve address into geo coordinates
         var location = await _geoResolveService.ResolveAddress(address);
 
-        var organization = new Organization(name, email, targetGroups, location, address, maxDistanceKm, capacity)
-        {
-            Id = id
-        };
+        var organization = await _organizationRepository.FindById(id);
+        if (organization == null)
+            throw new OrganizationNotFoundException();
 
-        await _organizationRepository.PersistOrganization(organization);
+        organization.Name = name;
+        organization.Email = email;
+        organization.TargetGroups = targetGroups;
+        organization.Location = location;
+        organization.Address = address;
+        organization.MaxDistanceKm = maxDistanceKm;
+        organization.Capacity = capacity;
+
+        organization.UpdatedAt = DateTime.UtcNow;
+
+        await _organizationRepository.Update(organization);
         return organization;
     }
 
@@ -87,15 +96,22 @@ public class OrganizationService
     /// <param name="targetGroups"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    public async Task<Organization> UpdateAsGlobalOrganization(string id, string name, string email, ICollection<TargetGroup> targetGroups,
+    public async Task<Organization> UpdateAsGlobalOrganization(Guid id, string name, string email, ICollection<TargetGroup> targetGroups,
         int capacity)
     {
-        var organization = new Organization(name, email, targetGroups, capacity)
-        {
-            Id = id
-        };
+        var organization = await _organizationRepository.FindById(id);
+        if (organization == null)
+            throw new OrganizationNotFoundException();
 
-        await _organizationRepository.PersistOrganization(organization);
+        organization.Name = name;
+        organization.Email = email;
+        organization.TargetGroups = targetGroups;
+        organization.Capacity = capacity;
+        organization.MakeGlobal();
+
+        organization.UpdatedAt = DateTime.UtcNow;
+
+        await _organizationRepository.Update(organization);
         return organization;
     }
 }

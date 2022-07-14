@@ -8,12 +8,17 @@ public record MatchStat
     /// <summary>
     /// Match stat primary ID
     /// </summary>
-    public string? Id { get; set; }
+    public Guid Id { get; init; }
 
     /// <summary>
     /// Creation date
     /// </summary>
     public DateTime CreatedAt { get; init; }
+
+    /// <summary>
+    /// Last modified date
+    /// </summary>
+    public DateTime UpdatedAt { get; init; }
 
     /// <summary>
     /// First name
@@ -48,7 +53,7 @@ public record MatchStat
     /// <summary>
     /// Matched organization ID
     /// </summary>
-    public string? MatchedOrganizationId { get; init; }
+    public Guid? MatchedOrganizationId { get; init; }
 
     /// <summary>
     /// Constructor
@@ -61,12 +66,14 @@ public record MatchStat
     /// <param name="integrationName">Name of the integrating organization</param>
     /// <param name="matchedOrganizationId">Matched organization ID</param>
     public MatchStat(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
-        string integrationName, string? matchedOrganizationId)
+        string integrationName, Guid? matchedOrganizationId)
     {
+        Id = Guid.NewGuid();
         FirstName = firstName;
         LastName = lastName;
         Email = email;
         CreatedAt = DateTime.UtcNow;
+        UpdatedAt = CreatedAt;
         Location = location;
         TargetGroup = targetGroup;
         IntegrationName = integrationName;

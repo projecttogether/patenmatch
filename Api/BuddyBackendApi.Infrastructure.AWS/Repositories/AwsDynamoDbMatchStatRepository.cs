@@ -14,6 +14,9 @@ internal class DynamoMatchStat
     public DateTime CreatedAt { get; set; }
 
     [DynamoDBProperty]
+    public DateTime UpdatedAt { get; set; }
+
+    [DynamoDBProperty]
     public string FirstName { get; set; } = "";
 
     [DynamoDBProperty]
@@ -47,14 +50,13 @@ public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
         _context = context;
     }
 
-    public async Task PersistMatchStat(MatchStat matchStat)
+    public async Task Create(MatchStat matchStat)
     {
-        matchStat.Id ??= Guid.NewGuid().ToString();
-
         var dynamoMatchStat = new DynamoMatchStat
         {
-            Id = matchStat.Id,
+            Id = matchStat.Id.ToString(),
             CreatedAt = matchStat.CreatedAt,
+            UpdatedAt = matchStat.UpdatedAt,
             FirstName = matchStat.FirstName,
             LastName = matchStat.LastName,
             Email = matchStat.Email,
@@ -62,7 +64,7 @@ public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
             Longitude = matchStat.Location.Longitude,
             TargetGroup = matchStat.TargetGroup,
             IntegrationName = matchStat.IntegrationName,
-            MatchedOrganizationId = matchStat.MatchedOrganizationId
+            MatchedOrganizationId = matchStat.MatchedOrganizationId.ToString(),
         };
 
         await _context.DbContext.SaveAsync(dynamoMatchStat);

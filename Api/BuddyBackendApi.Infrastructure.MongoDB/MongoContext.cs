@@ -32,6 +32,7 @@ public class MongoContext
 
     public MongoContext(MongoConfig config)
     {
+        BsonDefaults.GuidRepresentation = GuidRepresentation.Standard;
         _client = new MongoClient($"mongodb://{config.Username}:{config.Password}@{config.Host}");
 
         _database = _client.GetDatabase(config.Database);
@@ -44,9 +45,7 @@ public class MongoContext
         RegisterMapping<Organization>(cm =>
         {
             cm.AutoMap();
-            cm.MapIdProperty(c => c.Id)
-                .SetIdGenerator(new StringObjectIdGenerator())
-                .SetSerializer(new StringSerializer().WithRepresentation(BsonType.ObjectId));
+            cm.MapIdProperty(c => c.Id);
         });
     }
 

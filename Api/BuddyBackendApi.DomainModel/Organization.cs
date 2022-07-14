@@ -25,6 +25,7 @@ public class Organization
     public Organization(string name, string email, ICollection<TargetGroup> targetGroups, GeoPosition location,
         string address, double maxDistanceKm, int capacity)
     {
+        Id = Guid.NewGuid();
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
@@ -41,6 +42,7 @@ public class Organization
      */
     public Organization(string name, string email, ICollection<TargetGroup> targetGroups, int capacity)
     {
+        Id = Guid.NewGuid();
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
@@ -55,7 +57,7 @@ public class Organization
     /// <summary>
     /// Unique identifier
     /// </summary>
-    public string? Id { get; set; }
+    public Guid Id { get; init; }
 
     /// <summary>
     /// Creation timestamp
@@ -110,5 +112,14 @@ public class Organization
     {
         return Location.Equals(GlobalOrganizationLocation)
                && Address == GlobalOrganizationAddress;
+    }
+
+    /// <summary>
+    /// Sets location and address to the global address/location
+    /// </summary>
+    public void MakeGlobal()
+    {
+        Location = GlobalOrganizationLocation;
+        Address = GlobalOrganizationAddress;
     }
 }

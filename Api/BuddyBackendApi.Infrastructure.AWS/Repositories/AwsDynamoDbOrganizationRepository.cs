@@ -51,29 +51,27 @@ public class AwsDynamoDbOrganizationRepository : IOrganizationRepository
         _context = context;
     }
 
-    public async Task PersistOrganization(Organization organization)
+    public Task Create(Organization organization)
     {
-        organization.UpdatedAt = DateTime.UtcNow;
+        return Update(organization);
+    }
 
-        DynamoOrganization? dynamoOrg = null;
-        if (organization.Id != null)
-            dynamoOrg = await _context.DbContext.LoadAsync<DynamoOrganization>(organization.Id);
-
-        dynamoOrg ??= new DynamoOrganization();
-        organization.Id ??= Guid.NewGuid().ToString();
-
-        dynamoOrg.Id = organization.Id;
-        if (organization.Id == null)
-            dynamoOrg.CreatedAt = organization.CreatedAt;
-        dynamoOrg.UpdatedAt = organization.UpdatedAt;
-        dynamoOrg.Name = organization.Name;
-        dynamoOrg.Email = organization.Email;
-        dynamoOrg.TargetGroups = organization.TargetGroups.ToList();
-        dynamoOrg.Latitude = organization.Location.Latitude;
-        dynamoOrg.Longitude = organization.Location.Longitude;
-        dynamoOrg.Address = organization.Address;
-        dynamoOrg.MaxDistanceKm = organization.MaxDistanceKm;
-        dynamoOrg.Capacity = organization.Capacity;
+    public async Task Update(Organization organization)
+    {
+        var dynamoOrg = new DynamoOrganization()
+        {
+            Id = organization.Id.ToString(),
+            CreatedAt = organization.CreatedAt,
+            UpdatedAt = organization.UpdatedAt,
+            Name = organization.Name,
+            Email = organization.Email,
+            TargetGroups = organization.TargetGroups.ToList(),
+            Latitude = organization.Location.Latitude,
+            Longitude = organization.Location.Longitude,
+            Address = organization.Address,
+            MaxDistanceKm = organization.MaxDistanceKm,
+            Capacity = organization.Capacity,
+        };
 
         await _context.DbContext.SaveAsync(dynamoOrg);
     }
@@ -103,18 +101,18 @@ public class AwsDynamoDbOrganizationRepository : IOrganizationRepository
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm);;
     }
 
-    public async Task<Organization?> FindById(string id)
+    public async Task<Organization?> FindById(Guid id)
     {
-        var dynamoOrg = await _context.DbContext.LoadAsync<DynamoOrganization>(id);
+        var dynamoOrg = await _context.DbContext.LoadAsync<DynamoOrganization>(id.ToString());
         if (dynamoOrg == null)
             return null;
 
         return MapToOrganization(dynamoOrg);
     }
 
-    public async Task DeleteOrganization(string id)
+    public async Task DeleteOrganization(Guid id)
     {
-        await _context.DbContext.DeleteAsync<DynamoOrganization>(id);
+        await _context.DbContext.DeleteAsync<DynamoOrganization>(id.ToString());
     }
 
     private static Organization MapToOrganization(DynamoOrganization dynamoOrg)
@@ -123,7 +121,7 @@ public class AwsDynamoDbOrganizationRepository : IOrganizationRepository
             dynamoOrg.TargetGroups, new GeoPosition(dynamoOrg.Latitude, dynamoOrg.Longitude), dynamoOrg.Address,
             dynamoOrg.MaxDistanceKm, dynamoOrg.Capacity)
         {
-            Id = dynamoOrg.Id,
+            Id = Guid.Parse(dynamoOrg.Id ?? throw new InvalidOperationException()),
             CreatedAt = dynamoOrg.CreatedAt,
             UpdatedAt = dynamoOrg.UpdatedAt,
         };

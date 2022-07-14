@@ -12,7 +12,7 @@ public class MongoDbMatchStatRepository : IMatchStatRepository
         _context = context;
     }
 
-    public async Task PersistMatchStat(MatchStat matchStat)
+    public async Task Create(MatchStat matchStat)
     {
         await _context.MatchStatCollection.InsertOneAsync(matchStat);
     }

@@ -33,7 +33,7 @@ public class OrganizationOutput
     {
         return new OrganizationOutput()
         {
-            Id = organization.Id,
+            Id = organization.Id.ToString(),
             Name = organization.Name,
             Email = organization.Email,
             Location = !organization.IsGlobal() ? organization.Location : null,

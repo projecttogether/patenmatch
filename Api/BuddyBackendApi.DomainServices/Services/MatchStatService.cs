@@ -27,7 +27,7 @@ public class MatchStatService
         var matchStat = new MatchStat(matchQuery.FirstName, matchQuery.LastName, matchQuery.Email,
             randomizedLocation, matchQuery.TargetGroup, matchQuery.IntegrationName, matchedOrganization?.Id);
 
-        await _matchStatRepository.PersistMatchStat(matchStat);
+        await _matchStatRepository.Create(matchStat);
     }
 
     /// <summary>

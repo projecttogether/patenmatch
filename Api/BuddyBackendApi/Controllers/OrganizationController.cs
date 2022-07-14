@@ -27,20 +27,21 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Create(CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
-        // If address and maxDistance are not passed, create a global organization
-        if (input.Address == null || input.MaxDistance == null)
-        {
-            var organization = await _organizationService.CreateGlobalOrganization(input.Name, input.Email,
-                input.TargetGroups, input.Capacity);
-            return Ok(OrganizationOutput.From(organization));
-        }
-
-        // Otherwise, create a local organization
         try
         {
-            var organization = await _organizationService.CreateLocalOrganization(input.Name, input.Email,
-                input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
-            return Ok(OrganizationOutput.From(organization));
+            // If address and maxDistance are not passed, create a global organization
+            if (input.Address == null || input.MaxDistance == null)
+            {
+                var organization = await _organizationService.CreateGlobalOrganization(input.Name, input.Email,
+                    input.TargetGroups, input.Capacity);
+                return Ok(OrganizationOutput.From(organization));
+            }
+            else
+            {
+                var organization = await _organizationService.CreateLocalOrganization(input.Name, input.Email,
+                    input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
+                return Ok(OrganizationOutput.From(organization));
+            }
         }
         catch (InvalidPostalAddressException)
         {
@@ -62,7 +63,7 @@ public class OrganizationController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpGet("{id}")]
-    public async Task<IActionResult> FindById(string id)
+    public async Task<IActionResult> FindById(Guid id)
     {
         var organization = await _organizationRepository.FindById(id);
         if (organization == null)
@@ -77,31 +78,33 @@ public class OrganizationController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete(string id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         await _organizationRepository.DeleteOrganization(id);
         return Ok();
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(string id, CreateOrganizationInput input,
+    public async Task<IActionResult> Update(Guid id, CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
-        // If address and maxDistance are not passed, update as a global organization
-        if (input.Address == null || input.MaxDistance == null)
-        {
-            var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Name, input.Email,
-                input.TargetGroups, input.Capacity);
-            return Ok(OrganizationOutput.From(organization));
-        }
-
-        // Otherwise, update as a local organization
         try
         {
-            var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Name, input.Email,
-                input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
+            // If address and maxDistance are not passed, update as a global organization
+            if (input.Address == null || input.MaxDistance == null)
+            {
+                var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Name, input.Email,
+                    input.TargetGroups, input.Capacity);
+                return Ok(OrganizationOutput.From(organization));
+            }
+            else
+            {
+                // Otherwise, update as a local organization
+                var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Name, input.Email,
+                    input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
 
-            return Ok(OrganizationOutput.From(organization));
+                return Ok(OrganizationOutput.From(organization));
+            }
         }
         catch (OrganizationNotFoundException)
         {

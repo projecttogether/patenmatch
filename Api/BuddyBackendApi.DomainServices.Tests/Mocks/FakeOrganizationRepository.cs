@@ -23,19 +23,16 @@ public class FakeOrganizationRepository : IOrganizationRepository
         return Task.FromResult(organization);
     }
 
-    public Task PersistOrganization(Organization organization)
+    public Task Create(Organization organization)
     {
-        if (organization.Id == null)
-        {
-            organization.Id = Guid.NewGuid().ToString();
-            _organizations.Add(organization);
-        }
-        else
-        {
-            _organizations = _organizations.Select(org => organization.Id == org.Id ? organization : org)
-                                           .ToList();
-        }
+        _organizations.Add(organization);
+        return Task.CompletedTask;
+    }
 
+    public Task Update(Organization organization)
+    {
+        _organizations = _organizations.Select(org => organization.Id == org.Id ? organization : org)
+            .ToList();
         return Task.CompletedTask;
     }
 
@@ -51,12 +48,12 @@ public class FakeOrganizationRepository : IOrganizationRepository
             .Where(org => org.TargetGroups.Contains(targetGroup)));
     }
 
-    public Task<Organization?> FindById(string id)
+    public Task<Organization?> FindById(Guid id)
     {
         return Task.FromResult(_organizations.FirstOrDefault(org => org.Id == id));
     }
 
-    public async Task DeleteOrganization(string id)
+    public async Task DeleteOrganization(Guid id)
     {
         var organization = await FindById(id);
         if (organization != null)

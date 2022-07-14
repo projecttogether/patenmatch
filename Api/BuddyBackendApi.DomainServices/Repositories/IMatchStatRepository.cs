@@ -8,9 +8,9 @@ namespace BuddyBackendApi.DomainServices.Repositories;
 public interface IMatchStatRepository
 {
     /// <summary>
-    /// Persists a match stat. Currently only expected to insert a new match stat.
+    /// Creates a MatchStat in the database
     /// </summary>
     /// <param name="matchStat">Match stat you want to persist</param>
     /// <returns></returns>
-    Task PersistMatchStat(MatchStat matchStat);
+    Task Create(MatchStat matchStat);
 }

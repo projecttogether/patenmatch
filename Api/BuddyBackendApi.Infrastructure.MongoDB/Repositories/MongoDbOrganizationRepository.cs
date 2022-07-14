@@ -13,10 +13,15 @@ public class MongoDbOrganizationRepository : IOrganizationRepository
         _context = context;
     }
 
-    public async Task PersistOrganization(Organization organization)
+    public async Task Create(Organization organization)
+    {
+        await _context.OrganizationCollection.InsertOneAsync(organization);
+    }
+
+    public async Task Update(Organization organization)
     {
         await _context.OrganizationCollection.ReplaceOneAsync(org => org.Id == organization.Id,
-            organization, new ReplaceOptions() { IsUpsert = true });
+            organization);
     }
 
     public async Task<IEnumerable<Organization>> FindAll()
@@ -31,12 +36,12 @@ public class MongoDbOrganizationRepository : IOrganizationRepository
             .Where(org => org.TargetGroups.Contains(targetGroup));
     }
 
-    public async Task<Organization?> FindById(string id)
+    public async Task<Organization?> FindById(Guid id)
     {
         return (await _context.OrganizationCollection.FindAsync(o => o.Id == id)).FirstOrDefault();
     }
 
-    public async Task DeleteOrganization(string id)
+    public async Task DeleteOrganization(Guid id)
     {
         await _context.OrganizationCollection.DeleteOneAsync(o => o.Id == id);
     }
