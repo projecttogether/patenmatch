@@ -49,7 +49,7 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
       email: new UntypedFormControl('', [Validators.required, Validators.email]),
       address: new UntypedFormControl(''),
       maxDistance: new UntypedFormControl(0.0),
-      capacity: new UntypedFormControl(0, [Validators.required]),
+      capacity: new UntypedFormControl(1, [Validators.required]),
     });
   }
 
