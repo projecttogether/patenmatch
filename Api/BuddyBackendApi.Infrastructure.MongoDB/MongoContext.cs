@@ -47,6 +47,13 @@ public class MongoContext
             cm.MapIdProperty(c => c.Id);
             cm.MapProperty(c => c.Location).SetSerializer(new GeoPositionSerializer());
         });
+
+        RegisterMapping<MatchStat>(cm =>
+        {
+            cm.AutoMap();
+            cm.MapIdProperty(c => c.Id);
+            cm.MapProperty(c => c.Location).SetSerializer(new GeoPositionSerializer());
+        });
     }
 
     private void RegisterMapping<T>(Action<BsonClassMap<T>> classMapInitializer)
