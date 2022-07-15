@@ -17,7 +17,7 @@ Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht a
 
 --
 
-Dies ist ein Service von ProjectTogether im Rahmen der <a href="http://alliance4ukraine.org">Alliance4Ukraine</a>.
+Dies ist ein Service von ProjectTogether.
 
 Zur Verarbeitung personenbezogener Daten siehe unsere <a href="">Datenschutzerklärung</a>.
 

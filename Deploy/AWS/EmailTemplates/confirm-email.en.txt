@@ -1,8 +1,20 @@
 Hello {{first_name}} {{last_name}},
 
-thanks for you interest.
+Thank you for your interest in participating in a tandem program and being connected with a suitable peer for you. You sent your request via {{url}}. Before we can forward your request to a tandem organization near you, you have to confirm your email.
 
-Please click here to confirm:
+Please confirm your request here:
 {{confirm_url}}
 
-This is an automatically sent email. Therefore, you unfortunately cannot reply to it.
+
+What happens next?
+
+After confirming your request, we will search for a suitable tandem organization in your area and forward your request. The matching tandem organization will contact you within two weeks by e-mail.
+
+Please keep in mind that the organizations cannot fulfill all requests at the moment, as there is not always enough capacity. Also, please note that you must have basic English or German communication skills, as we currently do not have enough peers who speak other languages.
+
+Since this is an automated mail, you will not be able to reply to it. For urgent questions please contact us via flange@projecttogether.org. Unfortunately, we cannot reply to all requests at the moment.
+
+--
+
+This is a service by ProjectTogether.
+For the processing of personal data, see our <a href="">data privacy statement</a>.
