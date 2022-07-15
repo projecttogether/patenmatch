@@ -42,7 +42,7 @@
   <div class="form-control">
     <label class="label"><span class="label-text">Zwecke</span></label>
     <div class="flex flex-row flex-wrap">
-      <label class="label cursor-pointer w-1/2 justify-start" *ngFor="let targetGroup of targetGroups$|async">
+      <label class="label cursor-pointer w-1/2 justify-start" *ngFor="let targetGroup of targetGroups">
         <input type="checkbox" class="checkbox" app-purpose-checkbox [id]="targetGroup.id">
         <span class="label-text pl-1">{{targetGroup.name}}</span>
       </label>

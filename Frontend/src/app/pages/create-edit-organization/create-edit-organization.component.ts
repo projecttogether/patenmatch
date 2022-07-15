@@ -1,7 +1,6 @@
-import { Component, Directive, ElementRef, OnInit, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, Directive, ElementRef, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable } from 'rxjs';
 
 import { OrganizationService } from 'src/app/services/organization.service';
 import { TargetGroup, TargetGroupService } from 'src/app/services/target-group.service';
@@ -30,10 +29,10 @@ export class PurposeCheckboxDirective {
   templateUrl: './create-edit-organization.component.html',
   styleUrls: ['./create-edit-organization.component.scss']
 })
-export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
+export class CreateEditOrganizationComponent implements AfterViewInit {
   form: UntypedFormGroup;
 
-  targetGroups$?: Observable<TargetGroup[]>;
+  targetGroups?: TargetGroup[];
 
   changedOrganizationId?: string;
 
@@ -53,18 +52,17 @@ export class CreateEditOrganizationComponent implements OnInit, AfterViewInit {
     });
   }
 
-  ngOnInit(): void {
-    this.targetGroups$ = this.targetGroupService.findAll();
-  }
-
   ngAfterViewInit() {
     this.activatedRoute.params.subscribe(params => {
       this.changedOrganizationId = params['id'];
       this.changeDetector.detectChanges(); // Run change detector to mitigate ExpressionChangedAfterItHasBeenCheckedError
 
-      if (this.changedOrganizationId !== undefined) {
-        this.loadOrganization(this.changedOrganizationId);
-      }
+      this.targetGroupService.findAll().subscribe(targetGroups => {
+        this.targetGroups = targetGroups;
+        if (this.changedOrganizationId !== undefined) {
+          this.loadOrganization(this.changedOrganizationId);
+        }
+      });
     });
   }
 

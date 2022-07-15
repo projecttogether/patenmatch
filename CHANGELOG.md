@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `integration_url` parameter to `/v1/match_query` endpoint and store in the database
 
 ### Changed
-- Fix Admin-Frontend using an invalid default capacity when creating an organization
+- Fix admin frontend using an invalid default capacity when creating an organization
+- Fix target groups sometimes not being loaded correctly in admin frontend
 
 ### Removed
 
