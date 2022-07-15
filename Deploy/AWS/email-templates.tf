@@ -27,17 +27,3 @@ resource "aws_ses_template" "match-result-de" {
   html = file("${path.module}/EmailTemplates/match-result.de.html")
   text = file("${path.module}/EmailTemplates/match-result.de.txt")
 }
-
-resource "aws_ses_template" "match-result-en" {
-  name = "${var.prj_prefix}-match-result-en"
-  subject = "Buddyapp: insert english here" // TODO
-  html = file("${path.module}/EmailTemplates/match-result.en.html")
-  text = file("${path.module}/EmailTemplates/match-result.en.txt")
-}
-
-resource "aws_ses_template" "match-result-ua" {
-  name = "${var.prj_prefix}-match-result-ua"
-  subject = "Buddyapp: insert ukranian here" // TODO
-  html = file("${path.module}/EmailTemplates/match-result.ua.html")
-  text = file("${path.module}/EmailTemplates/match-result.ua.txt")
-}
