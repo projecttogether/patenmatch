@@ -11,13 +11,13 @@ public class TargetGroupTest
     [Fact]
     public void ShouldReturnCorrectTargetGroupName()
     {
-        Assert.Equal(ExpectedTargetGroupName, TargetGroupNames.Get(CheckedTargetGroup, Language.German));
+        Assert.Equal(ExpectedTargetGroupName, TargetGroupNames.Get(CheckedTargetGroup, Language.German).Name);
     }
 
     [Fact]
     public void ShouldReturnAtLeastOneCorrectTargetGroupName()
     {
-        Assert.Contains((TargetGroup.Families, ExpectedTargetGroupName), TargetGroupNames.GetAll(Language.German));
+        Assert.NotEmpty(TargetGroupNames.GetAll(Language.German));
     }
 
     [Fact]

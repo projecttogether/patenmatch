@@ -33,19 +33,23 @@ zu der Antwort
 [
   {
     "id": 0,
-    "name": "Familien"
+    "name": "Familien",
+    "description": "TODO"
   },
   {
     "id": 1,
-    "name": "Kinder"
+    "name": "Kinder",
+    "description": "TODO"
   },
   {
     "id": 2,
-    "name": "Senioren"
+    "name": "Senioren",
+    "description": "TODO"
   },
   {
     "id": 3,
-    "name": "Einzelperson"
+    "name": "Einzelperson",
+    "description": "TODO"
   }
 ]
 ```

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Add `/v1/version` endpoint to retrieve the version
 - Add `integration_url` parameter to `/v1/match_query` endpoint and store in the database
+- Add localized `description` field to `/v1/target_group` endpoint
 
 ### Changed
 - Fix admin frontend using an invalid default capacity when creating an organization

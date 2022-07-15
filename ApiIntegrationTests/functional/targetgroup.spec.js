@@ -12,6 +12,7 @@ describe('TargetGroup V1 API', () => {
     for (const item of response.body) {
       expect(item).toHaveProperty('id');
       expect(item).toHaveProperty('name');
+      expect(item).toHaveProperty('description');
     }
   });
 

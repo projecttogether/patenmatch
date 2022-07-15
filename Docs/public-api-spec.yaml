@@ -107,7 +107,10 @@ paths:
                       description: An ID that uniquely identifies the target groups and that is passed to the /match-query target_group field
                     name:
                       type: string
-                      description: Human-friendly localized name of the purpose
+                      description: Human-friendly localized name of the target group
+                    description:
+                      type: string
+                      description: Localized description of the target group (one or two sentences)
 
 components:
   schemas:

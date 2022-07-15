@@ -21,11 +21,12 @@ public class TargetGroupController : ControllerBase
 
         return Ok(TargetGroupNames.GetAll(language).Select(item =>
         {
-            var (id, name) = item;
+            var (id, info) = item;
             return new TargetGroupOutput()
             {
                 Id = id,
-                Name = name,
+                Name = info.Name,
+                Description = info.Description,
             };
         }));
     }
