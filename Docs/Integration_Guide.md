@@ -70,7 +70,8 @@ Content-Type: application/json
   "postal_address": "10245",
   "target_group": 0,
   "language": "de",
-  "integration_name": "name-of-my-website"
+  "integration_name": "name-of-my-website",
+  "integration_url": "https://my-website.tld/patenmatch-form"
 }
 ```
 
@@ -92,7 +93,8 @@ Content-Type: application/json
   },
   "target_group": 0,
   "language": "de",
-  "integration_name": "name-of-my-website"
+  "integration_name": "name-of-my-website",
+  "integration_url": "https://my-website.tld/patenmatch-form"
 }
 ```
 
@@ -102,5 +104,5 @@ Dieser kann entweder `true` oder `false` sein und gibt an, ob das Matching erfol
 
 Der oben dargestellte Aufruf würde beispielhaft im Falle eines erfolgreichen Matchings, zu folgender URL (HTTP 302) weiterleiten:
 ```
-https://my-integration.tld/match-result?match_found=true
+https://my-website.tld/match-result?match_found=true
 ```

@@ -41,6 +41,7 @@ export class MatchQueryService {
       target_group: matchQuery.tartet_group,
       language: matchQuery.language,
       integration_name: 'admin-frontend',
+      integration_url: window.location.href,
     });
   }
 
@@ -57,6 +58,7 @@ export class MatchQueryService {
       target_group: matchQuery.tartet_group,
       language: matchQuery.language,
       integration_name: 'admin-frontend',
+      integration_url: window.location.href,
     }, {
       params: {
         redirect_url: window.location.href,

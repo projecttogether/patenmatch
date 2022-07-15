@@ -45,4 +45,10 @@ public class CreateMatchQueryInput
     [MinLength(2)]
     [MaxLength(20)]
     public string IntegrationName { get; set; } = null!;
+
+    [JsonPropertyName("integration_url")]
+    [Required]
+    [MinLength(10)]
+    [MaxLength(80)]
+    public string IntegrationUrl { get; set; } = null!;
 }

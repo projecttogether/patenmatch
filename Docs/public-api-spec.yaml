@@ -65,6 +65,11 @@ paths:
                   minLength: 2
                   maxLength: 20
                   description: Name identifying the integrating organization (your organization name)
+                integration_url:
+                  type: string
+                  minLength: 10
+                  maxLength: 80
+                  description: URL pointing to the form of the integration
               required: ['first_name', 'last_name', 'email', 'purpose', 'integration_name']
       responses:
         '200':

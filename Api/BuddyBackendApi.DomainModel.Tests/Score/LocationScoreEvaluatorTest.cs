@@ -15,7 +15,7 @@ public class LocationScoreEvaluatorTest
     private static MatchQuery NewMatchQuery(GeoPosition location)
     {
         return new MatchQuery("Max", "Mustermann", "test@example.com", location, TargetGroup.Families,
-            Language.English, "tests");
+            Language.English, "tests", "http://test.tld");
     }
 
     [Theory]

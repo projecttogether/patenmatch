@@ -24,7 +24,8 @@ public class MatchServiceTest
         var matchService = new MatchService(organizationRepository, SetupScoreEvaluator());
 
         var matchQuery = new MatchQuery("Max", "Mustermann", "test@eample.com",
-            new GeoPosition(0, 0), TargetGroup.Families, Language.English, "tests");
+            new GeoPosition(0, 0), TargetGroup.Families, Language.English,
+            "tests", "http://test.tld");
         var matches = (await matchService.FindMatches(matchQuery)).ToList();
 
         Assert.NotEmpty(matches);
@@ -41,7 +42,8 @@ public class MatchServiceTest
         var matchService = new MatchService(organizationRepository, new OverallScoreEvaluator());
 
         var matchQuery = new MatchQuery("Max", "Mustermann", "test@eample.com",
-            new GeoPosition(0, 0), TargetGroup.Families, Language.English, "tests");
+            new GeoPosition(0, 0), TargetGroup.Families, Language.English,
+            "tests", "http://test.tld");
         var topMatch = await matchService.FindTopMatch(matchQuery);
 
         Assert.NotNull(topMatch);

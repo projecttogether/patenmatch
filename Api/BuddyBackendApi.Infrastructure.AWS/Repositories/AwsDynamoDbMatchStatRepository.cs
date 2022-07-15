@@ -38,6 +38,9 @@ internal class DynamoMatchStat
     public string IntegrationName { get; init; } = "";
 
     [DynamoDBProperty]
+    public string IntegrationUrl { get; init; } = "";
+
+    [DynamoDBProperty]
     public string? MatchedOrganizationId { get; set; }
 }
 
@@ -64,6 +67,7 @@ public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
             Longitude = matchStat.Location.Longitude,
             TargetGroup = matchStat.TargetGroup,
             IntegrationName = matchStat.IntegrationName,
+            IntegrationUrl = matchStat.IntegrationUrl,
             MatchedOrganizationId = matchStat.MatchedOrganizationId.ToString(),
         };
 

@@ -17,6 +17,7 @@
     const API_URL = 'https://api.patenmatch.de';
     const LANGUAGE = 'de'; // Currently supported: de, en
     const INTEGRATION_NAME = 'integration-example';
+    const INTEGRATION_URL = window.location.href; // Refers to this page, should not contain irrelevant query parameters
     const REDIRECT_URL = window.location.href; // URL to redirect to after the email has been confirmed. Currently redirects back to the current page
     
     /** Fetches the available target groups and returns them as an array */
@@ -52,6 +53,7 @@
           purpose: parseInt(targetGroup),
           language: LANGUAGE,
           integration_name: INTEGRATION_NAME,
+          integration_url: INTEGRATION_URL,
         })
       });
 

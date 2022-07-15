@@ -26,6 +26,7 @@ describe('Match workflow use case', () => {
       target_group: 0,
       language: 'en',
       integration_name: 'integration-tests',
+      integration_url: 'https://test.tld'
     });
     expect(response.statusCode).toBe(200);
 

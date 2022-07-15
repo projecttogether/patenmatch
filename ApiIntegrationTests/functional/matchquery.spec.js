@@ -10,6 +10,7 @@ describe('MatchQuery V1 API', () => {
       postal_address: '23564',
       target_group: 0,
       integration_name: 'integration-tests',
+      integration_url: 'https://test.tld'
     });
     expect(response.statusCode).toBe(200);
   });
@@ -25,6 +26,7 @@ describe('MatchQuery V1 API', () => {
       },
       target_group: 0,
       integration_name: 'integration-tests',
+      integration_url: 'https://test.tld'
     });
     expect(response.statusCode).toBe(200);
   });

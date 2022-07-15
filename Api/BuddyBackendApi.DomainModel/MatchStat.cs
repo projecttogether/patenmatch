@@ -51,6 +51,11 @@ public record MatchStat
     public string IntegrationName { get; init; }
 
     /// <summary>
+    /// Integration url
+    /// </summary>
+    public string IntegrationUrl { get; init; }
+
+    /// <summary>
     /// Matched organization ID
     /// </summary>
     public Guid? MatchedOrganizationId { get; init; }
@@ -64,9 +69,10 @@ public record MatchStat
     /// <param name="location">Fuzzed location of the person (only pass a fuzzy location here)</param>
     /// <param name="targetGroup">Target group the person identifies with</param>
     /// <param name="integrationName">Name of the integrating organization</param>
+    /// <param name="integrationUrl">Integration url from the match query</param>
     /// <param name="matchedOrganizationId">Matched organization ID</param>
     public MatchStat(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
-        string integrationName, Guid? matchedOrganizationId)
+        string integrationName, string integrationUrl, Guid? matchedOrganizationId)
     {
         Id = Guid.NewGuid();
         FirstName = firstName;
@@ -77,6 +83,7 @@ public record MatchStat
         Location = location;
         TargetGroup = targetGroup;
         IntegrationName = integrationName;
+        IntegrationUrl = integrationUrl;
         MatchedOrganizationId = matchedOrganizationId;
     }
 }
