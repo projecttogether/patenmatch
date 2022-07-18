@@ -6,7 +6,7 @@ namespace BuddyBackendApi.DomainModel.Tests;
 public class TargetGroupTest
 {
     private const TargetGroup CheckedTargetGroup = TargetGroup.Families;
-    private const string ExpectedTargetGroupName = "Familien";
+    private const string ExpectedTargetGroupName = "Familie";
 
     [Fact]
     public void ShouldReturnCorrectTargetGroupName()
