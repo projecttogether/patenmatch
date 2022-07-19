@@ -1,3 +1,4 @@
+using System.Security.Cryptography.X509Certificates;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.Infrastructure.MongoDB.Serializers;
 using MongoDB.Bson;
@@ -20,6 +21,8 @@ public class MongoConfig
     public string Database { get; set; } = null!;
 
     public string Args { get; set; } = null!;
+
+    public string CACert { get; set; } = null!;
 }
 
 /// <summary>
@@ -34,6 +37,17 @@ public class MongoContext
     public MongoContext(MongoConfig config)
     {
         BsonDefaults.GuidRepresentation = GuidRepresentation.Standard;
+
+        if (!string.IsNullOrEmpty(config.CACert))
+        {
+            var localTrustStore = new X509Store(StoreName.Root);
+            var certCollection = new X509Certificate2Collection();
+            certCollection.Import(config.CACert);
+            localTrustStore.Open(OpenFlags.ReadWrite);
+            localTrustStore.AddRange(certCollection);
+            localTrustStore.Close();
+        }
+
         _client = new MongoClient($"mongodb://{config.Username}:{config.Password}@{config.Host}{config.Args}");
 
         _database = _client.GetDatabase(config.Database);
