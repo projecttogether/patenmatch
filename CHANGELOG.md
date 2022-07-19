@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+
+### Changed
+
+### Removed
+
+## [1.0.0-rc5]
+### Added
 - Add `/v1/version` endpoint to retrieve the version
 - Add `integration_url` parameter to `/v1/match_query` endpoint and store in the database
 - Add localized `description` field to `/v1/target_group` endpoint
@@ -13,8 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Fix admin frontend using an invalid default capacity when creating an organization
 - Fix target groups sometimes not being loaded correctly in admin frontend
+- Switch production database backend to MongoDB
+- Update email templates
 
 ### Removed
+- Unused email translations
 
 ## [1.0.0-rc4]
 ### Added
@@ -54,7 +64,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc4...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc5...HEAD
+[1.0.0-rc5]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc4...v1.0.0-rc5
 [1.0.0-rc4]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc3...v1.0.0-rc4
 [1.0.0-rc3]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc2...v1.0.0-rc3
 [1.0.0-rc2]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc1...v1.0.0-rc2
