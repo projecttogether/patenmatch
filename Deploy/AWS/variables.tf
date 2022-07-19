@@ -27,3 +27,14 @@ variable "cert-arn" {
   type = string
   default = "arn:aws:acm:eu-central-1:865207036790:certificate/079ddee4-459e-4f49-95eb-548c24353b50"
 }
+
+variable "documentdb_username" {
+  type = string
+  default = "patenmatch"
+  sensitive = true
+}
+
+variable "documentdb_password" {
+  type = string
+  sensitive = true
+}

@@ -20,4 +20,5 @@ ARG app_version
 ENV Api__AppVersion=$app_version
 WORKDIR /app
 COPY --from=publish /app/publish .
+COPY ./rds-combined-ca-bundle.pem .
 ENTRYPOINT ["dotnet", "BuddyBackendApi.dll"]

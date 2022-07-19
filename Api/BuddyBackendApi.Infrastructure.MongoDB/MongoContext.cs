@@ -18,6 +18,8 @@ public class MongoConfig
     public string Host { get; set; } = null!;
 
     public string Database { get; set; } = null!;
+
+    public string Args { get; set; } = null!;
 }
 
 /// <summary>
@@ -32,7 +34,7 @@ public class MongoContext
     public MongoContext(MongoConfig config)
     {
         BsonDefaults.GuidRepresentation = GuidRepresentation.Standard;
-        _client = new MongoClient($"mongodb://{config.Username}:{config.Password}@{config.Host}");
+        _client = new MongoClient($"mongodb://{config.Username}:{config.Password}@{config.Host}?{config.Args}");
 
         _database = _client.GetDatabase(config.Database);
 

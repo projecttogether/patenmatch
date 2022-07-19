@@ -79,7 +79,7 @@ Content-Type: application/json
 }
 ```
 
-Beim Feld `target_group` handelt es sich um die `id` des zuvor angefragten Zielgruppen. `integration_name` bezeichnet den Namen der Integration, also typischerweise den Namen Ihrer Organisation/Initiative.
+Beim Feld `target_group` handelt es sich um die `id` des zuvor angefragten Zielgruppen. `integration_name` bezeichnet den Namen der Integration, also typischerweise den Namen Ihrer Organisation/Initiative und wird in der Bestätigungsemail verwendet. `integration_url` bezeichnet die URL des Formulars, von dem die Anfrage aus abgeschickt wurde (`window.location.href`).
 
 Alternativ zu `postal_address` können Geo-Koordinaten angegeben werden, die zuvor per GPS ermittelt wurden.
 

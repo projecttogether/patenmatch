@@ -28,7 +28,10 @@ resource "aws_ecs_task_definition" "staging-api" {
     ],
     "essential": true,
     "environment": [
-      { "name": "AWS__ProjectPrefix", "value": var.prj_prefix }
+      { "name": "AWS__ProjectPrefix", "value": var.prj_prefix },
+      { "name": "Email__FromAddress", "value": "Patenmatch.de <no-reply@patenmatch.de>" },
+      { "name": "MongoDB__Username", "value": var.documentdb_username },
+      { "name": "MongoDB__Password", "value": var.documentdb_password }
     ],
     "logConfiguration": {
       "logDriver": "awslogs",
