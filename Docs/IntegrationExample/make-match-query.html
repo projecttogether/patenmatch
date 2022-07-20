@@ -15,7 +15,7 @@
 
   <script>
     const API_URL = 'https://api.patenmatch.de';
-    const LANGUAGE = 'de'; // Currently supported: de, en
+    const LANGUAGE = 'de'; // Currently supported: de, en, ua
     const INTEGRATION_NAME = 'integration-example';
     const INTEGRATION_URL = window.location.href; // Refers to this page, should not contain irrelevant query parameters
     const REDIRECT_URL = window.location.href; // URL to redirect to after the email has been confirmed. Currently redirects back to the current page
@@ -35,6 +35,16 @@
         optionElement.text = targetGroup.name;
         document.getElementById('buddyapp-target-groups').appendChild(optionElement);
       }
+
+      document.getElementById('buddyapp-target-groups-description').innerText
+        = targetGroups.find(element => element.id === 0).description;
+      
+      /** show description of target groups when selected **/
+      document.getElementById('buddyapp-target-groups').addEventListener('change', () => {
+        const targetGroupId = parseInt(document.getElementById('buddyapp-target-groups').value);
+        document.getElementById('buddyapp-target-groups-description').innerText
+          = targetGroups.find(element => element.id === targetGroupId).description;
+      });
     }
 
     /** Sends a match request with the given data */
@@ -99,6 +109,7 @@
 
     <label>Wer möchte am Patenschaftsprogramm teilnehmen?</label>
     <select id="buddyapp-target-groups"></select>
+    <p id="buddyapp-target-groups-description"></p>
 
     <button type="button" id="buddyapp-match-button">Absenden</button>
 

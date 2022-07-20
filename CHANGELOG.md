@@ -7,11 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - Add Ukranian language support for to `/v1/target_group` (language code: `ua`)
+- Add target group description text to make-match-query.html example based upon the test frontend
 
 ### Changed
 - Fix missing JWT secret in development config
 
-## [1.0.0-rc8]
+## [1.0.0-rc8] - 2022-07-20
 ### Changed
 - Fix MongoDB cert authentication
 - Make MongoContext an IoC singleton so it isn't re-created on each request
@@ -71,7 +72,7 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
 [Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc8...HEAD
-[1.0.0-rc5]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc5...v1.0.0-rc8
+[1.0.0-rc8]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc5...v1.0.0-rc8
 [1.0.0-rc5]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc4...v1.0.0-rc5
 [1.0.0-rc4]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc3...v1.0.0-rc4
 [1.0.0-rc3]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc2...v1.0.0-rc3
