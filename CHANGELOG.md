@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Add Ukranian language support for to `/v1/target_group` (language code: `ua`)
+
+### Changed
+- Fix missing JWT secret in development config
 
 ## [1.0.0-rc8]
 ### Changed

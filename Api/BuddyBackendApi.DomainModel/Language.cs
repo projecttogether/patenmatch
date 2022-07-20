@@ -7,6 +7,7 @@ public enum Language
 {
     English,
     German,
+    Ukrainian,
 }
 
 public static class LanguageHelpers
@@ -22,6 +23,7 @@ public static class LanguageHelpers
         {
             "en" => Language.English,
             "de" => Language.German,
+            "ua" => Language.Ukrainian,
             _ => Language.English,
         };
     }
@@ -38,6 +40,7 @@ public static class LanguageHelpers
         {
             Language.English => "en",
             Language.German => "de",
+            Language.Ukrainian => "ua",
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };
     }
