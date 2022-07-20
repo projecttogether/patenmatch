@@ -15,12 +15,12 @@ variable "public_subnets" {
 
 variable "staging-api-image" {
   type = string
-  default = "api-v1.0.0-rc6"
+  default = "api-v1.0.0-rc7"
 }
 
 variable "staging-frontend-image" {
   type = string
-  default = "frontend-v1.0.0-rc6"
+  default = "frontend-v1.0.0-rc7"
 }
 
 variable "cert-arn" {

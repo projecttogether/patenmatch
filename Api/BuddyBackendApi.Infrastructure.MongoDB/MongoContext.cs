@@ -43,12 +43,27 @@ public class MongoContext
             var localTrustStore = new X509Store(StoreName.Root);
             var certCollection = new X509Certificate2Collection();
             certCollection.Import(config.CACert);
-            localTrustStore.Open(OpenFlags.ReadWrite);
-            localTrustStore.AddRange(certCollection);
-            localTrustStore.Close();
+
+            try
+            {
+                localTrustStore.Open(OpenFlags.ReadWrite);
+                localTrustStore.AddRange(certCollection);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Root certificate import failed: " + ex.Message);
+                throw;
+            }
+            finally
+            {
+                localTrustStore.Close();
+            }
         }
 
-        _client = new MongoClient($"mongodb://{config.Username}:{config.Password}@{config.Host}{config.Args}");
+        var settings = MongoClientSettings.FromUrl(
+                new MongoUrl($"mongodb://{config.Username}:{config.Password}@{config.Host}{config.Args}"));
+
+        _client = new MongoClient(settings);
 
         _database = _client.GetDatabase(config.Database);
 
