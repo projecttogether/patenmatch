@@ -15,12 +15,12 @@ variable "public_subnets" {
 
 variable "staging-api-image" {
   type = string
-  default = "api-v1.0.0-rc7"
+  default = "api-v1.0.0-rc8"
 }
 
 variable "staging-frontend-image" {
   type = string
-  default = "frontend-v1.0.0-rc7"
+  default = "frontend-v1.0.0-rc8"
 }
 
 variable "cert-arn" {
@@ -35,6 +35,11 @@ variable "documentdb_username" {
 }
 
 variable "documentdb_password" {
+  type = string
+  sensitive = true
+}
+
+variable "jwt_secret" {
   type = string
   sensitive = true
 }
