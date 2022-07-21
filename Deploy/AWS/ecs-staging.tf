@@ -29,8 +29,8 @@ resource "aws_ecs_task_definition" "staging-api" {
     "essential": true,
     "environment": [
       { "name": "AWS__ProjectPrefix", "value": var.prj_prefix },
-      { "name": "MongoDB__Username", "value": var.documentdb_username },
-      { "name": "MongoDB__Password", "value": var.documentdb_password },
+      { "name": "DatabaseType", "value": "Postgres" },
+      { "name": "Postgres__ConnectionString", "value": "Host=patenmatch-db.cwpvzmpcmxwe.eu-central-1.rds.amazonaws.com;Database=patenmatch-staging;Username=patenmatch;Password=${var.postgres_password};SSL Mode=VerifyFull;Root Certificate=global-bundle.p7b" },
       { "name": "Jwt__Secret", "value": var.jwt_secret }
     ],
     "logConfiguration": {

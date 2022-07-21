@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
+
+## [1.0.0-rc9] - 2022-07-21
 ### Added
 - Add Ukranian language support for to `/v1/target_group` (language code: `ua`)
 - Add target group description text to make-match-query.html example based upon the test frontend
@@ -73,7 +75,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc8...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc9...HEAD
+[1.0.0-rc9]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc8...v1.0.0-rc9
 [1.0.0-rc8]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc5...v1.0.0-rc8
 [1.0.0-rc5]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc4...v1.0.0-rc5
 [1.0.0-rc4]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc3...v1.0.0-rc4

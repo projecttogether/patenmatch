@@ -15,12 +15,12 @@ variable "public_subnets" {
 
 variable "staging-api-image" {
   type = string
-  default = "api-v1.0.0-rc8"
+  default = "api-v1.0.0-rc9"
 }
 
 variable "staging-frontend-image" {
   type = string
-  default = "frontend-v1.0.0-rc8"
+  default = "frontend-v1.0.0-rc9"
 }
 
 variable "cert-arn" {
@@ -28,13 +28,7 @@ variable "cert-arn" {
   default = "arn:aws:acm:eu-central-1:865207036790:certificate/079ddee4-459e-4f49-95eb-548c24353b50"
 }
 
-variable "documentdb_username" {
-  type = string
-  default = "patenmatch"
-  sensitive = true
-}
-
-variable "documentdb_password" {
+variable "postgres_password" {
   type = string
   sensitive = true
 }

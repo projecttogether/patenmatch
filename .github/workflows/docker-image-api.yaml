@@ -18,6 +18,7 @@ jobs:
     - name: Run API integration tests
       run: |
         docker-compose --profile with-api up -d
+        sleep 3
         docker-compose --profile integration-tests run api_integration_tests
         docker-compose --profile with-api down
     - name: Log into registry
