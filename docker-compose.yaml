@@ -1,23 +1,23 @@
 version: "3.9"
 
 services:
-  mongodb:
-    image: mongo
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: root
-    ports:
-      - 27017:27017
+  # mongodb:
+  #   image: mongo
+  #   environment:
+  #     MONGO_INITDB_ROOT_USERNAME: root
+  #     MONGO_INITDB_ROOT_PASSWORD: root
+  #   ports:
+  #     - 27017:27017
 
-  dynamodb_local:
-    image: "amazon/dynamodb-local:latest"
-    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
-    ports:
-      - "8000:8000"
-    working_dir: /home/dynamodblocal
-    volumes:
-      - "dynamodb:/home/dynamodblocal/data"
-    user: root
+  # dynamodb_local:
+  #   image: "amazon/dynamodb-local:latest"
+  #   command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+  #   ports:
+  #     - "8000:8000"
+  #   working_dir: /home/dynamodblocal
+  #   volumes:
+  #     - "dynamodb:/home/dynamodblocal/data"
+  #   user: root
   
   postgres:
     image: postgres

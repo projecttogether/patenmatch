@@ -26,7 +26,8 @@ describe('Match workflow use case', () => {
       target_group: 0,
       language: 'en',
       integration_name: 'integration-tests',
-      integration_url: 'https://test.tld'
+      integration_url: 'https://test.tld',
+      accept_privacy_policy: true
     });
     expect(response.statusCode).toBe(200);
 
@@ -45,8 +46,6 @@ describe('Match workflow use case', () => {
     lastEmail = await helper.getLastEmail();
     expect(lastEmail.type).toBe('match-result');
     expect(lastEmail.recipient).toBe('test@example.com');
-
-
   });
 
 });
