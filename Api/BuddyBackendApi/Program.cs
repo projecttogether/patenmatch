@@ -90,6 +90,7 @@ builder.Services.AddHealthChecks();
 var app = builder.Build();
 
 // Do migrations if necessary
+AwsCerts.LoadCerts();
 if (databaseType == "Postgres")
 {
     using var scope = app.Services.CreateScope();
