@@ -29,7 +29,7 @@ public class MatchQueryController : ControllerBase
         [FromQuery(Name = "redirect_url")] string redirectUrl)
     {
         // Reject not accepted privacy policy
-        // From neither a legal nor technical perspective, this probably isn't required,
+        // From neither a legal nor a technical perspective this is required,
         // but it makes the process more explicit.
         if (!input.AcceptPrivacyPolicy)
         {
