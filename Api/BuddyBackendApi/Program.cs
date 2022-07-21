@@ -9,8 +9,10 @@ using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
 using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
+using BuddyBackendApi.Infrastructure.PostgresEFCore;
 using BuddyBackendApi.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,6 +46,9 @@ switch (databaseType)
         builder.Services.AddSingleton(context);
         builder.Services.AddScoped<IOrganizationRepository, AwsDynamoDbOrganizationRepository>();
         builder.Services.AddScoped<IMatchStatRepository, AwsDynamoDbMatchStatRepository>();
+        break;
+    case "Postgres":
+        builder.Services.AddPostgresInfra(builder.Configuration.GetSection("Postgres").GetValue<string>("ConnectionString"));
         break;
     default:
         throw new ArgumentException("Unknown database type");
@@ -83,6 +88,13 @@ builder.Services.AddCors(options =>
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();
+
+// Do migrations if necessary
+if (databaseType == "Postgres")
+{
+    using var scope = app.Services.CreateScope();
+    scope.ServiceProvider.GetRequiredService<EfContext>().Database.Migrate();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

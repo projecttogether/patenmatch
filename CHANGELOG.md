@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Add Ukranian language support for to `/v1/target_group` (language code: `ua`)
 - Add target group description text to make-match-query.html example based upon the test frontend
+- Add support for a PostgreSQL backend
 
 ### Changed
 - Fix missing JWT secret in development config

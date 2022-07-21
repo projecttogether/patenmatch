@@ -18,6 +18,15 @@ services:
     volumes:
       - "dynamodb:/home/dynamodblocal/data"
     user: root
+  
+  postgres:
+    image: postgres
+    environment:
+      POSTGRES_USER: patenmatch
+      POSTGRES_PASSWORD: patenmatch
+      POSTGRES_DB: patenmatch
+    ports:
+      - 5432:5432
 
   api:
     image: api
@@ -29,6 +38,7 @@ services:
       - 5076:80
     profiles:
       - with-api
+      - with-full
 
   api_integration_tests:
     image: node:lts
@@ -39,6 +49,14 @@ services:
     network_mode: "host"
     profiles:
       - integration-tests
+  
+  grafana:
+    image: grafana/grafana
+    ports:
+      - 3000:3000
+    profiles:
+      - with-grafana
+      - with-full
 
 volumes:
   dynamodb:
