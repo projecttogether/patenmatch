@@ -28,6 +28,15 @@ public class MatchQueryController : ControllerBase
     public async Task<IActionResult> MakeMatch(CreateMatchQueryInput input,
         [FromQuery(Name = "redirect_url")] string redirectUrl)
     {
+        // Reject not accepted privacy policy
+        // From neither a legal nor technical perspective, this probably isn't required,
+        // but it makes the process more explicit.
+        if (!input.AcceptPrivacyPolicy)
+        {
+            ModelState.AddModelError(nameof(input.AcceptPrivacyPolicy), "Privacy policy not accepted");
+            return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+        }
+
         // If we have no positional data, output error in the ASP.NET format
         var position = await ValidateAndResolveLocation(input);
         if (position == null)

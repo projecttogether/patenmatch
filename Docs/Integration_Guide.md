@@ -75,11 +75,14 @@ Content-Type: application/json
   "target_group": 0,
   "language": "de",
   "integration_name": "name-of-my-website",
-  "integration_url": "https://my-website.tld/patenmatch-form"
+  "integration_url": "https://my-website.tld/patenmatch-form",
+  "accept_privacy_policy": true
 }
 ```
 
 Beim Feld `target_group` handelt es sich um die `id` des zuvor angefragten Zielgruppen. `integration_name` bezeichnet den Namen der Integration, also typischerweise den Namen Ihrer Organisation/Initiative und wird in der Bestätigungsemail verwendet. `integration_url` bezeichnet die URL des Formulars, von dem die Anfrage aus abgeschickt wurde (`window.location.href`).
+
+Das Feld `accept_privacy_policy` muss `true` sein. Andernfalls wird die Anfrage mit einem Fehler (HTTP Bad Request) abgelehnt. Die Überprüfung des Flags ist auf Integrationsseite zu tätigen und soll durch eine Checkbox abgebildet werden (siehe dazu auch das angehängte Beispiel).
 
 Alternativ zu `postal_address` können Geo-Koordinaten angegeben werden, die zuvor per GPS ermittelt wurden.
 
@@ -98,7 +101,8 @@ Content-Type: application/json
   "target_group": 0,
   "language": "de",
   "integration_name": "name-of-my-website",
-  "integration_url": "https://my-website.tld/patenmatch-form"
+  "integration_url": "https://my-website.tld/patenmatch-form",
+  "accept_privacy_policy": true
 }
 ```
 

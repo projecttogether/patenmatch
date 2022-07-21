@@ -51,4 +51,8 @@ public class CreateMatchQueryInput
     [MinLength(10)]
     [MaxLength(80)]
     public string IntegrationUrl { get; set; } = null!;
+
+    [JsonPropertyName("accept_privacy_policy")]
+    [Required]
+    public bool AcceptPrivacyPolicy { get; set; }
 }

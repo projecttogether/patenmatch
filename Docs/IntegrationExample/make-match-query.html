@@ -64,6 +64,7 @@
           language: LANGUAGE,
           integration_name: INTEGRATION_NAME,
           integration_url: INTEGRATION_URL,
+          accept_privacy_policy: true // Is checked on the caller side
         })
       });
 
@@ -83,10 +84,15 @@
         const email = document.getElementById('buddyapp-email').value;
         const postalCode = document.getElementById('buddyapp-postal-code').value;
         const targetGroup = document.getElementById('buddyapp-target-groups').value;
+        const acceptPrivacyPolicy = document.getElementById('buddyapp-accept-privacy-policy').checked;
         
-        // Send the request to the match API
-        const success = await sendMatchRequest(firstName, lastName, email, postalCode, targetGroup);
-        document.getElementById('buddyapp-result-message').innerText = success ? 'Erfolgreich abgeschickt' : 'Fehler. Überprüfe die Eingaben';
+        if (acceptPrivacyPolicy) {
+          // Send the request to the match API
+          const success = await sendMatchRequest(firstName, lastName, email, postalCode, targetGroup);
+          document.getElementById('buddyapp-result-message').innerText = success ? 'Erfolgreich abgeschickt' : 'Fehler. Überprüfe die Eingaben';
+        } else {
+          document.getElementById('buddyapp-result-message').innerText = 'Fehler: Datenschutzbestimmungen nicht akzeptiert';
+        }
       });
     });
 
@@ -110,6 +116,11 @@
     <label>Wer möchte am Patenschaftsprogramm teilnehmen?</label>
     <select id="buddyapp-target-groups"></select>
     <p id="buddyapp-target-groups-description"></p>
+
+    <p>
+      <input type="checkbox" id="buddyapp-accept-privacy-policy" checked="false" />
+      Datenschutzbestimmungen akzeptieren
+    </p>
 
     <button type="button" id="buddyapp-match-button">Absenden</button>
 

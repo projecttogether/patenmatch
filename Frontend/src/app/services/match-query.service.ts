@@ -42,6 +42,7 @@ export class MatchQueryService {
       language: matchQuery.language,
       integration_name: 'admin-frontend',
       integration_url: window.location.href,
+      accept_privacy_policy: true
     });
   }
 
@@ -59,6 +60,7 @@ export class MatchQueryService {
       language: matchQuery.language,
       integration_name: 'admin-frontend',
       integration_url: window.location.href,
+      accept_privacy_policy: true
     }, {
       params: {
         redirect_url: window.location.href,

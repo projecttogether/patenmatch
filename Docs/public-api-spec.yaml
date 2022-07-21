@@ -70,7 +70,10 @@ paths:
                   minLength: 10
                   maxLength: 80
                   description: URL pointing to the form of the integration
-              required: ['first_name', 'last_name', 'email', 'purpose', 'integration_name']
+                accept_privacy_policy:
+                  type: bool
+                  description: Whether or not the privacy policy is accepted. Must be true.
+              required: ['first_name', 'last_name', 'email', 'purpose', 'integration_name', 'integration_url', 'accept_privacy_policy']
       responses:
         '200':
           description: Message indicating the confirmation email has been sent successfully
