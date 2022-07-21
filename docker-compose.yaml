@@ -34,6 +34,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       AWS__DynamoDbDevServiceUrl: http://dynamodb_local:8000
       MongoDB__Host: mongodb
+      Postgres__ConnectionString: "Host=postgres;Database=patenmatch;Username=patenmatch;Password=patenmatch"
     ports:
       - 5076:80
     profiles:

@@ -5,9 +5,9 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore;
 
 public class EfContext : DbContext
 {
-    public DbSet<Organization> Organizations { get; set; }
+    public DbSet<Organization> Organizations { get; init; } = null!;
 
-    public DbSet<MatchStat> MatchStats { get; set; }
+    public DbSet<MatchStat> MatchStats { get; init; } = null!;
 
     public EfContext(DbContextOptions<EfContext> options) : base(options)
     {
