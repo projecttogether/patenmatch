@@ -1,30 +1,32 @@
+
 Liebes Team von {{organization_name}},
 
-über BuddyApp habt ihr eine neue Anfrage von einem Mentee für die Teilnahme an Eurem Patenprogramm erhalten.
+ihr habt eine neue Anfrage über patenmatch.de von einem Mentee für die Teilnahme an Eurem Patenschaftsprogramm erhalten.
 
 Hier die Kontaktdaten der Person:
 {{first_name}} {{last_name}}
 {{email}}
 
-Bitte schreibt direkt proaktiv an diese Mailadresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.
 
-Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit bei Freddi Lange von ProjectTogether: flange@projecttogether.org
+Bitte schreibt direkt proaktiv an diese Email-Adresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.
 
+
+Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit bei Freddi Lange von ProjectTogether: patenmatch@projecttogether.org
 
 Danke für Eure großartige Arbeit und herzliche Grüße
 das Team von ProjectTogether
 
 --
 
-Dies ist ein Service von ProjectTogether.
+Dies ist ein Service von ProjectTogether. ProjectTogether ist dabei nicht weisungsgebunden.
 
-Zur Verarbeitung personenbezogener Daten siehe unsere <a href="">Datenschutzerklärung</a>.
+Zur Verarbeitung personenbezogener Daten siehe unsere Datenschutzerklärung: https://patenmatch.de/datenschutz/
 
 
 ProjectTogether gGmbH
 im FREIRAUM in der Box
 Boxhagener Str. 96 (im Garten), 10245 Berlin
-http://projecttogether.org
+https://projecttogether.org
 
 Sitz der Gesellschaft: München
 Registergericht: Amtsgericht München, HRB 218414
