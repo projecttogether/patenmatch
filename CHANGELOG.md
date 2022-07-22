@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.0.0-rc10] - 2022-07-22
+### Added
+- Add more target groups "adulescent" and "student"
+
+### Changed
+- Update email templates
+- Update target group translations
+
 ## [1.0.0-rc9] - 2022-07-21
 ### Added
 - Add Ukranian language support for to `/v1/target_group` (language code: `ua`)
@@ -75,7 +83,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc9...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc10...HEAD
+[1.0.0-rc10]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc9...v1.0.0-rc10
 [1.0.0-rc9]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc8...v1.0.0-rc9
 [1.0.0-rc8]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc5...v1.0.0-rc8
 [1.0.0-rc5]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc4...v1.0.0-rc5
