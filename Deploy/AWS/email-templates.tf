@@ -1,6 +1,6 @@
 resource "aws_ses_template" "confirm-email-de" {
   name = "${var.prj_prefix}-confirm-email-de"
-  subject = "Patenmatch: Bestätige deine Anfrage"
+  subject = "[Patenmatch] Bestätige deine Anfrage für einen Paten / eine Patin"
   html = file("${path.module}/EmailTemplates/confirm-email.de.html")
   text = file("${path.module}/EmailTemplates/confirm-email.de.txt")
 }
@@ -23,7 +23,7 @@ resource "aws_ses_template" "confirm-email-ua" {
 
 resource "aws_ses_template" "match-result-de" {
   name = "${var.prj_prefix}-match-result-de"
-  subject = "Patenmatch: Neue Anfrage eines Mentees für Euer Patenprogramm"
+  subject = "[Patenmatch] Neue Anfrage eines Mentees für Euer Patenprogramm"
   html = file("${path.module}/EmailTemplates/match-result.de.html")
   text = file("${path.module}/EmailTemplates/match-result.de.txt")
 }
