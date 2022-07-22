@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Update email templates
 - Update target group translations
+- Rename staging to prod deployment and use higher hardware specs
 
 ## [1.0.0-rc9] - 2022-07-21
 ### Added
