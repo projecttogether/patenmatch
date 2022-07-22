@@ -1,24 +1,24 @@
-resource "aws_ecs_cluster" "staging" {
-  name = "${var.prj_prefix}-staging-cluster"
+resource "aws_ecs_cluster" "prod" {
+  name = "${var.prj_prefix}-prod-cluster"
   setting {
     name  = "containerInsights"
     value = "enabled"
   }
 }
 
-resource "aws_ecs_cluster_capacity_providers" "staging" {
-  cluster_name = aws_ecs_cluster.staging.name
-  capacity_providers = ["FARGATE_SPOT"]
+resource "aws_ecs_cluster_capacity_providers" "prod" {
+  cluster_name = aws_ecs_cluster.prod.name
+  capacity_providers = ["FARGATE", "FARGATE_SPOT"]
 }
 
 ###### API
-resource "aws_ecs_task_definition" "staging-api" {
-  family = "${var.prj_prefix}-staging-api"
-  cpu = 256
-  memory = 512
+resource "aws_ecs_task_definition" "prod-api" {
+  family = "${var.prj_prefix}-prod-api"
+  cpu = 2
+  memory = 4
   container_definitions = jsonencode([{
     "name": "api",
-    "image": "${aws_ecr_repository.main.repository_url}:${var.staging-api-image}",
+    "image": "${aws_ecr_repository.main.repository_url}:${var.prod-api-image}",
     "portMappings": [
       {
         "containerPort": 80,
@@ -30,7 +30,7 @@ resource "aws_ecs_task_definition" "staging-api" {
     "environment": [
       { "name": "AWS__ProjectPrefix", "value": var.prj_prefix },
       { "name": "DatabaseType", "value": "Postgres" },
-      { "name": "Postgres__ConnectionString", "value": "Host=patenmatch-db.cwpvzmpcmxwe.eu-central-1.rds.amazonaws.com;Database=patenmatch-staging;Username=patenmatch;Password=${var.postgres_password};SSL Mode=VerifyFull;Root Certificate=global-bundle.p7b" },
+      { "name": "Postgres__ConnectionString", "value": "Host=patenmatch-db.cwpvzmpcmxwe.eu-central-1.rds.amazonaws.com;Database=patenmatch-prod;Username=patenmatch;Password=${var.postgres_password};SSL Mode=VerifyFull;Root Certificate=global-bundle.p7b" },
       { "name": "Jwt__Secret", "value": var.jwt_secret }
     ],
     "logConfiguration": {
@@ -49,21 +49,26 @@ resource "aws_ecs_task_definition" "staging-api" {
   network_mode = "awsvpc"
 }
 
-resource "aws_ecs_service" "staging-api" {
-  name = "${var.prj_prefix}-staging-api"
-  cluster = aws_ecs_cluster.staging.id
-  task_definition = aws_ecs_task_definition.staging-api.arn
+resource "aws_ecs_service" "prod-api" {
+  name = "${var.prj_prefix}-prod-api"
+  cluster = aws_ecs_cluster.prod.id
+  task_definition = aws_ecs_task_definition.prod-api.arn
   desired_count = 1
   depends_on = [
     aws_lb_listener.http
   ]
 
-  # Only use SPOT instances for now
   capacity_provider_strategy {
-    base = 0
-    weight = 100
-    capacity_provider = "FARGATE_SPOT"
+    base = 1
+    weight = 70
+    capacity_provider = "FARGATE"
   }
+
+  # capacity_provider_strategy {
+  #   base = 0
+  #   weight = 30
+  #   capacity_provider = "FARGATE_SPOT"
+  # }
 
   network_configuration {
     security_groups = [aws_security_group.task.id]
@@ -72,20 +77,20 @@ resource "aws_ecs_service" "staging-api" {
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.staging-api.id
+    target_group_arn = aws_lb_target_group.prod-api.id
     container_name = "api"
     container_port = 80
   }
 }
 
 ###### Frontend
-resource "aws_ecs_task_definition" "staging-frontend" {
-  family = "${var.prj_prefix}-staging-frontend"
+resource "aws_ecs_task_definition" "prod-frontend" {
+  family = "${var.prj_prefix}-prod-frontend"
   cpu = 256
   memory = 512
   container_definitions = jsonencode([{
     "name": "frontend",
-    "image": "${aws_ecr_repository.main.repository_url}:${var.staging-frontend-image}",
+    "image": "${aws_ecr_repository.main.repository_url}:${var.prod-frontend-image}",
     "portMappings": [
       {
         "containerPort": 80,
@@ -111,10 +116,10 @@ resource "aws_ecs_task_definition" "staging-frontend" {
   network_mode = "awsvpc"
 }
 
-resource "aws_ecs_service" "staging-frontend" {
-  name = "${var.prj_prefix}-staging-frontend"
-  cluster = aws_ecs_cluster.staging.id
-  task_definition = aws_ecs_task_definition.staging-frontend.arn
+resource "aws_ecs_service" "prod-frontend" {
+  name = "${var.prj_prefix}-prod-frontend"
+  cluster = aws_ecs_cluster.prod.id
+  task_definition = aws_ecs_task_definition.prod-frontend.arn
   desired_count = 1
   depends_on = [
     aws_lb_listener.http
@@ -134,7 +139,7 @@ resource "aws_ecs_service" "staging-frontend" {
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.staging-frontend.id
+    target_group_arn = aws_lb_target_group.prod-frontend.id
     container_name = "frontend"
     container_port = 80
   }

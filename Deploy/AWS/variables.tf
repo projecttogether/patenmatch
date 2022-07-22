@@ -13,12 +13,12 @@ variable "public_subnets" {
   default = ["subnet-789"]
 }
 
-variable "staging-api-image" {
+variable "prod-api-image" {
   type = string
   default = "api-v1.0.0-rc9"
 }
 
-variable "staging-frontend-image" {
+variable "prod-frontend-image" {
   type = string
   default = "frontend-v1.0.0-rc9"
 }
