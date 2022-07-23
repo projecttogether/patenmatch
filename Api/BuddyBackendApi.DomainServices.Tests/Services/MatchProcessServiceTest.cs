@@ -87,6 +87,21 @@ public class MatchProcessServiceTest
     }
 
     [Fact]
+    public async Task ShouldNotStoreMultipleMatchStatsForTheSameMatchQuery()
+    {
+        // Given a match process service
+        var (matchProcessService, _, matchStatRepository) = await NewMatchProcessService();
+
+        // When a match process is run with match data that leads to a successful match
+        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch();
+        Assert.True(await matchProcessService.RunMatchProcess(matchQuery)); // 1st time
+        Assert.True(await matchProcessService.RunMatchProcess(matchQuery)); // 2nd time
+
+        // Then there should only be a single match stat
+        Assert.Single(await matchStatRepository.FindAll());
+    }
+
+    [Fact]
     public void ShouldBuildCorrectMatchRedirectUrlNoExistingParams()
     {
         var redirectUrl = MatchProcessService.BuildMatchRedirectUrl("https://example.com/some", true);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
@@ -14,6 +15,11 @@ public class FakeMatchStatRepository : IMatchStatRepository
     {
         _matchStats.Add(matchStat);
         return Task.CompletedTask;
+    }
+
+    public Task<MatchStat?> FindById(Guid id)
+    {
+        return Task.FromResult(_matchStats.FirstOrDefault(stat => stat.Id == id));
     }
 
     public Task<IEnumerable<MatchStat>> FindAll()

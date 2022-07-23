@@ -43,7 +43,7 @@ public class StubEmailService : IEmailService
         public object? Data { get; set; }
     }
 
-    public LastEmailT? LastEmail { get; set; }
+    private LastEmailT? LastEmail { get; set; }
 
     public Task SendMatchQueryConfirmationToUser(string confirmUrl, MatchQuery matchQuery)
     {
@@ -71,5 +71,12 @@ public class StubEmailService : IEmailService
         };
 
         return Task.CompletedTask;
+    }
+
+    public LastEmailT? PopEmail()
+    {
+        var lastEmail = LastEmail;
+        LastEmail = null;
+        return lastEmail;
     }
 }

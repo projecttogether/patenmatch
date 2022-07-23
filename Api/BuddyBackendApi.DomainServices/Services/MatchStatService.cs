@@ -17,6 +17,17 @@ public class MatchStatService
     }
 
     /// <summary>
+    /// Checks if there already is a match stat for the given ID (match query/match stat ID)
+    /// </summary>
+    /// <param name="id">UUID</param>
+    /// <returns></returns>
+    public async Task<bool> HasMatchStatForId(Guid id)
+    {
+        var matchStat = await _matchStatRepository.FindById(id);
+        return matchStat != null;
+    }
+
+    /// <summary>
     /// Randomizes and stores a match stat
     /// </summary>
     /// <param name="matchQuery"></param>
@@ -24,7 +35,9 @@ public class MatchStatService
     public async Task StoreMatchStat(MatchQuery matchQuery, Organization? matchedOrganization)
     {
         var randomizedLocation = RandomizeLocation(matchQuery.Location);
-        var matchStat = new MatchStat(matchQuery.FirstName, matchQuery.LastName, matchQuery.Email,
+
+        // Derive match stat ID from match stat so we have a unique association between both
+        var matchStat = new MatchStat(matchQuery.Id, matchQuery.FirstName, matchQuery.LastName, matchQuery.Email,
             randomizedLocation, matchQuery.TargetGroup, matchQuery.IntegrationName, matchQuery.IntegrationUrl,
             matchedOrganization?.Id);
 

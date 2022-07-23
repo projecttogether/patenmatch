@@ -62,6 +62,11 @@ public class MatchProcessService
         // Find best match
         var topMatch = await _matchService.FindTopMatch(matchQuery);
 
+        // If the match has already been processed (i.e. send a mail), stop here and just return the result
+        // as we expect to already have sent an email to the org
+        if (await _matchStatService.HasMatchStatForId(matchQuery.Id))
+            return topMatch != null;
+
         // Store some (anonymized) statistics
         await _matchStatService.StoreMatchStat(matchQuery, topMatch?.Organization);
 

@@ -13,4 +13,11 @@ public interface IMatchStatRepository
     /// <param name="matchStat">Match stat you want to persist</param>
     /// <returns></returns>
     Task Create(MatchStat matchStat);
+
+    /// <summary>
+    /// Finds a match stat by its UUID
+    /// </summary>
+    /// <param name="id">UUID</param>
+    /// <returns></returns>
+    Task<MatchStat?> FindById(Guid id);
 }

@@ -16,4 +16,9 @@ public class MongoDbMatchStatRepository : IMatchStatRepository
     {
         await _context.MatchStatCollection.InsertOneAsync(matchStat);
     }
+
+    public Task<MatchStat?> FindById(Guid id)
+    {
+        throw new NotImplementedException();
+    }
 }

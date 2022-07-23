@@ -46,6 +46,12 @@ describe('Match workflow use case', () => {
     lastEmail = await helper.getLastEmail();
     expect(lastEmail.type).toBe('match-result');
     expect(lastEmail.recipient).toBe('test@example.com');
+
+    // When we invoke the email link a second type, we still expect a redirect, but no email
+    const confirmResponseNo2 = await request('').get(confirmationLinkFromEmail);
+    expect(confirmResponseNo2.statusCode).toBe(302);
+    lastEmail = await helper.getLastEmail();
+    expect(lastEmail.type).toBeUndefined();
   });
 
 });

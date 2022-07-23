@@ -73,4 +73,9 @@ public class AwsDynamoDbMatchStatRepository : IMatchStatRepository
 
         await _context.DbContext.SaveAsync(dynamoMatchStat);
     }
+
+    public Task<MatchStat?> FindById(Guid id)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -1,6 +1,5 @@
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.Infrastructure.PostgresEFCore;
 
 namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories;
 
@@ -17,5 +16,10 @@ public class EfMatchStatRepository : IMatchStatRepository
     {
         _context.MatchStats.Add(matchStat);
         return _context.SaveChangesAsync();
+    }
+
+    public Task<MatchStat?> FindById(Guid id)
+    {
+        return _context.MatchStats.FindAsync(id).AsTask();
     }
 }

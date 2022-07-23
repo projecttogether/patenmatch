@@ -7,6 +7,11 @@ namespace BuddyBackendApi.DomainModel;
 public record MatchQuery
 {
     /// <summary>
+    /// Unique identifier
+    /// </summary>
+    public Guid Id { get; set; }
+
+    /// <summary>
     /// First name
     /// </summary>
     public string FirstName { get; init; }
@@ -60,6 +65,7 @@ public record MatchQuery
     public MatchQuery(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
         Language language, string integrationName, string integrationUrl)
     {
+        Id = Guid.NewGuid();
         FirstName = firstName;
         LastName = lastName;
         Email = email;

@@ -63,6 +63,7 @@ public record MatchStat
     /// <summary>
     /// Constructor
     /// </summary>
+    /// <param name="id">Match stat UUID (derived from the match query UUID)</param>
     /// <param name="firstName">First name</param>
     /// <param name="lastName">Last name</param>
     /// <param name="email">Email</param>
@@ -71,10 +72,10 @@ public record MatchStat
     /// <param name="integrationName">Name of the integrating organization</param>
     /// <param name="integrationUrl">Integration url from the match query</param>
     /// <param name="matchedOrganizationId">Matched organization ID</param>
-    public MatchStat(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
+    public MatchStat(Guid id, string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
         string integrationName, string integrationUrl, Guid? matchedOrganizationId)
     {
-        Id = Guid.NewGuid();
+        Id = id;
         FirstName = firstName;
         LastName = lastName;
         Email = email;

@@ -26,6 +26,6 @@ public class TestingController : ControllerBase
         if (_serviceProvider.GetService<IEmailService>() is not StubEmailService stubEmailService)
             return NotFound();
 
-        return Ok(stubEmailService.LastEmail);
+        return Ok(stubEmailService.PopEmail());
     }
 }
