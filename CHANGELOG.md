@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 ### Added
 - WAF rule to limit requests to 100/5 minutes
+- Add Arabic language translations
 
 ## [1.0.0-rc10] - 2022-07-22
 ### Added
