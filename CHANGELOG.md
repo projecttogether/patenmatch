@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
+
+## [1.0.0-rc11] - 2022-07-23
 ### Added
 - WAF rule to limit requests to 100/5 minutes
 - Add Arabic language translations
@@ -89,7 +91,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc10...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc11...HEAD
+[1.0.0-rc11]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc10...v1.0.0-rc11
 [1.0.0-rc10]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc9...v1.0.0-rc10
 [1.0.0-rc9]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc8...v1.0.0-rc9
 [1.0.0-rc8]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc5...v1.0.0-rc8
