@@ -46,6 +46,11 @@ public record MatchStat
     public TargetGroup TargetGroup { get; init; }
 
     /// <summary>
+    /// Language the person speaks
+    /// </summary>
+    public Language Language { get; init; }
+
+    /// <summary>
     /// Name of the integrating organization
     /// </summary>
     public string IntegrationName { get; init; }
@@ -69,11 +74,13 @@ public record MatchStat
     /// <param name="email">Email</param>
     /// <param name="location">Fuzzed location of the person (only pass a fuzzy location here)</param>
     /// <param name="targetGroup">Target group the person identifies with</param>
+    /// <param name="language">Language the person speaks</param>
     /// <param name="integrationName">Name of the integrating organization</param>
     /// <param name="integrationUrl">Integration url from the match query</param>
     /// <param name="matchedOrganizationId">Matched organization ID</param>
-    public MatchStat(Guid id, string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
-        string integrationName, string integrationUrl, Guid? matchedOrganizationId)
+    public MatchStat(Guid id, string firstName, string lastName, string email, GeoPosition location,
+        TargetGroup targetGroup, Language language, string integrationName, string integrationUrl,
+        Guid? matchedOrganizationId)
     {
         Id = id;
         FirstName = firstName;
@@ -83,6 +90,7 @@ public record MatchStat
         UpdatedAt = CreatedAt;
         Location = location;
         TargetGroup = targetGroup;
+        Language = language;
         IntegrationName = integrationName;
         IntegrationUrl = integrationUrl;
         MatchedOrganizationId = matchedOrganizationId;

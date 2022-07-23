@@ -50,6 +50,9 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Language")
+                        .HasColumnType("integer");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasColumnType("text");

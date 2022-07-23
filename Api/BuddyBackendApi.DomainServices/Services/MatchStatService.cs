@@ -38,8 +38,8 @@ public class MatchStatService
 
         // Derive match stat ID from match stat so we have a unique association between both
         var matchStat = new MatchStat(matchQuery.Id, matchQuery.FirstName, matchQuery.LastName, matchQuery.Email,
-            randomizedLocation, matchQuery.TargetGroup, matchQuery.IntegrationName, matchQuery.IntegrationUrl,
-            matchedOrganization?.Id);
+            randomizedLocation, matchQuery.TargetGroup, matchQuery.Language, matchQuery.IntegrationName,
+            matchQuery.IntegrationUrl, matchedOrganization?.Id);
 
         await _matchStatRepository.Create(matchStat);
     }
