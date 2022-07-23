@@ -22,8 +22,8 @@ resource "aws_ses_template" "confirm-email-ua" {
 resource "aws_ses_template" "confirm-email-ar" {
   name = "${var.prj_prefix}-confirm-email-ar"
   subject = "[Patenmatch] يرجى تأكيد طلبك للحصول على مرافق"
-  html = file("${path.module}/EmailTemplates/confirm-email.ua.html")
-  text = file("${path.module}/EmailTemplates/confirm-email.ua.txt")
+  html = file("${path.module}/EmailTemplates/confirm-email.ar.html")
+  text = file("${path.module}/EmailTemplates/confirm-email.ar.txt")
 }
 
 ##################################################################################
