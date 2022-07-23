@@ -7,6 +7,7 @@ Hier die Kontaktdaten der Person:
 {{first_name}} {{last_name}}
 {{email}}
 
+{{first_name}} hat das Anfrageformular in {{language}} ausgefüllt.
 
 Bitte schreibt direkt proaktiv an diese Email-Adresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.
 

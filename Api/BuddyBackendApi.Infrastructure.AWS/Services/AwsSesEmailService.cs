@@ -70,6 +70,7 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
                 first_name = matchQuery.FirstName,
                 last_name = matchQuery.LastName,
                 email = matchQuery.Email,
+                language = LanguageHelpers.ToHumanFriendlyGerman(matchQuery.Language),
             }),
         };
 

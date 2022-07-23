@@ -47,4 +47,22 @@ public static class LanguageHelpers
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };
     }
+
+    /// <summary>
+    /// Converts a language to a human-friendly name
+    /// </summary>
+    /// <param name="language">Language</param>
+    /// <returns>Name string</returns>
+    /// <exception cref="ArgumentOutOfRangeException">If an unknown language is passed<</exception>
+    public static string ToHumanFriendlyGerman(Language language)
+    {
+        return language switch
+        {
+            Language.English => "Englisch",
+            Language.German => "Deutsch",
+            Language.Ukrainian => "Ukrainisch",
+            Language.Arabic => "Arabisch",
+            _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
+        };
+    }
 }
