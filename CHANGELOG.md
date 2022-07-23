@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### [1.0.0-rc12] - 2022-07-23
+### Added
+- Add language field to `MatchStat` model (derived from the match query)
+
+### Changed
+- Fix incorrect email template being used for Arabic translations
+
 ## [1.0.0-rc11] - 2022-07-23
 ### Added
 - WAF rule to limit requests to 100/5 minutes
@@ -91,7 +98,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc11...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc12...HEAD
+[1.0.0-rc12]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc11...v1.0.0-rc12
 [1.0.0-rc11]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc10...v1.0.0-rc11
 [1.0.0-rc10]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc9...v1.0.0-rc10
 [1.0.0-rc9]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc8...v1.0.0-rc9
