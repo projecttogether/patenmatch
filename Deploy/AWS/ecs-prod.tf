@@ -31,7 +31,8 @@ resource "aws_ecs_task_definition" "prod-api" {
       { "name": "AWS__ProjectPrefix", "value": var.prj_prefix },
       { "name": "DatabaseType", "value": "Postgres" },
       { "name": "Postgres__ConnectionString", "value": "Host=patenmatch-db.cwpvzmpcmxwe.eu-central-1.rds.amazonaws.com;Database=patenmatch-prod;Username=patenmatch;Password=${var.postgres_password};SSL Mode=VerifyFull;Root Certificate=global-bundle.p7b" },
-      { "name": "Jwt__Secret", "value": var.jwt_secret }
+      { "name": "Jwt__Secret", "value": var.jwt_secret },
+      { "name": "Api__ApiKey", "value": var.api_key }
     ],
     "logConfiguration": {
       "logDriver": "awslogs",

@@ -6,7 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-### [1.0.0-rc12] - 2022-07-23
+## [1.0.0] - 2022-07-23
+### Changed
+- Configure API key via Terraform variables and change it
+- Update version to 1.0.0 release version
+
+## [1.0.0-rc12] - 2022-07-23
 ### Added
 - Add language field to `MatchStat` model (derived from the match query)
 
@@ -98,7 +103,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc12...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc12...v1.0.0
 [1.0.0-rc12]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc11...v1.0.0-rc12
 [1.0.0-rc11]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc10...v1.0.0-rc11
 [1.0.0-rc10]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc9...v1.0.0-rc10

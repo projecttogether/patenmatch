@@ -15,12 +15,12 @@ variable "public_subnets" {
 
 variable "prod-api-image" {
   type = string
-  default = "api-v1.0.0-rc12"
+  default = "api-v1.0.0"
 }
 
 variable "prod-frontend-image" {
   type = string
-  default = "frontend-v1.0.0-rc12"
+  default = "frontend-v1.0.0"
 }
 
 variable "cert-arn" {
@@ -34,6 +34,11 @@ variable "postgres_password" {
 }
 
 variable "jwt_secret" {
+  type = string
+  sensitive = true
+}
+
+variable "api_key" {
   type = string
   sensitive = true
 }
