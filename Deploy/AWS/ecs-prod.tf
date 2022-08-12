@@ -14,8 +14,8 @@ resource "aws_ecs_cluster_capacity_providers" "prod" {
 ###### API
 resource "aws_ecs_task_definition" "prod-api" {
   family = "${var.prj_prefix}-prod-api"
-  cpu = 2048
-  memory = 4096
+  cpu = 512
+  memory = 1024
   container_definitions = jsonencode([{
     "name": "api",
     "image": "${aws_ecr_repository.main.repository_url}:${var.prod-api-image}",
