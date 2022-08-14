@@ -1,5 +1,5 @@
-# Architekturdokument
-Dieses Dokument beschreibt die Softwarearchitektur der Anwendung und verbundenen Designentscheidungen. Die Dokumentation orientiert sich am [arc42](https://www.arc42.de/overview/) Architekturtemplate und folgt i.A. DDD-Entwurfsmustern.
+# Softwarearchitektur Dokumentation
+Dieses Dokument beschreibt die Softwarearchitektur der Anwendung *Patenmatch* und erläutert die damit verbundenen Designentscheidungen. Die Dokumentation orientiert sich am [arc42](https://www.arc42.de/overview/) Architekturtemplate und folgt i.A. DDD-Entwurfsmustern.
 
 ## 1 Einführung und Ziele
 ### 1.1 Aufgabenstellung
@@ -33,6 +33,7 @@ Die Software soll genau den Anforderungen entsprechen, die erwartet werden. Durc
 * Integratoren der Schnittstelle
     * ProjectTogether: min. Testintegration, ggf. Betrieb eines eigenen Frontends
     * Bundesinnenministerium (BMI)/Capgemini: Integration in offizielle App
+    * Handbook Germany
     * ...
 
 ## 2 Randbedingungen
@@ -43,6 +44,9 @@ Da keine eigene Infrastruktur vorhanden ist und AWS (Amazon Web Services) für g
 Die Nutzung soll sich dennoch in einem kosteneffizienten Rahmen bewegen.
 
 ### 2.2 Organisatorische Randbedingungen
+#### Keine Normen
+Es gibt *keine* Normenanforderungen, die die Software erfüllen muss.
+
 #### Managed Hosting
 Das Hosting der Anwendung soll weitgehend durch die Cloud-Plattform gemanaged werden, sodass die Anwendung ohne manuelle Eingriffe sehr zuverlässig läuft und nicht manuell gewartet werden muss (z.B. das Installieren von Betriebssystemupdates).   
 Dies hängt auch damit zusammen, dass die Organisation zurzeit noch nicht das dafür notwendige Personal zur Verfügung hat.
@@ -52,23 +56,19 @@ Dies führt z.T. zu höheren Kosten, ist aber nach Abwägung im Einzelfall zu be
 #### Datenschutz
 Die Software muss DSGVO-konform benutzt werden können. Da es sich nur um eine API handelt, sind Teile (insbesondere die Datenschutzerklärung) ausgelagert. Grundsätzlich gilt aber das Prinzip der Datenminimierung.
 
-### 2.3 Konventionen
-| Konvention | Beschreibung |
-|-----------------------------------|-------------------------------------------------------------|
-| Benennung von Dateien und Ordnern | Namenskonventionen von Dateien und Ordner werden in der für die<br>jeweiligen Technologie üblichen Konvention verwendet. |
-| Versionierung | [Semantic Versioning](https://semver.org/lang/de/)
-
-
 ## 3 Kontextabgrenzung
 ### 3.1 Fachlicher Kontext
-Teil der Anwendung ist die Backend API selbst. Außerdem wird ein Admin Frontend entwickelt, mit dem Stammdaten verwaltet werden können.
-
-Nicht Teil der Anwendung ist die Integration. Diese ist Aufgabe anderer Stakeholder (z.B. für die Integration in die App des BMI).
-
 ![Fachlicher Kontext](./Diagrams/domain_scope.svg)
 
+Zum fachlichen Kontext der Anwendung gehört zum einen eine *Backend API* (im Diagramm beschriftet als "Patenmatch API"). Zum anderen gehört dazu ein *Admin Frontend*, über das die Stammdaten (insbesondere die Organisationen) verwaltet werden können.
+Darüber hinaus wird ein *Test Frontend* entwickelt, über das die Anwendung in Form von User Tests evaluiert werden kann.
+
+Explizit nicht im fachlichen Kontext der Anwendung liegt die Integration. Diese ist Aufgabe anderer Stakeholder (z.B. für die Integration in die App des BMI).
+
 ### 3.2 Technischer Kontext
-_TODO_
+![Technischer Kontext](./Diagrams/technical_scope.svg)
+
+Im Zentrum steht die *Patenmatch API*, die über ein REST/HTTP Protokoll von verschiedenen Clients angesteuert wird (siehe dazu auch *Fachlicher Kontext*).
 
 ## 4 Lösungsstrategie
 | Ziel/Anforderung | Architekturansatz | Details |
@@ -82,9 +82,9 @@ _TODO:_ Verweise auf Details ergänzen
 
 ## 5 Bausteinsicht
 ### Level 1
-Das unten liegende Diagramm stellt die interne Struktur des API Backends dar. Es folgt dabei dem Architekturmuster [Onion Architektur](https://www.innoq.com/de/blog/ddd-mit-onion-architecture-umsetzen/). Das bedeutet, es gibt ein technologiefreies Domänenmodell und die Infrastruktur befindet sich im äußeren Rin. Abhängigkeiten sind nur nach Innen zulässig.
+Das unten liegende Diagramm stellt die interne Struktur des API Backends dar. Es folgt dabei dem Architekturmuster [Onion Architektur](https://www.innoq.com/de/blog/ddd-mit-onion-architecture-umsetzen/). Das bedeutet, es gibt ein technologiefreies Domänenmodell im inneren Ring und die Infrastruktur befindet sich im äußeren Ring. Abhängigkeiten sind nur nach Innen zulässig.
 
-Dies sorgt dafür, dass die Infrastruktur (e.g. Cloud-Plattform, Auswahl der Datenbankdienste) leicht austauschbar ist und sorgt gleichzeitig für eine gute Erweiterbarkeit und Testbarkeit.
+Dies sorgt dafür, dass die Infrastruktur (e.g. Cloud-Plattform, Auswahl der Datenbankdienste) leicht austauschbar ist und sorgt gleichzeitig für eine gute Erweiterbarkeit und Testbarkeit (Qualitätsziel *Wartbarkeit*).
 
 ![Level 1](./Diagrams/level1.svg)
 
@@ -116,9 +116,10 @@ Eine Besonderheit stellt hier der _GeoPlzDB_ Service dar. Hier wird zurzeit kein
 In der Infrastrukturschale befinden sich u.a.:
 * ASP.NET 6 Web API zur Implementierung der REST-API
 * AWS SES (Simple Email Service) zum Versand von E-Mails
-* AWS DynamoDB als Datenbank
-* MongoDB als alternative Datenbank (zurzeit nicht genutzt, aber funktionsfähig)
-* Integrationstests
+* AWS RDS PostgreSQL als Datenbank
+* Unittests und Integrationstests
+
+Im Laufe der Entwicklung ist die Unterstützung für weitere Datenbanken (MongoDB, AWS DynamoDB) implementiert worden. Diese werden aber zurzeit nicht mehr genutzt und können entfernt werden, sobald sich die Wartung nicht mehr lohnt.
 
 ## 6 Laufzeitsicht
 ### Matching Prozess
@@ -132,19 +133,59 @@ Der Workflow schließt den ganzen Ablauf in der Anwendung aus Sicht eines Nutzer
 Weitere Information unter [Workflow.md](./Workflow.md).
 
 ## 7 Verteilungssicht
-TODO
+Die Anwendung läuft in der AWS Cloud und wird, soweit möglich, als *Infrastructure as Code* mittles [Terraform](https://www.terraform.io/) beschrieben.
+
+### Terraform
+Der Großteil der Cloud-Infrastruktur ist mit Terraform abgebildet, dessen Konfiguration im Unterordner `Docs/AWS` zu finden ist.
+
+### Externe Dienste
+Die im folgenden aufgelisteten Dienste werden nicht über Terraform provisioniert, da sie mit anderen Diensten geteilt werden und die Kosten so besser verwaltet werden können.
+
+* **AWS RDS:** Bessere Kostenkontrolle und ggf. geteilt zwischen mehreren Projekten
+* **Grafana:** Betrieben über eine EC2-Instanz. Zurzeit hauptächlich zu Test-/Evaluierungszwecken.
 
 ## 8 Querschnittliche Konzepte
-TODO
+### 8.1 Versionierung nach SemVer
+Für eine konsistente Versionierung wird insbesondere die Backend API nach [Semantic Versioning](https://semver.org) versioniert. Für andere im Zusammenhang stehende Systeme mag es ebenso sinnvoll sein, ist aber nicht explizit gefordert.
+
+### 8.2 RESTful API
+Alle Clients der Patenmatch API (Admin Frontend, Test Frontend, verschiedene Integrationen) greifen auf dieselbe REST-API via HTTP(S) zu. 
+Die API besteht aus einem öffentlichen und einem nicht-öffentlichen Teil.
+
+Für den öffentlichen Teil wird eine OpenAPI Schema gepflegt (unter `Docs/public-api-spec.yaml`).
+Der nicht-öffentliche Teil ist durch einen API-Key geschützt, der auch bei der Anmeldung über das Admin-Frontend eingegeben werden muss.
 
 ## 9 Entwurfsentscheidungen
-TODO
+### 9.1 PostgreSQL als Datenbank
+**Datum:** 2022-07-21
+
+Als Datenbanksystem soll PostgreSQL genutzt werden. Diese Entscheidung ist begründet durch:
+* Grafana als Statistiktool bietet in der Open-Source Version integrierte Unterstützung für PostgreSQL. Andere Datenbanksysteme (wie z.B. MongoDB) sind nur mit Enterprise-Lizenz unterstützt.
+* *AWS RDS* ist auch für kleinere Datenbanken in Bezug auf die Kosten akzeptabel
+* Datenbanken wie *AWS DynamoDB* sind nur bedingt für Datenaggregation geeignet
 
 ## 10 Qualitätsanforderungen
 TODO
 
 ## 11 Risiken und technische Schulden
-TODO
+### 11.1 Technische Risiken
+| Risiko                                          | Beschreibung                                         |
+|-------------------------------------------------|------------------------------------------------------|
+| Hohe Aufwände durch Wechsel der Cloud-Plattform | Das Deployment läuft zwar über eine Terraform-Konfiguration. Diese gilt aber zunächst nur für AWS, sodass ein Wechsel zu einer anderen Plattform mit Aufwand verbunden ist.<br/>Dies hängt insbesondere damit zusammen, dass Vendor-spezifische Komponenten (zurzeit nur AWS SES) verwendet werden. |
+
+### 11.2 Organisatorische oder fachliche Risiken
+| Risiko                                           | Beschreibung                                         |
+|--------------------------------------------------|------------------------------------------------------|
+| Weitgehend fehlende IT-Strukturen im Unternehmen | Da Projekte dieser Art für ProjectTogether neu sind, sind die organisatorischen Strukturen zum dauerhaften Betrieb einer IT-Anwendung noch nicht ausgeprägt. Im Laufe des Projektes muss ein Mindestmaß aufgebaut werden. |
 
 ## 12 Glossar
-TODO
+| Begriff       | Beschreibung                             |
+|---------------|------------------------------------------|
+| AWS           | Amazon Web Services |
+| AWS RDS       | Relationaler Datenbank Service von AWS |
+| AWS SES       | Dienst zum Versenden und Empfangen von E-Mails von AWS |
+| DDD           | [Domain Driven Design](https://de.wikipedia.org/wiki/Domain-driven_Design)     |
+| Grafana       | Software zur Visualisierung von Daten zu Statistikzwecken |
+|||
+| Match         | Übereinstummung zwischen Daten aus Suchanfrage und Organisation |
+| Match Score   | Punktzahl, die die Qualität der Übereinstummung ausdrückt. Je höher die Zahl, desto größer die Übereinstimmung. |

@@ -1,18 +1,20 @@
 @startuml domain_scope
 
-actor Staff
+actor Staff as "ProjectTogether Staff"
 actor Refugee
-actor IntegrationDeveloper
+actor IntegrationDeveloper as "Integration Developer"
 
-frame "BuddyApp Scope" {
-  [BuddyApp Admin Frontend] --> [BuddyApp API] : Forwards data
-  Staff --> [BuddyApp Admin Frontend] : Manages core data
+frame "Patenmatch Scope" {
+  [Patenmatch Admin Frontend] --> [Patenmatch API] : Edits datasets
+  [Test Frontend] --> [Patenmatch API] : Sends form data
+  Staff --> [Patenmatch Admin Frontend] : Manages core data
+  Refugee --> [Test Frontend] : Fills match form
 }
 
 frame "External Integration Scope" {
-  Refugee --> [API Client Integration 1] : Fills and sends match form
-  [API Client Integration 1] --> [BuddyApp API] : Forwards data
-  IntegrationDeveloper --> [API Client Integration 1] : Develops API client
+  Refugee --> [API Client Integration N] : Fills match form
+  [API Client Integration N] --> [Patenmatch API] : Sends form data
+  IntegrationDeveloper --> [API Client Integration N] : Develops API client
 }
 
 @enduml

@@ -1,0 +1,14 @@
+@startuml technical_scope
+
+frame "Patenmatch Scope" {
+  [Patenmatch Admin Frontend] --> [Patenmatch API] : REST HTTP requests
+  [Test Frontend] --> [Patenmatch API] : REST HTTP requests
+}
+
+frame "External Integration Scope" {
+  [API Client Integration 1] --> [Patenmatch API] : REST HTTP requests
+  [API Client Integration 2] --> [Patenmatch API] : REST HTTP requests
+  [API Client Integration N] --> [Patenmatch API] : REST HTTP requests
+}
+
+@enduml

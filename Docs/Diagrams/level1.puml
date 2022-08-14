@@ -1,20 +1,19 @@
 @startuml level1
 
-component "BuddyApp API" {
+component "Patenmatch API" {
     [Domain Model] <- [Domain Services]
-    [Domain Services] <-- [AWS Application Service]
-    [Domain Services] <-- [GeoPlzDB Application Service]
-    [Domain Services] <-- [Web API Application Service]
-
-    [Web API Application Service] <-- [Web API Infrastructure]
+    [Domain Services] <-- [Application Services]
+    [Application Services] <-- [Infrastructure]
 }
 
-interface "AWS Services" as AWSServices
 interface "Admin Frontend" as AdmFrontend
 interface "Integration Frontend 1..N" as IntegrFrontend
+interface "AWS Services" as AWSServices
+interface "Database System" as DatabaseSys
 
-AWSServices <..up- [AWS Application Service]
-AdmFrontend .up-> [Web API Infrastructure]
-IntegrFrontend .up-> [Web API Infrastructure]
+AdmFrontend .up-> [Infrastructure]
+AWSServices <.up- [Infrastructure]
+DatabaseSys <.up- [Infrastructure]
+IntegrFrontend .up-> [Infrastructure]
 
 @enduml
