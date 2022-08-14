@@ -78,7 +78,7 @@ Im Zentrum steht die *Patenmatch API*, die über ein REST/HTTP Protokoll von ver
 | Zuverlässigkeit | Einsatz von Test Driven Development (TDD) | Design für Testbarkeit |
 | Kosteneffizienz | Abwägung zwischen Cloud Provider Vendor Lock-In und Kosten im Einzelfall | |
 
-_TODO:_ Verweise auf Details ergänzen
+Details zu den gewählten Lösungsstrategien mit Verweisen auf die Qualitätsziele finden sich in den folgenden Kapiteln.
 
 ## 5 Bausteinsicht
 ### Level 1
@@ -130,6 +130,7 @@ Der Matching Prozess beschreibt die Auswahl der passenden Organisation und ist w
 ### Workflow
 Der Workflow schließt den ganzen Ablauf in der Anwendung aus Sicht eines Nutzers/einer Nutzerin ein.
 ![Workflow](./Diagrams/workflow.svg)
+
 Weitere Information unter [Workflow.md](./Workflow.md).
 
 ## 7 Verteilungssicht
@@ -154,6 +155,28 @@ Die API besteht aus einem öffentlichen und einem nicht-öffentlichen Teil.
 
 Für den öffentlichen Teil wird eine OpenAPI Schema gepflegt (unter `Docs/public-api-spec.yaml`).
 Der nicht-öffentliche Teil ist durch einen API-Key geschützt, der auch bei der Anmeldung über das Admin-Frontend eingegeben werden muss.
+
+### 8.3 Teststrategie
+Die im folgenden beschriebene Teststrategie bezieht sich nur auf die _Patenmatch API_. Das Admin-Frontend ist nur für interne Zwecke gedacht und nur ein weiterer Konsument der bereitgestellten REST-API.
+Daher liegt der (automatisierte) Testfokus zunächst nur auf dem Backend.
+
+Das Testkonzept der API folgt der aus der Literatur bekannten Testpyramide. Damit gibt es folgende Testebenen:
+- Große Anzahl an Unit-Tests, die das Domänenmodell, die Domänen-Services und Infrastruktur testen.
+- Einige Integrationstests zum Testen von
+    - REST API Endpunkten
+    - Ganze Use-cases (z.B. Durchführung eines vollständigen Match Workflows)
+- Manuelle Tests
+- Exploratives Testing
+
+**Abhängigkeiten der Integrationstests**
+Für den E-Mail Dienst (AWS SES) existiert kein lokal betreibbarer Emulator. Daher wird der E-Mail Dienst auch bei den Integrationstests durch eine Stub-Implementierung ersetzt. Diese Implementierung
+gibt Zugriff auf die zuletzt gesendete E-Mail und stellt diese über einen API-Endpunkt bereit. Dieser ist jedoch nur ``Development``-Konfiguration verfügbar.
+
+**Manuelles Testing statt vollständige Systemtests**
+Auf vollständige automatisierte Systemtests wird zurzeit weitgehend verzichtet, da diese in Bezug auf ihr Kosten-Nutzen Verhältnis aktuell nicht rentabel sind.
+Insbesondere durch E-Mail lastige Prozesse wäre dazu ein externer "E-Mail Test Dienst" notwendig, der mit Kosten verbunden wäre.
+
+Da der Umfang noch überschaubar ist, werden daher manuelle Tests in der Staging Umgebung durchgeführt. Diese Entscheidung sollte jedoch überdacht werden, falls der Umfang der Anwendung signifikant steigt.
 
 ## 9 Entwurfsentscheidungen
 ### 9.1 PostgreSQL als Datenbank

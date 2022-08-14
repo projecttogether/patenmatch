@@ -30,6 +30,9 @@ services:
 
   api:
     image: api
+    build:
+      context: Api
+      dockerfile: BuddyBackendApi/Dockerfile
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       AWS__DynamoDbDevServiceUrl: http://dynamodb_local:8000
@@ -50,6 +53,14 @@ services:
     network_mode: "host"
     profiles:
       - integration-tests
+
+  frontend:
+    image: frontend
+    build: Frontend
+    ports:
+      - 4200:80
+    profiles:
+      - with-full
   
   grafana:
     image: grafana/grafana

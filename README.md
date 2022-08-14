@@ -1,12 +1,12 @@
-# projecttogether-buddy-matching
-Match Ukranian refugees with regional buddy programs
+# ProjectTogether Patenmatch
+Match not only Ukranian refugees with regional tandem programs -- [patenmatch.de](https://patenmatch.de) / [patenmatch.org](https://patenmatch.org).
 
 ## Directories
-- [Api](./Api/): Backend API implementation (that exposes the public API)
+- [Api](./Api/): Backend API implementation (that exposes the public API) (prod deployment: https://api.patenmatch.de)
 - [ApiIntegrationTests](./ApiIntegrationTests/): Integration tests that test the REST API
 - [Deploy](./Deploy/): Deploy configurations (e.g. for AWS)
 - [Docs](./Docs/): Detailed documentation
-- [Frontend](./Frontend/): Admin frontend
+- [Frontend](./Frontend/): Admin frontend (prod deployment: https://manage.patenmatch.de)
 
 ## Domain Workflow Overview
 The following activity diagram illustrates what domain problem the application tries to solve:
@@ -14,22 +14,20 @@ The following activity diagram illustrates what domain problem the application t
 
 Further information can be found in the [architecture documentation](./Docs/Architecture.md).
 
-## Architecture Overview
+## Architecture
 For the full architecture documentation, [see here](./Docs/Architecture.md).
-
-*TODO*
 
 ## Development
 ### Launch dependencies
-There is a `docker-compose.yaml` in the top-level directory that launches the external dependencies (especially the database server).
+There is a `docker-compose.yaml` in the top-level directory that launches the external dependencies required to develop the application. This is essentially the database server (PostgreSQL) with default credentials.
 
-**Initial setup:**
-```
+**Initial setup**
+```shell
 docker-compose up -d
 ```
 
-**On each start:**
-```
+**On each start**
+```shell
 docker-compose start
 ```
 
@@ -39,22 +37,27 @@ Check the README in the corresponding folders:
 - [ApiIntegrationTests](./ApiIntegrationTests/)
 - [Frontend](./Frontend/)
 
-## Test Strategy
-Since the admin frontend is not exposed to users and also only uses the REST API, there are no automated tests for the frontend.
+## Production Deployment
+### AWS Terraform
+The Terraform configuration for the AWS cloud can be found at `Docs/AWS`. After setting up Terraform for the AWS account, you can
+apply changes to the infrastructure as usual via:
 
-For the API backend there are a bunch of tests targetting several layers (following the test pyramide):
-- Mosts tests are unit tests that test domain services and infrastructure
-- A couple of integration tests that test
-    - REST API endpoints
-    - Entire use-cases (e.g. the match workflow)
-- Few manual tests
+```shell
+terraform apply
+```
+The Terraform state is stored in a AWS S3 bucket. When the command is executed, it asks for a couple of secrets. These are stored in a password manager vault.
 
-### Dependencies of Integration Tests
-Integration tests use the official AWS DynamoDB local emulator that is accurate enough to behave just like the production AWS.
+In addition, some external services are required to successfully launch the application:
+* AWS RDS (credentials are requested when executing `terraform apply`)
 
-The email service (AWS SES) does not provide such an emulator. Therefore, the email service is mocked out for the integration tests. Instead, there is a stub implementation that stores and exposes the last sent email.
+### Docker-compose
+Alternatively, you can launch a semi-production deployment via _docker-compose_. This might be a good starting point for porting the app to a different cloud platform, Kubernetes, ....
 
-### Manual Tests
-The scope of the manual tests is to replace full system tests for now. Automated email testing services and a fully automated AWS test deployment currently is not worth the effort and the costs.   
-Therefore, we leave this part to manual tests within the staging deployment.
-As the service scales up, it might be worth re-considering this decision though.
+If this is used for production, it is strongly recommended though to:
+* Change the database credentials in `docker-compose.yaml`
+* Set `ASPNETCORE_ENVIRONMENT` to `Production` in `docker-compose.yaml`
+
+```shell
+docker-compose --profile with-full build
+docker-compose --profile with-full up -d
+```
