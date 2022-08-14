@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Fix overflowing organization list in admin frontend
 
+### Removed
+- Remove support for AWS DynamoDB
+
 ## [1.0.0] - 2022-07-23
 ### Changed
 - Configure API key via Terraform variables and change it

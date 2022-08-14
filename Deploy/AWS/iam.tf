@@ -23,8 +23,7 @@ resource "aws_iam_role" "api-task-role" {
         {
           "Effect": "Allow",
           "Action": [
-            "ses:SendTemplatedEmail",
-            "dynamodb:*"
+            "ses:SendTemplatedEmail"
           ],
           "Resource": "*"
         }

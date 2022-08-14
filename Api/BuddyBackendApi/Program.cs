@@ -4,7 +4,6 @@ using BuddyBackendApi.DomainServices.ApplicationServices;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.AWS;
-using BuddyBackendApi.Infrastructure.AWS.Repositories;
 using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
@@ -39,13 +38,6 @@ switch (databaseType)
         builder.Services.AddScoped<IOrganizationRepository, MongoDbOrganizationRepository>();
         builder.Services.AddScoped<IMatchStatRepository, MongoDbMatchStatRepository>();
         builder.Services.AddScoped<IEmailService, StubEmailService>();
-        break;
-    case "AWS":
-        var context = new DynamoDbContext(awsConfig);
-        await context.InitTables();
-        builder.Services.AddSingleton(context);
-        builder.Services.AddScoped<IOrganizationRepository, AwsDynamoDbOrganizationRepository>();
-        builder.Services.AddScoped<IMatchStatRepository, AwsDynamoDbMatchStatRepository>();
         break;
     case "Postgres":
         builder.Services.AddPostgresInfra(builder.Configuration.GetSection("Postgres").GetValue<string>("ConnectionString"));
