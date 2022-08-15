@@ -3,11 +3,11 @@ Liebes Team von {{organization_name}},
 
 ihr habt eine neue Anfrage über patenmatch.de von einem Mentee für die Teilnahme an Eurem Patenschaftsprogramm erhalten.
 
-Hier die Kontaktdaten der Person:
+Hier die Anfragedaten der Person:
 {{first_name}} {{last_name}}
 {{email}}
 Zielgruppe: {{target_group_name}}
-Postadresse (PLZ): {{postal_address}}
+Postleitzahl: {{postal_address}}
 
 {{first_name}} hat das Anfrageformular in {{language}} ausgefüllt.
 
