@@ -1,24 +1,31 @@
 <div class="flex items-start">
-  <ul class="menu shrink-0 bg-base-100 p-2 m-10 rounded-box">
-    <a routerLink="/">
-      <img src="assets/logo.svg" class="mb-4" />
-    </a>
+  <div class="shrink-0 flex flex-col">
+    <ul class="menu bg-base-100 p-2 mx-10 mt-10 rounded-box">
+      <a routerLink="/" class="p-3">
+        <img src="assets/logo.svg" class="mb-4" />
+      </a>
 
-    <li><a routerLink="/dashboard" routerLinkActive="active"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a routerLink="/dashboard" routerLinkActive="active"><i class="fa-solid fa-house"></i>Dashboard</a></li>
 
-    <li class="menu-title mt-2">
-      <span>Demo</span>
-    </li>
-    <li><a routerLink="/matchquery" routerLinkActive="active"><i class="fa-solid fa-magnifying-glass"></i>Match-Anfrage</a></li>
+      <li class="menu-title mt-2">
+        <span>Demo</span>
+      </li>
+      <li><a routerLink="/matchquery" routerLinkActive="active"><i class="fa-solid fa-magnifying-glass"></i>Match-Anfrage</a></li>
 
-    <li class="menu-title mt-2">
-      <span>Stammdaten</span>
-    </li>
-    <li><a routerLink="/organizations" routerLinkActive="active"><i class="fa-solid fa-building"></i>Organisationen</a></li>
-    <li><a routerLink="/create-organization" routerLinkActive="active"><i class="fa-solid fa-building-circle-check"></i>Organisation anlegen</a></li>
+      <li class="menu-title mt-2">
+        <span>Stammdaten</span>
+      </li>
+      <li><a routerLink="/organizations" routerLinkActive="active"><i class="fa-solid fa-building"></i>Organisationen</a></li>
+      <li><a routerLink="/create-organization" routerLinkActive="active"><i class="fa-solid fa-building-circle-check"></i>Organisation anlegen</a></li>
 
-    <li class="mt-2"><a (click)="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>Abmelden</a></li>
-  </ul>
+      <li class="mt-2"><a (click)="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>Abmelden</a></li>
+    </ul>
+
+    <div class="p-2 ml-10">
+      <p class="text-sm text-slate-500">API Version: {{version$|async}}</p>
+      <p class="text-sm text-slate-500 mt-1">&copy; 2022 ProjectTogether</p>
+    </div>
+  </div>
 
   <div class="container mx-auto pt-10 pr-10">
     <router-outlet></router-outlet>
