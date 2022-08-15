@@ -17,7 +17,7 @@ module.exports = {
       {
         projecttogether: {
           ...require("daisyui/src/colors/themes")["[data-theme=light]"],
-          primary: "#027cdb",
+          primary: "#3a768b",
         }
       }
     ]
