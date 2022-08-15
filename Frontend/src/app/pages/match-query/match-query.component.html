@@ -25,14 +25,8 @@
   </div>
 
   <div class="form-control">
-    <label class="label"><span class="label-text">Ort (PLZ wird genutzt, falls verfügbar)</span></label>
+    <label class="label"><span class="label-text">Ort (PLZ)</span></label>
     <input type="text" placeholder="PLZ eingeben" formControlName="address" class="input input-bordered">
-    <div class="flex gap-2 mt-1">
-      <input type="number" placeholder="Latitude" formControlName="latitude" class="input input-bordered w-1/2">
-      <input type="number" placeholder="Longitude" formControlName="longitude" class="input input-bordered w-1/2">
-    </div>
-    <span class="text-xs text-error" *ngIf="form.hasError('min', 'latitude') || form.hasError('max', 'latitude')">Latitude muss in (-90,90) liegen</span>
-    <span class="text-xs text-error" *ngIf="form.hasError('min', 'longitude') || form.hasError('max', 'longitude')">Longitude muss in (-180,180) liegen</span>
   </div>
 
   <div class="form-control">

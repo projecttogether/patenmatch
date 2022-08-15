@@ -43,6 +43,7 @@ public class MatchProcessService
     /// contains all information about the MatchQuery
     /// </summary>
     /// <param name="matchQuery">MatchQuery you want to send the confirm email for</param>
+    /// <param name="redirectUrl">URL to redirect back to</param>
     public Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery, string redirectUrl)
     {
         var token = _matchQueryTokenService.EncodeTokenForMatchQuery(matchQuery);

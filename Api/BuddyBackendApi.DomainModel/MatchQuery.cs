@@ -32,6 +32,11 @@ public record MatchQuery
     public GeoPosition Location { get; init; }
 
     /// <summary>
+    /// Postal address belonging to the geo coords above
+    /// </summary>
+    public string PostalAddress { get; init; }
+
+    /// <summary>
     /// Target groups the person identifies with
     /// </summary>
     public TargetGroup TargetGroup { get; init; }
@@ -58,18 +63,20 @@ public record MatchQuery
     /// <param name="lastName">Surname</param>
     /// <param name="email">Email address</param>
     /// <param name="location">Location of the person</param>
+    /// <param name="postalAddress">Postal address</param>
     /// <param name="targetGroup">Target group identifies with</param>
     /// <param name="language">Language e.g. used in mails</param>
     /// <param name="integrationName">Name of the integrating organization</param>
     /// <param name="integrationUrl">Integration url</param>
-    public MatchQuery(string firstName, string lastName, string email, GeoPosition location, TargetGroup targetGroup,
-        Language language, string integrationName, string integrationUrl)
+    public MatchQuery(string firstName, string lastName, string email, GeoPosition location, string postalAddress,
+        TargetGroup targetGroup, Language language, string integrationName, string integrationUrl)
     {
         Id = Guid.NewGuid();
         FirstName = firstName;
         LastName = lastName;
         Email = email;
         Location = location;
+        PostalAddress = postalAddress;
         TargetGroup = targetGroup;
         Language = language;
         IntegrationName = integrationName;

@@ -6,12 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 ### Added
+- Add target group and postal code to match result email
 
 ### Changed
 - Fix overflowing organization list in admin frontend
 
 ### Removed
 - Remove support for AWS DynamoDB
+- Remove (currently unused) `geo_position` field from `/api/match_query` endpoint (this was necessary to guarantee a valid postal code in the email)
 
 ## [1.0.0] - 2022-07-23
 ### Changed

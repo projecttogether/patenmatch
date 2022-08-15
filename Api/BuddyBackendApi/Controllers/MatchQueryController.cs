@@ -43,8 +43,8 @@ public class MatchQueryController : ControllerBase
            return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
-        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,
-                                        language, input.IntegrationName, input.IntegrationUrl);
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.PostalAddress!,
+                input.TargetGroup, language, input.IntegrationName, input.IntegrationUrl);
         await _matchProcessService.SendMatchQueryConfirmationEmail(matchQuery, redirectUrl);
 
         return Ok();
@@ -78,8 +78,8 @@ public class MatchQueryController : ControllerBase
             return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
 
         var language = LanguageHelpers.ParseFromCode(input.Language);
-        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.TargetGroup,
-                                        language, input.IntegrationName, input.IntegrationUrl);
+        var matchQuery = new MatchQuery(input.FirstName, input.LastName, input.Email, position, input.PostalAddress!,
+            input.TargetGroup, language, input.IntegrationName, input.IntegrationUrl);
         var matches = (await _matchService.FindMatches(matchQuery))
             .OrderByDescending(match => match.Score);
 
@@ -92,9 +92,6 @@ public class MatchQueryController : ControllerBase
 
     private async Task<GeoPosition?> ValidateAndResolveLocation(CreateMatchQueryInput input)
     {
-        if (input.GeoPosition != null)
-            return new GeoPosition(input.GeoPosition.Latitude, input.GeoPosition.Longitude);
-
         try
         {
             if (input.PostalAddress != null)
@@ -102,11 +99,11 @@ public class MatchQueryController : ControllerBase
         }
         catch (InvalidPostalAddressException)
         {
-            ModelState.AddModelError(nameof(input.GeoPosition), "Invalid postal address");
+            ModelState.AddModelError(nameof(input.PostalAddress), "Invalid postal address");
             return null;
         }
 
-        ModelState.AddModelError(nameof(input.GeoPosition), "Either location or address need to be filled");
+        ModelState.AddModelError(nameof(input.PostalAddress), "No postal address provided");
         return null;
     }
 }

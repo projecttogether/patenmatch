@@ -45,14 +45,11 @@ paths:
                   minLength: 2
                   maxLength: 70
                   description: Email address of the refugee
-                geo_position:
-                  $ref: '#/components/schemas/GeoPosition'
-                  description: Geo coordinates (e.g. as retrieved via GPS). Either of geo_position and postal_address must be defined.
                 postal_address:
                   type: string
                   minLength: 2
                   maxLength: 50
-                  description: Postal address (currently only postal codes are supported). Either of geo_position and postal_address must be defined.
+                  description: Postal address (currently only postal codes are supported).
                 target_group:
                   type: number
                   description: ID of the target group (see /v1/target_group endpoint)

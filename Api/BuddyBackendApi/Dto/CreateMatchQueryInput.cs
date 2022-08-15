@@ -25,10 +25,8 @@ public class CreateMatchQueryInput
     [MaxLength(70)]
     public string Email { get; set; } = null!;
 
-    [JsonPropertyName("geo_position")]
-    public GeoPositionInput? GeoPosition { get; set; }
-
     [JsonPropertyName("postal_address")]
+    [Required]
     [MinLength(2)]
     [MaxLength(50)]
     public string? PostalAddress { get; set; }

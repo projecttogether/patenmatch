@@ -16,8 +16,8 @@ public class OverallScoreEvaluatorTest
     private static MatchQuery NewMatchQuery()
     {
         return new MatchQuery("Max", "Mustermann", "test@example.com",
-            new GeoPosition(0 ,0), TargetGroup.Families, Language.English,
-            "tests", "http://test.tld");
+            new GeoPosition(0 ,0), "23564",
+            TargetGroup.Families, Language.English, "tests", "http://test.tld");
     }
 
     [Fact]

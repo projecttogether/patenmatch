@@ -33,8 +33,6 @@ export class MatchQueryComponent implements OnInit {
       lastName: new UntypedFormControl('Mustermann', [Validators.required]),
       email: new UntypedFormControl('test@example.com', [Validators.required, Validators.email]),
       address: new UntypedFormControl(''),
-      latitude: new UntypedFormControl(0.0, [Validators.min(-90), Validators.max(90)]),
-      longitude: new UntypedFormControl(0.0, [Validators.min(-180), Validators.max(180)]),
       targetGroup: new UntypedFormControl(0, [Validators.required]),
       language: new UntypedFormControl('de', [Validators.required]),
     })
@@ -51,24 +49,11 @@ export class MatchQueryComponent implements OnInit {
       return;
     }
 
-    // Prefer address if available
-    let address: string|null = null;
-    let location: GeoPosition|null = null;
-    if (this.form.value.address != '') {
-      address = this.form.value.address;
-    } else {
-      location = {
-        latitude: this.form.value.latitude,
-        longitude: this.form.value.longitude,
-      };
-    }
-
     const matchQuery: MatchQuery = {
       firstName: this.form.value.firstName,
       lastName: this.form.value.lastName,
       email: this.form.value.email,
-      geo_position: location,
-      postal_address: address,
+      postal_address: this.form.value.address,
       tartet_group: this.form.value.targetGroup,
       language: this.form.value.language,
     };

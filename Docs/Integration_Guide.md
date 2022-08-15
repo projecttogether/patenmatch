@@ -84,28 +84,6 @@ Beim Feld `target_group` handelt es sich um die `id` des zuvor angefragten Zielg
 
 Das Feld `accept_privacy_policy` muss `true` sein. Andernfalls wird die Anfrage mit einem Fehler (HTTP Bad Request) abgelehnt. Die Überprüfung des Flags ist auf Integrationsseite zu tätigen und soll durch eine Checkbox abgebildet werden (siehe dazu auch das angehängte Beispiel).
 
-Alternativ zu `postal_address` können Geo-Koordinaten angegeben werden, die zuvor per GPS ermittelt wurden.
-
-```json
-POST {{API_URL}}/v1/match_query?redirect_url=https://my-integration.tld/match-result
-Content-Type: application/json
-
-{
-  "first_name": "Max",
-  "last_name": "Mustermann",
-  "email": "test@example.com",
-  "geo_position": {
-    "latitude": 52.51202,
-    "longitude": 13.46248
-  },
-  "target_group": 0,
-  "language": "de",
-  "integration_name": "name-of-my-website",
-  "integration_url": "https://my-website.tld/patenmatch-form",
-  "accept_privacy_policy": true
-}
-```
-
 #### Rückkehr zur Integrationsseite
 Nachdem die E-Mail bestätigt und das Matching durchgeführt wurde, leitet die Schnittstelle zur der Query-Parameter `redirect_url` Adresse weiter und hängt an die Zielseite den Query-Parameter `match_found`.
 Dieser kann entweder `true` oder `false` sein und gibt an, ob das Matching erfolgreich war. Dadurch kann die Integration in einem konsistenten Aussehen über das Ergebnis benachrichtigen.

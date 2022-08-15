@@ -71,6 +71,8 @@ public sealed class AwsSesEmailService : IEmailService, IDisposable
                 last_name = matchQuery.LastName,
                 email = matchQuery.Email,
                 language = LanguageHelpers.ToHumanFriendlyGerman(matchQuery.Language),
+                target_group_name = TargetGroupNames.Get(matchQuery.TargetGroup, Language.German),
+                postal_address = matchQuery.PostalAddress,
             }),
         };
 

@@ -16,23 +16,6 @@ describe('MatchQuery V1 API', () => {
     expect(response.statusCode).toBe(200);
   });
 
-  it('should return successfully with geo position', async () => {
-    const response = await request(config.API_URL).post('/v1/match_query?redirect_url=http://example.com').send({
-      first_name: 'Max',
-      last_name: 'Mustermann',
-      email: 'test@example.com',
-      geo_position: {
-        latitude: 0.0,
-        longitude: 10.0,
-      },
-      target_group: 0,
-      integration_name: 'integration-tests',
-      integration_url: 'https://test.tld',
-      accept_privacy_policy: true
-    });
-    expect(response.statusCode).toBe(200);
-  });
-
   it('should reject not accepted privacy policies with HTTP 400', async () => {
     const response = await request(config.API_URL).post('/v1/match_query?redirect_url=http://example.com').send({
       first_name: 'Max',

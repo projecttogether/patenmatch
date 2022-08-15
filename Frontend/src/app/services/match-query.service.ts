@@ -3,15 +3,13 @@ import { HttpClient } from '@angular/common/http';
 
 import { environment } from 'src/environments/environment';
 
-import { GeoPosition } from './geo-position';
 import { Organization } from './organization';
 
 export interface MatchQuery {
   firstName: string;
   lastName: string;
   email: string;
-  geo_position: GeoPosition|null;
-  postal_address: string|null;
+  postal_address: string;
   tartet_group: number;
   language: string;
 }
@@ -36,7 +34,6 @@ export class MatchQueryService {
       first_name: matchQuery.firstName,
       last_name: matchQuery.lastName,
       email: matchQuery.email,
-      geo_position: matchQuery.geo_position,
       postal_address: matchQuery.postal_address,
       target_group: matchQuery.tartet_group,
       language: matchQuery.language,
@@ -54,7 +51,6 @@ export class MatchQueryService {
       first_name: matchQuery.firstName,
       last_name: matchQuery.lastName,
       email: matchQuery.email,
-      geo_position: matchQuery.geo_position,
       postal_address: matchQuery.postal_address,
       target_group: matchQuery.tartet_group,
       language: matchQuery.language,
