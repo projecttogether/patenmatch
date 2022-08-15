@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 ### Added
 - Add target group and postal code to match result email
+- Show API Version to admin frontened
 
 ### Changed
 - Fix overflowing organization list in admin frontend
+- Cosmetic style tweaks in the admin frontend (change page title, change primary color, replace logo)
 
 ### Removed
 - Remove support for AWS DynamoDB
