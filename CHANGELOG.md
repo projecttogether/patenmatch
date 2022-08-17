@@ -5,11 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- Fix target group name in email incorrectly being a serialized JSON string instead of the actual name
 
 ## [1.1.0] - 2022-08-17
 ### Added
 - Add target group and postal code to match result email
-- Show API Version to admin frontened
+- Show API Version in admin frontened
 
 ### Changed
 - Fix overflowing organization list in admin frontend
