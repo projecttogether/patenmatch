@@ -4,7 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [Unreleased]
+
+## [1.1.0] - 2022-08-17
 ### Added
 - Add target group and postal code to match result email
 - Show API Version to admin frontened
@@ -114,7 +116,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc12...v1.0.0
 [1.0.0-rc12]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc11...v1.0.0-rc12
 [1.0.0-rc11]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc10...v1.0.0-rc11
