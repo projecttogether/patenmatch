@@ -15,12 +15,12 @@ variable "public_subnets" {
 
 variable "prod-api-image" {
   type = string
-  default = "api-v1.1.0"
+  default = "api-v1.1.1"
 }
 
 variable "prod-frontend-image" {
   type = string
-  default = "frontend-v1.1.0"
+  default = "frontend-v1.1.1"
 }
 
 variable "cert-arn" {
