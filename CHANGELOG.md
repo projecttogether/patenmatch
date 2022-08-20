@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - (admin frontend) If the URL host contains `staging`, we also use the staging API url now
+- (admin frontend) Add test frontend link to menu
 
 ### Changed
 - (admin frontend) Add small bottom margin to organization list table
