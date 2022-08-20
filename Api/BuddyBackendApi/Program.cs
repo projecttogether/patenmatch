@@ -1,12 +1,14 @@
 using BuddyBackendApi;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.Controllers;
 using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
+using BuddyBackendApi.Infrastructure.EmailTemplating.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
 using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
@@ -39,7 +41,7 @@ switch (databaseType)
         builder.Services.AddSingleton<MongoContext>();
         builder.Services.AddScoped<IOrganizationRepository, MongoDbOrganizationRepository>();
         builder.Services.AddScoped<IMatchStatRepository, MongoDbMatchStatRepository>();
-        builder.Services.AddScoped<IEmailService, StubEmailService>();
+        builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>();
         break;
     case "Postgres":
         builder.Services.AddPostgresInfra(builder.Configuration.GetSection("Postgres").GetValue<string>("ConnectionString"));
@@ -49,10 +51,11 @@ switch (databaseType)
 }
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
+builder.Services.AddScoped<IEmailTemplateService, ScribanEmailTemplateService>();
 if (builder.Environment.IsProduction())
-    builder.Services.AddScoped<IEmailService, AwsSesEmailService>();
+    builder.Services.AddScoped<IEmailSendService, AwsSesEmailSendService>();
 else
-    builder.Services.AddSingleton<IEmailService, StubEmailService>(); // Singleton, because it has state for testing purposes
+    builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>(); // Singleton, because it has state for testing purposes
 
 // Add application services
 builder.Services.AddScoped<MatchProcessService>();

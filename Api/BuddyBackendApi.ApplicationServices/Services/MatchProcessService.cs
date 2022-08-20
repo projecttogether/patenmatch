@@ -15,18 +15,21 @@ public class MatchProcessService
     private readonly MatchQueryTokenService _matchQueryTokenService;
     private readonly MatchStatService _matchStatService;
     private readonly IGeoResolveService _geoResolveService;
-    private readonly IEmailService _emailService;
+    private readonly IEmailTemplateService _emailTemplateService;
+    private readonly IEmailSendService _emailSendService;
     private readonly IUrlGenerator _urlGenerator;
 
     public MatchProcessService(MatchService matchService, MatchQueryTokenService matchQueryTokenService,
-        MatchStatService matchStatService, IGeoResolveService geoResolveService, IEmailService emailService,
+        MatchStatService matchStatService, IGeoResolveService geoResolveService,
+        IEmailTemplateService emailTemplateService, IEmailSendService emailSendService,
         IUrlGenerator urlGenerator)
     {
         _matchService = matchService;
         _matchQueryTokenService = matchQueryTokenService;
         _matchStatService = matchStatService;
         _geoResolveService = geoResolveService;
-        _emailService = emailService;
+        _emailTemplateService = emailTemplateService;
+        _emailSendService = emailSendService;
         _urlGenerator = urlGenerator;
     }
 
@@ -46,12 +49,14 @@ public class MatchProcessService
     /// </summary>
     /// <param name="matchQuery">MatchQuery you want to send the confirm email for</param>
     /// <param name="redirectUrl">URL to redirect back to</param>
-    public Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery, string redirectUrl)
+    public async Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery, string redirectUrl)
     {
         var token = _matchQueryTokenService.EncodeTokenForMatchQuery(matchQuery);
         var confirmUrl = _urlGenerator.GenerateMatchConfirmUrl(token, redirectUrl);
 
-        return _emailService.SendMatchQueryConfirmationToUser(confirmUrl, matchQuery);
+        var formattedEmail = _emailTemplateService.FormatMatchQueryConfirmationToUser(confirmUrl, matchQuery);
+        await _emailSendService.Send(matchQuery.Email, formattedEmail.Subject, formattedEmail.HtmlContent,
+            formattedEmail.TextContent);
     }
 
     /// <summary>
@@ -78,7 +83,9 @@ public class MatchProcessService
             return false;
 
         // Send mail in case of a successful match
-        await _emailService.SendMatchResultToOrganization(matchQuery, topMatch.Organization);
+        var formattedEmail = _emailTemplateService.FormatMatchResultToOrganization(matchQuery, topMatch.Organization);
+        await _emailSendService.Send(topMatch.Organization.Email, formattedEmail.Subject, formattedEmail.HtmlContent,
+            formattedEmail.TextContent);
 
         return true;
     }

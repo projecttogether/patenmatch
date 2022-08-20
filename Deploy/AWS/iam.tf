@@ -23,7 +23,8 @@ resource "aws_iam_role" "api-task-role" {
         {
           "Effect": "Allow",
           "Action": [
-            "ses:SendTemplatedEmail"
+            "ses:SendTemplatedEmail",
+            "ses:SendEmail"
           ],
           "Resource": "*"
         }

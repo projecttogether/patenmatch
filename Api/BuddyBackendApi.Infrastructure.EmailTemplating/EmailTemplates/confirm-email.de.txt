@@ -1,0 +1,33 @@
+Hallo {{first_name | html.escape}} {{last_name | html.escape}},
+
+Du hast über die Website {{integration_url}} eine Anfrage für einen Paten oder Patin gestellt. Bevor wir Deine Anfrage an ein Patenschaftsprogramm weiterleiten können, musst Du noch Deine Email bestätigen.
+
+Bitte bestätige hier Deine Anmeldung:
+{{confirm_url}}
+
+
+Wie geht es dann weiter?
+
+Wir suchen nach einer passenden Patenschaftsorganisation in Deiner Nähe und leiten Deine Anfrage weiter. Es kann bis zu zwei Wochen dauern, bis Du eine Rückmeldung erhältst.
+
+Bitte berücksichtige, dass die Organisationen aktuell nicht alle Anfragen nach einem Paten/ einer Patin erfüllen können. Zudem beachte bitte, dass Du über grundlegende Englisch- oder Deutschkenntnisse verfügen musst, da wir aktuell unzureichend Paten haben, die andere Sprachen sprechen.
+
+
+Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter patenmatch@projecttogether.org. Leider können wir nicht alle Anfragen zeitnah beantworten.
+
+
+--
+
+Dies ist ein Service von ProjectTogether. ProjectTogether ist dabei nicht weisungsgebunden.
+
+Zur Verarbeitung personenbezogener Daten siehe unsere Datenschutzerklärung: https://patenmatch.de/datenschutz/
+
+
+ProjectTogether gGmbH
+im FREIRAUM in der Box
+Boxhagener Str. 96 (im Garten), 10245 Berlin
+https://projecttogether.org
+
+Sitz der Gesellschaft: München
+Registergericht: Amtsgericht München, HRB 218414
+Geschäftsführung: Philipp von der Wippel, Henrike Schlottmann

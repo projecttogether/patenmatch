@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - (admin frontend) Add small bottom margin to organization list table
+- (api) Architecture clean ups
+- (api) Use app-internal template engine for emails instead of relying on AWS SES here. This also fixes a (non-critical) XSS vulnerability.
 
 ## [1.1.1] - 2022-08-17
 ### Changed

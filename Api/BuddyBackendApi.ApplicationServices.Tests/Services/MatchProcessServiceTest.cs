@@ -12,7 +12,7 @@ namespace BuddyBackendApi.ApplicationServices.Tests.Services;
 
 public class MatchProcessServiceTest
 {
-    private async Task<(MatchProcessService, SpyEmailService, FakeMatchStatRepository)> NewMatchProcessService()
+    private async Task<(MatchProcessService, SpyEmailSendService, FakeMatchStatRepository)> NewMatchProcessService()
     {
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
         var evaluator = new OverallScoreEvaluator();
@@ -28,10 +28,12 @@ public class MatchProcessServiceTest
         var fakeMatchStatRepo = new FakeMatchStatRepository();
         var matchStatService = new MatchStatService(fakeMatchStatRepo);
         var stubUrlGenerator = new StubUrlGenerator();
+        var stubEmailTemplateService = new StubEmailTemplateService();
 
-        var spyEmailService = new SpyEmailService();
+        var spyEmailSendService = new SpyEmailSendService();
         return (new MatchProcessService(matchService, matchQueryTokenService, matchStatService,
-            new StubGeoResolveService(), spyEmailService, stubUrlGenerator), spyEmailService, fakeMatchStatRepo);
+            new StubGeoResolveService(), stubEmailTemplateService, spyEmailSendService, stubUrlGenerator),
+            spyEmailSendService, fakeMatchStatRepo);
     }
 
     [Fact]
