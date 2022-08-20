@@ -16,7 +16,7 @@ public static class LanguageHelpers
     /// <summary>
     /// Parses the language from a language code
     /// </summary>
-    /// <param name="code">Language code (e.g. en, de)</param>
+    /// <param name="code">ISO 639-1 language code (e.g. en, de)</param>
     /// <returns>The parsed language. If not parseable, returns english as a fallback</returns>
     public static Language ParseFromCode(string? code)
     {
@@ -24,7 +24,7 @@ public static class LanguageHelpers
         {
             "en" => Language.English,
             "de" => Language.German,
-            "ua" => Language.Ukrainian,
+            "uk" => Language.Ukrainian,
             "ar" => Language.Arabic,
             _ => Language.English,
         };
@@ -34,7 +34,7 @@ public static class LanguageHelpers
     /// Converts a language to a language code
     /// </summary>
     /// <param name="language">Language you want to convert</param>
-    /// <returns>The associated language code</returns>
+    /// <returns>The associated ISO 639-1 language code</returns>
     /// <exception cref="ArgumentOutOfRangeException">If an unknown language is passed</exception>
     public static string ToCode(Language language)
     {
@@ -42,7 +42,7 @@ public static class LanguageHelpers
         {
             Language.English => "en",
             Language.German => "de",
-            Language.Ukrainian => "ua",
+            Language.Ukrainian => "uk",
             Language.Arabic => "ar",
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };

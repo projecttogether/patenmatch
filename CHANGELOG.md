@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 - Update target group translations for UA, AR
+- Rename Ukranian language code from ua to uk to comply with ISO 639-1
 
 ## [1.2.0-alpha1] - 2022-08-20
 ### Added
