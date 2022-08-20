@@ -14,10 +14,10 @@ public class StubEmailSendService : IEmailSendService
         [JsonPropertyName("subject")]
         public string? Subject { get; set; }
 
-        [JsonPropertyName("html_content")]
+        [JsonPropertyName("html")]
         public string? HtmlContent { get; set; }
 
-        [JsonPropertyName("text_content")]
+        [JsonPropertyName("text")]
         public string? TextContent { get; set; }
     }
 
