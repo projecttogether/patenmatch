@@ -4,6 +4,7 @@ java -jar plantuml.jar -tsvg domain_scope.puml
 java -jar plantuml.jar -tsvg technical_scope.puml
 java -jar plantuml.jar -tsvg level1.puml
 java -jar plantuml.jar -tsvg level2_domain_services.puml
+java -jar plantuml.jar -tsvg level2_application_services.puml
 
 java -jar plantuml.jar -tsvg matching_process.puml
 java -jar plantuml.jar -tsvg workflow.puml

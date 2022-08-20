@@ -98,25 +98,27 @@ Das Domänenmodell ist hinreichend einfach, daher sei hier auf den Code verwiese
 #### Domain Services
 ![Level 2 Domain Services](./Diagrams/level2_domain_services.svg)
 
-Die Domänenservices können in zwei Ebenen klassifiziert werden. Auf der unteren Ebene liegen Services, die am Matchprozess beteiligt sind:
+Die Domänenservices ergänzen das Domänenmodell und bilden die Services und Invarianten der Domäne ab. Dies sind im Wesentlichen Services, die auf den Datensätzen der Domäne arbeiten.
 * **Match Stats Service:** Speichert Statistiken über durchgeführte Matchces
-* **Match Query Token Service:** Generiert und verarbeitet Tokens aus E-Mail Bestätigungslinks
 * **Match Service:** Führt Matching durch (berechnet mithilfe des Domänenmodells die Scores und wählt dann die passende Organisation aus)
-
-Auf der oberen Ebene befinden sich Services, die die Daten aus der unteren Ebene aggregieren:
-* **Match Process Service:** Führt "Match-Workflow" durch (siehe dazu _Laufzeitsicht_). Dies schließt unter anderem auch das Verschicken der E-Mails und Auflösen von Postadressen mit ein.
-* **Organization Service:** Bildet die Prozesse rund um Organisationen ab (CRUD-Operationen + Anreicherung mit weiteren Daten aus Auflösen der eingegebenen Adressen in Geo-Koordinaten)
+* **Organization Service:** Bildet die Operationen rund um Organisationen ab (CRUD-Operationen + Anreicherung mit weiteren Daten aus Auflösen der eingegebenen Adressen in Geo-Koordinaten)
 
 #### Application Services
-Gemäß des Onion Architekturmusters bilden die Application Services das Bindeglied zwischen den Domain Services und der Infrastruktur. Sie implementieren daher u.a. die Repositories.
+![Level 2 Application Services](./Diagrams/level2_application_services.svg)
 
-Eine Besonderheit stellt hier der _GeoPlzDB_ Service dar. Hier wird zurzeit keine 3rd Party Infrastruktur angebunden, sondern die Schnittstelle ist direkt mit einem PLZ zu Geo-Koordinaten aus einer CSV-Datei implementiert. In Zukunft wäre es aber denkbar, dass hier ein externer Dienst (e.g. Google Maps) Anwendung findet, sodass ganze Postadressen aufgelöst werden können.
+Gemäß des Onion Architekturmusters bilden die Application Services die Use-Cases und Services, die nicht in der Kerndomäne liegen, ab.
+
+Dazu gehören:
+* **Match Process Service:** Führt "Match-Workflow" durch (siehe dazu _Laufzeitsicht_). Dies schließt unter anderem auch das Verschicken der E-Mails und Auflösen von Postadressen mit ein.
+* **Match Query Token Service:** Generiert und verarbeitet Tokens aus E-Mail Bestätigungslinks
 
 #### Infrastruktur
 In der Infrastrukturschale befinden sich u.a.:
 * ASP.NET 6 Web API zur Implementierung der REST-API
 * AWS SES (Simple Email Service) zum Versand von E-Mails
 * AWS RDS PostgreSQL als Datenbank
+* [Scriban](https://github.com/scriban/scriban) für E-Mail Templating
+* Geo PLZ DB für PLZ zu Geo-Koordinaten Auflösung
 * Unittests und Integrationstests
 
 Im Laufe der Entwicklung ist die Unterstützung für weitere Datenbanken (MongoDB, AWS DynamoDB) implementiert worden. Diese werden aber zurzeit nicht mehr genutzt und können entfernt werden, sobald sich die Wartung nicht mehr lohnt.
@@ -186,6 +188,14 @@ Als Datenbanksystem soll PostgreSQL genutzt werden. Diese Entscheidung ist begr�
 * Grafana als Statistiktool bietet in der Open-Source Version integrierte Unterstützung für PostgreSQL. Andere Datenbanksysteme (wie z.B. MongoDB) sind nur mit Enterprise-Lizenz unterstützt.
 * *AWS RDS* ist auch für kleinere Datenbanken in Bezug auf die Kosten akzeptabel
 * Datenbanken wie *AWS DynamoDB* sind nur bedingt für Datenaggregation geeignet
+
+### 9.2 Geo Resolve DB
+**Datum:** ?
+
+Um die Distanz zwischen Organisation und Nutzer:in auf Basis der PLZ zu ermitteln, wird eine Mapping von PLZ zu Geo-Koordinaten (Latitide, Longitude) verwendet.   
+Dieses wird aus einer CSV-Datei befüttert.
+
+Es gibt von zahlreichen Anbietern (z.B. Google Maps) Geo Resolve APIs, die Postadressen in Geo-Koordinaten auflösen. Da diese jedoch verhältnismäßig teuer sind und die feine Granularität nicht notwendig ist, ist eine eigene einfachere Implementierung vorzuziehen.
 
 ## 10 Qualitätsanforderungen
 TODO

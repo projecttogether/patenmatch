@@ -2,23 +2,16 @@
 
 interface "Match Stats Repository" as MatchStatRepo
 interface "Organization Repository" as OrgRepo
-interface "Email Service" as EmailService
 interface "Geo Resolve Service" as GeoService
 
 component "Domain Services" {
     [Organization Service]
-    [Match Process Service] --> [Match Query Token Service]
-    [Match Process Service] --> [Match Service]
-    [Match Process Service] --> [Match Stats Service]
 
-    MatchStatRepo <-up- [Match Stats Service]
+    MatchStatRepo <-- [Match Stats Service]
 
     OrgRepo <-- [Organization Service]
     OrgRepo <-- [Match Service]
 
-    EmailService <-- [Match Process Service]
-
-    GeoService <-- [Match Process Service]
     GeoService <-- [Organization Service]
 }
 
