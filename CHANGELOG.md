@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Added
+- (admin frontend) If the URL host contains `staging`, we also use the staging API url now
+
+### Changed
+- (admin frontend) Add small bottom margin to organization list table
+
 ## [1.1.1] - 2022-08-17
 ### Changed
 - Fix target group name in email incorrectly being a serialized JSON string instead of the actual name
