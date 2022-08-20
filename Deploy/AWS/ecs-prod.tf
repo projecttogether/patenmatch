@@ -1,16 +1,3 @@
-resource "aws_ecs_cluster" "prod" {
-  name = "${var.prj_prefix}-prod-cluster"
-  setting {
-    name  = "containerInsights"
-    value = "enabled"
-  }
-}
-
-resource "aws_ecs_cluster_capacity_providers" "prod" {
-  cluster_name = aws_ecs_cluster.prod.name
-  capacity_providers = ["FARGATE", "FARGATE_SPOT"]
-}
-
 ###### API
 resource "aws_ecs_task_definition" "prod-api" {
   family = "${var.prj_prefix}-prod-api"
@@ -64,12 +51,6 @@ resource "aws_ecs_service" "prod-api" {
     weight = 70
     capacity_provider = "FARGATE"
   }
-
-  # capacity_provider_strategy {
-  #   base = 0
-  #   weight = 30
-  #   capacity_provider = "FARGATE_SPOT"
-  # }
 
   network_configuration {
     security_groups = [aws_security_group.task.id]

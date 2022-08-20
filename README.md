@@ -1,12 +1,16 @@
 # ProjectTogether Patenmatch
-Match not only Ukranian refugees with regional tandem programs -- [patenmatch.de](https://patenmatch.de) / [patenmatch.org](https://patenmatch.org).
+Match not only Ukranian refugees with regional tandem programs -- [patenmatch.de](https://patenmatch.de) / [patenmatch.org](http://patenmatch.org).
 
-## Directories
-- [Api](./Api/): Backend API implementation (that exposes the public API) (prod deployment: https://api.patenmatch.de)
+## Directories / Components
+- [Api](./Api/): Backend API implementation (that exposes the public API)
+    - prod deployment: https://api.patenmatch.de
+    - staging deployment: https://api.staging.patenmatch.de
 - [ApiIntegrationTests](./ApiIntegrationTests/): Integration tests that test the REST API
 - [Deploy](./Deploy/): Deploy configurations (e.g. for AWS)
 - [Docs](./Docs/): Detailed documentation
-- [Frontend](./Frontend/): Admin frontend (prod deployment: https://manage.patenmatch.de)
+- [Frontend](./Frontend/): Admin frontend
+    - prod deployment: https://manage.patenmatch.de
+    - staging deployment: https://manage.staging.patenmatch.de
 
 ## Domain Workflow Overview
 The following activity diagram illustrates what domain problem the application tries to solve:
@@ -49,6 +53,8 @@ The Terraform state is stored in a AWS S3 bucket. When the command is executed, 
 
 In addition, some external services are required to successfully launch the application:
 * AWS RDS (credentials are requested when executing `terraform apply`)
+* AWS VPC (configured via `variables.tf`)
+* TLS Cert via AWS cert manager (ARN configurable in `variables.tf`)
 
 ### Docker-compose
 Alternatively, you can launch a semi-production deployment via _docker-compose_. This might be a good starting point for porting the app to a different cloud platform, Kubernetes, ....

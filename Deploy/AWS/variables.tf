@@ -23,9 +23,19 @@ variable "prod-frontend-image" {
   default = "frontend-v1.1.1"
 }
 
+variable "staging-api-image" {
+  type = string
+  default = "api-v1.1.1"
+}
+
+variable "staging-frontend-image" {
+  type = string
+  default = "frontend-v1.1.1"
+}
+
 variable "cert-arn" {
   type = string
-  default = "arn:aws:acm:eu-central-1:865207036790:certificate/079ddee4-459e-4f49-95eb-548c24353b50"
+  default = "arn:aws:acm:eu-central-1:865207036790:certificate/d64c492a-fdc8-402c-995f-110384e2fe0f"
 }
 
 variable "postgres_password" {

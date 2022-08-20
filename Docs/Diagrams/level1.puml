@@ -6,14 +6,12 @@ component "Patenmatch API" {
     [Application Services] <-- [Infrastructure]
 }
 
-interface "Admin Frontend" as AdmFrontend
-interface "Integration Frontend 1..N" as IntegrFrontend
+interface "Web API" as WebAPI
 interface "AWS Services" as AWSServices
 interface "Database System" as DatabaseSys
 
-AdmFrontend .up-> [Infrastructure]
+WebAPI .up-> [Infrastructure]
 AWSServices <.up- [Infrastructure]
 DatabaseSys <.up- [Infrastructure]
-IntegrFrontend .up-> [Infrastructure]
 
 @enduml
