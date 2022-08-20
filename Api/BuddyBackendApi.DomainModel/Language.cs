@@ -9,6 +9,7 @@ public enum Language
     German,
     Ukrainian,
     Arabic,
+    Persian,
 }
 
 public static class LanguageHelpers
@@ -26,6 +27,7 @@ public static class LanguageHelpers
             "de" => Language.German,
             "uk" => Language.Ukrainian,
             "ar" => Language.Arabic,
+            "fa" => Language.Persian,
             _ => Language.English,
         };
     }
@@ -44,6 +46,7 @@ public static class LanguageHelpers
             Language.German => "de",
             Language.Ukrainian => "uk",
             Language.Arabic => "ar",
+            Language.Persian => "fa",
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };
     }
@@ -62,6 +65,7 @@ public static class LanguageHelpers
             Language.German => "Deutsch",
             Language.Ukrainian => "Ukrainisch",
             Language.Arabic => "Arabisch",
+            Language.Persian => "Persisch",
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };
     }

@@ -5,9 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- (api) Add Persian target group translations
+
 ### Changed
-- Update target group translations for UA, AR
-- Rename Ukranian language code from ua to uk to comply with ISO 639-1
+- (api) Update target group translations for UA, AR
+- (api) Rename Ukranian language code from ua to uk to comply with ISO 639-1
 
 ## [1.2.0-alpha1] - 2022-08-20
 ### Added
