@@ -13,6 +13,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.DomainServices\BuddyBackendApi.DomainServices.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.AWS\BuddyBackendApi.Infrastructure.AWS.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.GeoPlzDB\BuddyBackendApi.Infrastructure.GeoPlzDB.csproj" />

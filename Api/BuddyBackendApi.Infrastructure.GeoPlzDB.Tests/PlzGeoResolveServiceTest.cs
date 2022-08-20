@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using BuddyBackendApi.DomainServices.ApplicationServices;
+using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using Xunit;
 

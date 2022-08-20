@@ -2,8 +2,8 @@ using System.Text.Json;
 using Amazon;
 using Amazon.SimpleEmail;
 using Amazon.SimpleEmail.Model;
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.ApplicationServices;
 
 namespace BuddyBackendApi.Infrastructure.AWS.Services;
 

@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Reflection;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.ApplicationServices;
+using BuddyBackendApi.DomainServices.Interfaces;
 using CsvHelper;
 using CsvHelper.Configuration.Attributes;
 

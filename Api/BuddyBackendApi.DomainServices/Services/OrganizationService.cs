@@ -1,6 +1,6 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.DomainServices.ApplicationServices;
 
 namespace BuddyBackendApi.DomainServices.Services;
 

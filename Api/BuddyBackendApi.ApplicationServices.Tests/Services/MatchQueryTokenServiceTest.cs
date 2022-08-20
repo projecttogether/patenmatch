@@ -1,9 +1,8 @@
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using Xunit;
 
-namespace BuddyBackendApi.DomainServices.Tests.Services;
+namespace BuddyBackendApi.ApplicationServices.Tests.Services;
 
 public class MatchQueryTokenServiceTest
 {

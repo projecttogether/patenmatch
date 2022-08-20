@@ -1,10 +1,10 @@
 using System.Threading.Tasks;
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.ApplicationServices;
 
-namespace BuddyBackendApi.DomainServices.Tests.Mocks;
+namespace BuddyBackendApi.ApplicationServices.Tests.Mocks;
 
-class SpyEmailService : IEmailService
+public class SpyEmailService : IEmailService
 {
     public bool EmailSent { get; set; }
 

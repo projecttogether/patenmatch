@@ -11,6 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.DomainServices\BuddyBackendApi.DomainServices.csproj" />
     </ItemGroup>
 

@@ -5,7 +5,7 @@ using System.Text.Json;
 using BuddyBackendApi.DomainModel;
 using Microsoft.IdentityModel.Tokens;
 
-namespace BuddyBackendApi.DomainServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services;
 
 /// <summary>
 /// JWT encoding/decoding params

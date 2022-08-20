@@ -1,8 +1,10 @@
 using System.Web;
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.ApplicationServices;
+using BuddyBackendApi.DomainServices.Interfaces;
+using BuddyBackendApi.DomainServices.Services;
 
-namespace BuddyBackendApi.DomainServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services;
 
 /// <summary>
 /// Implements the match process use case
@@ -99,7 +101,7 @@ public class MatchProcessService
     /// <param name="baseRedirectUrl">Base redirect url</param>
     /// <param name="matchFound">true if a match was found, false otherwise</param>
     /// <returns></returns>
-    public static string BuildMatchRedirectUrl(string baseRedirectUrl, bool matchFound)
+    public static string BuildMatchRedirectUrl(string baseRedirectUrl, bool matchFound) // TODO: Move to UrlGenerator
     {
         // Build redirect url and append match_found to communicate that a match has been found
         // and the redirected site can show a result depending on that

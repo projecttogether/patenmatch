@@ -1,6 +1,6 @@
-using BuddyBackendApi.DomainServices.ApplicationServices;
+using BuddyBackendApi.ApplicationServices.Interfaces;
 
-namespace BuddyBackendApi.DomainServices.Tests.Mocks;
+namespace BuddyBackendApi.ApplicationServices.Tests.Mocks;
 
 public class StubUrlGenerator : IUrlGenerator
 {

@@ -1,6 +1,8 @@
 using BuddyBackendApi;
+using BuddyBackendApi.ApplicationServices.Interfaces;
+using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.DomainModel.Score;
-using BuddyBackendApi.DomainServices.ApplicationServices;
+using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.AWS;
@@ -28,7 +30,7 @@ scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 6.5);
 scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
 builder.Services.AddSingleton(scoreEvaluator);
 
-// Add repositories
+// Add infrastructure
 var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
 switch (databaseType)
 {
@@ -45,8 +47,6 @@ switch (databaseType)
     default:
         throw new ArgumentException("Unknown database type");
 }
-
-// Add application services
 builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
 if (builder.Environment.IsProduction())
@@ -54,11 +54,13 @@ if (builder.Environment.IsProduction())
 else
     builder.Services.AddSingleton<IEmailService, StubEmailService>(); // Singleton, because it has state for testing purposes
 
+// Add application services
+builder.Services.AddScoped<MatchProcessService>();
+builder.Services.AddScoped<MatchQueryTokenService>();
+
 // Add domain services
 builder.Services.AddScoped<MatchService>();
-builder.Services.AddScoped<MatchQueryTokenService>();
 builder.Services.AddScoped<MatchStatService>();
-builder.Services.AddScoped<MatchProcessService>();
 builder.Services.AddScoped<OrganizationService>();
 
 builder.Services.AddControllers();

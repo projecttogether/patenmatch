@@ -1,4 +1,4 @@
-namespace BuddyBackendApi.DomainServices.ApplicationServices;
+namespace BuddyBackendApi.ApplicationServices.Interfaces;
 
 /// <summary>
 /// Generates URLs based on information known by the infrastructure

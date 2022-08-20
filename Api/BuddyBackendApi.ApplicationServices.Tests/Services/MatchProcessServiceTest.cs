@@ -1,12 +1,14 @@
 using System.Threading.Tasks;
+using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.ApplicationServices.Tests.Mocks;
 using BuddyBackendApi.DomainModel.Score;
-using BuddyBackendApi.DomainServices.ApplicationServices;
+using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Xunit;
 
-namespace BuddyBackendApi.DomainServices.Tests.Services;
+namespace BuddyBackendApi.ApplicationServices.Tests.Services;
 
 public class MatchProcessServiceTest
 {
