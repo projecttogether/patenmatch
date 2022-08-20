@@ -138,14 +138,28 @@ Weitere Information unter [Workflow.md](./Workflow.md).
 ## 7 Verteilungssicht
 Die Anwendung läuft in der AWS Cloud und wird, soweit möglich, als *Infrastructure as Code* mittles [Terraform](https://www.terraform.io/) beschrieben.
 
-### Terraform
+### 7.1 Terraform
 Der Großteil der Cloud-Infrastruktur ist mit Terraform abgebildet, dessen Konfiguration im Unterordner `Docs/AWS` zu finden ist.
 
-### Externe Dienste
+### 7.2 Externe Dienste
 Die im folgenden aufgelisteten Dienste werden nicht über Terraform provisioniert, da sie mit anderen Diensten geteilt werden und die Kosten so besser verwaltet werden können.
 
 * **AWS RDS:** Bessere Kostenkontrolle und ggf. geteilt zwischen mehreren Projekten
+* **VPC und Subnets:** Geteilt mit anderen Diensten (z.B. Grafana)
+* **TLS Cert:** Muss über _Cert Manager_ beantragt werden
 * **Grafana:** Betrieben über eine EC2-Instanz. Zurzeit hauptächlich zu Test-/Evaluierungszwecken.
+
+### 7.3 Environments
+Für die Anwendung (Komponenten: API und Admin-Frontend) existieren mehrere Deployment Umgebungen.
+
+**Production**
+Dies ist die Produktions-Umgebung (erreichbar unter [api.patenmatch.de](https://api.patenmatch.de) und [manage.patenmatch.de](https://manage.patenmatch.de)).
+Da die Umgebung von allen Integrations-Frontends verwendet wird, ist hier auf Stabilität zu achten und soweit wie möglich nicht für Tests benutzt werden.   
+In der Produktions-Umgebung läuft die jeweils aktuelle stabile Version (i.d.R. höchste SemVer ohne Suffix).
+
+**Staging**
+Die Staging-Umgebung (erreichbar unter [api.staging.patenmatch.de](https://api.staging.patenmatch.de) und [manage.staging.patenmatch.de](https://manage.staging.patenmatch.de)). Diese Umgebung steht explizit für Tests zur Verfügung und läuft über eine separate Datenbank.   
+In der Staging-Umgebung laufen auch neurere Zwischenreleases, die noch nicht als stabil betrachtet werden können (gekennzeichnet durch ein Suffix, das die Maturität abbildet).
 
 ## 8 Querschnittliche Konzepte
 ### 8.1 Versionierung nach SemVer
