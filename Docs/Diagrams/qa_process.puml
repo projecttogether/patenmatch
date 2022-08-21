@@ -1,0 +1,16 @@
+@startuml qa_process
+start
+
+:Find all match stats older than 4 weeks and pending QA;
+:Send email to users that fulfill the criteria\n(email contains yes/no buttons);
+:Anonymize data;
+if (Has the user been contacted by the org?) then (Yes)
+    :Mark dataset as contacted;
+else (No)
+    :Mark dataset as not-contacted;
+    :Add to non-contacted list\n(might be derived from the status);
+endif
+:Mark as QA finished;
+
+stop
+@enduml

@@ -124,16 +124,19 @@ In der Infrastrukturschale befinden sich u.a.:
 Im Laufe der Entwicklung ist die Unterstützung für weitere Datenbanken (MongoDB, AWS DynamoDB) implementiert worden. Diese werden aber zurzeit nicht mehr genutzt und können entfernt werden, sobald sich die Wartung nicht mehr lohnt.
 
 ## 6 Laufzeitsicht
-### Matching Prozess
-Der Matching Prozess beschreibt die Auswahl der passenden Organisation und ist weiterführend in [Matching_Process.md](./Matching_Process.md) dokumentiert.
-
-![Match Prozess](./Diagrams/matching_process.svg)
-
-### Workflow
+### 6.1 Matching-Prozess
 Der Workflow schließt den ganzen Ablauf in der Anwendung aus Sicht eines Nutzers/einer Nutzerin ein.
 ![Workflow](./Diagrams/workflow.svg)
 
 Weitere Information unter [Workflow.md](./Workflow.md).
+
+#### 6.1.1 Auswahl der passenden Organisationen
+Der Matching Prozess beschreibt die Auswahl der passenden Organisation und ist weiterführend in [Matching_Process.md](./Matching_Process.md) dokumentiert.
+
+![Match Prozess](./Diagrams/matching_process.svg)
+
+### 6.2 Qualitätssicherungs-Prozess (QA Prozess)
+![QA Prozess](./Diagrams/qa_process.svg)
 
 ## 7 Verteilungssicht
 Die Anwendung läuft in der AWS Cloud und wird, soweit möglich, als *Infrastructure as Code* mittles [Terraform](https://www.terraform.io/) beschrieben.
@@ -152,12 +155,12 @@ Die im folgenden aufgelisteten Dienste werden nicht über Terraform provisionier
 ### 7.3 Environments
 Für die Anwendung (Komponenten: API und Admin-Frontend) existieren mehrere Deployment Umgebungen.
 
-**Production**
+**Production**   
 Dies ist die Produktions-Umgebung (erreichbar unter [api.patenmatch.de](https://api.patenmatch.de) und [manage.patenmatch.de](https://manage.patenmatch.de)).
 Da die Umgebung von allen Integrations-Frontends verwendet wird, ist hier auf Stabilität zu achten und soweit wie möglich nicht für Tests benutzt werden.   
 In der Produktions-Umgebung läuft die jeweils aktuelle stabile Version (i.d.R. höchste SemVer ohne Suffix).
 
-**Staging**
+**Staging**   
 Die Staging-Umgebung (erreichbar unter [api.staging.patenmatch.de](https://api.staging.patenmatch.de) und [manage.staging.patenmatch.de](https://manage.staging.patenmatch.de)). Diese Umgebung steht explizit für Tests zur Verfügung und läuft über eine separate Datenbank.   
 In der Staging-Umgebung laufen auch neurere Zwischenreleases, die noch nicht als stabil betrachtet werden können (gekennzeichnet durch ein Suffix, das die Maturität abbildet).
 
