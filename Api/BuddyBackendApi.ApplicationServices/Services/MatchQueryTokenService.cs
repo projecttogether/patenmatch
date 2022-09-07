@@ -27,6 +27,13 @@ public class InvalidTokenException : ArgumentException
 }
 
 /// <summary>
+/// Thrown when a token is expired. This is a separate type to decouple from the JWT infrastructure
+/// </summary>
+public class TokenExpiredException : Exception
+{
+}
+
+/// <summary>
 /// Encodes/decodes a MatchQuery into a token that is self-contained and can be sent via email
 /// and delay a match query to be executed when confirming the email
 /// </summary>
@@ -90,6 +97,14 @@ public class MatchQueryTokenService
             return matchQuery;
         }
         catch (ArgumentException e)
+        {
+            throw new InvalidTokenException(e.Message);
+        }
+        catch (SecurityTokenExpiredException)
+        {
+            throw new TokenExpiredException();
+        }
+        catch (SecurityTokenValidationException e)
         {
             throw new InvalidTokenException(e.Message);
         }

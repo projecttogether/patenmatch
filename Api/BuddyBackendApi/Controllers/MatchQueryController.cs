@@ -67,6 +67,11 @@ public class MatchQueryController : ControllerBase
             ModelState.AddModelError(nameof(token), "Invalid token");
             return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
         }
+        catch (TokenExpiredException)
+        {
+            // TODO: Show a fancy (localized) HTML page instead
+            return Ok("Confirmation link is expired. Please fill in the form again at https://patenmatch.de.");
+        }
     }
 
     [HttpPost("result")]

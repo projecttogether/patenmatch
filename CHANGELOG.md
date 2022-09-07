@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - (api) Update target group translations for UA, AR
 - (api) Rename Ukranian language code from ua to uk to comply with ISO 639-1
+- (api) Fix unhandled exception when an expired token is passed
 
 ## [1.2.0-alpha1] - 2022-08-20
 ### Added
