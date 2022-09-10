@@ -33,6 +33,7 @@ export class OrganizationService {
 
   /**
    * Creates a new organization
+   * @param enabled Whether the organization is enabled
    * @param name Organization name
    * @param email E-Mail
    * @param targetGroups List of target groups
@@ -41,8 +42,9 @@ export class OrganizationService {
    * @param capacity Organization capacity
    * @returns Observable organization
    */
-  create(name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
+  create(enabled: boolean, name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
     return this.http.post<Organization>(`${environment.API_URL}/v1/organization`, {
+      enabled,
       name,
       email,
       target_groups: targetGroups,
@@ -64,6 +66,7 @@ export class OrganizationService {
   /**
    * Updates the organization by replacing all its data
    * @param id Organization id
+   * @param enabled Whether the organization is enabled
    * @param name Organization name
    * @param email E-Mail
    * @param targetGroups List of target groups
@@ -72,8 +75,9 @@ export class OrganizationService {
    * @param capacity Organization capacity
    * @returns Observable changed organization
    */
-  update(id: string, name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
+  update(id: string, enabled: boolean, name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
     return this.http.put<Organization>(`${environment.API_URL}/v1/organization/${id}`, {
+      enabled,
       name,
       email,
       target_groups: targetGroups,

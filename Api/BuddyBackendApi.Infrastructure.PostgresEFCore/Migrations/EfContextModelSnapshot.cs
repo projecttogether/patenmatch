@@ -94,6 +94,9 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("boolean");
+
                     b.Property<NpgsqlPoint>("Location")
                         .HasColumnType("point");
 

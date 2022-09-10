@@ -1,5 +1,5 @@
 import { Component, Directive, ElementRef, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { OrganizationService } from 'src/app/services/organization.service';
@@ -30,7 +30,7 @@ export class PurposeCheckboxDirective {
   styleUrls: ['./create-edit-organization.component.scss']
 })
 export class CreateEditOrganizationComponent implements AfterViewInit {
-  form: UntypedFormGroup;
+  form: FormGroup;
 
   targetGroups?: TargetGroup[];
 
@@ -40,15 +40,16 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
   private targetGroupsCheckboxes!: QueryList<PurposeCheckboxDirective>;
 
   constructor(private targetGroupService: TargetGroupService, private organizationService: OrganizationService,
-    private router: Router, private activatedRoute: ActivatedRoute, formBuilder: UntypedFormBuilder,
+    private router: Router, private activatedRoute: ActivatedRoute, formBuilder: FormBuilder,
     private changeDetector: ChangeDetectorRef) {
 
     this.form = formBuilder.group({
-      name: new UntypedFormControl('', [Validators.required]),
-      email: new UntypedFormControl('', [Validators.required, Validators.email]),
-      address: new UntypedFormControl(''),
-      maxDistance: new UntypedFormControl(0.0),
-      capacity: new UntypedFormControl(1, [Validators.required]),
+      enabled: new FormControl(true, [Validators.required]),
+      name: new FormControl('', [Validators.required]),
+      email: new FormControl('', [Validators.required, Validators.email]),
+      address: new FormControl(''),
+      maxDistance: new FormControl(0.0),
+      capacity: new FormControl(1, [Validators.required]),
     });
   }
 
@@ -83,6 +84,7 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
   private loadOrganization(id: string){
     this.organizationService.findById(id).subscribe(organization => {
       this.form.setValue({
+        enabled: organization.enabled,
         name: organization.name,
         email: organization.email,
         address: organization.address,
@@ -100,6 +102,11 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
   }
 
   save() {
+    if (this.form.invalid) {
+      alert('Ungültige Eingaben');
+      return;
+    }
+
     const targetGroups = this.getSelectedTargetGroups();
 
     let address = this.form.value.address;
@@ -115,13 +122,13 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
     }
 
     if (this.changedOrganizationId === undefined) {
-      this.organizationService.create(this.form.value.name, this.form.value.email, targetGroups, address,
-        maxDistance, this.form.value.capacity).subscribe(() => {
+      this.organizationService.create(this.form.value.enabled, this.form.value.name, this.form.value.email,
+        targetGroups, address, maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     } else {
-      this.organizationService.update(this.changedOrganizationId, this.form.value.name, this.form.value.email,
-        targetGroups, address, maxDistance, this.form.value.capacity).subscribe(() => {
+      this.organizationService.update(this.changedOrganizationId, this.form.value.enabled, this.form.value.name,
+        this.form.value.email, targetGroups, address, maxDistance, this.form.value.capacity).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     }

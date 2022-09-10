@@ -8,16 +8,16 @@ namespace BuddyBackendApi.DomainServices.Tests.Fixtures;
 
 public static class OrganizationTestDataBuilder
 {
-    public static async Task<IOrganizationRepository> TwoWithDifferentLocationAndCapacity()
+    public static async Task<IOrganizationRepository> TwoWithDifferentLocationAndCapacity(bool orgsEnabled = true)
     {
         var fakeOrganizationRepository = new FakeOrganizationRepository();
         var targetGroups = new List<TargetGroup>() { TargetGroup.Families };
 
-        await fakeOrganizationRepository.CreateOrganization("TestOrg1", "t@e.com",
+        await fakeOrganizationRepository.CreateOrganization(orgsEnabled, "TestOrg1", "t@e.com",
             targetGroups, new GeoPosition(0, 0), "00000",
             200, 3);
 
-        await fakeOrganizationRepository.CreateOrganization("TestOrg2", "t@e.com",
+        await fakeOrganizationRepository.CreateOrganization(orgsEnabled, "TestOrg2", "t@e.com",
             targetGroups, new GeoPosition(1, 0), "00000",
             200, 1);
 
@@ -25,10 +25,11 @@ public static class OrganizationTestDataBuilder
     }
 
     /// <summary>
-    /// Constructs a match query that leads to a successful match with the organization created here
+    /// Constructs a match query that leads to a successful match with the organization created here,
+    /// but better matches "TestOrg1"
     /// </summary>
     /// <returns></returns>
-    public static MatchQuery NewMatchQuerySuccessfulMatch()
+    public static MatchQuery NewMatchQuerySuccessfulMatchWithTestOrg1()
     {
         return new MatchQuery("Max", "Mustermann",
             "test@example.com", new GeoPosition(0, 0), "23564",

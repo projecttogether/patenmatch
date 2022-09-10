@@ -42,7 +42,7 @@ public class MatchProcessServiceTest
         var (matchProcessService, spyEmailService, _) = await NewMatchProcessService();
 
         var matchFound = await matchProcessService.RunMatchProcess(
-            OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch());
+            OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1());
 
         Assert.True(matchFound);
         Assert.True(spyEmailService.EmailSent);
@@ -68,7 +68,7 @@ public class MatchProcessServiceTest
 
         // When a match process is run with match data that leads to a successful match
         var matchFound = await matchProcessService.RunMatchProcess(
-            OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch());
+            OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1());
         Assert.True(matchFound);
 
         // Then there should be a match stat
@@ -97,7 +97,7 @@ public class MatchProcessServiceTest
         var (matchProcessService, _, matchStatRepository) = await NewMatchProcessService();
 
         // When a match process is run with match data that leads to a successful match
-        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch();
+        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
         Assert.True(await matchProcessService.RunMatchProcess(matchQuery)); // 1st time
         Assert.True(await matchProcessService.RunMatchProcess(matchQuery)); // 2nd time
 

@@ -3,6 +3,11 @@
 
 <form class="w-96" [formGroup]="form">
   <div class="form-control">
+    <label class="label"><span class="label-text">Aktiv</span></label>
+    <input type="checkbox" class="toggle" formControlName="enabled" />
+  </div>
+
+  <div class="form-control">
     <label class="label"><span class="label-text">Organisationsname</span></label>
     <input type="text" placeholder="Organisationsname eingeben" formControlName="name" class="input input-bordered">
   </div>

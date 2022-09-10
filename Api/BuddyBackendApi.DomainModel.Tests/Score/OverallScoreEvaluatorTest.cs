@@ -8,7 +8,7 @@ public class OverallScoreEvaluatorTest
 {
     private static Organization NewOrganization()
     {
-        return new Organization("Test", "test@example.com",
+        return new Organization(true, "Test", "test@example.com",
             new List<TargetGroup>(), new GeoPosition(0, 0), "00000",
             50, 2);
     }

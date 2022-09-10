@@ -23,9 +23,7 @@ public class MatchServiceTest
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
         var matchService = new MatchService(organizationRepository, SetupScoreEvaluator());
 
-        var matchQuery = new MatchQuery("Max", "Mustermann", "test@eample.com",
-            new GeoPosition(0, 0), "23564", TargetGroup.Families, Language.English,
-            "tests", "http://test.tld");
+        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
         var matches = (await matchService.FindMatches(matchQuery)).ToList();
 
         Assert.NotEmpty(matches);
@@ -41,12 +39,25 @@ public class MatchServiceTest
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
         var matchService = new MatchService(organizationRepository, new OverallScoreEvaluator());
 
-        var matchQuery = new MatchQuery("Max", "Mustermann", "test@eample.com",
-            new GeoPosition(0, 0), "23564",TargetGroup.Families, Language.English,
-            "tests", "http://test.tld");
+        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
         var topMatch = await matchService.FindTopMatch(matchQuery);
 
         Assert.NotNull(topMatch);
         Assert.Equal("TestOrg1", topMatch?.Organization.Name);
+    }
+
+    [Fact]
+    public async void ShouldNotIncludeDisabledOrgsInMatch()
+    {
+        // Given two disabled organizations
+        var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity(false);
+        var matchService = new MatchService(organizationRepository, new OverallScoreEvaluator());
+
+        // When we try to find a matches
+        var matches = await matchService.FindMatches(
+            OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1());
+
+        // Then we should get no matches
+        Assert.Empty(matches);
     }
 }

@@ -8,6 +8,9 @@ public class OrganizationOutput
     [JsonPropertyName("id")]
     public string? Id { get; set; }
 
+    [JsonPropertyName("enabled")]
+    public bool? Enabled { get; set; }
+
     [JsonPropertyName("name")]
     public string? Name { get; set; }
 
@@ -34,6 +37,7 @@ public class OrganizationOutput
         return new OrganizationOutput()
         {
             Id = organization.Id.ToString(),
+            Enabled = organization.Enabled,
             Name = organization.Name,
             Email = organization.Email,
             Location = !organization.IsGlobal() ? organization.Location : null,

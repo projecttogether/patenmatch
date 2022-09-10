@@ -15,6 +15,7 @@ public class Organization
     /// <summary>
     /// Constructs a local organization
     /// </summary>
+    /// <param name="enabled"></param>
     /// <param name="name"></param>
     /// <param name="email"></param>
     /// <param name="targetGroups"></param>
@@ -22,10 +23,11 @@ public class Organization
     /// <param name="address"></param>
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
-    public Organization(string name, string email, ICollection<TargetGroup> targetGroups, GeoPosition location,
-        string address, double maxDistanceKm, int capacity)
+    public Organization(bool enabled, string name, string email, ICollection<TargetGroup> targetGroups,
+        GeoPosition location, string address, double maxDistanceKm, int capacity)
     {
         Id = Guid.NewGuid();
+        Enabled = enabled;
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
@@ -40,9 +42,10 @@ public class Organization
     /**
      * Constructs a global organization
      */
-    public Organization(string name, string email, ICollection<TargetGroup> targetGroups, int capacity)
+    public Organization(bool enabled, string name, string email, ICollection<TargetGroup> targetGroups, int capacity)
     {
         Id = Guid.NewGuid();
+        Enabled = enabled;
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
@@ -68,6 +71,11 @@ public class Organization
     /// Last updated timestamp
     /// </summary>
     public DateTime UpdatedAt { get; set; }
+
+    /// <summary>
+    /// Whether the organization is respected in match queries
+    /// </summary>
+    public bool Enabled { get; set; }
 
     /// <summary>
     /// Organization name

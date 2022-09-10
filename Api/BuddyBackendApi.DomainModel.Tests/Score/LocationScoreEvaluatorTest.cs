@@ -8,7 +8,7 @@ public class LocationScoreEvaluatorTest
 {
     private static Organization NewOrganization(GeoPosition location)
     {
-        return new Organization("Test", "test@example.com",
+        return new Organization(true, "Test", "test@example.com",
             new List<TargetGroup>(), location, "00000",50, 100);
     }
 

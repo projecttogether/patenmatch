@@ -21,7 +21,7 @@ public class MatchQueryTokenServiceTest
     {
         var matchQueryService = NewMatchQueryTokenService();
 
-        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch();
+        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
         var token = matchQueryService.EncodeTokenForMatchQuery(matchQuery);
         Assert.True(token.Length > 0);
 
@@ -35,7 +35,7 @@ public class MatchQueryTokenServiceTest
         // Maximum URL length is 2048 characters. Because names and emails might be slightly longer, 1500 characters
         // seems like a good boundary
         var matchQueryService = NewMatchQueryTokenService();
-        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatch();
+        var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
         var token = matchQueryService.EncodeTokenForMatchQuery(matchQuery);
         Assert.InRange(token.Length, 0, 1500);
     }

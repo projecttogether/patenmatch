@@ -25,13 +25,14 @@ public class OrganizationService
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    public async Task<Organization> CreateLocalOrganization(string name, string email,
+    public async Task<Organization> CreateLocalOrganization(bool enabled, string name, string email,
         ICollection<TargetGroup> targetGroups, string address, double maxDistanceKm, int capacity)
     {
         // Resolve address into geo coordinates
         var location = await _geoResolveService.ResolveAddress(address);
 
-        var organization = new Organization(name, email, targetGroups, location, address, maxDistanceKm, capacity);
+        var organization = new Organization(enabled, name, email, targetGroups, location, address,
+            maxDistanceKm, capacity);
         await _organizationRepository.Create(organization);
         return organization;
     }
@@ -44,10 +45,10 @@ public class OrganizationService
     /// <param name="targetGroups"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    public async Task<Organization> CreateGlobalOrganization(string name, string email,
+    public async Task<Organization> CreateGlobalOrganization(bool enabled, string name, string email,
         ICollection<TargetGroup> targetGroups, int capacity)
     {
-        var organization = new Organization(name, email, targetGroups, capacity);
+        var organization = new Organization(enabled, name, email, targetGroups, capacity);
         await _organizationRepository.Create(organization);
         return organization;
     }
@@ -63,7 +64,7 @@ public class OrganizationService
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    public async Task<Organization> UpdateAsLocalOrganization(Guid id, string name, string email,
+    public async Task<Organization> UpdateAsLocalOrganization(Guid id, bool enabled, string name, string email,
         ICollection<TargetGroup> targetGroups, string address, double maxDistanceKm, int capacity)
     {
         // Resolve address into geo coordinates
@@ -73,6 +74,7 @@ public class OrganizationService
         if (organization == null)
             throw new OrganizationNotFoundException();
 
+        organization.Enabled = enabled;
         organization.Name = name;
         organization.Email = email;
         organization.TargetGroups = targetGroups;
@@ -96,13 +98,15 @@ public class OrganizationService
     /// <param name="targetGroups"></param>
     /// <param name="capacity"></param>
     /// <returns></returns>
-    public async Task<Organization> UpdateAsGlobalOrganization(Guid id, string name, string email, ICollection<TargetGroup> targetGroups,
+    public async Task<Organization> UpdateAsGlobalOrganization(Guid id, bool enabled, string name, string email,
+        ICollection<TargetGroup> targetGroups,
         int capacity)
     {
         var organization = await _organizationRepository.FindById(id);
         if (organization == null)
             throw new OrganizationNotFoundException();
 
+        organization.Enabled = enabled;
         organization.Name = name;
         organization.Email = email;
         organization.TargetGroups = targetGroups;

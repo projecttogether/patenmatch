@@ -10,3 +10,13 @@ Alternatively, you can also run the application via the command line (assuming y
 ```
 dotnet run
 ```
+
+## Adding database migrations for EF Core
+In case you added a property to the domain model, you have to generate the appropriate database migrations for EF Core.
+
+```
+cd BuddyBackendApi.Infrastructure.PostgresEFCore
+dotnet-ef migrations add <migration-name>
+```
+
+On the next start, the app will migrate the database automatically then.

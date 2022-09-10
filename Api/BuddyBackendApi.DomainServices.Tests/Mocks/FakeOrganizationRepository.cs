@@ -15,10 +15,10 @@ public class FakeOrganizationRepository : IOrganizationRepository
     private ICollection<Organization> _organizations = new List<Organization>();
 
 #region IOrganizationRepo implementation
-    public Task<Organization> CreateOrganization(string name, string email, ICollection<TargetGroup> targetGroups,
-        GeoPosition location, string address, double maxDistanceKm, int capacity)
+    public Task<Organization> CreateOrganization(bool enabled, string name, string email,
+        ICollection<TargetGroup> targetGroups, GeoPosition location, string address, double maxDistanceKm, int capacity)
     {
-        var organization = new Organization(name, email, targetGroups, location, address, maxDistanceKm, capacity);
+        var organization = new Organization(enabled, name, email, targetGroups, location, address, maxDistanceKm, capacity);
         _organizations.Add(organization);
         return Task.FromResult(organization);
     }
@@ -41,9 +41,11 @@ public class FakeOrganizationRepository : IOrganizationRepository
         return Task.FromResult<IEnumerable<Organization>>(_organizations);
     }
 
-    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, TargetGroup targetGroup)
+    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool enabled, GeoPosition userLocation,
+        TargetGroup targetGroup)
     {
         return Task.FromResult(_organizations
+            .Where(org => org.Enabled == enabled)
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm)
             .Where(org => org.TargetGroups.Contains(targetGroup)));
     }

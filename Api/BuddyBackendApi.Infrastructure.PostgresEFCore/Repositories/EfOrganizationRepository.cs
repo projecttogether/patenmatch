@@ -30,9 +30,10 @@ public class EfOrganizationRepository : IOrganizationRepository
         return Task.FromResult(_context.Organizations.AsEnumerable());
     }
 
-    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(GeoPosition userLocation, TargetGroup targetGroup)
+    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool enabled, GeoPosition userLocation, TargetGroup targetGroup)
     {
         return Task.FromResult(_context.Organizations
+            .Where(org => org.Enabled == enabled)
             .ToList()
             .Where(org => org.TargetGroups.Contains(targetGroup))
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm));

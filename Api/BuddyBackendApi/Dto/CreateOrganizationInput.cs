@@ -6,6 +6,10 @@ namespace BuddyBackendApi.Dto;
 
 public class CreateOrganizationInput
 {
+    [JsonPropertyName("enabled")]
+    [Required]
+    public bool Enabled { get; set; }
+
     [JsonPropertyName("name")]
     [Required]
     public string Name { get; set; } = null!;

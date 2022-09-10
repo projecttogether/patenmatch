@@ -32,14 +32,14 @@ public class OrganizationController : ControllerBase
             // If address and maxDistance are not passed, create a global organization
             if (input.Address == null || input.MaxDistance == null)
             {
-                var organization = await _organizationService.CreateGlobalOrganization(input.Name, input.Email,
-                    input.TargetGroups, input.Capacity);
+                var organization = await _organizationService.CreateGlobalOrganization(input.Enabled, input.Name,
+                    input.Email, input.TargetGroups, input.Capacity);
                 return Ok(OrganizationOutput.From(organization));
             }
             else
             {
-                var organization = await _organizationService.CreateLocalOrganization(input.Name, input.Email,
-                    input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
+                var organization = await _organizationService.CreateLocalOrganization(input.Enabled, input.Name,
+                    input.Email, input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
                 return Ok(OrganizationOutput.From(organization));
             }
         }
@@ -93,15 +93,15 @@ public class OrganizationController : ControllerBase
             // If address and maxDistance are not passed, update as a global organization
             if (input.Address == null || input.MaxDistance == null)
             {
-                var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Name, input.Email,
-                    input.TargetGroups, input.Capacity);
+                var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Enabled, input.Name,
+                    input.Email, input.TargetGroups, input.Capacity);
                 return Ok(OrganizationOutput.From(organization));
             }
             else
             {
                 // Otherwise, update as a local organization
-                var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Name, input.Email,
-                    input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
+                var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Enabled, input.Name,
+                    input.Email, input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
 
                 return Ok(OrganizationOutput.From(organization));
             }
