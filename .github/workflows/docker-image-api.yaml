@@ -19,10 +19,10 @@ jobs:
         docker-compose --profile integration-tests run api_integration_tests
         docker-compose --profile with-api down
     - name: Log into registry
-      if: ${{ github.ref_name == 'master' }}
+      if: ${{ github.ref_name == 'main' }}
       run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login https://ghcr.io -u ${{ github.actor }} --password-stdin
     - name: Push image
-      if: ${{ github.ref_name == 'master' }}
+      if: ${{ github.ref_name == 'main' }}
       run: |
         IMAGE_ID=ghcr.io/${{ github.repository }}/$IMAGE_NAME
 
@@ -36,7 +36,7 @@ jobs:
         [[ "${{ github.ref }}" == "refs/tags/"* ]] && VERSION=$(echo $VERSION | sed -e 's/^v//')
 
         # Use Docker `latest` tag convention
-        [ "$VERSION" == "master" ] && VERSION=latest
+        [ "$VERSION" == "main" ] && VERSION=latest
 
         echo IMAGE_ID=$IMAGE_ID
         echo VERSION=$VERSION
