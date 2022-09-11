@@ -59,7 +59,8 @@ else
 
 // Add application services
 builder.Services.AddScoped<MatchProcessService>();
-builder.Services.AddScoped<MatchQueryTokenService>();
+builder.Services.AddScoped<TokenService>();
+builder.Services.AddScoped<QaProcessService>();
 
 // Add domain services
 builder.Services.AddScoped<MatchService>();

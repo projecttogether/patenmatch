@@ -15,4 +15,9 @@ public class UrlGenerator : IUrlGenerator
     {
         return $"{_apiConfig.BaseUrl}/v1/match_query/by_token?token={token}&redirect_url={redirectUrl}";
     }
+
+    public string GenerateQaResultUrl(string token, bool contacted)
+    {
+        return $"{_apiConfig.BaseUrl}/v1/qa/store_result?token={token}&contacted={contacted}";
+    }
 }

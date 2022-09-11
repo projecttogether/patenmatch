@@ -19,4 +19,9 @@ public class StubEmailTemplateService : IEmailTemplateService
     {
         return EmptyEmail();
     }
+
+    public FormattedEmail FormatQaRequestToUser(MatchStat matchStat, string contactedUrl, string nonContactedUrl)
+    {
+        return EmptyEmail();
+    }
 }

@@ -71,4 +71,16 @@ public class ScribanEmailTemplateService : IEmailTemplateService
 
         return ParseAndRenderTemplate("match-result", Language.German, args);
     }
+
+    public FormattedEmail FormatQaRequestToUser(MatchStat matchStat, string contactedUrl, string nonContactedUrl)
+    {
+        // TODO: Add a real template here
+        var html = $@"
+<a href='{contactedUrl}'>Yes</a>
+<a href='{nonContactedUrl}'>No</a>
+";
+        var text = $"Yes: {contactedUrl}\nNo: {nonContactedUrl}";
+
+        return new FormattedEmail("[Patenmatch] QA process (test)", html, text);
+    }
 }

@@ -28,7 +28,7 @@ public class MatchStatServiceTest
         var matchedOrg = new Organization(true, "test org", "test@example.com", new List<TargetGroup>() { }, 10);
 
         // When a match stat is stored
-        await matchStatService.StoreMatchStat(matchQuery, matchedOrg);
+        await matchStatService.CreateMatchStatWithRandomizedLocation(matchQuery, matchedOrg);
 
         // Then there should be a stored match stat with randomized location
         var storedStat = (await repo.FindAll()).First();

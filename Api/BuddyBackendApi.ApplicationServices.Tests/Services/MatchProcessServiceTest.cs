@@ -18,7 +18,7 @@ public class MatchProcessServiceTest
         var evaluator = new OverallScoreEvaluator();
         evaluator.AddEvaluator(new CapacityScoreEvaluator(), 1);
         var matchService = new MatchService(organizationRepository, evaluator);
-        var matchQueryTokenService = new MatchQueryTokenService(new JwtOptions()
+        var matchQueryTokenService = new TokenService(new JwtOptions()
         {
             Secret = "asdfasjdfjasdjfajksdf",
             Issuer = "test",

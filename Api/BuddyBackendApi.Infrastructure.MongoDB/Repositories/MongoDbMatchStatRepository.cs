@@ -21,4 +21,14 @@ public class MongoDbMatchStatRepository : IMatchStatRepository
     {
         throw new NotImplementedException();
     }
+
+    public Task<IEnumerable<MatchStat>> FindByCriteria(MatchStatQaState? state, int? olderThanDays)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task Update(MatchStat matchStat)
+    {
+        throw new NotImplementedException();
+    }
 }

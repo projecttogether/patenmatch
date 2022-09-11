@@ -8,4 +8,9 @@ public class StubUrlGenerator : IUrlGenerator
     {
         return $"{token}__{redirectUrl}";
     }
+
+    public string GenerateQaResultUrl(string token, bool contacted)
+    {
+        return $"{token}__{contacted}";
+    }
 }

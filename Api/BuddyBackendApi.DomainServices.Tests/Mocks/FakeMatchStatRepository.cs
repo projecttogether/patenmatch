@@ -22,6 +22,28 @@ public class FakeMatchStatRepository : IMatchStatRepository
         return Task.FromResult(_matchStats.FirstOrDefault(stat => stat.Id == id));
     }
 
+    public Task<IEnumerable<MatchStat>> FindByCriteria(MatchStatQaState? state, int? olderThanDays)
+    {
+        var result = _matchStats.AsQueryable();
+
+        if (state.HasValue)
+            result = result.Where(matchStat => matchStat.QaState == state);
+
+        if (olderThanDays.HasValue)
+        {
+            result = result.Where(matchStat =>
+                (DateTime.UtcNow - matchStat.CreatedAt).Days >= olderThanDays);
+        }
+
+        return Task.FromResult<IEnumerable<MatchStat>>(result.ToList());
+    }
+
+    public Task Update(MatchStat matchStat)
+    {
+        // The entity is modified in-place
+        return Task.CompletedTask;
+    }
+
     public Task<IEnumerable<MatchStat>> FindAll()
     {
         return Task.FromResult<IEnumerable<MatchStat>>(_matchStats);
