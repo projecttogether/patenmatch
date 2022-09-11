@@ -8,7 +8,7 @@ using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
-using BuddyBackendApi.Infrastructure.EmailTemplating.Services;
+using BuddyBackendApi.Infrastructure.ScribanTemplating.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
 using BuddyBackendApi.Infrastructure.MongoDB.Repositories;

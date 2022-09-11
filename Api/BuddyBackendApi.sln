@@ -20,7 +20,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastruct
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.PostgresEFCore", "BuddyBackendApi.Infrastructure.PostgresEFCore\BuddyBackendApi.Infrastructure.PostgresEFCore.csproj", "{775EC7E8-1D85-4144-A703-1D4CE2AA3EB8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.EmailTemplating", "BuddyBackendApi.Infrastructure.EmailTemplating\BuddyBackendApi.Infrastructure.EmailTemplating.csproj", "{3A2B6487-15DD-47E6-B3B4-5549C345A8AF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.ScribanTemplating", "BuddyBackendApi.Infrastructure.ScribanTemplating\BuddyBackendApi.Infrastructure.ScribanTemplating.csproj", "{3A2B6487-15DD-47E6-B3B4-5549C345A8AF}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.ApplicationServices", "BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj", "{FF1D3938-FBE1-46B7-9D34-B10F2838A393}"
 EndProject

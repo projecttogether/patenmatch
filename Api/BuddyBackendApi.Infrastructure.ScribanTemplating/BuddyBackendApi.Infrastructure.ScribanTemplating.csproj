@@ -15,38 +15,34 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="EmailTemplates" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <None Update="EmailTemplates\confirm-email.ar.html">
+      <None Update="Templates\Email\confirm-email.ar.html">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\confirm-email.ar.txt">
+      <None Update="Templates\Email\confirm-email.ar.txt">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\confirm-email.de.html">
+      <None Update="Templates\Email\confirm-email.de.html">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\confirm-email.de.txt">
+      <None Update="Templates\Email\confirm-email.de.txt">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\confirm-email.en.html">
+      <None Update="Templates\Email\confirm-email.en.html">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\confirm-email.en.txt">
+      <None Update="Templates\Email\confirm-email.en.txt">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\confirm-email.ua.html">
+      <None Update="Templates\Email\confirm-email.uk.html">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\confirm-email.ua.txt">
+      <None Update="Templates\Email\confirm-email.uk.txt">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\match-result.de.html">
+      <None Update="Templates\Email\match-result.de.html">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="EmailTemplates\match-result.de.txt">
+      <None Update="Templates\Email\match-result.de.txt">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
     </ItemGroup>

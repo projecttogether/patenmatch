@@ -3,7 +3,7 @@ using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
 using Scriban;
 
-namespace BuddyBackendApi.Infrastructure.EmailTemplating.Services;
+namespace BuddyBackendApi.Infrastructure.ScribanTemplating.Services;
 
 public class ScribanEmailTemplateService : IEmailTemplateService
 {
@@ -23,7 +23,7 @@ public class ScribanEmailTemplateService : IEmailTemplateService
     private string GetTemplateContent(string name)
     {
         var assemblyPath = Assembly.GetExecutingAssembly().Location;
-        var fullPath = Path.Combine(Path.GetDirectoryName(assemblyPath)!, "EmailTemplates", name);
+        var fullPath = Path.Combine(Path.GetDirectoryName(assemblyPath)!, "Templates", "Email", name);
         return File.ReadAllText(fullPath);
     }
 
