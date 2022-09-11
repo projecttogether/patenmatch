@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (api) Add Persian target group translations
 - (api) (admin-frontend) Organization can now be enabled/disabled (when disabled they are no longer part of the match process)
 - (api) Implement QA process
+- (admin-frontend) QA process can be launched via the admin frontend
 
 ### Changed
 - (api) Update target group translations for UA, AR

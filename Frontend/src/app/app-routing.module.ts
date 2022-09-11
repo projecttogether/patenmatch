@@ -8,6 +8,7 @@ import { LoginComponent } from './pages/login/login.component';
 import { MatchQueryComponent } from './pages/match-query/match-query.component';
 import { OrganizationsComponent } from './pages/organizations/organizations.component';
 import { CreateEditOrganizationComponent } from './pages/create-edit-organization/create-edit-organization.component';
+import { QaProcessComponent } from './pages/qa-process/qa-process.component';
 
 import { AuthGuard } from './auth.guard';
 
@@ -20,10 +21,14 @@ const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent },
+
       { path: 'matchquery', component: MatchQueryComponent },
+
       { path: 'organizations', component: OrganizationsComponent },
       { path: 'create-organization', component: CreateEditOrganizationComponent },
       { path: 'organization/:id', component: CreateEditOrganizationComponent },
+
+      { path: 'qa-process', component: QaProcessComponent },
     ]
   },
 

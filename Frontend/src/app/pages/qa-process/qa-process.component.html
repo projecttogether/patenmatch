@@ -1,0 +1,22 @@
+<h1 class="text-2xl mb-4">QA-Prozess</h1>
+<section class="mb-4">
+  <p>Der QA-Prozess versendet automatisiert E-Mails an alle gematchten Nutzer:innen, um Feedback über den Erfolg des Matchings einzuholen.</p>
+  <p>Der Prozess wird periodisch automatisiert ausgeführt. Diese Seite ermöglicht eine zusätzliche manuelle Ausführung.</p>
+</section>
+
+<button class="btn btn-primary" (click)="launchProcess()"><i class="fa-solid fa-play mr-2"></i>Start</button>
+
+<section class="mt-4">
+  <div class="rounded-lg shadow-lg bg-white p-4" *ngIf="stats$|async as stats;else notAvailable">
+    <h2 class="text-xl">Ergebnisbericht</h2>
+    <p class="mt-2">
+      <strong>Verarbeitete Matches:</strong> {{stats.num_processed}}
+      <br/>
+      <strong>Versandte E-Mails:</strong> {{stats.num_emails_sent}}
+    </p>
+  </div>
+
+  <ng-template #notAvailable>
+    <p><i>Keine Ergebnisse verfügbar. Bitte erst Prozess starten.</i></p>
+  </ng-template>
+</section>
