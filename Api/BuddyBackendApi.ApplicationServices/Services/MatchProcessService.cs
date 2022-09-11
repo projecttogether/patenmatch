@@ -12,20 +12,20 @@ namespace BuddyBackendApi.ApplicationServices.Services;
 public class MatchProcessService
 {
     private readonly MatchService _matchService;
-    private readonly MatchQueryTokenService _matchQueryTokenService;
+    private readonly TokenService _tokenService;
     private readonly MatchStatService _matchStatService;
     private readonly IGeoResolveService _geoResolveService;
     private readonly IEmailTemplateService _emailTemplateService;
     private readonly IEmailSendService _emailSendService;
     private readonly IUrlGenerator _urlGenerator;
 
-    public MatchProcessService(MatchService matchService, MatchQueryTokenService matchQueryTokenService,
+    public MatchProcessService(MatchService matchService, TokenService tokenService,
         MatchStatService matchStatService, IGeoResolveService geoResolveService,
         IEmailTemplateService emailTemplateService, IEmailSendService emailSendService,
         IUrlGenerator urlGenerator)
     {
         _matchService = matchService;
-        _matchQueryTokenService = matchQueryTokenService;
+        _tokenService = tokenService;
         _matchStatService = matchStatService;
         _geoResolveService = geoResolveService;
         _emailTemplateService = emailTemplateService;
@@ -51,7 +51,7 @@ public class MatchProcessService
     /// <param name="redirectUrl">URL to redirect back to</param>
     public async Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery, string redirectUrl)
     {
-        var token = _matchQueryTokenService.EncodeTokenForMatchQuery(matchQuery);
+        var token = _tokenService.EncodeToken(matchQuery);
         var confirmUrl = _urlGenerator.GenerateMatchConfirmUrl(token, redirectUrl);
 
         var formattedEmail = _emailTemplateService.FormatMatchQueryConfirmationToUser(confirmUrl, matchQuery);
@@ -76,7 +76,7 @@ public class MatchProcessService
             return topMatch != null;
 
         // Store some (anonymized) statistics
-        await _matchStatService.StoreMatchStat(matchQuery, topMatch?.Organization);
+        await _matchStatService.CreateMatchStatWithRandomizedLocation(matchQuery, topMatch?.Organization);
 
         // If there's no match, we stop here
         if (topMatch == null)
@@ -98,7 +98,7 @@ public class MatchProcessService
     /// <exception cref="InvalidTokenException">Thrown if token is invalid in some way</exception>
     public Task<bool> RunMatchProcessByToken(string token)
     {
-        var matchQuery = _matchQueryTokenService.DecodeTokenForMatchQuery(token);
+        var matchQuery = _tokenService.DecodeToken<MatchQuery>(token);
         return RunMatchProcess(matchQuery);
     }
 

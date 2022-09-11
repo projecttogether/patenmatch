@@ -63,6 +63,9 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                     b.Property<Guid?>("MatchedOrganizationId")
                         .HasColumnType("uuid");
 
+                    b.Property<int>("QaState")
+                        .HasColumnType("integer");
+
                     b.Property<int>("TargetGroup")
                         .HasColumnType("integer");
 

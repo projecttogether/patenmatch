@@ -9,3 +9,4 @@ java -jar plantuml.jar -tsvg level2_application_services.puml
 java -jar plantuml.jar -tsvg matching_process.puml
 java -jar plantuml.jar -tsvg workflow.puml
 java -jar plantuml.jar -tsvg qa_process.puml
+java -jar plantuml.jar -tsvg qa_state_machine.puml

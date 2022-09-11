@@ -1,0 +1,19 @@
+@startuml qa_state_machine
+
+[*] -> Pending
+state Pending : Initial state after creation
+state EmailSent : Email is sent to all relevant\nusers after the specified period
+state ContactedAndRated ##[dotted] : User was contacted and gave a rating
+state NonContactedAndRated ##[dotted] : User wasn't contacted and gave a rating
+
+Pending -> EmailSent : 4 weeks elapsed
+EmailSent --> Contacted : User clicked 'yes'
+EmailSent --> NonContacted : User clicked 'no'
+
+Contacted --> ContactedAndRated : Contacted rating form submitted
+ContactedAndRated --> [*]
+
+NonContacted --> NonContactedAndRated : Non-contacted rating form submitted
+NonContactedAndRated --> [*]
+
+@enduml

@@ -22,4 +22,13 @@ public interface IEmailTemplateService
     /// <param name="matchQuery">Successfully matched match query</param>
     /// <param name="organization">Matched organization</param>
     FormattedEmail FormatMatchResultToOrganization(MatchQuery matchQuery, Organization organization);
+
+    /// <summary>
+    /// Formats an email for a QA request to ask the user whether he/she has been contacted by an organization
+    /// </summary>
+    /// <param name="matchStat">Affected match stat</param>
+    /// <param name="contactedUrl">Confirmation url for the contacted case (shown as a button)</param>
+    /// <param name="nonContactedUrl">Confirmation url for the non-contacted case (shown as a button)</param>
+    /// <returns>A formatted email</returns>
+    FormattedEmail FormatQaRequestToUser(MatchStat matchStat, string contactedUrl, string nonContactedUrl);
 }

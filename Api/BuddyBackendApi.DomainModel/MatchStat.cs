@@ -1,6 +1,30 @@
 namespace BuddyBackendApi.DomainModel;
 
 /// <summary>
+/// State enumeration of the QA process
+/// ATTENTION: This is mapped to an integer in the database, so DO NOT CHANGE THE ORDER, only add new fields
+/// </summary>
+public enum MatchStatQaState
+{
+    /// <summary>
+    /// The QA process is pending, meaning it has not been launched for this match yet
+    /// </summary>
+    Pending,
+    /// <summary>
+    /// Emails have been sent already, but we haven't received an answer yet
+    /// </summary>
+    EmailSent,
+    /// <summary>
+    /// The email has been answered with "contacted"
+    /// </summary>
+    Contacted,
+    /// <summary>
+    /// The email has been answered with "not contacted"
+    /// </summary>
+    NotContacted,
+}
+
+/// <summary>
 /// An anonymized match query that is stored for statistics/data analysis
 /// </summary>
 public record MatchStat
@@ -23,17 +47,17 @@ public record MatchStat
     /// <summary>
     /// First name
     /// </summary>
-    public string FirstName { get; init; }
+    public string FirstName { get; set; }
 
     /// <summary>
     /// Surname
     /// </summary>
-    public string LastName { get; init; }
+    public string LastName { get; set; }
 
     /// <summary>
     /// Email address
     /// </summary>
-    public string Email { get; init; }
+    public string Email { get; set; }
 
     /// <summary>
     /// Location of the person that is matched against
@@ -66,6 +90,11 @@ public record MatchStat
     public Guid? MatchedOrganizationId { get; init; }
 
     /// <summary>
+    /// State of the QA process
+    /// </summary>
+    public MatchStatQaState QaState { get; set; }
+
+    /// <summary>
     /// Constructor
     /// </summary>
     /// <param name="id">Match stat UUID (derived from the match query UUID)</param>
@@ -94,5 +123,16 @@ public record MatchStat
         IntegrationName = integrationName;
         IntegrationUrl = integrationUrl;
         MatchedOrganizationId = matchedOrganizationId;
+        QaState = MatchStatQaState.Pending;
+    }
+
+    /// <summary>
+    /// Removes personal data from the match stat to conform with the data privacy agreement
+    /// </summary>
+    public void Anonymize()
+    {
+        FirstName = string.Empty;
+        LastName = string.Empty;
+        Email = string.Empty;
     }
 }

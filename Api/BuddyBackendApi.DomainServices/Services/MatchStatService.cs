@@ -32,7 +32,7 @@ public class MatchStatService
     /// </summary>
     /// <param name="matchQuery"></param>
     /// <param name="matchedOrganization"></param>
-    public async Task StoreMatchStat(MatchQuery matchQuery, Organization? matchedOrganization)
+    public async Task CreateMatchStatWithRandomizedLocation(MatchQuery matchQuery, Organization? matchedOrganization)
     {
         var randomizedLocation = RandomizeLocation(matchQuery.Location);
 

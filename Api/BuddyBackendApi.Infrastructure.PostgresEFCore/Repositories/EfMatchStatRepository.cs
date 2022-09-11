@@ -22,4 +22,26 @@ public class EfMatchStatRepository : IMatchStatRepository
     {
         return _context.MatchStats.FindAsync(id).AsTask();
     }
+
+    public Task<IEnumerable<MatchStat>> FindByCriteria(MatchStatQaState? status, int? olderThanDays)
+    {
+        var result = _context.MatchStats.AsQueryable();
+
+        if (status.HasValue)
+            result = result.Where(matchStat => matchStat.QaState == status);
+
+        if (olderThanDays.HasValue)
+        {
+            result = result.Where(matchStat =>
+                (DateTime.UtcNow - matchStat.CreatedAt).Days >= olderThanDays);
+        }
+
+        return Task.FromResult<IEnumerable<MatchStat>>(result.ToList());
+    }
+
+    public Task Update(MatchStat matchStat)
+    {
+        _context.MatchStats.Attach(matchStat);
+        return _context.SaveChangesAsync();
+    }
 }

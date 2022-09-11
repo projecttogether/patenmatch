@@ -116,7 +116,7 @@ Dazu gehören:
 In der Infrastrukturschale befinden sich u.a.:
 * ASP.NET 6 Web API zur Implementierung der REST-API
 * AWS SES (Simple Email Service) zum Versand von E-Mails
-* AWS RDS PostgreSQL als Datenbank
+* AWS RDS PostgreSQL als Datenbank mit Npgsql als Entity Framework Core Adapter
 * [Scriban](https://github.com/scriban/scriban) für E-Mail Templating
 * Geo PLZ DB für PLZ zu Geo-Koordinaten Auflösung
 * Unittests und Integrationstests
@@ -136,7 +136,17 @@ Der Matching Prozess beschreibt die Auswahl der passenden Organisation und ist w
 ![Match Prozess](./Diagrams/matching_process.svg)
 
 ### 6.2 Qualitätssicherungs-Prozess (QA Prozess)
+Der Qualitätssicherungs-Prozess dient zum einen dazu, einen Eindruck über die Nutzung und Zufriedenheit von Patenmatch zu gewinnen. Zum anderen soll er sicherstellen, dass die Leistungen der Organisationen stimmen. Insbesondere sollen Organisationen identifiziert werden, die nicht auf Anfragen reagieren oder temporär überlastet sind.
+
+Aus Sicht der Nutzer:innen lässt sich der QA-Prozess mit folgendem Aktivitätsdiagramm beschreiben:
 ![QA Prozess](./Diagrams/qa_process.svg)
+
+Der Zustand des QA-Prozesses (gehalten als Teil des `MatchStat`-Modells) kann als Zustandsautomat modelliert werden:
+![QA State Machine](./Diagrams/qa_state_machine.svg)
+
+Alle durchgeführten Matches starten zunächst im Zustand `Pending`. Nach Versand der E-Mails nach einer definierten Zeit erfolgt die Transition zu `EmailSent`. Auf diesem Wege wird sichergestellt, dass E-Mails nicht mehrfach versandt werden und das Aufrufen des Prozesses beliebig oft wiederholt werden kann.
+
+Die versendeten E-Mails enthalten zwei Bestätigungslinks (für "wurde kontaktiert" und "wurde nicht kontaktiert"). Die Überprüfung der Echtheit (Authentifizierung) erfolgt dabei ähnlich wie bei den Match-Anfragen. Bei Klick auf einen der Links erfolgt die Transition zu `Contacted` oder `NonContacted`.
 
 ## 7 Verteilungssicht
 Die Anwendung läuft in der AWS Cloud und wird, soweit möglich, als *Infrastructure as Code* mittles [Terraform](https://www.terraform.io/) beschrieben.
@@ -207,6 +217,11 @@ Da der Umfang noch überschaubar ist, werden daher manuelle Tests in der Staging
 | BuddyBackendApi.Infrastructure.EmailTemplating |            | X                     | X              |
 | BuddyBackendApi.Infrastructure.GeoPlzDB        | X          | X                     |                |
 | BuddyBackendApi.Infrastructure.PostgresEFCore  |            | X                     |                |
+
+### 8.4 Authentifizierung
+Einige API-Endpunkte benötigen einen Zugriffsschutz (z.B. Ändern vorhandener Organisationen). Da Mehrbenutzerfähigkeit zurzeit kein Anwendungsfall ist, wird daher nur ein konfigurierbarer _API Key_ verwendet, der sowohl zur Authentifizierung von API-Anfragen verwendet wird als auch zum Login in das Admin-Frontend.
+
+Dieser wird über den HTTP Header `API_KEY` allen zugriffsgeschützten API-Endpunkten übergeben. Implementierungsseitig ist dieser Schutz mit dem Klassen- und Methodenattribut `[ApiKey]` abgebildet.
 
 ## 9 Entwurfsentscheidungen
 ### 9.1 PostgreSQL als Datenbank

@@ -2,7 +2,6 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
-using BuddyBackendApi.DomainModel;
 using Microsoft.IdentityModel.Tokens;
 
 namespace BuddyBackendApi.ApplicationServices.Services;
@@ -34,28 +33,28 @@ public class TokenExpiredException : Exception
 }
 
 /// <summary>
-/// Encodes/decodes a MatchQuery into a token that is self-contained and can be sent via email
-/// and delay a match query to be executed when confirming the email
+/// Encodes/decodes an object into a token that is self-contained and can be sent via email
+/// and delay the request to be executed when confirming the email
 /// </summary>
-public class MatchQueryTokenService
+public class TokenService
 {
     private readonly JwtOptions _jwtOptions;
 
-    public MatchQueryTokenService(JwtOptions jwtOptions)
+    public TokenService(JwtOptions jwtOptions)
     {
         _jwtOptions = jwtOptions;
     }
 
     /// <summary>
-    /// Encodes a MatchQuery into a JWT token
+    /// Encodes a data object into a JWT token
     /// </summary>
-    /// <param name="matchQuery">Match query you want to encode</param>
+    /// <param name="data">Data object you want to encode</param>
     /// <returns>Self-contained JWT token</returns>
-    public string EncodeTokenForMatchQuery(MatchQuery matchQuery)
+    public string EncodeToken(object data)
     {
         var claims = new List<Claim>()
         {
-            new Claim("match_query", JsonSerializer.Serialize(matchQuery)),
+            new Claim("data", JsonSerializer.Serialize(data)),
         };
 
         var credentials = new SigningCredentials(MakeSecurityKey(), SecurityAlgorithms.HmacSha256);
@@ -66,12 +65,12 @@ public class MatchQueryTokenService
     }
 
     /// <summary>
-    /// Decodes a MatchQuery from a JWT token
+    /// Decodes a data object from a JWT token
     /// </summary>
     /// <param name="token">JWT token</param>
-    /// <returns>A MatchQuery</returns>
+    /// <returns>A data object of type T</returns>
     /// <exception cref="InvalidTokenException">Thrown if token is invalid in some way</exception>
-    public MatchQuery DecodeTokenForMatchQuery(string token)
+    public T DecodeToken<T>(string token)
     {
         var validationParams = new TokenValidationParameters()
         {
@@ -86,15 +85,16 @@ public class MatchQueryTokenService
         try
         {
             var claims = new JwtSecurityTokenHandler().ValidateToken(token, validationParams, out var validatedToken);
-            var matchQueryJson = claims.FindFirstValue("match_query");
-            if (matchQueryJson == null)
-                throw new InvalidTokenException("Token does not contain match_query");
+            var dataJson = claims.FindFirstValue("data")
+                ?? claims.FindFirstValue("match_query"); // we need to keep this to maintain backwards compatibility, this can be removed in the next release though
+            if (dataJson == null)
+                throw new InvalidTokenException("Token does not contain data");
 
-            var matchQuery = JsonSerializer.Deserialize<MatchQuery>(matchQueryJson);
-            if (matchQuery == null)
-                throw new InvalidTokenException("Could not deserialize match_query JSON");
+            var data = JsonSerializer.Deserialize<T>(dataJson);
+            if (data == null)
+                throw new InvalidTokenException("Could not deserialize data JSON");
 
-            return matchQuery;
+            return data;
         }
         catch (ArgumentException e)
         {

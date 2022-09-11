@@ -1,14 +1,15 @@
 using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services;
 
-public class MatchQueryTokenServiceTest
+public class TokenServiceTest
 {
-    private MatchQueryTokenService NewMatchQueryTokenService()
+    private TokenService NewTokenService()
     {
-        return new MatchQueryTokenService(new JwtOptions()
+        return new TokenService(new JwtOptions()
         {
             Secret = "tskgfdyf9a8se98tra9sdvfjawi3",
             Issuer = "PT",
@@ -19,13 +20,13 @@ public class MatchQueryTokenServiceTest
     [Fact]
     public void ShouldDecodeSameDataAsEncoded()
     {
-        var matchQueryService = NewMatchQueryTokenService();
+        var tokenService = NewTokenService();
 
         var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
-        var token = matchQueryService.EncodeTokenForMatchQuery(matchQuery);
+        var token = tokenService.EncodeToken(matchQuery);
         Assert.True(token.Length > 0);
 
-        var decodedMatchQuery = matchQueryService.DecodeTokenForMatchQuery(token);
+        var decodedMatchQuery = tokenService.DecodeToken<MatchQuery>(token);
         Assert.Equal(matchQuery, decodedMatchQuery);
     }
 
@@ -34,9 +35,9 @@ public class MatchQueryTokenServiceTest
     {
         // Maximum URL length is 2048 characters. Because names and emails might be slightly longer, 1500 characters
         // seems like a good boundary
-        var matchQueryService = NewMatchQueryTokenService();
+        var matchQueryService = NewTokenService();
         var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
-        var token = matchQueryService.EncodeTokenForMatchQuery(matchQuery);
+        var token = matchQueryService.EncodeToken(matchQuery);
         Assert.InRange(token.Length, 0, 1500);
     }
 }
