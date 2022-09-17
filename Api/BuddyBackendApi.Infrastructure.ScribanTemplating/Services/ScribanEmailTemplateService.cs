@@ -1,7 +1,5 @@
-using System.Reflection;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
-using Scriban;
 
 namespace BuddyBackendApi.Infrastructure.ScribanTemplating.Services;
 
@@ -20,25 +18,22 @@ public class ScribanEmailTemplateService : IEmailTemplateService
         }}
     };
 
-    private string GetTemplateContent(string name)
+    private readonly ITemplateService _templateService;
+
+    public ScribanEmailTemplateService(ITemplateService templateService)
     {
-        var assemblyPath = Assembly.GetExecutingAssembly().Location;
-        var fullPath = Path.Combine(Path.GetDirectoryName(assemblyPath)!, "Templates", "Email", name);
-        return File.ReadAllText(fullPath);
+        _templateService = templateService;
     }
 
     private FormattedEmail ParseAndRenderTemplate(string name, Language language, object args)
     {
         var languageCode = LanguageHelpers.ToCode(language);
-
-        var templateHtml = Template.Parse(GetTemplateContent($"{name}.{languageCode}.html"));
-        var renderedHtml = templateHtml.Render(args);
-
-        var templateText = Template.Parse(GetTemplateContent($"{name}.{languageCode}.txt"));
-        var renderedText = templateText.Render(args);
+        var renderedHtml = _templateService.RenderTemplate($"Email/{name}.{languageCode}.html",
+            language, args);
+        var renderedText = _templateService.RenderTemplate($"Email/{name}.{languageCode}.txt",
+            language, args);
 
         var subject = Subjects[name][language];
-
         return new FormattedEmail(subject, renderedHtml, renderedText);
     }
 

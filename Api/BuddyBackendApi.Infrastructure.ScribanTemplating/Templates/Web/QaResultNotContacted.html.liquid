@@ -1,0 +1,12 @@
+{{ capture title }}
+QA Result
+{{ end }}
+
+{{ capture content }}
+<p>{{ 'backend.qa_result.thanks_feedback' | t }}</p>
+
+<p>{{ 'backend.qa_result.not_contacted_sorry1' | t }}</p>
+<p>{{ 'backend.qa_result.not_contacted_sorry2' | t }}</p>
+{{ end }}
+
+{{ include "Layouts/EmailLayout.liquid" }}

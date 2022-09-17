@@ -101,7 +101,8 @@ public class QaProcessService
     /// </summary>
     /// <param name="token"></param>
     /// <param name="contacted"></param>
-    public async Task ValidateAnswerAndStoreResult(string token, bool contacted)
+    /// <returns>The match stat that was validates</returns>
+    public async Task<MatchStat> ValidateAnswerAndStoreResult(string token, bool contacted)
     {
         // Validate the token
         var decodedMatchStat = _tokenService.DecodeToken<MatchStat>(token);
@@ -119,5 +120,6 @@ public class QaProcessService
         };
 
         await _matchStatRepository.Update(matchStat);
+        return matchStat;
     }
 }

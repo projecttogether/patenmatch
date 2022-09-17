@@ -1,0 +1,23 @@
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="backend.qa_result.thanks_feedback" xml:space="preserve">
+        <value>Thank you for your feedback!</value>
+    </data>
+    <data name="backend.qa_result.not_contacted_sorry1" xml:space="preserve">
+        <value>We are sorry that you didn't get a message from the organization that was assigned to you. This can be due to different reasons, that unfortunately we don't know and therefore are not able to tell you. </value>
+    </data>
+    <data name="backend.qa_result.not_contacted_sorry2" xml:space="preserve">
+        <value>We will bring this to the attention of the organization and ask about the reasons.</value>
+    </data>
+</root>

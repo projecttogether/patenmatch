@@ -1,3 +1,4 @@
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -10,10 +11,12 @@ namespace BuddyBackendApi.Controllers;
 public class QaController : ControllerBase
 {
     private readonly QaProcessService _qaProcessService;
+    private readonly ITemplateService _templateService;
 
-    public QaController(QaProcessService qaProcessService)
+    public QaController(QaProcessService qaProcessService, ITemplateService templateService)
     {
         _qaProcessService = qaProcessService;
+        _templateService = templateService;
     }
 
     [HttpPost("launch_process")]
@@ -36,8 +39,11 @@ public class QaController : ControllerBase
     {
         try
         {
-            await _qaProcessService.ValidateAnswerAndStoreResult(token, contacted);
-            return Ok("Thank you for your feedback!"); // TODO: Use a proper HTML template here
+            var matchStat = await _qaProcessService.ValidateAnswerAndStoreResult(token, contacted);
+
+            var renderedHtml = _templateService.RenderTemplate(
+                contacted ? "Web/QaResultContacted" : "Web/QaResultNotContacted",matchStat.Language);
+            return Content(renderedHtml, "text/html");
         }
         catch (InvalidTokenException)
         {

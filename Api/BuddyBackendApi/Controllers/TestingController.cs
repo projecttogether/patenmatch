@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using BuddyBackendApi.ApplicationServices.Interfaces;
+using BuddyBackendApi.DomainModel;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuddyBackendApi.Controllers;
@@ -57,10 +58,12 @@ public class StubEmailSendService : IEmailSendService
 public class TestingController : ControllerBase
 {
     private readonly IServiceProvider _serviceProvider;
+    private readonly ITemplateService _templateService;
 
-    public TestingController(IServiceProvider serviceProvider)
+    public TestingController(IServiceProvider serviceProvider, ITemplateService templateService)
     {
         _serviceProvider = serviceProvider;
+        _templateService = templateService;
     }
 
     [HttpGet("last-email")]
@@ -88,5 +91,20 @@ public class TestingController : ControllerBase
             return NotFound();
 
         return Ok(stubEmailService.PopEmail()?.TextContent);
+    }
+
+    /// <summary>
+    /// Endpoint for development to test template rendering (only opened manually)
+    /// </summary>
+    /// <param name="templateName"></param>
+    /// <param name="languageCode"></param>
+    /// <returns></returns>
+    [HttpGet("template")]
+    public IActionResult RenderTemplate([FromQuery(Name = "template_name")] string templateName,
+        [FromQuery(Name = "language")] string? languageCode = "en")
+    {
+        var language = LanguageHelpers.ParseFromCode(languageCode);
+        var renderedHtml = _templateService.RenderTemplate(templateName, language, null);
+        return Content(renderedHtml, "text/html");
     }
 }
