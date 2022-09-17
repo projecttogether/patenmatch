@@ -1,0 +1,50 @@
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="backend.target_group.family.name" xml:space="preserve">
+        <value>خانواده</value>
+    </data>
+    <data name="backend.target_group.family.desc" xml:space="preserve">
+        <value>شما برای خود یا خانواده تان در زمینه های مختلف  نیاز به پشتیبانی و همیاری  دارید.</value>
+    </data>
+    <data name="backend.target_group.child.name" xml:space="preserve">
+        <value>کودک</value>
+    </data>
+    <data name="backend.target_group.adolescent.desc" xml:space="preserve">
+        <value>شما به عنوان یک فرد جوان  برای یافتن بهترین راه ها جهت ساختن آینده تان نیاز به پشتینی و همیاری دارید.</value>
+    </data>
+    <data name="backend.target_group.adolescent.name" xml:space="preserve">
+        <value>جوانان</value>
+    </data>
+    <data name="backend.target_group.child.desc" xml:space="preserve">
+        <value>شما برای یک کودک در زمینه ی کارهای آموزشی/ مدرسه، خواندن و نوشتن و  ایجاد رابطه ی اجتماعی نیاز به پشتیبانی و همیار دارید.</value>
+    </data>
+    <data name="backend.target_group.individual.desc" xml:space="preserve">
+        <value>شما بعنوان یک فرد عادی برای مشکلات روزمره ی خود در زمینه ی شروع زندگی در آلمان و ارتباط اجتماعی نیاز به همیاری و پشتیبانی دارید.</value>
+    </data>
+    <data name="backend.target_group.individual.name" xml:space="preserve">
+        <value>فردی</value>
+    </data>
+    <data name="backend.target_group.seniors.desc" xml:space="preserve">
+        <value>شما برای یک فرد سالمند جهت همیاری و پشتیبانی جهت پیش بردن جریان کارهای اقامت و غیره نیاز دارید.</value>
+    </data>
+    <data name="backend.target_group.seniors.name" xml:space="preserve">
+        <value>سالمند</value>
+    </data>
+    <data name="backend.target_group.student.desc" xml:space="preserve">
+        <value>بعنوان یک دانشجو شما جهت شناخت محیط دانشجوئی و یافتن دوستان مناسب به پشتیانی و همیاری احتیاج دارید.</value>
+    </data>
+    <data name="backend.target_group.student.name" xml:space="preserve">
+        <value>دانشجویان</value>
+    </data>
+</root>

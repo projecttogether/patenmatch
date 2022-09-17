@@ -20,4 +20,40 @@
     <data name="backend.qa_result.not_contacted_sorry2" xml:space="preserve">
         <value>Wir werden die Organisation darauf aufmerksam machen und uns nach den Gründen erkundigen.</value>
     </data>
+    <data name="backend.target_group.family.name" xml:space="preserve">
+        <value>Familie</value>
+    </data>
+    <data name="backend.target_group.family.desc" xml:space="preserve">
+        <value>Du suchst Begleitung und Unterstützung in verschiedenen Belangen für deine, bzw. eine Familie.</value>
+    </data>
+    <data name="backend.target_group.child.name" xml:space="preserve">
+        <value>Kind (bis 12 Jahre)</value>
+    </data>
+    <data name="backend.target_group.adolescent.desc" xml:space="preserve">
+        <value>Als jugendliche Person unterstützt dich dein Pate bzw. deine Patin dabei bestmöglich anzukommen und Freundschaften zu knüpfen.</value>
+    </data>
+    <data name="backend.target_group.adolescent.name" xml:space="preserve">
+        <value>Jugendliche:r</value>
+    </data>
+    <data name="backend.target_group.child.desc" xml:space="preserve">
+        <value>Du suchst nach einer Patenschaft für ein Kind, welche bei Schulaufgaben, Lesen und sozialen Beziehungen unterstützt und zur Seite steht.</value>
+    </data>
+    <data name="backend.target_group.individual.desc" xml:space="preserve">
+        <value>Als Erwachsener suchst du eine Person, die dir bei den täglichen Herausforderungen des Ankommens in Deutschland helfen kann, aber auch um neue soziale Kontakte und Freundschaften aufzubauen.</value>
+    </data>
+    <data name="backend.target_group.individual.name" xml:space="preserve">
+        <value>Einzelperson (Erwachsener)</value>
+    </data>
+    <data name="backend.target_group.seniors.desc" xml:space="preserve">
+        <value>Du suchst eine Patenschaft für Senior:innen, die sich um den Ankunftsprozess in Deutschland kümmert. </value>
+    </data>
+    <data name="backend.target_group.seniors.name" xml:space="preserve">
+        <value>Senior:in</value>
+    </data>
+    <data name="backend.target_group.student.desc" xml:space="preserve">
+        <value>Als Student:in wirst du im Studienalltag und dem Finden von Bekanntschaften und Freundschaft unterstützt, sodass die Zeit an der Uni mehr Spaß macht.</value>
+    </data>
+    <data name="backend.target_group.student.name" xml:space="preserve">
+        <value>Student:in</value>
+    </data>
 </root>

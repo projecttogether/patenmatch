@@ -6,7 +6,7 @@ ihr habt eine neue Anfrage über patenmatch.de von einem Mentee für die Teilnah
 Hier die Anfragedaten der Person:
 {{first_name | html.escape}} {{last_name | html.escape}}
 {{email}}
-Zielgruppe: {{target_group_name}}
+Zielgruppe: {{target_group_name | t}}
 Postleitzahl: {{postal_address}}
 
 {{first_name | html.escape}} hat das Anfrageformular in {{language}} ausgefüllt.

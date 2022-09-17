@@ -1,0 +1,50 @@
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="backend.target_group.family.name" xml:space="preserve">
+        <value>Родина</value>
+    </data>
+    <data name="backend.target_group.family.desc" xml:space="preserve">
+        <value>Вам потрібна допомога з різноманітних питань для вашої родини.</value>
+    </data>
+    <data name="backend.target_group.child.name" xml:space="preserve">
+        <value>Дитина (до 12 років)</value>
+    </data>
+    <data name="backend.target_group.adolescent.desc" xml:space="preserve">
+        <value>Ми познайомимо тебе (вашу дитину) з однолітком, який допоможе адаптуватись до нового оточення та знайти друзів.</value>
+    </data>
+    <data name="backend.target_group.adolescent.name" xml:space="preserve">
+        <value>Підліток (12-18 років)</value>
+    </data>
+    <data name="backend.target_group.child.desc" xml:space="preserve">
+        <value>Ви шукаєте наставницю/ка для дитини, яка допомагатиме та підтримуватиме її у навчанні та соціальній адаптації.</value>
+    </data>
+    <data name="backend.target_group.individual.desc" xml:space="preserve">
+        <value>Ви шукаєте для себе наставникацю,/ який допоможе вам із питаннями, які виникають під час прибуття до Німеччини, а також підтримає у пошуку нових соціальні контактів та друзів.</value>
+    </data>
+    <data name="backend.target_group.individual.name" xml:space="preserve">
+        <value>Для себе (Дорослий)</value>
+    </data>
+    <data name="backend.target_group.seniors.desc" xml:space="preserve">
+        <value>Ви шукаєте помічника/цю, який допоможе з приїздом літніх людей до Німеччини та їх інтеграцією в місцеву спільноту.</value>
+    </data>
+    <data name="backend.target_group.seniors.name" xml:space="preserve">
+        <value>Літні люди</value>
+    </data>
+    <data name="backend.target_group.student.desc" xml:space="preserve">
+        <value>Будучи студентом/кою, ти отримаєш підтримку у навчанні та пошуку друзів, аби твій початок в університеті був легшим.</value>
+    </data>
+    <data name="backend.target_group.student.name" xml:space="preserve">
+        <value>Студент/ка</value>
+    </data>
+</root>

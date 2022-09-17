@@ -1,3 +1,4 @@
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,13 @@ namespace BuddyBackendApi.Controllers;
 [ApiVersion("1.0")]
 public class TargetGroupController : ControllerBase
 {
+    private readonly II18NService _i18NService;
+
+    public TargetGroupController(II18NService i18NService)
+    {
+        _i18NService = i18NService;
+    }
+
     /// <summary>
     /// Returns all available target groups
     /// </summary>
@@ -19,14 +27,14 @@ public class TargetGroupController : ControllerBase
     {
         var language = LanguageHelpers.ParseFromCode(languageCode);
 
-        return Ok(TargetGroupNames.GetAll(language).Select(item =>
+        return Ok(TargetGroupNames.GetAll().Select(item =>
         {
             var (id, info) = item;
             return new TargetGroupOutput()
             {
                 Id = id,
-                Name = info.Name,
-                Description = info.Description,
+                Name = _i18NService.Translate(info.Name, language),
+                Description = _i18NService.Translate(info.Description, language),
             };
         }));
     }

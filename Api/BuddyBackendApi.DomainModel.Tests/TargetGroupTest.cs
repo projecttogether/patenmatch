@@ -5,19 +5,10 @@ namespace BuddyBackendApi.DomainModel.Tests;
 
 public class TargetGroupTest
 {
-    private const TargetGroup CheckedTargetGroup = TargetGroup.Families;
-    private const string ExpectedTargetGroupName = "Familie";
-
-    [Fact]
-    public void ShouldReturnCorrectTargetGroupName()
-    {
-        Assert.Equal(ExpectedTargetGroupName, TargetGroupNames.Get(CheckedTargetGroup, Language.German).Name);
-    }
-
     [Fact]
     public void ShouldReturnAtLeastOneCorrectTargetGroupName()
     {
-        Assert.NotEmpty(TargetGroupNames.GetAll(Language.German));
+        Assert.NotEmpty(TargetGroupNames.GetAll());
     }
 
     [Fact]
@@ -25,7 +16,7 @@ public class TargetGroupTest
     {
         foreach (var language in Enum.GetValues<Language>())
         {
-            Assert.NotEmpty(TargetGroupNames.GetAll(language));
+            Assert.NotEmpty(TargetGroupNames.GetAll());
         }
     }
 }

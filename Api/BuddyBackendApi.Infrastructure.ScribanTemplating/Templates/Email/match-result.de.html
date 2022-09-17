@@ -119,7 +119,7 @@ table.body .article {
                         <p style="font-family: sans-serif; font-size: 14px; margin: 0; margin-bottom: 15px; font-weight: bold;">Hier die Anfragedaten der Person:<br>
                         {{first_name | html.escape}} {{last_name | html.escape}}<br>
                         <a href="mailto:{{email}}">{{email}}</a><br>
-                        Zielgruppe: {{target_group_name}}<br>
+                        Zielgruppe: {{target_group_name | t}}<br>
                         Postleitzahl: {{postal_address}}</p>
                         <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">{{first_name | html.escape}} hat das Anfrageformular in {{language}} ausgefüllt.</p>
                         <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Bitte schreibt direkt proaktiv an diese Email-Adresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name | html.escape}} {{last_name | html.escape}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.</p>

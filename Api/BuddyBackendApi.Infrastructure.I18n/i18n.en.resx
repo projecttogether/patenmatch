@@ -20,4 +20,40 @@
     <data name="backend.qa_result.not_contacted_sorry2" xml:space="preserve">
         <value>We will bring this to the attention of the organization and ask about the reasons.</value>
     </data>
+    <data name="backend.target_group.family.name" xml:space="preserve">
+        <value>Family</value>
+    </data>
+    <data name="backend.target_group.family.desc" xml:space="preserve">
+        <value>You are looking for companionship and support in various matters for your, or a, family.</value>
+    </data>
+    <data name="backend.target_group.child.name" xml:space="preserve">
+        <value>Child (up to 12 years)</value>
+    </data>
+    <data name="backend.target_group.adolescent.desc" xml:space="preserve">
+        <value>As an adolescent, your peer will help you arrive and make friends in the best way possible.</value>
+    </data>
+    <data name="backend.target_group.adolescent.name" xml:space="preserve">
+        <value>Adolescent</value>
+    </data>
+    <data name="backend.target_group.child.desc" xml:space="preserve">
+        <value>You are looking for a peer for a child, who will assist and support with schoolwork, reading, and social relationships.</value>
+    </data>
+    <data name="backend.target_group.individual.desc" xml:space="preserve">
+        <value>As an adult, you are looking for a person who can help you with daily challenges within the arrival process in Germany but also to build new social contacts and friendships.</value>
+    </data>
+    <data name="backend.target_group.individual.name" xml:space="preserve">
+        <value>Individual (Adult)</value>
+    </data>
+    <data name="backend.target_group.seniors.desc" xml:space="preserve">
+        <value>You are looking for a peer who take care of the arrival process of seniors in Germany.</value>
+    </data>
+    <data name="backend.target_group.seniors.name" xml:space="preserve">
+        <value>Senior</value>
+    </data>
+    <data name="backend.target_group.student.desc" xml:space="preserve">
+        <value>As a student, you will be supported in your daily studies and in making friends, so that your time at the university will be more fun.</value>
+    </data>
+    <data name="backend.target_group.student.name" xml:space="preserve">
+        <value>Student</value>
+    </data>
 </root>

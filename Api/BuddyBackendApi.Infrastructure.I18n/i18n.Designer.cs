@@ -62,5 +62,77 @@ namespace BuddyBackendApi.Infrastructure.I18n {
                 return ResourceManager.GetString("backend.qa_result.not_contacted_sorry2", resourceCulture);
             }
         }
+        
+        internal static string backend_target_group_family_name {
+            get {
+                return ResourceManager.GetString("backend.target_group.family.name", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_family_desc {
+            get {
+                return ResourceManager.GetString("backend.target_group.family.desc", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_child_name {
+            get {
+                return ResourceManager.GetString("backend.target_group.child.name", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_child_desc {
+            get {
+                return ResourceManager.GetString("backend.target_group.child.desc", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_seniors_name {
+            get {
+                return ResourceManager.GetString("backend.target_group.seniors.name", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_seniors_desc {
+            get {
+                return ResourceManager.GetString("backend.target_group.seniors.desc", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_individual_name {
+            get {
+                return ResourceManager.GetString("backend.target_group.individual.name", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_individual_desc {
+            get {
+                return ResourceManager.GetString("backend.target_group.individual.desc", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_adolescent_name {
+            get {
+                return ResourceManager.GetString("backend.target_group.adolescent.name", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_adolescent_desc {
+            get {
+                return ResourceManager.GetString("backend.target_group.adolescent.desc", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_student_name {
+            get {
+                return ResourceManager.GetString("backend.target_group.student.name", resourceCulture);
+            }
+        }
+        
+        internal static string backend_target_group_student_desc {
+            get {
+                return ResourceManager.GetString("backend.target_group.student.desc", resourceCulture);
+            }
+        }
     }
 }

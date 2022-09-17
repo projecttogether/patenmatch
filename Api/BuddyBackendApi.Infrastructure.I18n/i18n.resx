@@ -27,4 +27,40 @@
     <data name="backend.qa_result.not_contacted_sorry2" xml:space="preserve">
         <value />
     </data>
+    <data name="backend.target_group.family.name" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.family.desc" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.child.name" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.child.desc" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.seniors.name" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.seniors.desc" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.individual.name" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.individual.desc" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.adolescent.name" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.adolescent.desc" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.student.name" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.target_group.student.desc" xml:space="preserve">
+        <value />
+    </data>
 </root>

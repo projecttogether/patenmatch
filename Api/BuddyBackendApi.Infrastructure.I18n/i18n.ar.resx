@@ -1,0 +1,51 @@
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="backend.target_group.family.name" xml:space="preserve">
+        <value>أسرة</value>
+    </data>
+    <data name="backend.target_group.family.desc" xml:space="preserve">
+        <value>أنت تبحث عن الرفقة والدعم في مختلف االمجالات  لعائلتك.</value>
+    </data>
+    <data name="backend.target_group.child.name" xml:space="preserve">
+        <value>طفل</value>
+    </data>
+    <data name="backend.target_group.adolescent.desc" xml:space="preserve">
+        <value>كمراهق ، سيساعدك نظيرك على عملية الدمج  وتكوين صداقات بأفضل طريقة ممكنة.</value>
+    </data>
+    <data name="backend.target_group.adolescent.name" xml:space="preserve">
+        <value>مراهق</value>
+    </data>
+    <data name="backend.target_group.child.desc" xml:space="preserve">
+        <value>أنت تبحث عن مرافق لطفل ، للدعم في اتمام  العمل المدرسي وتشجيع القراءة و بناء العلاقات الاجتماعية.</value>
+    </data>
+    <data name="backend.target_group.individual.desc" xml:space="preserve">
+        <value>بصفتك شخصا بالغا ، فأنت تبحث عن شخص يمكنه مساعدتك في التحديات اليومية في عملية الدمج في  ألمانيا و لبناء علاقات  اجتماعية و بناء صداقات جديدة.</value>
+    </data>
+    <data name="backend.target_group.individual.name" xml:space="preserve">
+        <value>بالغ</value>
+    </data>
+    <data name="backend.target_group.seniors.desc" xml:space="preserve">
+        <value>أنت تبحث عن مرافق يعتني بعملية دمج  كبار السن في  ألمانيا.</value>
+    </data>
+    <data name="backend.target_group.seniors.name" xml:space="preserve">
+        <value>
+كبير السن</value>
+    </data>
+    <data name="backend.target_group.student.desc" xml:space="preserve">
+        <value>كطالب ، سيتم دعمك في دراستك اليومية وفي تكوين صداقات ، بحيث يكون وقتك في الجامعة أكثر متعة.</value>
+    </data>
+    <data name="backend.target_group.student.name" xml:space="preserve">
+        <value>طالب</value>
+    </data>
+</root>
