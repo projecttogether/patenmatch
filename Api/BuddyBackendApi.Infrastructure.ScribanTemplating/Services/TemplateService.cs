@@ -19,7 +19,7 @@ public class TemplateService : ITemplateService
     private string GetTemplateContent(string name)
     {
         var assemblyPath = Assembly.GetExecutingAssembly().Location;
-        var fullPath = Path.Combine(Path.GetDirectoryName(assemblyPath)!, "Templates", $"{name}.html.liquid");
+        var fullPath = Path.Combine(Path.GetDirectoryName(assemblyPath)!, "Templates", name);
         return File.ReadAllText(fullPath);
     }
 
