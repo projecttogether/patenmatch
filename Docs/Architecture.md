@@ -110,16 +110,17 @@ Gemäß des Onion Architekturmusters bilden die Application Services die Use-Cas
 
 Dazu gehören:
 * **Match Process Service:** Führt "Match-Workflow" durch (siehe dazu _Laufzeitsicht_). Dies schließt unter anderem auch das Verschicken der E-Mails und Auflösen von Postadressen mit ein.
-* **Match Query Token Service:** Generiert und verarbeitet Tokens aus E-Mail Bestätigungslinks
+* **Token Service:** Generiert und verarbeitet Tokens für Bestätigungslinks, die generischen Payload tragen können (als JWT)
+* **QA Process Service:** Realisiert den QA Prozess Use-Case
 
 #### Infrastruktur
 In der Infrastrukturschale befinden sich u.a.:
 * ASP.NET 6 Web API zur Implementierung der REST-API
 * AWS SES (Simple Email Service) zum Versand von E-Mails
 * AWS RDS PostgreSQL als Datenbank mit Npgsql als Entity Framework Core Adapter
-* [Scriban](https://github.com/scriban/scriban) für E-Mail Templating
+* [Fluid](https://github.com/sebastienros/fluid) für E-Mail/Web Templating
 * Geo PLZ DB für PLZ zu Geo-Koordinaten Auflösung
-* Unittests und Integrationstests
+* Unittests und Integrationstests mit xUnit
 
 Im Laufe der Entwicklung ist die Unterstützung für weitere Datenbanken (MongoDB, AWS DynamoDB) implementiert worden. Diese werden aber zurzeit nicht mehr genutzt und können entfernt werden, sobald sich die Wartung nicht mehr lohnt.
 

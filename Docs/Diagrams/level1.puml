@@ -7,8 +7,8 @@ component "Patenmatch API" {
 }
 
 interface "Web API" as WebAPI
-interface "AWS Services" as AWSServices
-interface "Database System" as DatabaseSys
+interface "AWS SES" as AWSServices
+interface "DBMS (PostgreSQL)" as DatabaseSys
 
 WebAPI .up-> [Infrastructure]
 AWSServices <.up- [Infrastructure]

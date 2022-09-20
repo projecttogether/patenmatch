@@ -1,17 +1,25 @@
 @startuml level2_application_services
 
-interface "Email Send Service" as EmailSendService
-interface "Email Template Service" as EmailTemplateService
+interface "Email Services" as EmailSvcs
 interface "Geo Resolve Service" as GeoService
 interface "URL Generator service" as UrlGeneratorService
+interface "MatchStat repository" as MatchStatRepo
 
 component "Application Services" {
-    [Match Process Service] --> [Match Query Token Service]
+    component "TokenService" as TokenSvc
 
-    EmailTemplateService <-- [Match Process Service]
-    EmailSendService <-- [Match Process Service]
-    GeoService <-- [Match Process Service]
-    UrlGeneratorService <-- [Match Process Service]
+    component "Match Process Service" as MatchProcSvc
+    MatchProcSvc --> TokenSvc
+
+    EmailSvcs <-- MatchProcSvc
+    GeoService <-- MatchProcSvc
+    UrlGeneratorService <-- MatchProcSvc
+
+    component "QA Process Service" as QaSvc
+    QaSvc --> TokenSvc
+    QaSvc --> EmailSvcs
+    QaSvc --> MatchStatRepo
+    QaSvc --> UrlGeneratorService
 }
 
 @enduml
