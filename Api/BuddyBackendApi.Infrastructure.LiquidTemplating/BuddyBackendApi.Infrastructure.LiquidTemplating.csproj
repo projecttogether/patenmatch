@@ -7,45 +7,41 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Scriban.Signed" Version="5.5.0" />
-    </ItemGroup>
-
-    <ItemGroup>
       <ProjectReference Include="..\BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <None Update="Templates\Email\confirm-email.ar.html">
+      <None Update="Templates\Email\confirm-email.ar.html.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\confirm-email.ar.txt">
+      <None Update="Templates\Email\confirm-email.ar.txt.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\confirm-email.de.html">
+      <None Update="Templates\Email\confirm-email.de.html.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\confirm-email.de.txt">
+      <None Update="Templates\Email\confirm-email.de.txt.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\confirm-email.en.html">
+      <None Update="Templates\Email\confirm-email.en.html.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\confirm-email.en.txt">
+      <None Update="Templates\Email\confirm-email.en.txt.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\confirm-email.uk.html">
+      <None Update="Templates\Email\confirm-email.uk.html.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\confirm-email.uk.txt">
+      <None Update="Templates\Email\confirm-email.uk.txt.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\match-result.de.html">
+      <None Update="Templates\Email\match-result.de.html.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Email\match-result.de.txt">
+      <None Update="Templates\Email\match-result.de.txt.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="Templates\Layouts\EmailLayout.liquid">
+      <None Update="Templates\Layouts\Email.html.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
       <None Update="Templates\Web\QaResultContacted.html.liquid">
@@ -54,6 +50,19 @@
       <None Update="Templates\Web\QaResultNotContacted.html.liquid">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
+      <None Update="Templates\Email\QaRequest.html.liquid">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="Templates\Email\QaRequest.txt.liquid">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="Templates\Layouts\Email.txt.liquid">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Fluid.Core" Version="2.2.15" />
     </ItemGroup>
 
 </Project>

@@ -48,4 +48,7 @@
     <data name="backend.target_group.student.name" xml:space="preserve">
         <value>طالب</value>
     </data>
+    <data name="backend.confirm_matchquery.subject" xml:space="preserve">
+        <value>[Patenmatch] يرجى تأكيد طلبك للحصول على مرافق</value>
+    </data>
 </root>

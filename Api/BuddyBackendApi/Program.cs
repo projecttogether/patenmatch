@@ -8,9 +8,9 @@ using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
-using BuddyBackendApi.Infrastructure.ScribanTemplating.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.I18n.Services;
+using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
 using BuddyBackendApi.Infrastructure.MongoDB;
 using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
 using BuddyBackendApi.Infrastructure.PostgresEFCore;
@@ -54,7 +54,7 @@ builder.Services.AddSingleton<IGeoResolveService, PlzGeoResolveService>();
 builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
 builder.Services.AddScoped<II18NService, I18NService>();
 builder.Services.AddScoped<ITemplateService, TemplateService>();
-builder.Services.AddScoped<IEmailTemplateService, ScribanEmailTemplateService>();
+builder.Services.AddScoped<IEmailTemplateService, EmailTemplateService>();
 if (builder.Environment.IsProduction())
     builder.Services.AddScoped<IEmailSendService, AwsSesEmailSendService>();
 else

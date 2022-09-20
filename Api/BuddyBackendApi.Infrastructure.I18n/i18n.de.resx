@@ -56,4 +56,34 @@
     <data name="backend.target_group.student.name" xml:space="preserve">
         <value>Student:in</value>
     </data>
+    <data name="backend.qa_request.headline" xml:space="preserve">
+        <value>Hallo {{first_name}} {{last_name}},</value>
+    </data>
+    <data name="backend.qa_request.description" xml:space="preserve">
+        <value>Vor vier Wochen hast du über die Website {{integration_url}} eine Anfrage für einen Paten oder eine Patin gestellt. Wir würden gerne wissen, ob sich eine Patenschaftsorganisation bei dir gemeldet hat.</value>
+    </data>
+    <data name="backend.qa_request.click_links" xml:space="preserve">
+        <value>Bitte klicke auf einen der beiden Links:</value>
+    </data>
+    <data name="backend.qa_request.yes" xml:space="preserve">
+        <value>Ja, es hat sich eine Organisation bei mir gemeldet.</value>
+    </data>
+    <data name="backend.qa_request.no" xml:space="preserve">
+        <value>Nein, ich habe noch keine E-Mail von einer Organisation erhalten.</value>
+    </data>
+    <data name="backend.qa_request.thank_you" xml:space="preserve">
+        <value>Wenn sich eine Organisation bei dir gemeldet hat, wären wir dir dankbar, wenn du die Umfrage ausfüllst, die sich nach dem Klick auf den Link öffnet.</value>
+    </data>
+    <data name="backend.qa_request.automated_email" xml:space="preserve">
+        <value>Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter patenmatch@projecttogether.org. Leider können wir nicht alle Anfragen zeitnah beantworten.</value>
+    </data>
+    <data name="backend.qa_request.subject" xml:space="preserve">
+        <value>[Patenmatch] Anfrage zur Qualitätssicherung</value>
+    </data>
+    <data name="backend.confirm_matchquery.subject" xml:space="preserve">
+        <value>[Patenmatch] Bestätige deine Anfrage für einen Paten / eine Patin</value>
+    </data>
+    <data name="backend.match_result.subject" xml:space="preserve">
+        <value>[Patenmatch] Neue Anfrage eines Mentees für Euer Patenprogramm</value>
+    </data>
 </root>

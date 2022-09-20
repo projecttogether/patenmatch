@@ -22,6 +22,15 @@
       <EmbeddedResource Update="i18n.en.resx">
         <DependentUpon>i18n.resx</DependentUpon>
       </EmbeddedResource>
+      <EmbeddedResource Update="i18n.ar.resx">
+        <DependentUpon>i18n.resx</DependentUpon>
+      </EmbeddedResource>
+      <EmbeddedResource Update="i18n.fa.resx">
+        <DependentUpon>i18n.resx</DependentUpon>
+      </EmbeddedResource>
+      <EmbeddedResource Update="i18n.uk.resx">
+        <DependentUpon>i18n.resx</DependentUpon>
+      </EmbeddedResource>
     </ItemGroup>
 
     <ItemGroup>

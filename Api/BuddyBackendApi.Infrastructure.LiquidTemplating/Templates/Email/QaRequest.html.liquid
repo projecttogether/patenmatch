@@ -1,0 +1,24 @@
+{% capture title %}
+QA Request
+{% endcapture %}
+
+{% capture preheader %}
+QA Request Preheader
+{% endcapture %}
+
+{% capture content %}
+
+<p>{{ 'backend.qa_request.headline' | t: first_name: first_name, last_name: last_name }}</p>
+<p>{{ 'backend.qa_request.description' | t: integration_url: integration_url }}</p>
+<p>{{ 'backend.qa_request.click_links' | t }}</p>
+
+<a href="{{ url_yes }}">{{ 'backend.qa_request.yes' | t }}</a>
+<br/><br/>
+<a href="{{ url_no }}">{{ 'backend.qa_request.no' | t }}</a>
+
+<p>{{ 'backend.qa_request.thank_you' | t }}</p>
+<p>{{ 'backend.qa_request.automated_email' | t }}</p>
+
+{% endcapture %}
+
+{% include "Layouts/Email.html.liquid" %}

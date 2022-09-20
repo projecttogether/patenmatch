@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
@@ -104,7 +105,8 @@ public class TestingController : ControllerBase
         [FromQuery(Name = "language")] string? languageCode = "en")
     {
         var language = LanguageHelpers.ParseFromCode(languageCode);
-        var renderedHtml = _templateService.RenderTemplate(templateName, language, null);
-        return Content(renderedHtml, "text/html");
+        var renderMode = templateName.Contains(".html") ? RenderMode.Html : RenderMode.Text;
+        var renderedContent = _templateService.RenderTemplate(templateName, language, renderMode);
+        return Content(renderedContent, renderMode == RenderMode.Html ? "text/html" : "text/plain", Encoding.UTF8);
     }
 }

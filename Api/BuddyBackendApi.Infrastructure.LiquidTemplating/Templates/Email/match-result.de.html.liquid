@@ -3,7 +3,7 @@
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>[Patenmatch] Bitte bestätige Deine Anfrage</title>
+    <title>[Patenmatch] Neue Anfrage an Euer Patenschaftsprogramm</title>
     <style>
 @media only screen and (max-width: 620px) {
   table.body h1 {
@@ -87,18 +87,18 @@ table.body .article {
   }
 
   .btn-primary table td:hover {
-    background-color: #3A768B !important;
+    background-color: #34495e !important;
   }
 
   .btn-primary a:hover {
-    background-color: #000000 !important;
-    border-color: #000000 !important;
+    background-color: #34495e !important;
+    border-color: #34495e !important;
   }
 }
 </style>
   </head>
   <body style="background-color: #E2EBEE; font-family: sans-serif; -webkit-font-smoothing: antialiased; font-size: 14px; line-height: 1.4; margin: 0; padding: 0; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
-    <span class="preheader" style="color: transparent; display: none; height: 0; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all; visibility: hidden; width: 0;">Du hast über die Website {{integration_name | html.escape}} eine Anfrage für einen Paten oder Patin gestellt.</span>
+    <span class="preheader" style="color: transparent; display: none; height: 0; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all; visibility: hidden; width: 0;">Ihr habt eine neue Anfrage für einen Paten oder eine Patin erhalten.</span>
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body" style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color: #E2EBEE; width: 100%;" width="100%" bgcolor="#E2EBEE">
       <tr>
         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">&nbsp;</td>
@@ -114,28 +114,19 @@ table.body .article {
                   <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;" width="100%">
                     <tr>
                       <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                        <p style="font-family: sans-serif; font-size: 14px; font-weight: bold; margin: 0; margin-bottom: 15px;">Hallo {{first_name | html.escape}} {{last_name | html.escape}},</p>
-                        <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Du hast über die Website <a href="{{integration_url}}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: #000000">{{integration_name | html.escape}}</a> eine Anfrage für einen Paten oder Patin gestellt. Bevor wir Deine Anfrage an ein Patenschaftsprogramm weiterleiten können, musst Du noch Deine Email bestätigen:</p>
-                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="btn btn-primary" style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; box-sizing: border-box; width: 100%;" width="100%">
-                          <tbody>
-                            <tr>
-                              <td align="left" style="font-family: sans-serif; font-size: 14px; vertical-align: top; padding-bottom: 35px;" valign="top">
-                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: auto;">
-                                  <tbody>
-                                    <tr>
-                                      <td style="font-family: sans-serif; font-size: 14px; vertical-align: top; border-radius: 50px; text-align: center; background-color: #3A768B;" valign="top" align="center" bgcolor="#3A768B"> <a href="{{confirm_url}}" target="_blank" style="border: solid 1px #3A768B; border-radius: 50px; box-sizing: border-box; cursor: pointer; display: inline-block; font-size: 14px; font-weight: bold; margin: 0; padding: 12px 25px; text-decoration: none; background-color: #3A768B; border-color: #3A768B; color: #ffffff;">Anmeldung bestätigen</a> </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                        <p style="font-family: sans-serif; font-size: 14px; font-weight: bold; margin: 0; margin-bottom: 15px;">Wie geht es dann weiter?</p>
-                        <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Wir suchen nach einer passenden Patenschaftsorganisation in Deiner Nähe und leiten Deine Anfrage weiter. Es kann bis zu zwei Wochen dauern, bis Du eine Rückmeldung erhältst.</p>
+                        <p style="font-family: sans-serif; font-size: 14px; font-weight: bold; margin: 0; margin-bottom: 15px;">Liebes Team von {{organization_name}},</p>
+                        <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">ihr habt eine neue Anfrage über patenmatch.de von einem Mentee für die Teilnahme an Eurem Patenschaftsprogramm erhalten.</p>
+                        <p style="font-family: sans-serif; font-size: 14px; margin: 0; margin-bottom: 15px; font-weight: bold;">Hier die Anfragedaten der Person:<br>
+                        {{first_name}} {{last_name}}<br>
+                        <a href="mailto:{{email}}">{{email}}</a><br>
+                        Zielgruppe: {{target_group_name | t}}<br>
+                        Postleitzahl: {{postal_address}}</p>
+                        <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">{{first_name}} hat das Anfrageformular in {{language}} ausgefüllt.</p>
+                        <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Bitte schreibt direkt proaktiv an diese Email-Adresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.</p>
                         <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 35px;">
-                          Bitte berücksichtige, dass die Organisationen aktuell nicht alle Anfragen nach einem Paten/ einer Patin erfüllen können. Zudem beachte bitte, dass Du über grundlegende Englisch- oder Deutschkenntnisse verfügen musst, da wir aktuell unzureichend Paten haben, die andere Sprachen sprechen.</p>
-                        <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter <a href="mailto:patenmatch@projecttogether.org?subject=Patenmatch" style="text-decoration: underline; color: #000000">patenmatch@projecttogether.org</a>. Leider können wir nicht alle Anfragen zeitnah beantworten.</p>
+                        Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit bei Freddi Lange von ProjectTogether: <a href="mailto:patenmatch@projecttogether.org?subject=Patenmatch Anfrage an unser Patenprogramm">patenmatch@projecttogether.org</a>.</p>
+                        <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Danke für Eure großartige Arbeit und herzliche Grüße<br>
+                        das Team von ProjectTogether</p>
                       </td>
                     </tr>
                   </table>

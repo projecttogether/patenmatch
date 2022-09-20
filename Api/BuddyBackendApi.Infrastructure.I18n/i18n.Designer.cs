@@ -134,5 +134,65 @@ namespace BuddyBackendApi.Infrastructure.I18n {
                 return ResourceManager.GetString("backend.target_group.student.desc", resourceCulture);
             }
         }
+        
+        internal static string backend_qa_request_headline {
+            get {
+                return ResourceManager.GetString("backend.qa_request.headline", resourceCulture);
+            }
+        }
+        
+        internal static string backend_qa_request_description {
+            get {
+                return ResourceManager.GetString("backend.qa_request.description", resourceCulture);
+            }
+        }
+        
+        internal static string backend_qa_request_click_links {
+            get {
+                return ResourceManager.GetString("backend.qa_request.click_links", resourceCulture);
+            }
+        }
+        
+        internal static string backend_qa_request_yes {
+            get {
+                return ResourceManager.GetString("backend.qa_request.yes", resourceCulture);
+            }
+        }
+        
+        internal static string backend_qa_request_no {
+            get {
+                return ResourceManager.GetString("backend.qa_request.no", resourceCulture);
+            }
+        }
+        
+        internal static string backend_qa_request_thank_you {
+            get {
+                return ResourceManager.GetString("backend.qa_request.thank_you", resourceCulture);
+            }
+        }
+        
+        internal static string backend_qa_request_automated_email {
+            get {
+                return ResourceManager.GetString("backend.qa_request.automated_email", resourceCulture);
+            }
+        }
+        
+        internal static string backend_qa_request_subject {
+            get {
+                return ResourceManager.GetString("backend.qa_request.subject", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_subject {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.subject", resourceCulture);
+            }
+        }
+        
+        internal static string backend_match_result_subject {
+            get {
+                return ResourceManager.GetString("backend.match_result.subject", resourceCulture);
+            }
+        }
     }
 }

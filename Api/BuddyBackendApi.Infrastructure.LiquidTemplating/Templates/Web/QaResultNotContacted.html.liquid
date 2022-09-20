@@ -1,12 +1,12 @@
-{{ capture title }}
+{% capture title %}
 QA Result
-{{ end }}
+{% endcapture %}
 
-{{ capture content }}
+{% capture preheader %}
 <p>{{ 'backend.qa_result.thanks_feedback' | t }}</p>
 
 <p>{{ 'backend.qa_result.not_contacted_sorry1' | t }}</p>
 <p>{{ 'backend.qa_result.not_contacted_sorry2' | t }}</p>
-{{ end }}
+{% endcapture %}
 
-{{ include "Layouts/EmailLayout.liquid" }}
+{% include "Layouts/Email.html.liquid" %}

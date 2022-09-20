@@ -63,4 +63,34 @@
     <data name="backend.target_group.student.desc" xml:space="preserve">
         <value />
     </data>
+    <data name="backend.qa_request.headline" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.qa_request.description" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.qa_request.click_links" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.qa_request.yes" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.qa_request.no" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.qa_request.thank_you" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.qa_request.automated_email" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.qa_request.subject" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.subject" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.match_result.subject" xml:space="preserve">
+        <value />
+    </data>
 </root>

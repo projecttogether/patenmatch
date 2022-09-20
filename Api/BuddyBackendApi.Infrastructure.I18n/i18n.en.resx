@@ -56,4 +56,28 @@
     <data name="backend.target_group.student.name" xml:space="preserve">
         <value>Student</value>
     </data>
+    <data name="backend.qa_request.headline" xml:space="preserve">
+        <value>Hello {{first_name}} {{last_name}},</value>
+    </data>
+    <data name="backend.qa_request.description" xml:space="preserve">
+        <value>Four weeks ago, you submitted a request for a peer through the {{integration_url}} website. We would like to know if a peer organization contacted you.</value>
+    </data>
+    <data name="backend.qa_request.click_links" xml:space="preserve">
+        <value>Please click on one of the two links:</value>
+    </data>
+    <data name="backend.qa_request.yes" xml:space="preserve">
+        <value>Yes, an organization has contacted me.</value>
+    </data>
+    <data name="backend.qa_request.no" xml:space="preserve">
+        <value>No, I have not yet received an email from an organization.</value>
+    </data>
+    <data name="backend.qa_request.thank_you" xml:space="preserve">
+        <value>If an organization has contacted you, we would be grateful if you would fill out the survey that opens after you click on the link.</value>
+    </data>
+    <data name="backend.qa_request.automated_email" xml:space="preserve">
+        <value>Since this is an automated mail, you will not be able to reply to it. For urgent questions please contact us via patenmatch@projecttogether.org. Unfortunately, we cannot reply to all requests at the moment.</value>
+    </data>
+    <data name="backend.confirm_matchquery.subject" xml:space="preserve">
+        <value>[Patenmatch] Please confirm your request for a peer</value>
+    </data>
 </root>

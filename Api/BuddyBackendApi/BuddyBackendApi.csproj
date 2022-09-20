@@ -17,7 +17,7 @@
       <ProjectReference Include="..\BuddyBackendApi.DomainServices\BuddyBackendApi.DomainServices.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.AWS\BuddyBackendApi.Infrastructure.AWS.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.I18n\BuddyBackendApi.Infrastructure.I18n.csproj" />
-      <ProjectReference Include="..\BuddyBackendApi.Infrastructure.ScribanTemplating\BuddyBackendApi.Infrastructure.ScribanTemplating.csproj" />
+      <ProjectReference Include="..\BuddyBackendApi.Infrastructure.LiquidTemplating\BuddyBackendApi.Infrastructure.LiquidTemplating.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.GeoPlzDB\BuddyBackendApi.Infrastructure.GeoPlzDB.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.MongoDB\BuddyBackendApi.Infrastructure.MongoDB.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.PostgresEFCore\BuddyBackendApi.Infrastructure.PostgresEFCore.csproj" />

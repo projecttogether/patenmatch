@@ -42,7 +42,8 @@ public class QaController : ControllerBase
             var matchStat = await _qaProcessService.ValidateAnswerAndStoreResult(token, contacted);
 
             var renderedHtml = _templateService.RenderTemplate(
-                contacted ? "Web/QaResultContacted.html.liquid" : "Web/QaResultNotContacted.html.liquid",matchStat.Language);
+                contacted ? "Web/QaResultContacted.html.liquid" : "Web/QaResultNotContacted.html.liquid",
+                matchStat.Language, RenderMode.Html);
             return Content(renderedHtml, "text/html");
         }
         catch (InvalidTokenException)
