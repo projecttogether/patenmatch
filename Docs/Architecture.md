@@ -7,7 +7,11 @@ Ziel des Projektes ist es, eine öffentliche Webschnittstelle zur Verfügung zu 
 
 Ziel dieses Matchings ist es, eine bestmögliche Übereinstimmung auf Basis festgelegter Kriterien zu finden und damit Aufwände bei Patenschaftsorganisationen zu reduzieren.
 
-Zur Verwaltung der Stammdaten soll außerdem ein Frontend entwickelt werden, das über einen Zugriffsschutz nur intern zugänglich ist.
+Zur Verwaltung der Stammdaten soll außerdem ein Administrations-Frontend entwickelt werden, das über einen Zugriffsschutz nur intern zugänglich ist.
+
+Das folgende Anwendungsfalldiagramm gibt einen Überblick über die von der Anwendung realisierten Anwendungsfälle:
+
+![Use Cases Diagram](./Diagrams/use_cases.svg)
 
 ### 1.2 Qualitätsziele
 #### Wartbarkeit
@@ -32,7 +36,7 @@ Die Software soll genau den Anforderungen entsprechen, die erwartet werden. Durc
 * ukrainische Geflüchtete: Nutzer:innen des Gesamtsystems und Zielgruppe
 * Integratoren der Schnittstelle
     * ProjectTogether: min. Testintegration, ggf. Betrieb eines eigenen Frontends
-    * Bundesinnenministerium (BMI)/Capgemini: Integration in offizielle App
+    * Bundesinnenministerium (BMI)/Capgemini: mögliche Integration in offizielle App
     * Handbook Germany
     * ...
 

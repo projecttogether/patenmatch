@@ -1,0 +1,20 @@
+@startuml use_cases
+
+left to right direction
+
+actor Refugee
+actor Staff
+
+Refugee --> (Finds the most-suitable buddy organization)
+Refugee --> (Uses a frontend to do the matching)
+Refugee --> (Provides feedback for QA purposes)
+
+Organization --> (Receives emails containing\nrelevant match information)
+
+Staff --> (Creates/edits/lists organizations)
+Staff --> (Analyzes QA feedback)
+Staff --> (Evaluates usage statistics)
+
+Integrator --> (Integrates the API into an own frontend)
+
+@enduml
