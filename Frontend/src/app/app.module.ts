@@ -16,6 +16,7 @@ import { MatchQueryComponent } from './pages/match-query/match-query.component';
 import { OrganizationsComponent } from './pages/organizations/organizations.component';
 import { CreateEditOrganizationComponent, PurposeCheckboxDirective } from './pages/create-edit-organization/create-edit-organization.component';
 import { QaProcessComponent } from './pages/qa-process/qa-process.component';
+import { QaNotContactedComponent } from './pages/qa-not-contacted/qa-not-contacted.component';
 
 import { PromptModalComponent } from './components/prompt-modal/prompt-modal.component';
 import { GeoPositionComponent } from './components/geo-position/geo-position.component';
@@ -32,6 +33,7 @@ import { GeoPositionComponent } from './components/geo-position/geo-position.com
     OrganizationsComponent,
     CreateEditOrganizationComponent,
     QaProcessComponent,
+    QaNotContactedComponent,
 
     PromptModalComponent,
     GeoPositionComponent,

@@ -9,6 +9,7 @@ import { MatchQueryComponent } from './pages/match-query/match-query.component';
 import { OrganizationsComponent } from './pages/organizations/organizations.component';
 import { CreateEditOrganizationComponent } from './pages/create-edit-organization/create-edit-organization.component';
 import { QaProcessComponent } from './pages/qa-process/qa-process.component';
+import { QaNotContactedComponent } from './pages/qa-not-contacted/qa-not-contacted.component';
 
 import { AuthGuard } from './auth.guard';
 
@@ -29,6 +30,7 @@ const routes: Routes = [
       { path: 'organization/:id', component: CreateEditOrganizationComponent },
 
       { path: 'qa-process', component: QaProcessComponent },
+      { path: 'qa-not-contacted', component: QaNotContactedComponent },
     ]
   },
 
