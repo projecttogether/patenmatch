@@ -47,4 +47,7 @@
     <data name="backend.target_group.student.name" xml:space="preserve">
         <value>دانشجویان</value>
     </data>
+    <data name="backend.match_result.subject" xml:space="preserve">
+        <value>X</value>
+    </data>
 </root>

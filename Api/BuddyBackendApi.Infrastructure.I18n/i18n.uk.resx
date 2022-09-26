@@ -50,4 +50,31 @@
     <data name="backend.confirm_matchquery.subject" xml:space="preserve">
         <value>[Patenmatch] Будь ласка, підтвердіть свій запит на отримання наставницької допомоги</value>
     </data>
+    <data name="backend.match_result.subject" xml:space="preserve">
+        <value>X</value>
+    </data>
+    <data name="backend.confirm_matchquery.confirm_button" xml:space="preserve">
+        <value>Підтвердити запит</value>
+    </data>
+    <data name="backend.confirm_matchquery.proceed_headline" xml:space="preserve">
+        <value>Що буде далі?</value>
+    </data>
+    <data name="backend.confirm_matchquery.preheader" xml:space="preserve">
+        <value>Після підтвердження Твого запиту ми знайдемо відповідну організацію у вашому регіоні та перешлемо Твій запит.</value>
+    </data>
+    <data name="backend.confirm_matchquery.introduction" xml:space="preserve">
+        <value>дякуємо за Твою зацікавленість програмою допомоги та бажання знайти наставника. Перед надсиланням Твого запиту відповідній  організації неподалік від Тебе просимо підтвердити Твою електронну адресу:</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text1" xml:space="preserve">
+        <value>Після підтвердження Твого запиту ми знайдемо відповідну організацію у вашому регіоні та перешлемо Твій запит. Відповідна організація, яка займається допомогою, зв’яжеться з Тобою електронною поштою протягом двох тижнів.</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text2" xml:space="preserve">
+        <value>Зверни увагу, що зараз організації не в змозі виконати всі заявки, оскільки не завжди є достатньо можливостей. Крім того, зваж на те, що потрібно мати базові знання англійської чи німецької мов, оскільки наразі у нас недостатньо наставників, які володіють іншими мовами.</value>
+    </data>
+    <data name="backend.email.address_user" xml:space="preserve">
+        <value>Привіт {{first_name}} {{last_name}},</value>
+    </data>
+    <data name="backend.email.automated_note_user" xml:space="preserve">
+        <value>На жаль, оскільки це автоматичний електронний лист, Ти не можеш на нього відповісти. Якщо у Тебе є термінові питання, будь ласка, зв'яжися з: {{email_link}}</value>
+    </data>
 </root>

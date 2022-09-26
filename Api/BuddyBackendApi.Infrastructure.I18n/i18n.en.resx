@@ -77,4 +77,34 @@
     <data name="backend.confirm_matchquery.subject" xml:space="preserve">
         <value>[Patenmatch] Please confirm your request for a peer</value>
     </data>
+    <data name="backend.confirm_matchquery.confirm_button" xml:space="preserve">
+        <value>Confirm request</value>
+    </data>
+    <data name="backend.confirm_matchquery.confirm_text" xml:space="preserve">
+        <value>Please confirm your request here:</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text1" xml:space="preserve">
+        <value>After confirming your request, we will search for a suitable tandem organization in your area and forward your request. The matching tandem organization will contact you within two weeks by e-mail.</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text2" xml:space="preserve">
+        <value>Please keep in mind that the organizations cannot fulfill all requests at the moment, as there is not always enough capacity. Also, please note that you must have basic English or German communication skills, as we currently do not have enough peers who speak other languages.</value>
+    </data>
+    <data name="backend.confirm_matchquery.introduction" xml:space="preserve">
+        <value>Thank you for your interest in participating in a tandem program and being connected with a suitable peer for you. You sent your request via {{integration_link}}. Before we can forward your request to a tandem organization near you, you have to confirm your email:</value>
+    </data>
+    <data name="backend.confirm_matchquery.preheader" xml:space="preserve">
+        <value>Thank you for your interest in participating in a tandem program and being connected with a suitable peer for you.</value>
+    </data>
+    <data name="backend.confirm_matchquery.proceed_headline" xml:space="preserve">
+        <value>What happens next?</value>
+    </data>
+    <data name="backend.email.address_user" xml:space="preserve">
+        <value>Hello {{first_name}} {{last_name}},</value>
+    </data>
+    <data name="backend.email.automated_note_user" xml:space="preserve">
+        <value>Since this is an automated mail, you will not be able to reply to it. For urgent questions please contact us via {{email_link}}. Unfortunately, we cannot reply to all requests at the moment.</value>
+    </data>
+    <data name="backend.match_result.subject" xml:space="preserve">
+        <value>X</value>
+    </data>
 </root>
