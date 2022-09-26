@@ -1,4 +1,4 @@
-
+{% capture content %}
 Liebes Team von {{organization_name}},
 
 ihr habt eine neue Anfrage über patenmatch.de von einem Mentee für die Teilnahme an Eurem Patenschaftsprogramm erhalten.
@@ -18,19 +18,6 @@ Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit 
 
 Danke für Eure großartige Arbeit und herzliche Grüße
 das Team von ProjectTogether
+{% endcapture %}
 
---
-
-Dies ist ein Service von ProjectTogether. ProjectTogether ist dabei nicht weisungsgebunden.
-
-Zur Verarbeitung personenbezogener Daten siehe unsere Datenschutzerklärung: https://patenmatch.de/datenschutz/
-
-
-ProjectTogether gGmbH
-im FREIRAUM in der Box
-Boxhagener Str. 96 (im Garten), 10245 Berlin
-https://projecttogether.org
-
-Sitz der Gesellschaft: München
-Registergericht: Amtsgericht München, HRB 218414
-Geschäftsführung: Philipp von der Wippel, Henrike Schlottmann
+{% include "Layouts/Email.txt.liquid" %}

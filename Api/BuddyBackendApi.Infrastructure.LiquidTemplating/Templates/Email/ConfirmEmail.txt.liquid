@@ -1,0 +1,20 @@
+{% capture content %}
+
+{{ 'backend.email.address_user' | t: first_name, last_name: last_name }}
+
+{{ 'backend.confirm_matchquery.introduction' | t: integration_link: integration_url }}
+
+{{ 'backend.confirm_matchquery.confirm_text' | t }}
+{{ confirm_url }}
+
+
+{{ 'backend.confirm_matchquery.proceed_headline' |  t }}
+
+{{ 'backend.confirm_matchquery.info_text1' | t }}
+
+{{ 'backend.confirm_matchquery.info_text2' | t }}
+
+{{ 'backend.email.automated_note_user' | t: email_link: 'patenmatch@projecttogether.org' }}
+{% endcapture %}
+
+{% include "Layouts/Email.txt.liquid" %}

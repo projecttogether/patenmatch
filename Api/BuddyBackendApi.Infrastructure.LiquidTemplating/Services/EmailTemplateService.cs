@@ -25,14 +25,6 @@ public class EmailTemplateService : IEmailTemplateService
         return new FormattedEmail(subject, renderedHtml, renderedText);
     }
 
-    // TODO: Remove this function as soon as all email templates are properly localized
-    private FormattedEmail ParseAndRenderTemplateOld(string name, string subjectStringId, Language language,
-        object args)
-    {
-        var languageCode = LanguageHelpers.ToCode(language);
-        return ParseAndRenderTemplate($"{name}.{languageCode}", subjectStringId, language, args);
-    }
-
     public FormattedEmail FormatMatchQueryConfirmationToUser(string confirmUrl, MatchQuery matchQuery)
     {
         var args = new
@@ -44,36 +36,35 @@ public class EmailTemplateService : IEmailTemplateService
             integration_url = matchQuery.IntegrationUrl,
         };
 
-        return ParseAndRenderTemplateOld("confirm-email", "backend.confirm_matchquery.subject",
+        return ParseAndRenderTemplate("ConfirmEmail", "backend.confirm_matchquery.subject",
             matchQuery.Language, args);
     }
 
     public FormattedEmail FormatMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
     {
-        var args = new
-        {
-            organization_name = organization.Name,
-            first_name = matchQuery.FirstName,
-            last_name = matchQuery.LastName,
-            email = matchQuery.Email,
-            language = LanguageHelpers.ToHumanFriendlyGerman(matchQuery.Language),
-            target_group_name = TargetGroupNames.Get(matchQuery.TargetGroup).Name,
-            postal_address = matchQuery.PostalAddress,
-        };
-
-        return ParseAndRenderTemplateOld("match-result", "backend.match_result.subject",
-            Language.German, args);
+        return ParseAndRenderTemplate("MatchResult", "backend.match_result.subject", Language.German,
+            new
+            {
+                organization_name = organization.Name,
+                first_name = matchQuery.FirstName,
+                last_name = matchQuery.LastName,
+                email = matchQuery.Email,
+                language = LanguageHelpers.ToHumanFriendlyGerman(matchQuery.Language),
+                target_group_name = TargetGroupNames.Get(matchQuery.TargetGroup).Name,
+                postal_address = matchQuery.PostalAddress,
+            });
     }
 
     public FormattedEmail FormatQaRequestToUser(MatchStat matchStat, string contactedUrl, string nonContactedUrl)
     {
         return ParseAndRenderTemplate("QaRequest", "backend.qa_request.subject", matchStat.Language,
-        new {
-            first_name = matchStat.FirstName,
-            last_name = matchStat.LastName,
-            integration_url = matchStat.IntegrationUrl,
-            url_yes = contactedUrl,
-            url_no = nonContactedUrl,
-        });
+            new
+            {
+                first_name = matchStat.FirstName,
+                last_name = matchStat.LastName,
+                integration_url = matchStat.IntegrationUrl,
+                url_yes = contactedUrl,
+                url_no = nonContactedUrl,
+            });
     }
 }

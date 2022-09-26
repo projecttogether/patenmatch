@@ -74,9 +74,6 @@
     <data name="backend.qa_request.thank_you" xml:space="preserve">
         <value>Wenn sich eine Organisation bei dir gemeldet hat, wären wir dir dankbar, wenn du die Umfrage ausfüllst, die sich nach dem Klick auf den Link öffnet.</value>
     </data>
-    <data name="backend.qa_request.automated_email" xml:space="preserve">
-        <value>Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter patenmatch@projecttogether.org. Leider können wir nicht alle Anfragen zeitnah beantworten.</value>
-    </data>
     <data name="backend.qa_request.subject" xml:space="preserve">
         <value>[Patenmatch] Anfrage zur Qualitätssicherung</value>
     </data>
@@ -85,5 +82,41 @@
     </data>
     <data name="backend.match_result.subject" xml:space="preserve">
         <value>[Patenmatch] Neue Anfrage eines Mentees für Euer Patenprogramm</value>
+    </data>
+    <data name="backend.email.address_user" xml:space="preserve">
+        <value>Hallo {{first_name}} {{last_name}},</value>
+    </data>
+    <data name="backend.email.automated_note_user" xml:space="preserve">
+        <value>Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter {{email_link}}. Leider können wir nicht alle Anfragen zeitnah beantworten.</value>
+    </data>
+    <data name="backend.confirm_matchquery.preheader" xml:space="preserve">
+        <value>Du hast über die Website {{integration_name}} eine Anfrage für einen Paten oder Patin gestellt.</value>
+    </data>
+    <data name="backend.confirm_matchquery.introduction" xml:space="preserve">
+        <value>Du hast über die Website {{integration_link}}
+ eine Anfrage für einen Paten oder Patin gestellt. Bevor wir Deine 
+Anfrage an ein Patenschaftsprogramm weiterleiten können, musst Du noch 
+Deine Email bestätigen:</value>
+    </data>
+    <data name="backend.confirm_matchquery.confirm_button" xml:space="preserve">
+        <value>Anmeldung bestätigen</value>
+    </data>
+    <data name="backend.confirm_matchquery.confirm_text" xml:space="preserve">
+        <value>Bitte bestätige hier Deine Anmeldung:</value>
+    </data>
+    <data name="backend.confirm_matchquery.proceed_headline" xml:space="preserve">
+        <value>Wie geht es dann weiter?</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text1" xml:space="preserve">
+        <value>Wir suchen nach einer passenden Patenschaftsorganisation in Deiner Nähe 
+und leiten Deine Anfrage weiter. Es kann bis zu zwei Wochen dauern, bis 
+Du eine Rückmeldung erhältst.</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text2" xml:space="preserve">
+        <value>Bitte berücksichtige, dass die Organisationen aktuell nicht alle 
+Anfragen nach einem Paten/ einer Patin erfüllen können. Zudem beachte 
+bitte, dass Du über grundlegende Englisch- oder Deutschkenntnisse 
+verfügen musst, da wir aktuell unzureichend Paten haben, die andere 
+Sprachen sprechen.</value>
     </data>
 </root>

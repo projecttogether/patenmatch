@@ -171,12 +171,6 @@ namespace BuddyBackendApi.Infrastructure.I18n {
             }
         }
         
-        internal static string backend_qa_request_automated_email {
-            get {
-                return ResourceManager.GetString("backend.qa_request.automated_email", resourceCulture);
-            }
-        }
-        
         internal static string backend_qa_request_subject {
             get {
                 return ResourceManager.GetString("backend.qa_request.subject", resourceCulture);
@@ -192,6 +186,60 @@ namespace BuddyBackendApi.Infrastructure.I18n {
         internal static string backend_match_result_subject {
             get {
                 return ResourceManager.GetString("backend.match_result.subject", resourceCulture);
+            }
+        }
+        
+        internal static string backend_email_address_user {
+            get {
+                return ResourceManager.GetString("backend.email.address_user", resourceCulture);
+            }
+        }
+        
+        internal static string backend_email_automated_note_user {
+            get {
+                return ResourceManager.GetString("backend.email.automated_note_user", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_preheader {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.preheader", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_introduction {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.introduction", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_confirm_button {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.confirm_button", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_confirm_text {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.confirm_text", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_proceed_headline {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.proceed_headline", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_info_text1 {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.info_text1", resourceCulture);
+            }
+        }
+        
+        internal static string backend_confirm_matchquery_info_text2 {
+            get {
+                return ResourceManager.GetString("backend.confirm_matchquery.info_text2", resourceCulture);
             }
         }
     }

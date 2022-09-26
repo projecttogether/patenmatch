@@ -1,0 +1,27 @@
+{% capture title %}
+[Patenmatch] Neue Anfrage an Euer Patenschaftsprogramm
+{% endcapture %}
+
+{% capture preheader %}
+Ihr habt eine neue Anfrage für einen Paten oder eine Patin erhalten.
+{% endcapture %}
+
+{% capture content %}
+    
+<p style="font-family: sans-serif; font-size: 14px; font-weight: bold; margin: 0; margin-bottom: 15px;">Liebes Team von {{organization_name}},</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">ihr habt eine neue Anfrage über patenmatch.de von einem Mentee für die Teilnahme an Eurem Patenschaftsprogramm erhalten.</p>
+<p style="font-family: sans-serif; font-size: 14px; margin: 0; margin-bottom: 15px; font-weight: bold;">Hier die Anfragedaten der Person:<br>
+    {{first_name}} {{last_name}}<br>
+    <a href="mailto:{{email}}">{{email}}</a><br>
+    Zielgruppe: {{target_group_name | t}}<br>
+    Postleitzahl: {{postal_address}}</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">{{first_name}} hat das Anfrageformular in {{language}} ausgefüllt.</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Bitte schreibt direkt proaktiv an diese Email-Adresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 35px;">
+    Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit bei Freddi Lange von ProjectTogether: <a href="mailto:patenmatch@projecttogether.org?subject=Patenmatch Anfrage an unser Patenprogramm">patenmatch@projecttogether.org</a>.</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Danke für Eure großartige Arbeit und herzliche Grüße<br>
+    das Team von ProjectTogether</p>
+
+{% endcapture %}
+
+{% include "Layouts/Email.html.liquid" %}

@@ -81,9 +81,6 @@
     <data name="backend.qa_request.thank_you" xml:space="preserve">
         <value />
     </data>
-    <data name="backend.qa_request.automated_email" xml:space="preserve">
-        <value />
-    </data>
     <data name="backend.qa_request.subject" xml:space="preserve">
         <value />
     </data>
@@ -91,6 +88,33 @@
         <value />
     </data>
     <data name="backend.match_result.subject" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.email.address_user" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.email.automated_note_user" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.preheader" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.introduction" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.confirm_button" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.confirm_text" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.proceed_headline" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.info_text1" xml:space="preserve">
+        <value />
+    </data>
+    <data name="backend.confirm_matchquery.info_text2" xml:space="preserve">
         <value />
     </data>
 </root>

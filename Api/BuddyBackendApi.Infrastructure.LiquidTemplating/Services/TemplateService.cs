@@ -1,3 +1,4 @@
+using System.Dynamic;
 using System.Reflection;
 using System.Text.Encodings.Web;
 using BuddyBackendApi.ApplicationServices.Interfaces;
@@ -58,7 +59,13 @@ public class TemplateService : ITemplateService
             return new StringValue(translated);
         });
 
-        var context = new TemplateContext(args, options);
+        var model = (IDictionary<string, object>) new ExpandoObject();
+        foreach (var prop in args.GetType().GetProperties())
+            model.Add(prop.Name, prop.GetValue(args)!);
+
+        model.Add("rtl", LanguageHelpers.IsRtl(language));
+
+        var context = new TemplateContext(model, options);
         return template.Render(context, mode == RenderMode.Html ? HtmlEncoder.Default : NullHtmlEncoder.Default);
     }
 }

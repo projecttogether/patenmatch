@@ -69,4 +69,19 @@ public static class LanguageHelpers
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };
     }
+
+    /// <summary>
+    /// Check if the language is right-to-left (RTL)
+    /// </summary>
+    /// <param name="language">Language name</param>
+    /// <returns></returns>
+    public static bool IsRtl(Language language)
+    {
+        return language switch
+        {
+            Language.Arabic => true,
+            Language.Persian => true,
+            _ => false
+        };
+    }
 }

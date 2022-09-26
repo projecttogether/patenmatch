@@ -74,9 +74,6 @@
     <data name="backend.qa_request.thank_you" xml:space="preserve">
         <value>If an organization has contacted you, we would be grateful if you would fill out the survey that opens after you click on the link.</value>
     </data>
-    <data name="backend.qa_request.automated_email" xml:space="preserve">
-        <value>Since this is an automated mail, you will not be able to reply to it. For urgent questions please contact us via patenmatch@projecttogether.org. Unfortunately, we cannot reply to all requests at the moment.</value>
-    </data>
     <data name="backend.confirm_matchquery.subject" xml:space="preserve">
         <value>[Patenmatch] Please confirm your request for a peer</value>
     </data>

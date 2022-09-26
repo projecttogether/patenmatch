@@ -51,4 +51,31 @@
     <data name="backend.confirm_matchquery.subject" xml:space="preserve">
         <value>[Patenmatch] يرجى تأكيد طلبك للحصول على مرافق</value>
     </data>
+    <data name="backend.email.address_user" xml:space="preserve">
+        <value>مرحبًا {{first_name}} {{last_name}},</value>
+    </data>
+    <data name="backend.email.automated_note_user" xml:space="preserve">
+        <value>نظرا لأن هذا بريد آلي ، فلن تتمكن من الرد عليه. للأسئلة العاجلة، يرجى الاتصال بنا عبر {{email_link}}. عذرا ، لا يمكننا الرد على جميع الطلبات في الوقت الحالي.</value>
+    </data>
+    <data name="backend.confirm_matchquery.preheader" xml:space="preserve">
+        <value>شكرا لك على اهتمامك بالمشاركة في برنامج "جنبا إلى جنب" والتواصل مع مرافق مناسب لك. قبل أن نتمكن من إعادة توجيه طلبك إلى مؤسسة مناسبة بالقرب منك ، يجب عليك تأكيد بريدك الإلكتروني:</value>
+    </data>
+    <data name="backend.confirm_matchquery.introduction" xml:space="preserve">
+        <value>شكرا لك على اهتمامك بالمشاركة في برنامج "جنبا إلى جنب" والتواصل مع مرافق مناسب لك. قبل أن نتمكن من إعادة توجيه طلبك إلى مؤسسة مناسبة بالقرب منك ، يجب عليك تأكيد بريدك الإلكتروني:</value>
+    </data>
+    <data name="backend.confirm_matchquery.proceed_headline" xml:space="preserve">
+        <value>What happens next?</value>
+    </data>
+    <data name="backend.confirm_matchquery.confirm_button" xml:space="preserve">
+        <value>Confirm request</value>
+    </data>
+    <data name="backend.confirm_matchquery.confirm_text" xml:space="preserve">
+        <value>Confirm request:</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text1" xml:space="preserve">
+        <value>بعد تأكيد طلبك ، سنبحث عن منظمة ترادفية مناسبة في منطقتك ونعيد توجيه طلبك. ستقوم منظمة الترادف أو الصداقة المطابقة بالاتصال بك  بعد أسبوعين عن طريق البريد الإلكتروني.</value>
+    </data>
+    <data name="backend.confirm_matchquery.info_text2" xml:space="preserve">
+        <value>يرجى أن تضع في اعتبارك أن المنظمات لا يمكنها تلبية جميع الطلبات في الوقت الحالي ، حيث لا توجد دائما سعة كافية. يرجى أيضا ملاحظة أنه يجب أن يكون لديك مهارات اتصال أساسية باللغة الإنجليزية أو الألمانية ، حيث لا يوجد لدينا حاليا ما يكفي من المرافقين الذين يتحدثون لغات أخرى.</value>
+    </data>
 </root>
