@@ -1,6 +1,4 @@
-{% capture content %}
-
-{{ 'backend.email.address_user' | t: first_name, last_name: last_name }}
+{% capture content %}{{ 'backend.email.address_user' | t: first_name: first_name, last_name: last_name }}
 
 {{ 'backend.confirm_matchquery.introduction' | t: integration_link: integration_url }}
 
