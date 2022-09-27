@@ -126,8 +126,6 @@ In der Infrastrukturschale befinden sich u.a.:
 * Geo PLZ DB für PLZ zu Geo-Koordinaten Auflösung
 * Unittests und Integrationstests mit xUnit
 
-Im Laufe der Entwicklung ist die Unterstützung für weitere Datenbanken (MongoDB, AWS DynamoDB) implementiert worden. Diese werden aber zurzeit nicht mehr genutzt und können entfernt werden, sobald sich die Wartung nicht mehr lohnt.
-
 ## 6 Laufzeitsicht
 ### 6.1 Matching-Prozess
 Der Workflow schließt den ganzen Ablauf in der Anwendung aus Sicht eines Nutzers/einer Nutzerin ein.

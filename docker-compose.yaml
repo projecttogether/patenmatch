@@ -1,14 +1,6 @@
 version: "3.9"
 
 services:
-  # mongodb:
-  #   image: mongo
-  #   environment:
-  #     MONGO_INITDB_ROOT_USERNAME: root
-  #     MONGO_INITDB_ROOT_PASSWORD: root
-  #   ports:
-  #     - 27017:27017
-  
   postgres:
     image: postgres
     environment:
@@ -25,7 +17,6 @@ services:
       dockerfile: BuddyBackendApi/Dockerfile
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      MongoDB__Host: mongodb
       Postgres__ConnectionString: "Host=postgres;Database=patenmatch;Username=patenmatch;Password=patenmatch"
     ports:
       - 5076:80

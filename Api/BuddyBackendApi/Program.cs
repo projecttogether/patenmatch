@@ -11,8 +11,6 @@ using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.I18n.Services;
 using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
-using BuddyBackendApi.Infrastructure.MongoDB;
-using BuddyBackendApi.Infrastructure.MongoDB.Repositories;
 using BuddyBackendApi.Infrastructure.PostgresEFCore;
 using BuddyBackendApi.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -37,13 +35,6 @@ builder.Services.AddSingleton(scoreEvaluator);
 var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
 switch (databaseType)
 {
-    case "MongoDB":
-        builder.Services.AddSingleton(builder.Configuration.GetSection("MongoDB").Get<MongoConfig>());
-        builder.Services.AddSingleton<MongoContext>();
-        builder.Services.AddScoped<IOrganizationRepository, MongoDbOrganizationRepository>();
-        builder.Services.AddScoped<IMatchStatRepository, MongoDbMatchStatRepository>();
-        builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>();
-        break;
     case "Postgres":
         builder.Services.AddPostgresInfra(builder.Configuration.GetSection("Postgres").GetValue<string>("ConnectionString"));
         break;
