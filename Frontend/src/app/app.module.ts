@@ -1,8 +1,9 @@
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { OverlayModule } from '@angular/cdk/overlay'
+import { registerLocaleData } from '@angular/common';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -20,6 +21,10 @@ import { QaNotContactedComponent } from './pages/qa-not-contacted/qa-not-contact
 
 import { PromptModalComponent } from './components/prompt-modal/prompt-modal.component';
 import { GeoPositionComponent } from './components/geo-position/geo-position.component';
+import { QaNotContactedDetailsComponent } from './components/qa-not-contacted-details/qa-not-contacted-details.component';
+
+import localeDe from '@angular/common/locales/de';
+registerLocaleData(localeDe);
 
 @NgModule({
   declarations: [
@@ -37,6 +42,7 @@ import { GeoPositionComponent } from './components/geo-position/geo-position.com
 
     PromptModalComponent,
     GeoPositionComponent,
+    QaNotContactedDetailsComponent,
 
     PurposeCheckboxDirective,
   ],
@@ -54,6 +60,7 @@ import { GeoPositionComponent } from './components/geo-position/geo-position.com
       useClass: AuthInterceptor,
       multi: true
     },
+    { provide: LOCALE_ID, useValue: 'de' },
   ],
   bootstrap: [AppComponent]
 })
