@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.2.0-alpha2] - 2022-09-27
 ### Added
 - (api) Add Persian target group translations
 - (api) (admin-frontend) Organization can now be enabled/disabled (when disabled they are no longer part of the match process)
@@ -142,7 +144,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha1...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha2...HEAD
+[1.2.0-alpha2]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha1...v1.2.0-alpha2
 [1.2.0-alpha1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.1.1...v1.2.0-alpha1
 [1.1.1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0...v1.1.0
