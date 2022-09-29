@@ -1,0 +1,6 @@
+[book]
+authors = ["jushar"]
+language = "de"
+multilingual = false
+src = "src"
+title = "Patenmatch Docs"

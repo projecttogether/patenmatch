@@ -18,8 +18,17 @@ The following activity diagram illustrates what domain problem the application t
 
 Further information can be found in the [architecture documentation](./Docs/Architecture.md).
 
-## Architecture
-For the full architecture documentation, [see here](./Docs/Architecture.md).
+## Docs
+For the full architecture documentation, [see here](./Docs/src/SUMMARY.md).
+
+This is a documentation that is based on [mdBook](https://rust-lang.github.io/mdBook/).
+
+To build it, run:
+```
+cargo install mdbook
+mdbook serve --open
+```
+This requires the Rust toolchain to be installed. Alternatively, mdbook can be [installed via binaries](https://rust-lang.github.io/mdBook/guide/installation.html).
 
 ## Development
 ### Launch dependencies
