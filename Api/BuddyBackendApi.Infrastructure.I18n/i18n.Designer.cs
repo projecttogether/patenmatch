@@ -260,5 +260,11 @@ namespace BuddyBackendApi.Infrastructure.I18n {
                 return ResourceManager.GetString("backend.email.imprint_note_privacy", resourceCulture);
             }
         }
+        
+        internal static string backend_qa_reminder_subject {
+            get {
+                return ResourceManager.GetString("backend.qa_reminder.subject", resourceCulture);
+            }
+        }
     }
 }

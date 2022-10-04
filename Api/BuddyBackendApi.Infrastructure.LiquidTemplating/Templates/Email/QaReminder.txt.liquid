@@ -1,0 +1,18 @@
+{% capture content %}
+Liebes Team von {{organization_name}},
+
+Vor vier Wochen, am {{query_date | date: "%d.%m.%Y"}}, habt ihr eine neue Anfrage über patenmatch.de von einem Mentee für die Teilnahme an Eurem Patenschaftsprogramm erhalten.
+
+Die Person gab an, dass sie bis heute nichts von euch gehört hat.
+
+Wir möchten euch daher freundlich darum bitten, der Person zu schreiben und eine Rückmeldung zu geben.
+Sie wartet sicherlich und freut sich über eure E-Mail.
+
+Selbstverständlich wissen wir über die häufig auftretenden Kapazitätsprobleme in vielen Patenschaftsorganisationen und wir wollen mit dieser automatischen Erinnerung keinesfalls Anschuldigungen o.ä. aussprechen. Es ist lediglich wünschenswert, dass alle Personen die eine Patenschaft suchen, nicht lange auf eine Rückmeldung warten müssen. Wir haben maximal zwei Wochen nach Eingang der Vermittlung als Zeitrahmen empfohlen.
+
+Wir sind euch sehr dankbar für eure großartige Arbeit und stehen selbstverständlich zur Seite wenn es Fragen oder Anliegen eurerseits gibt.
+Wendet euch dazu gerne an patenmatch@projecttogether.org
+das Team von ProjectTogether
+{% endcapture %}
+
+{% include "Layouts/Email.html.liquid" %}

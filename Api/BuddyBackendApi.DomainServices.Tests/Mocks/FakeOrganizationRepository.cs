@@ -72,5 +72,7 @@ public class FakeOrganizationRepository : IOrganizationRepository
         _organizations.Clear();
     }
 
-#endregion
+    public Organization First => _organizations.First();
+
+    #endregion
 }

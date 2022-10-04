@@ -24,4 +24,9 @@ public class StubEmailTemplateService : IEmailTemplateService
     {
         return EmptyEmail();
     }
+
+    public FormattedEmail FormatQaReminderToOrganization(MatchStat matchStat, Organization organization)
+    {
+        return EmptyEmail();
+    }
 }

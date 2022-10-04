@@ -9,6 +9,7 @@ if (Has the user been contacted by the org?) then (Yes)
 else (No)
     :Mark dataset as not-contacted;
     :Add to non-contacted list\n(might be derived from the status);
+    :Send reminder email to organization;
 endif
 :Mark as QA finished;
 

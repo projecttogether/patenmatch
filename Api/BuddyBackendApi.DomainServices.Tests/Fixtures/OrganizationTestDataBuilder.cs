@@ -8,7 +8,7 @@ namespace BuddyBackendApi.DomainServices.Tests.Fixtures;
 
 public static class OrganizationTestDataBuilder
 {
-    public static async Task<IOrganizationRepository> TwoWithDifferentLocationAndCapacity(bool orgsEnabled = true)
+    public static async Task<FakeOrganizationRepository> TwoWithDifferentLocationAndCapacity(bool orgsEnabled = true)
     {
         var fakeOrganizationRepository = new FakeOrganizationRepository();
         var targetGroups = new List<TargetGroup>() { TargetGroup.Families };

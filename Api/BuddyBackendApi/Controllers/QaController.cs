@@ -39,7 +39,7 @@ public class QaController : ControllerBase
     {
         try
         {
-            var matchStat = await _qaProcessService.ValidateAnswerAndStoreResult(token, contacted);
+            var matchStat = await _qaProcessService.ProcessAnswer(token, contacted);
 
             var renderedHtml = _templateService.RenderTemplate(
                 contacted ? "Web/QaResultContacted.html.liquid" : "Web/QaResultNotContacted.html.liquid",

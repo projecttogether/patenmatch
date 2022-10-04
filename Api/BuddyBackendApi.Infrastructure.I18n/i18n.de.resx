@@ -128,4 +128,7 @@ Sprachen sprechen.</value>
     <data name="backend.email.imprint_note_privacy" xml:space="preserve">
         <value>Datenschutzerklärung</value>
     </data>
+    <data name="backend.qa_reminder.subject" xml:space="preserve">
+        <value>[Reminder] 4-Wochen seit Vermittlung vergangen</value>
+    </data>
 </root>

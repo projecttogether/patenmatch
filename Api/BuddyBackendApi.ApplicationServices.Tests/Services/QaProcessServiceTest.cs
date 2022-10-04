@@ -1,9 +1,11 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.ApplicationServices.Tests.Mocks;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Microsoft.Extensions.Logging;
 using Xunit;
@@ -14,12 +16,14 @@ public class QaProcessServiceTest
 {
     private record Deps(
         FakeMatchStatRepository MatchStatRepository,
+        FakeOrganizationRepository OrganizationRepository,
         SpyEmailSendService EmailSendService,
         TokenService TokenService);
 
-    private (QaProcessService, Deps) NewQaProcessService()
+    private async Task<(QaProcessService, Deps)> NewQaProcessService()
     {
         var fakeMatchStatRepo = new FakeMatchStatRepository();
+        var fakeOrganizationRepo = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
         var stubEmailTemplateService = new StubEmailTemplateService();
         var spyEmailSendService = new SpyEmailSendService();
         var logger = LoggerFactory.Create(builder => { }).CreateLogger<QaProcessService>();
@@ -32,15 +36,16 @@ public class QaProcessServiceTest
         var stubUrlGenerator = new StubUrlGenerator();
 
         var qaProcessService = new QaProcessService(stubEmailTemplateService, spyEmailSendService,
-            logger, tokenService, fakeMatchStatRepo, stubUrlGenerator);
-        return (qaProcessService, new Deps(fakeMatchStatRepo, spyEmailSendService, tokenService));
+            fakeMatchStatRepo, fakeOrganizationRepo, tokenService, stubUrlGenerator, logger);
+        return (qaProcessService, new Deps(fakeMatchStatRepo, fakeOrganizationRepo, spyEmailSendService, tokenService));
     }
 
-    private MatchStat NewMatchStatWithCreationDateAndStatus(DateTime createdAt, MatchStatQaState state)
+    private MatchStat NewMatchStatWithCreationDateAndStatus(DateTime createdAt, MatchStatQaState state,
+        Organization? matchedOrganization = null)
     {
         return new MatchStat(Guid.NewGuid(), "Max", "Mustermann", "test@example.com",
             new GeoPosition(0, 0), TargetGroup.Adolescent, Language.English, "", "",
-            Guid.NewGuid())
+            matchedOrganization?.Id ?? Guid.NewGuid())
         {
             CreatedAt = createdAt,
             QaState = state
@@ -51,7 +56,7 @@ public class QaProcessServiceTest
     public async Task ShouldNotSendAnyEmailsToOrganizationIfNoOrganizationMatchesCriteria()
     {
         // Given a qa service with two organizations that don't match the QA process criteria
-        var (qaProcessService, deps) = NewQaProcessService();
+        var (qaProcessService, deps) = await NewQaProcessService();
 
         await deps.MatchStatRepository.Create(
             NewMatchStatWithCreationDateAndStatus(DateTime.Today, MatchStatQaState.Pending));
@@ -69,7 +74,7 @@ public class QaProcessServiceTest
     public async Task ShouldNotSendAnyEmailsToOrganizationIfTwoOrganizationsMatchCriteria()
     {
         // Given a qa service with two organizations that match the QA process criteria
-        var (qaProcessService, deps) = NewQaProcessService();
+        var (qaProcessService, deps) = await NewQaProcessService();
         await deps.MatchStatRepository.Create(NewMatchStatWithCreationDateAndStatus(
             DateTime.MinValue, MatchStatQaState.Pending));
         await deps.MatchStatRepository.Create(NewMatchStatWithCreationDateAndStatus(
@@ -87,7 +92,7 @@ public class QaProcessServiceTest
     public async Task ShouldAnononymizeDatasetsAfterQaProcess()
     {
         // Given a qa service with an organization that matches the QA process criteria
-        var (qaProcessService, deps) = NewQaProcessService();
+        var (qaProcessService, deps) = await NewQaProcessService();
         var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.MinValue, MatchStatQaState.Pending);
         Assert.NotEmpty(matchStat.FirstName);
         await deps.MatchStatRepository.Create(matchStat);
@@ -107,17 +112,36 @@ public class QaProcessServiceTest
     public async Task ShouldValidateAndStoreCorrectResultForContacted()
     {
         // Given a qa service and a match stat token with the state "EmailSent"
-        var (qaProcessService, deps) = NewQaProcessService();
+        var (qaProcessService, deps) = await NewQaProcessService();
         var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.Now, MatchStatQaState.EmailSent);
         await deps.MatchStatRepository.Create(matchStat);
         var token = deps.TokenService.EncodeToken(matchStat);
 
         // When it is validated and the result is stored (2nd process step)
-        await qaProcessService.ValidateAnswerAndStoreResult(token, true);
+        await qaProcessService.ProcessAnswer(token, true);
 
         // Then the entry in the database should've transitioned to the state 'Contacted'
         var matchStatFromDb = await deps.MatchStatRepository.FindById(matchStat.Id);
         Assert.NotNull(matchStatFromDb);
         Assert.Equal(MatchStatQaState.Contacted, matchStatFromDb!.QaState);
+    }
+
+    [Fact]
+    public async Task ShouldSendReminderEmailInCaseOfNotContacted()
+    {
+        // Given a qa service and a match stat token with the state "EmailSent"
+        var (qaProcessService, deps) = await NewQaProcessService();
+        var matchedOrganization = deps.OrganizationRepository.First;
+        var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.Now, MatchStatQaState.EmailSent,
+            matchedOrganization);
+        await deps.MatchStatRepository.Create(matchStat);
+        var token = deps.TokenService.EncodeToken(matchStat);
+
+        // When it is validated and the email reminder email is sent to the org
+        await qaProcessService.ProcessAnswer(token, false);
+
+        // Then an email should have been sent to the organization
+        Assert.True(deps.EmailSendService.EmailSent);
+        Assert.Equal(deps.EmailSendService.Emails.Last().Destination, matchedOrganization.Email);
     }
 }

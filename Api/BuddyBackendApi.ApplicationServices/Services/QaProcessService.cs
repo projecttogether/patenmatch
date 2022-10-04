@@ -24,19 +24,23 @@ public record QaProcessStats
 /// </summary>
 public class QaProcessService
 {
-    private readonly IMatchStatRepository _matchStatRepository;
     private readonly IEmailTemplateService _emailTemplateService;
     private readonly IEmailSendService _emailSendService;
+    private readonly IMatchStatRepository _matchStatRepository;
+    private readonly IOrganizationRepository _organizationRepository;
     private readonly TokenService _tokenService;
     private readonly IUrlGenerator _urlGenerator;
 
     private readonly ILogger _logger;
 
     public QaProcessService(IEmailTemplateService emailTemplateService,
-        IEmailSendService emailSendService, ILogger<QaProcessService> logger, TokenService tokenService,
-        IMatchStatRepository matchStatRepository, IUrlGenerator urlGenerator)
+        IEmailSendService emailSendService,
+        IMatchStatRepository matchStatRepository, IOrganizationRepository organizationRepository,
+        TokenService tokenService,
+        IUrlGenerator urlGenerator, ILogger<QaProcessService> logger)
     {
         _matchStatRepository = matchStatRepository;
+        _organizationRepository = organizationRepository;
         _emailTemplateService = emailTemplateService;
         _emailSendService = emailSendService;
         _tokenService = tokenService;
@@ -102,7 +106,7 @@ public class QaProcessService
     /// <param name="token"></param>
     /// <param name="contacted"></param>
     /// <returns>The match stat that was validates</returns>
-    public async Task<MatchStat> ValidateAnswerAndStoreResult(string token, bool contacted)
+    public async Task<MatchStat> ProcessAnswer(string token, bool contacted)
     {
         // Validate the token
         var decodedMatchStat = _tokenService.DecodeToken<MatchStat>(token);
@@ -112,6 +116,10 @@ public class QaProcessService
         if (matchStat == null)
             throw new InvalidTokenException("Match stat doesn't exist anymore");
 
+        // Result has already been submitted, just reply with the previous answer
+        if (matchStat.QaState != MatchStatQaState.EmailSent)
+            return matchStat;
+
         // Transition to new QA state
         matchStat.QaState = contacted switch
         {
@@ -120,6 +128,20 @@ public class QaProcessService
         };
 
         await _matchStatRepository.Update(matchStat);
+
+        // Send reminder to organization if not contacted
+        if (!contacted && matchStat.MatchedOrganizationId.HasValue)
+        {
+            var matchedOrganization = await _organizationRepository.FindById(matchStat.MatchedOrganizationId.Value);
+            if (matchedOrganization != null)
+            {
+                var formattedEmail =
+                    _emailTemplateService.FormatQaReminderToOrganization(matchStat, matchedOrganization);
+                await _emailSendService.Send(matchedOrganization.Email, formattedEmail.Subject,
+                    formattedEmail.HtmlContent, formattedEmail.TextContent);
+            }
+        }
+
         return matchStat;
     }
 }

@@ -31,4 +31,12 @@ public interface IEmailTemplateService
     /// <param name="nonContactedUrl">Confirmation url for the non-contacted case (shown as a button)</param>
     /// <returns>A formatted email</returns>
     FormattedEmail FormatQaRequestToUser(MatchStat matchStat, string contactedUrl, string nonContactedUrl);
+
+    /// <summary>
+    /// Formats an email as part of the QA process that reminds an organization to answer a match result
+    /// </summary>
+    /// <param name="matchStat">Affected match stat</param>
+    /// <param name="organization">Organization the match was matched with</param>
+    /// <returns></returns>
+    FormattedEmail FormatQaReminderToOrganization(MatchStat matchStat, Organization organization);
 }

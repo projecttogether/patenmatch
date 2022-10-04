@@ -67,4 +67,14 @@ public class EmailTemplateService : IEmailTemplateService
                 url_no = nonContactedUrl,
             });
     }
+
+    public FormattedEmail FormatQaReminderToOrganization(MatchStat matchStat, Organization organization)
+    {
+        return ParseAndRenderTemplate("QaReminder", "backend.qa_reminder.subject", matchStat.Language,
+            new
+            {
+                organization_name = organization.Name,
+                query_date = matchStat.CreatedAt,
+            });
+    }
 }
