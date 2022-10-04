@@ -19,6 +19,7 @@
     - [Risiken und technische Schulden](./Architecture_RisksTechnicalDebt.md)
 - [Integration der API](./Integration_Guide.md)
 - [How-To](./HowTos.md)
-    - [Neues Release erstellen und deployen](./HowTo_NewReleaseDeploy.md)
     - [Installation einer Entwicklungsumgebung](./HowTo_InstallDevEnvironment.md)
+    - [Neues Release erstellen und deployen](./HowTo_NewReleaseDeploy.md)
+    - [Hinzufügen eines Templates](./HowTo_AddingNewTemplates.md)
 - [Glossar](./Glossary.md)
