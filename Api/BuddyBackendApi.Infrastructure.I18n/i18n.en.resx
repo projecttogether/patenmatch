@@ -107,4 +107,13 @@
     <data name="backend.match_result.subject" xml:space="preserve">
         <value>X</value>
     </data>
+    <data name="backend.email.imprint_note1" xml:space="preserve">
+        <value>This is a service from ProjectTogether gGmbH. ProjectTogether is not bound by instructions.</value>
+    </data>
+    <data name="backend.email.imprint_note2" xml:space="preserve">
+        <value>For the processing of personal data, see our</value>
+    </data>
+    <data name="backend.email.imprint_note_privacy" xml:space="preserve">
+        <value>privacy policy</value>
+    </data>
 </root>

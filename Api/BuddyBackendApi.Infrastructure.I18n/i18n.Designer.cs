@@ -242,5 +242,23 @@ namespace BuddyBackendApi.Infrastructure.I18n {
                 return ResourceManager.GetString("backend.confirm_matchquery.info_text2", resourceCulture);
             }
         }
+        
+        internal static string backend_email_imprint_note1 {
+            get {
+                return ResourceManager.GetString("backend.email.imprint_note1", resourceCulture);
+            }
+        }
+        
+        internal static string backend_email_imprint_note2 {
+            get {
+                return ResourceManager.GetString("backend.email.imprint_note2", resourceCulture);
+            }
+        }
+        
+        internal static string backend_email_imprint_note_privacy {
+            get {
+                return ResourceManager.GetString("backend.email.imprint_note_privacy", resourceCulture);
+            }
+        }
     }
 }

@@ -119,4 +119,13 @@ bitte, dass Du über grundlegende Englisch- oder Deutschkenntnisse
 verfügen musst, da wir aktuell unzureichend Paten haben, die andere 
 Sprachen sprechen.</value>
     </data>
+    <data name="backend.email.imprint_note1" xml:space="preserve">
+        <value>Dies ist ein Service von ProjectTogether. ProjectTogether ist dabei nicht weisungsgebunden.</value>
+    </data>
+    <data name="backend.email.imprint_note2" xml:space="preserve">
+        <value>Zur Verarbeitung personenbezogener Daten siehe unsere </value>
+    </data>
+    <data name="backend.email.imprint_note_privacy" xml:space="preserve">
+        <value>Datenschutzerklärung</value>
+    </data>
 </root>

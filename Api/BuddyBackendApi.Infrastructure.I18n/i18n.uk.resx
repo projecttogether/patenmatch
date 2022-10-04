@@ -77,4 +77,7 @@
     <data name="backend.email.automated_note_user" xml:space="preserve">
         <value>На жаль, оскільки це автоматичний електронний лист, Ти не можеш на нього відповісти. Якщо у Тебе є термінові питання, будь ласка, зв'яжися з: {{email_link}}</value>
     </data>
+    <data name="backend.email.imprint_note1" xml:space="preserve">
+        <value>Це проєкт від ProjectTogether gGmbH. ProjectTogether is not bound by instructions.</value>
+    </data>
 </root>
