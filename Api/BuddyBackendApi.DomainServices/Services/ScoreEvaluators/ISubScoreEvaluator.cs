@@ -1,4 +1,6 @@
-namespace BuddyBackendApi.DomainModel.Score;
+using BuddyBackendApi.DomainModel;
+
+namespace BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 
 /// <summary>
 /// A sub-score evaluator that is combined by the OverallScoreEvaluator

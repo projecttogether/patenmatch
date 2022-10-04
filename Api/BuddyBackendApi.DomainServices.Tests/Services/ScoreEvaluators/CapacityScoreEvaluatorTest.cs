@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
-using BuddyBackendApi.DomainModel.Score;
+using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 using Xunit;
 
-namespace BuddyBackendApi.DomainModel.Tests.Score;
+namespace BuddyBackendApi.DomainServices.Tests.Services.ScoreEvaluators;
 
 public class CapacityScoreEvaluatorTest
 {

@@ -1,5 +1,4 @@
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Repositories;
 
 namespace BuddyBackendApi.DomainServices.Services;
@@ -17,9 +16,9 @@ public record MatchResult(Organization Organization, double Score);
 public class MatchService
 {
     private readonly IOrganizationRepository _organizationRepository;
-    private readonly OverallScoreEvaluator _scoreEvaluator;
+    private readonly ScoreEvaluatorService _scoreEvaluator;
 
-    public MatchService(IOrganizationRepository organizationRepository, OverallScoreEvaluator scoreEvaluator)
+    public MatchService(IOrganizationRepository organizationRepository, ScoreEvaluatorService scoreEvaluator)
     {
         _organizationRepository = organizationRepository;
         _scoreEvaluator = scoreEvaluator;

@@ -1,4 +1,3 @@
-using BuddyBackendApi.DomainModel.Score;
 using Xunit;
 
 namespace BuddyBackendApi.DomainModel.Tests;

@@ -2,10 +2,9 @@ using BuddyBackendApi;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.Controllers;
-using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Interfaces;
-using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
@@ -26,7 +25,7 @@ var awsConfig = builder.Configuration.GetSection("AWS").Get<AwsConfig>();
 builder.Services.AddSingleton(awsConfig);
 
 // Setup score evaluator
-var scoreEvaluator = new OverallScoreEvaluator();
+var scoreEvaluator = new ScoreEvaluatorService();
 scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 6.5);
 scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
 builder.Services.AddSingleton(scoreEvaluator);

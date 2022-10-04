@@ -1,4 +1,6 @@
-namespace BuddyBackendApi.DomainModel.Score;
+using BuddyBackendApi.DomainModel;
+
+namespace BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 
 /// <summary>
 /// A score evaluator that calculates a score based on the geo location

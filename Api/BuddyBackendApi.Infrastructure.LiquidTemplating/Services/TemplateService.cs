@@ -40,10 +40,12 @@ public class TemplateService : ITemplateService
         var source = GetTemplateContent(templateName);
         var template = _parser.Parse(source);
 
-        var options = new TemplateOptions();
-        options.FileProvider = new PhysicalFileProvider(GetTemplateRoot());
+        var options = new TemplateOptions
+        {
+            FileProvider = new PhysicalFileProvider(GetTemplateRoot())
+        };
 
-        options.Filters.AddFilter("t", (stringId, arguments, templateContext) =>
+        options.Filters.AddFilter("t", (stringId, arguments, _) =>
         {
             var translated = _i18NService.Translate(stringId.ToStringValue(), language);
 
@@ -59,7 +61,7 @@ public class TemplateService : ITemplateService
             return new StringValue(translated);
         });
 
-        var model = (IDictionary<string, object>) new ExpandoObject();
+        var model = (IDictionary<string, object?>) new ExpandoObject();
         foreach (var prop in args.GetType().GetProperties())
             model.Add(prop.Name, prop.GetValue(args)!);
 

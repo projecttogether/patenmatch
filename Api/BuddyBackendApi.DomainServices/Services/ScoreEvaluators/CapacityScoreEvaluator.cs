@@ -1,4 +1,6 @@
-namespace BuddyBackendApi.DomainModel.Score;
+using BuddyBackendApi.DomainModel;
+
+namespace BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 
 /// <summary>
 /// Calculates a score based on an organization's capacity

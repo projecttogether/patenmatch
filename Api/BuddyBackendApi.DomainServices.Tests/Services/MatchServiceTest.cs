@@ -1,7 +1,6 @@
 using System.Linq;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Score;
 using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using Xunit;
 
@@ -9,9 +8,9 @@ namespace BuddyBackendApi.DomainServices.Tests.Services;
 
 public class MatchServiceTest
 {
-    private static OverallScoreEvaluator SetupScoreEvaluator()
+    private static ScoreEvaluatorService SetupScoreEvaluator()
     {
-        var evaluator = new OverallScoreEvaluator();
+        var evaluator = new ScoreEvaluatorService();
         evaluator.AddEvaluator(new CapacityScoreEvaluator(), 1.0);
         evaluator.AddEvaluator(new LocationScoreEvaluator(50), 10.0);
         return evaluator;
@@ -37,7 +36,7 @@ public class MatchServiceTest
     public async void ShouldFindCorrectTopMatch()
     {
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
-        var matchService = new MatchService(organizationRepository, new OverallScoreEvaluator());
+        var matchService = new MatchService(organizationRepository, new ScoreEvaluatorService());
 
         var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
         var topMatch = await matchService.FindTopMatch(matchQuery);
@@ -51,7 +50,7 @@ public class MatchServiceTest
     {
         // Given two disabled organizations
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity(false);
-        var matchService = new MatchService(organizationRepository, new OverallScoreEvaluator());
+        var matchService = new MatchService(organizationRepository, new ScoreEvaluatorService());
 
         // When we try to find a matches
         var matches = await matchService.FindMatches(

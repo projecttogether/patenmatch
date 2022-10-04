@@ -1,6 +1,9 @@
-namespace BuddyBackendApi.DomainModel.Score;
+using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 
-public class OverallScoreEvaluator
+namespace BuddyBackendApi.DomainServices.Services;
+
+public class ScoreEvaluatorService
 {
     private record EvaluatorItem(ISubScoreEvaluator Evaluator, double Weight);
 
