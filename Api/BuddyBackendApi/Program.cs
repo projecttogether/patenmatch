@@ -2,7 +2,6 @@ using BuddyBackendApi;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.Controllers;
-using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 using BuddyBackendApi.Infrastructure.AWS;
@@ -23,12 +22,6 @@ builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<Emai
 builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
 var awsConfig = builder.Configuration.GetSection("AWS").Get<AwsConfig>();
 builder.Services.AddSingleton(awsConfig);
-
-// Setup score evaluator
-var scoreEvaluator = new ScoreEvaluatorService();
-scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 6.5);
-scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
-builder.Services.AddSingleton(scoreEvaluator);
 
 // Add infrastructure
 var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
@@ -51,15 +44,21 @@ else
     builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>(); // Singleton, because it has state for testing purposes
 
 // Add application services
-builder.Services.AddScoped<NotContactedService>();
-builder.Services.AddScoped<MatchProcessService>();
-builder.Services.AddScoped<TokenService>();
-builder.Services.AddScoped<QaProcessService>();
-
-// Add domain services
 builder.Services.AddScoped<MatchService>();
 builder.Services.AddScoped<MatchStatService>();
 builder.Services.AddScoped<OrganizationService>();
+builder.Services.AddScoped<NotContactedService>();
+builder.Services.AddScoped<TokenService>();
+
+builder.Services.AddScoped<MatchProcessService>();
+builder.Services.AddScoped<QaProcessService>();
+
+// Add domain services
+// Setup score evaluator
+var scoreEvaluator = new ScoreEvaluatorService();
+scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 6.5);
+scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
+builder.Services.AddSingleton(scoreEvaluator);
 
 builder.Services.AddControllers();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);

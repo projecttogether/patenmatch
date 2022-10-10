@@ -1,7 +1,6 @@
 using System.Web;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Services;
 
 namespace BuddyBackendApi.ApplicationServices.Services;

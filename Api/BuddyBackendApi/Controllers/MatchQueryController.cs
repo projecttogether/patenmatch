@@ -1,6 +1,6 @@
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;

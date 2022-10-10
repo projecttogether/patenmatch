@@ -1,18 +1,7 @@
 @startuml level2_domain_services
 
-interface "Match Stats Repository" as MatchStatRepo
-interface "Organization Repository" as OrgRepo
-interface "Geo Resolve Service" as GeoService
-
 component "Domain Services" {
-    [Organization Service]
-
-    MatchStatRepo <-- [Match Stats Service]
-
-    OrgRepo <-- [Organization Service]
-    OrgRepo <-- [Match Service]
-
-    GeoService <-- [Organization Service]
+    component "Score Evaluator Service"
 }
 
 @enduml

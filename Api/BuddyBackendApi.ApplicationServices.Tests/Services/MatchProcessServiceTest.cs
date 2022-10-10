@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.ApplicationServices.Tests.Mocks;
-using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;

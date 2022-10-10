@@ -16,20 +16,27 @@ Das Domänenmodell ist hinreichend einfach, daher sei hier auf den Code verwiese
 ### Domain Services
 ![Level 2 Domain Services](./Diagrams/level2_domain_services.svg)
 
-Die Domänenservices ergänzen das Domänenmodell und bilden die Services und Invarianten der Domäne ab. Dies sind im Wesentlichen Services, die auf den Datensätzen der Domäne arbeiten.
-* **Match Stats Service:** Speichert Statistiken über durchgeführte Matchces
-* **Match Service:** Führt Matching durch (berechnet mithilfe des Domänenmodells die Scores und wählt dann die passende Organisation aus)
-* **Organization Service:** Bildet die Operationen rund um Organisationen ab (CRUD-Operationen + Anreicherung mit weiteren Daten aus Auflösen der eingegebenen Adressen in Geo-Koordinaten)
+Die Domänenservices ergänzen das Domänenmodell und bilden die Services und Invarianten der Domäne ab. Dies sind im Wesentlichen Services, die auf den Entitäten der Domäne arbeiten, aber nicht von den Repositories abhängen.
+
+* **Score Evaluator Service:** Berechnet einen Score, der die Güte einer Match-Anfrage mit einer Organisation beschreibt
 
 ### Application Services
 ![Level 2 Application Services](./Diagrams/level2_application_services.svg)
 
 Gemäß des Onion Architekturmusters bilden die Application Services die Use-Cases und Services, die nicht in der Kerndomäne liegen, ab.
+Das oben dargestellte Diagramm enthält nur wesentliche Services, die eine für die Domäne relevante Bedeutung haben.
 
-Dazu gehören:
+Diese lassen sich in High-Level (Workflows und Prozesse) und Low-Level Services (Basisfunktionalität unterteilen).
+
+Prozesse:
 * **Match Process Service:** Führt "Match-Workflow" durch (siehe dazu _Laufzeitsicht_). Dies schließt unter anderem auch das Verschicken der E-Mails und Auflösen von Postadressen mit ein.
-* **Token Service:** Generiert und verarbeitet Tokens für Bestätigungslinks, die generischen Payload tragen können (als JWT)
 * **QA Process Service:** Realisiert den QA Prozess Use-Case
+
+Basis:
+* **Token Service:** Generiert und verarbeitet Tokens für Bestätigungslinks, die generischen Payload tragen können (als JWT)
+* **Match Stats Service:** Speichert Statistiken über durchgeführte Matchces
+* **Match Service:** Führt Matching durch (berechnet mithilfe des Domänenmodells die Scores und wählt dann die passende Organisation aus)
+* **Organization Service:** Bildet die Operationen rund um Organisationen ab (CRUD-Operationen + Anreicherung mit weiteren Daten aus Auflösen der eingegebenen Adressen in Geo-Koordinaten)
 
 ### Infrastruktur
 In der Infrastrukturschale befinden sich u.a.:

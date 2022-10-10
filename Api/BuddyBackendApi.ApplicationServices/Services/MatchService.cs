@@ -1,7 +1,8 @@
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Services;
 
-namespace BuddyBackendApi.DomainServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services;
 
 /// <summary>
 /// A match result pair

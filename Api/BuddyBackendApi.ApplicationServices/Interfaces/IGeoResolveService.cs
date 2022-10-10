@@ -1,6 +1,6 @@
 using BuddyBackendApi.DomainModel;
 
-namespace BuddyBackendApi.DomainServices.Interfaces;
+namespace BuddyBackendApi.ApplicationServices.Interfaces;
 
 public class InvalidPostalAddressException : Exception
 {

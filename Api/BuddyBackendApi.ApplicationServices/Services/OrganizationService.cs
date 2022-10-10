@@ -1,8 +1,8 @@
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Interfaces;
 using BuddyBackendApi.DomainServices.Repositories;
 
-namespace BuddyBackendApi.DomainServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services;
 
 public class OrganizationService
 {
