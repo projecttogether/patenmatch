@@ -20,7 +20,7 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.7")
+                .HasAnnotation("ProductVersion", "6.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -62,6 +62,9 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
 
                     b.Property<Guid?>("MatchedOrganizationId")
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("QaResolved")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("QaState")
                         .HasColumnType("integer");

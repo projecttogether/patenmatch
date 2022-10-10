@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { of } from 'rxjs';
 
 import { environment } from 'src/environments/environment';
 
@@ -10,10 +9,16 @@ export interface QaProcessStats {
 }
 
 export interface NotContactedEntry {
-  date: Date;
+  last_match_date: Date;
+  organization_id: string;
   organization_name: string;
-  amount_open: number;
-  amount_overall: number;
+  num_open: number;
+  num_total: number;
+}
+
+export interface MatchStat {
+  created_at: Date;
+  qa_resolved: boolean;
 }
 
 @Injectable({
@@ -31,11 +36,29 @@ export class QaService {
     return this.http.post<QaProcessStats>(`${environment.API_URL}/v1/qa/launch_process`, null);
   }
 
-  getNonContactedList() {
-    return of<NotContactedEntry[]>([
-      { date: new Date(), organization_name: 'ProjectTogether', amount_open: 1, amount_overall: 3 },
-      { date: new Date(), organization_name: 'Patenmatch', amount_open: 1, amount_overall: 3 },
-    ]);
+  /**
+   * Retrieves the list of non-contacted entries
+   * @returns List of non-contacted entries
+   */
+  getNotContactedList() {
+    return this.http.get<NotContactedEntry[]>(`${environment.API_URL}/v1/qa/not_contacted`);
+  }
+
+  /**
+   * Returns non-contacted match stats by their organization
+   * @param organizationId Organization id
+   * @returns List of not-contacted match stats
+   */
+  getNotContactedByOrganization(organizationId: string) {
+    return this.http.get<MatchStat[]>(`${environment.API_URL}/v1/qa/not_contacted/${organizationId}`);
+  }
+
+  /**
+   * Marks all non-contacted match stats as resolved for an organization
+   * @param organizationId Organization id
+   */
+  markNotContactedAsResolved(organizationId: string) {
+    return this.http.put(`${environment.API_URL}/v1/qa/not_contacted/${organizationId}/resolve`, null);
   }
 
 }

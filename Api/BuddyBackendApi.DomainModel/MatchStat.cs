@@ -95,6 +95,11 @@ public record MatchStat
     public MatchStatQaState QaState { get; set; }
 
     /// <summary>
+    /// Whether the QA non-contacted incident has been resolved
+    /// </summary>
+    public bool QaResolved { get; private set; } = false;
+
+    /// <summary>
     /// Constructor
     /// </summary>
     /// <param name="id">Match stat UUID (derived from the match query UUID)</param>
@@ -134,5 +139,13 @@ public record MatchStat
         FirstName = string.Empty;
         LastName = string.Empty;
         Email = string.Empty;
+    }
+
+    /// <summary>
+    /// Marks the QA process as resolved
+    /// </summary>
+    public void MarkAsQaResolved()
+    {
+        QaResolved = true;
     }
 }

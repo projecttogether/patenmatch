@@ -13,17 +13,17 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let match of matches">
-            <td>{{match.date|date:'short'}}</td>
+          <tr *ngFor="let match of matches$|async">
+            <td>{{match.created_at|date:'short'}}</td>
             <td>
-              <i *ngIf="match.resolved" class="fa-solid fa-circle-check text-green-700"></i>
-              <i *ngIf="!match.resolved" class="fa-solid fa-circle-xmark text-red-700"></i>
+              <i *ngIf="match.qa_resolved" class="fa-solid fa-circle-check text-green-700"></i>
+              <i *ngIf="!match.qa_resolved" class="fa-solid fa-circle-xmark text-red-700"></i>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <button class="btn mt-4">Alle als erledigt markieren</button>
+    <button class="btn mt-4" (click)="markAllAsResolved()">Alle als erledigt markieren</button>
   </div>
 </div>

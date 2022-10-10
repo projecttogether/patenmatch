@@ -1,5 +1,7 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,11 +14,16 @@ public class QaController : ControllerBase
 {
     private readonly QaProcessService _qaProcessService;
     private readonly ITemplateService _templateService;
+    private readonly IOrganizationRepository _organizationRepository;
+    private readonly NotContactedService _notContactedService;
 
-    public QaController(QaProcessService qaProcessService, ITemplateService templateService)
+    public QaController(QaProcessService qaProcessService, ITemplateService templateService,
+        IOrganizationRepository organizationRepository, NotContactedService notContactedService)
     {
         _qaProcessService = qaProcessService;
         _templateService = templateService;
+        _organizationRepository = organizationRepository;
+        _notContactedService = notContactedService;
     }
 
     [HttpPost("launch_process")]
@@ -50,5 +57,48 @@ public class QaController : ControllerBase
         {
             return BadRequest("invalid token");
         }
+    }
+
+    [HttpGet("not_contacted")]
+    [ApiKey]
+    public async Task<IActionResult> GetNotContactedEntries()
+    {
+        var entries = await _notContactedService.GetNotContactedEntries();
+        return Ok(entries.Select(entry => new NotContactedEntryOutput()
+        {
+            LastMatchDate = entry.LastMatchDate,
+            NumOpen = entry.NumOpen,
+            NumTotal = entry.NumTotal,
+            OrganizationId = entry.Organization?.Id,
+            OrganizationName = entry.Organization?.Name,
+        }));
+    }
+
+    [HttpGet("not_contacted/{orgId:Guid}")]
+    [ApiKey]
+    public async Task<IActionResult> GetNotContactedEntriesByOrg(Guid orgId)
+    {
+        var organization = await _organizationRepository.FindById(orgId);
+        if (organization == null)
+            return NotFound("organization not found");
+
+        var matchStats = await _notContactedService.GetNotContactedEntriesByOrganization(organization.Id);
+        return Ok(matchStats.Select(matchStat => new MatchStatOutput()
+        {
+            CreatedAt = matchStat.CreatedAt,
+            QaResolved = matchStat.QaResolved,
+        }));
+    }
+
+    [HttpPut("not_contacted/{orgId:Guid}/resolve")]
+    [ApiKey]
+    public async Task<IActionResult> MarkNotContactedAsResolved(Guid orgId)
+    {
+        var organization = await _organizationRepository.FindById(orgId);
+        if (organization == null)
+            return NotFound("organization not found");
+
+        await _notContactedService.MarkAllNotContactedAsResolved(organization.Id);
+        return Ok();
     }
 }

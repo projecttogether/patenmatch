@@ -23,7 +23,8 @@ public class EfMatchStatRepository : IMatchStatRepository
         return _context.MatchStats.FindAsync(id).AsTask();
     }
 
-    public Task<IEnumerable<MatchStat>> FindByCriteria(MatchStatQaState? status, int? olderThanDays)
+    public Task<IEnumerable<MatchStat>> FindByCriteria(MatchStatQaState? status, int? olderThanDays,
+        Guid? matchedOrganizationId)
     {
         var result = _context.MatchStats.AsQueryable();
 
@@ -36,6 +37,9 @@ public class EfMatchStatRepository : IMatchStatRepository
                 (DateTime.UtcNow - matchStat.CreatedAt).Days >= olderThanDays);
         }
 
+        if (matchedOrganizationId != null)
+            result = result.Where(matchStat => matchStat.MatchedOrganizationId == matchedOrganizationId);
+
         return Task.FromResult<IEnumerable<MatchStat>>(result.ToList());
     }
 
@@ -43,5 +47,22 @@ public class EfMatchStatRepository : IMatchStatRepository
     {
         _context.MatchStats.Attach(matchStat);
         return _context.SaveChangesAsync();
+    }
+
+    public Task<IEnumerable<NotContactedEntry>> FindNonContactedEntries()
+    {
+        var result =_context.MatchStats
+            .Where(matchStat => matchStat.QaState == MatchStatQaState.NotContacted)
+            .Join(_context.Organizations, stat => stat.MatchedOrganizationId, org => org.Id, (stat, org) => new {stat, org})
+            .GroupBy(res => res.stat.MatchedOrganizationId)
+            .Select(group => new NotContactedEntry()
+            {
+                LastMatchDate = group.OrderByDescending(matchStat => matchStat.stat.CreatedAt).First().stat.CreatedAt,
+                NumTotal = group.Count(),
+                NumOpen = group.Count(matchStat => !matchStat.stat.QaResolved),
+                Organization = group.First().org,
+            });
+
+        return Task.FromResult<IEnumerable<NotContactedEntry>>(result.ToList());
     }
 }

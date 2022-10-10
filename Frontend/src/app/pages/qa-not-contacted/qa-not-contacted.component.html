@@ -3,13 +3,6 @@
 <p class="mt-1">Ein Klick auf die Tabellenzeile öffnet die Detailansicht, in der bisherige Einträge als <i>erledigt</i> markiert werden können.</p>
 
 <div class="overflow-x-auto mt-6">
-  <div class="form-control">
-    <label class="label cursor-pointer justify-start gap-2">
-      <input type="checkbox" class="toggle" [checked]="false" />
-      <span class="label-text">Nur offene Matches zeigen</span>
-    </label>
-  </div>
-
   <table class="table table-compact w-full mt-2 table-fixed">
     <thead>
       <tr>
@@ -21,10 +14,10 @@
     </thead>
     <tbody>
       <tr *ngFor="let info of notContacted$|async" class="cursor-pointer" (click)="openDetails(info)">
-        <td>{{info.date|date:'short'}}</td>
+        <td>{{info.last_match_date|date:'short'}}</td>
         <td class="break-words whitespace-normal">{{info.organization_name}}</td>
-        <td>{{info.amount_open}}</td>
-        <td>{{info.amount_overall}}</td>
+        <td>{{info.num_open}}</td>
+        <td>{{info.num_total}}</td>
       </tr>
     </tbody>
   </table>

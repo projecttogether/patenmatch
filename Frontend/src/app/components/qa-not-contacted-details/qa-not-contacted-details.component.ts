@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { EMPTY, Observable, Subject } from 'rxjs';
 
-import { NotContactedEntry } from 'src/app/services/qa.service';
+import { MatchStat, NotContactedEntry, QaService } from 'src/app/services/qa.service';
 
 @Component({
   selector: 'app-qa-not-contacted-details',
@@ -8,11 +9,11 @@ import { NotContactedEntry } from 'src/app/services/qa.service';
   styleUrls: ['./qa-not-contacted-details.component.scss']
 })
 export class QaNotContactedDetailsComponent implements OnInit {
-  @Input()
   entry?: NotContactedEntry;
 
-  @Input()
   show = false;
+
+  matches$: Observable<MatchStat[]> = EMPTY;
 
   matches = [
     { date: new Date(), resolved: false },
@@ -20,9 +21,30 @@ export class QaNotContactedDetailsComponent implements OnInit {
     { date: new Date('2022-03-17 12:00'), resolved: true },
   ]
 
-  constructor() { }
+  markedResolved = new Subject<void>();
+
+  constructor(private qaService: QaService) { }
 
   ngOnInit(): void {
   }
 
+  loadAndShow(entry: NotContactedEntry) {
+    this.entry = entry;
+
+    if (entry) {
+      this.matches$ = this.qaService.getNotContactedByOrganization(this.entry.organization_id);
+    }
+  }
+
+  markAllAsResolved() {
+    if (!this.entry) {
+      return;
+    }
+
+    this.qaService.markNotContactedAsResolved(this.entry.organization_id).subscribe(() => {
+      this.show = false;
+
+      this.markedResolved.next();
+    });
+  }
 }

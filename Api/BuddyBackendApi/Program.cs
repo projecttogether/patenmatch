@@ -51,6 +51,7 @@ else
     builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>(); // Singleton, because it has state for testing purposes
 
 // Add application services
+builder.Services.AddScoped<NotContactedService>();
 builder.Services.AddScoped<MatchProcessService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<QaProcessService>();

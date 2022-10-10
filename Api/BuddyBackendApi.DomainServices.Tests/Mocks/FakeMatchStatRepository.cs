@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Tests.Fixtures;
 
 namespace BuddyBackendApi.DomainServices.Tests.Mocks;
 
@@ -22,7 +23,8 @@ public class FakeMatchStatRepository : IMatchStatRepository
         return Task.FromResult(_matchStats.FirstOrDefault(stat => stat.Id == id));
     }
 
-    public Task<IEnumerable<MatchStat>> FindByCriteria(MatchStatQaState? state, int? olderThanDays)
+    public Task<IEnumerable<MatchStat>> FindByCriteria(MatchStatQaState? state, int? olderThanDays,
+        Guid? matchedOrganizationId)
     {
         var result = _matchStats.AsQueryable();
 
@@ -35,6 +37,9 @@ public class FakeMatchStatRepository : IMatchStatRepository
                 (DateTime.UtcNow - matchStat.CreatedAt).Days >= olderThanDays);
         }
 
+        if (matchedOrganizationId != null)
+            result = result.Where(matchStat => matchStat.MatchedOrganizationId == matchedOrganizationId);
+
         return Task.FromResult<IEnumerable<MatchStat>>(result.ToList());
     }
 
@@ -42,6 +47,21 @@ public class FakeMatchStatRepository : IMatchStatRepository
     {
         // The entity is modified in-place
         return Task.CompletedTask;
+    }
+
+    public Task<IEnumerable<NotContactedEntry>> FindNonContactedEntries()
+    {
+        var result = _matchStats
+            .Where(matchStat => matchStat.QaState == MatchStatQaState.NotContacted)
+            .GroupBy(res => res.MatchedOrganizationId)
+            .Select(group => new NotContactedEntry()
+            {
+                LastMatchDate = group.OrderByDescending(matchStat => matchStat.CreatedAt).First().CreatedAt,
+                NumTotal = group.Count(),
+                NumOpen = group.Count(matchStat => !matchStat.QaResolved),
+                Organization = new Organization(true, "Test Org", "", new List<TargetGroup>(), 0),
+            });
+        return Task.FromResult(result);
     }
 
     public Task<IEnumerable<MatchStat>> FindAll()

@@ -58,7 +58,7 @@ public class QaProcessService
     {
         // Retrieve all pending match stats that are older than 4 weeks
         var matchStats = (await _matchStatRepository.FindByCriteria(
-            MatchStatQaState.Pending, 4 * 7)).ToList();
+            MatchStatQaState.Pending, 4 * 7, null)).ToList();
 
         // For these match stats, send an email
         var numEmailsSent = 0;

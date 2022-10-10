@@ -1,6 +1,5 @@
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.Infrastructure.PostgresEFCore;
 
 namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories;
 
