@@ -34,22 +34,22 @@ zu der Antwort
   {
     "id": 0,
     "name": "Familien",
-    "description": "TODO"
+    "description": "Du suchst Begleitung und Unterstützung in verschiedenen Belangen für deine, bzw. eine Familie."
   },
   {
     "id": 1,
     "name": "Kinder",
-    "description": "TODO"
+    "description": "Du suchst nach einer Patenschaft für ein Kind, welche bei Schulaufgaben, Lesen und sozialen Beziehungen unterstützt und zur Seite steht."
   },
   {
     "id": 2,
     "name": "Senioren",
-    "description": "TODO"
+    "description": "Du suchst eine Patenschaft für Senior:innen, die sich um den Ankunftsprozess in Deutschland kümmert."
   },
   {
     "id": 3,
     "name": "Einzelperson",
-    "description": "TODO"
+    "description": "Als Erwachsener suchst du eine Person, die dir bei den täglichen Herausforderungen des Ankommens in Deutschland helfen kann, aber auch um neue soziale Kontakte und Freundschaften aufzubauen."
   }
 ]
 ```
@@ -80,7 +80,7 @@ Content-Type: application/json
 }
 ```
 
-Beim Feld `target_group` handelt es sich um die `id` des zuvor angefragten Zielgruppen. `integration_name` bezeichnet den Namen der Integration, also typischerweise den Namen Ihrer Organisation/Initiative und wird in der Bestätigungsemail verwendet. `integration_url` bezeichnet die URL des Formulars, von dem die Anfrage aus abgeschickt wurde (`window.location.href`).
+Beim Feld `target_group` handelt es sich um die `id` der zuvor angefragten Zielgruppen. `integration_name` bezeichnet den Namen der Integration, also typischerweise den Namen Ihrer Organisation/Initiative und wird in der Bestätigungsemail verwendet. `integration_url` bezeichnet die URL des Formulars, von dem die Anfrage aus abgeschickt wurde (`window.location.href`).
 
 Das Feld `accept_privacy_policy` muss `true` sein. Andernfalls wird die Anfrage mit einem Fehler (HTTP Bad Request) abgelehnt. Die Überprüfung des Flags ist auf Integrationsseite zu tätigen und soll durch eine Checkbox abgebildet werden (siehe dazu auch das angehängte Beispiel).
 
