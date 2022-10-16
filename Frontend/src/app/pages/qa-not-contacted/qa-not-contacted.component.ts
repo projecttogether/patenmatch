@@ -18,17 +18,14 @@ export class QaNotContactedComponent implements OnInit, AfterViewInit {
   constructor(private qaService: QaService) { }
 
   ngOnInit(): void {
-    console.log('ngOnInit');
     this.reload();
   }
 
   ngAfterViewInit() {
-    console.log('ngAfterViewInit');
     this.detailsModal.markedResolved.subscribe(() => this.reload());
   }
 
   reload() {
-    console.log('reloading not-contacted list');
     this.notContacted$ = this.qaService.getNotContactedList();
   }
 
