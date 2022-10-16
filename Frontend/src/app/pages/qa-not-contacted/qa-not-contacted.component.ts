@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { QaNotContactedDetailsComponent } from 'src/app/components/qa-not-contacted-details/qa-not-contacted-details.component';
@@ -9,7 +9,7 @@ import { NotContactedEntry, QaService } from 'src/app/services/qa.service';
   templateUrl: './qa-not-contacted.component.html',
   styleUrls: ['./qa-not-contacted.component.scss']
 })
-export class QaNotContactedComponent implements AfterViewInit {
+export class QaNotContactedComponent implements OnInit, AfterViewInit {
   @ViewChild(QaNotContactedDetailsComponent)
   private detailsModal!: QaNotContactedDetailsComponent;
 
@@ -17,13 +17,18 @@ export class QaNotContactedComponent implements AfterViewInit {
 
   constructor(private qaService: QaService) { }
 
-  ngAfterViewInit() {
-    this.detailsModal.markedResolved.subscribe(() => this.reload());
-
+  ngOnInit(): void {
+    console.log('ngOnInit');
     this.reload();
   }
 
+  ngAfterViewInit() {
+    console.log('ngAfterViewInit');
+    this.detailsModal.markedResolved.subscribe(() => this.reload());
+  }
+
   reload() {
+    console.log('reloading not-contacted list');
     this.notContacted$ = this.qaService.getNotContactedList();
   }
 
