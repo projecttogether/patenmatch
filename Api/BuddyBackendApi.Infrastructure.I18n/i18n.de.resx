@@ -60,7 +60,7 @@
         <value>Hallo {{first_name}} {{last_name}},</value>
     </data>
     <data name="backend.qa_request.description" xml:space="preserve">
-        <value>Vor vier Wochen hast du über die Website {{integration_url}} eine Anfrage für einen Paten oder eine Patin gestellt. Wir würden gerne wissen, ob sich eine Patenschaftsorganisation bei dir gemeldet hat.</value>
+        <value>Vor vier Wochen hast du über die Website {{integration_link}} eine Anfrage für einen Paten oder eine Patin gestellt. Wir würden gerne wissen, ob sich eine Patenschaftsorganisation bei dir gemeldet hat.</value>
     </data>
     <data name="backend.qa_request.click_links" xml:space="preserve">
         <value>Bitte klicke auf einen der beiden Links:</value>

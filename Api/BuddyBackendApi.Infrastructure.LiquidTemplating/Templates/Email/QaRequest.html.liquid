@@ -2,10 +2,14 @@
 
 {% capture preheader %}{{ 'backend.qa_request.preheader' | t }}{% endcapture %}
 
+{% capture integration_link %}
+    <a href="{{integration_url}}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: #000000">{{integration_name}}</a>
+{% endcapture %}
+
 {% capture content %}
 
 <p>{{ 'backend.qa_request.headline' | t: first_name: first_name, last_name: last_name }}</p>
-<p>{{ 'backend.qa_request.description' | t: integration_url: integration_url }}</p>
+<p>{{ 'backend.qa_request.description' | t: integration_link: integration_link | raw }}</p>
 <p>{{ 'backend.qa_request.click_links' | t }}</p>
 
 <a href="{{ url_yes }}">{{ 'backend.qa_request.yes' | t }}</a>

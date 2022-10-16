@@ -60,7 +60,7 @@
         <value>Hello {{first_name}} {{last_name}},</value>
     </data>
     <data name="backend.qa_request.description" xml:space="preserve">
-        <value>Four weeks ago, you submitted a request for a peer through the {{integration_url}} website. We would like to know if a peer organization contacted you.</value>
+        <value>Four weeks ago, you submitted a request for a peer through the {{integration_link}} website. We would like to know if a peer organization contacted you.</value>
     </data>
     <data name="backend.qa_request.click_links" xml:space="preserve">
         <value>Please click on one of the two links:</value>

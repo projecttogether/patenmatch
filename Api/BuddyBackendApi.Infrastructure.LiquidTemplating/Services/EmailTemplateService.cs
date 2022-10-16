@@ -62,6 +62,7 @@ public class EmailTemplateService : IEmailTemplateService
             {
                 first_name = matchStat.FirstName,
                 last_name = matchStat.LastName,
+                integration_name = matchStat.IntegrationName,
                 integration_url = matchStat.IntegrationUrl,
                 url_yes = contactedUrl,
                 url_no = nonContactedUrl,
