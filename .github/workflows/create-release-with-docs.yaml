@@ -1,0 +1,27 @@
+name: Create release with docs
+
+on:
+  push:
+    tags:
+      - v*
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+    
+    - name: Setup mdBook
+      uses: peaceiris/actions-mdbook@v1
+      with:
+        mdbook-version: 'latest'
+    - name: Build docs
+      run: cd Docs && mdbook build && cd ..
+    
+    - uses: ncipollo/release-action@v1
+      with:
+        artifacts: "Docs/book/*"
+        bodyFile: "CHANGELOG.md"

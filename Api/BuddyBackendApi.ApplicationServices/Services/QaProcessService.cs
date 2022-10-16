@@ -1,7 +1,6 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.DomainServices.Services;
 using Microsoft.Extensions.Logging;
 
 namespace BuddyBackendApi.ApplicationServices.Services;
