@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0-alpha4] - 2022-10-16
+### Changed
+- (api) Fix email template of QA request
+- (admin-frontend) Add code to debug qa not-loading bug
+- (operation) Fix staging env base url
+
 ## [1.2.0-alpha3] - 2022-10-14
 ### Added
 - (api) Finish QA process
@@ -152,7 +158,8 @@ Initial release candidate. We don't expect larger changes in the public API befo
 - Rename everything that is related to _purpose_ to _target_group_
 - Fix invalid token not leading HTTP 500 rather than HTTP 400
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha3...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha4...HEAD
+[1.2.0-alpha4]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha3...v1.2.0-alpha4
 [1.2.0-alpha3]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha2...v1.2.0-alpha3
 [1.2.0-alpha2]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha1...v1.2.0-alpha2
 [1.2.0-alpha1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.1.1...v1.2.0-alpha1
