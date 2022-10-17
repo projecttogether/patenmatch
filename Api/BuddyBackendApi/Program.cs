@@ -80,8 +80,11 @@ builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
+// For the non-development environment, we might need to load a couple of certificates
+if (!app.Environment.IsDevelopment())
+    AwsCerts.LoadCerts();
+
 // Do migrations if necessary
-AwsCerts.LoadCerts();
 if (databaseType == "Postgres")
 {
     using var scope = app.Services.CreateScope();

@@ -4,6 +4,9 @@ namespace BuddyBackendApi.Infrastructure.AWS;
 
 public static class AwsCerts
 {
+    /// <summary>
+    /// Loads the AWS certs (required for accessing the AWS database service) into the cert store
+    /// </summary>
     public static void LoadCerts()
     {
         var localTrustStore = new X509Store(StoreName.Root);
