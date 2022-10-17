@@ -12,6 +12,11 @@ public sealed class AwsSesEmailSendService : IEmailSendService, IDisposable
 
     private readonly AmazonSimpleEmailServiceClient _client;
 
+    /// <summary>
+    /// Limits the amount of emails send per second to 10 (=1000ms/100) to not exceed email send rate
+    /// </summary>
+    private const int WaitMillisecondsAfterSend = 100;
+
     public AwsSesEmailSendService(EmailConfig emailConfig, AwsConfig awsConfig)
     {
         _emailConfig = emailConfig;
@@ -47,5 +52,7 @@ public sealed class AwsSesEmailSendService : IEmailSendService, IDisposable
         };
 
         await _client.SendEmailAsync(sendRequest);
+
+        await Task.Delay(WaitMillisecondsAfterSend);
     }
 }
