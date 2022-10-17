@@ -1,6 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { EMPTY, Observable, Subject } from 'rxjs';
 
+import { OrganizationService } from 'src/app/services/organization.service';
+
 import { MatchStat, NotContactedEntry, QaService } from 'src/app/services/qa.service';
 
 @Component({
@@ -23,7 +25,7 @@ export class QaNotContactedDetailsComponent implements OnInit {
 
   markedResolved = new Subject<void>();
 
-  constructor(private qaService: QaService) { }
+  constructor(private qaService: QaService, private organizationService: OrganizationService) { }
 
   ngOnInit(): void {
   }
@@ -45,6 +47,16 @@ export class QaNotContactedDetailsComponent implements OnInit {
       this.show = false;
 
       this.markedResolved.next();
+    });
+  }
+
+  copyEmailToClipboard() {
+    if (!this.entry) {
+      return;
+    }
+
+    this.organizationService.findById(this.entry.organization_id).subscribe(organization => {
+      navigator.clipboard.writeText(organization.email);
     });
   }
 }
