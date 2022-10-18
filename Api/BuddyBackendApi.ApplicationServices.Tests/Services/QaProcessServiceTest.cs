@@ -31,7 +31,6 @@ public class QaProcessServiceTest
         {
             Secret = "asdfasjdfjasdjfajksdf",
             Issuer = "test",
-            HoursValid = 1,
         });
         var stubUrlGenerator = new StubUrlGenerator();
 
@@ -115,7 +114,7 @@ public class QaProcessServiceTest
         var (qaProcessService, deps) = await NewQaProcessService();
         var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.Now, MatchStatQaState.EmailSent);
         await deps.MatchStatRepository.Create(matchStat);
-        var token = deps.TokenService.EncodeToken(matchStat);
+        var token = deps.TokenService.EncodeToken(matchStat, TimeSpan.FromHours(1));
 
         // When it is validated and the result is stored (2nd process step)
         await qaProcessService.ProcessAnswer(token, true);
@@ -135,7 +134,7 @@ public class QaProcessServiceTest
         var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.Now, MatchStatQaState.EmailSent,
             matchedOrganization);
         await deps.MatchStatRepository.Create(matchStat);
-        var token = deps.TokenService.EncodeToken(matchStat);
+        var token = deps.TokenService.EncodeToken(matchStat, TimeSpan.FromHours(1));
 
         // When it is validated and the email reminder email is sent to the org
         await qaProcessService.ProcessAnswer(token, false);

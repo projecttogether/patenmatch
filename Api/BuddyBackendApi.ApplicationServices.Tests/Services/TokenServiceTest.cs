@@ -1,3 +1,4 @@
+using System;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
@@ -13,7 +14,6 @@ public class TokenServiceTest
         {
             Secret = "tskgfdyf9a8se98tra9sdvfjawi3",
             Issuer = "PT",
-            HoursValid = 1,
         });
     }
 
@@ -23,7 +23,7 @@ public class TokenServiceTest
         var tokenService = NewTokenService();
 
         var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
-        var token = tokenService.EncodeToken(matchQuery);
+        var token = tokenService.EncodeToken(matchQuery, TimeSpan.FromHours(1));
         Assert.True(token.Length > 0);
 
         var decodedMatchQuery = tokenService.DecodeToken<MatchQuery>(token);
@@ -37,7 +37,7 @@ public class TokenServiceTest
         // seems like a good boundary
         var matchQueryService = NewTokenService();
         var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
-        var token = matchQueryService.EncodeToken(matchQuery);
+        var token = matchQueryService.EncodeToken(matchQuery, TimeSpan.FromHours(1));
         Assert.InRange(token.Length, 0, 1500);
     }
 }

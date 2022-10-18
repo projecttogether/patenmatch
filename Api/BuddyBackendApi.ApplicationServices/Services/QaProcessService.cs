@@ -32,6 +32,8 @@ public class QaProcessService
 
     private readonly ILogger _logger;
 
+    private static readonly TimeSpan ReportTokenLifetime = TimeSpan.FromDays(6 * 30);
+
     public QaProcessService(IEmailTemplateService emailTemplateService,
         IEmailSendService emailSendService,
         IMatchStatRepository matchStatRepository, IOrganizationRepository organizationRepository,
@@ -69,7 +71,7 @@ public class QaProcessService
                 // Generate token that includes the matchstat object
                 // We need the full match stat here, because we will need to deanonymize in the future
                 // based upon the email
-                var token = _tokenService.EncodeToken(matchStat);
+                var token = _tokenService.EncodeToken(matchStat, ReportTokenLifetime);
                 var contactedUrl = _urlGenerator.GenerateQaResultUrl(token, true);
                 var nonContactedUrl = _urlGenerator.GenerateQaResultUrl(token, false);
 

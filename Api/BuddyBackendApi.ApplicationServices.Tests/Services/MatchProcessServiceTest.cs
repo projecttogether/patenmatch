@@ -22,7 +22,6 @@ public class MatchProcessServiceTest
         {
             Secret = "asdfasjdfjasdjfajksdf",
             Issuer = "test",
-            HoursValid = 1,
         });
 
         var fakeMatchStatRepo = new FakeMatchStatRepository();

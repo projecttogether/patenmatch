@@ -18,6 +18,8 @@ public class MatchProcessService
     private readonly IEmailSendService _emailSendService;
     private readonly IUrlGenerator _urlGenerator;
 
+    private static readonly TimeSpan ConfirmationTokenLifetime = TimeSpan.FromDays(5);
+
     public MatchProcessService(MatchService matchService, TokenService tokenService,
         MatchStatService matchStatService, IGeoResolveService geoResolveService,
         IEmailTemplateService emailTemplateService, IEmailSendService emailSendService,
@@ -50,7 +52,7 @@ public class MatchProcessService
     /// <param name="redirectUrl">URL to redirect back to</param>
     public async Task SendMatchQueryConfirmationEmail(MatchQuery matchQuery, string redirectUrl)
     {
-        var token = _tokenService.EncodeToken(matchQuery);
+        var token = _tokenService.EncodeToken(matchQuery, ConfirmationTokenLifetime);
         var confirmUrl = _urlGenerator.GenerateMatchConfirmUrl(token, redirectUrl);
 
         var formattedEmail = _emailTemplateService.FormatMatchQueryConfirmationToUser(confirmUrl, matchQuery);

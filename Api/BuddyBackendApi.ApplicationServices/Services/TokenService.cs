@@ -13,7 +13,6 @@ public class JwtOptions
 {
     public string Secret { get; init; } = null!;
     public string Issuer { get; init; } = null!;
-    public int HoursValid { get; init; }
 }
 
 /// <summary>
@@ -49,8 +48,9 @@ public class TokenService
     /// Encodes a data object into a JWT token
     /// </summary>
     /// <param name="data">Data object you want to encode</param>
+    /// <param name="validFor">The lifetime of the token</param>
     /// <returns>Self-contained JWT token</returns>
-    public string EncodeToken(object data)
+    public string EncodeToken(object data, TimeSpan validFor)
     {
         var claims = new List<Claim>()
         {
@@ -59,7 +59,7 @@ public class TokenService
 
         var credentials = new SigningCredentials(MakeSecurityKey(), SecurityAlgorithms.HmacSha256);
         var token = new JwtSecurityToken(_jwtOptions.Issuer, "User", claims,
-            expires: DateTime.Now.AddHours(_jwtOptions.HoursValid), signingCredentials: credentials);
+            expires: DateTime.Now.Add(validFor), signingCredentials: credentials);
 
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
