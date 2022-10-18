@@ -65,14 +65,14 @@ resource "aws_ecs_service" "prod-api" {
   }
 }
 
-###### Frontend
-resource "aws_ecs_task_definition" "prod-frontend" {
-  family = "${var.prj_prefix}-prod-frontend"
+###### Admin Frontend
+resource "aws_ecs_task_definition" "prod-admin-frontend" {
+  family = "${var.prj_prefix}-admin-prod-frontend"
   cpu = 256
   memory = 512
   container_definitions = jsonencode([{
-    "name": "frontend",
-    "image": "${aws_ecr_repository.main.repository_url}:${var.prod-frontend-image}",
+    "name": "admin-frontend",
+    "image": "${aws_ecr_repository.main.repository_url}:${var.prod-admin-frontend-image}",
     "portMappings": [
       {
         "containerPort": 80,
@@ -98,10 +98,10 @@ resource "aws_ecs_task_definition" "prod-frontend" {
   network_mode = "awsvpc"
 }
 
-resource "aws_ecs_service" "prod-frontend" {
-  name = "${var.prj_prefix}-prod-frontend"
+resource "aws_ecs_service" "prod-admin-frontend" {
+  name = "${var.prj_prefix}-prod-admin-frontend"
   cluster = aws_ecs_cluster.prod.id
-  task_definition = aws_ecs_task_definition.prod-frontend.arn
+  task_definition = aws_ecs_task_definition.prod-admin-frontend.arn
   desired_count = 1
   depends_on = [
     aws_lb_listener.http
@@ -121,8 +121,8 @@ resource "aws_ecs_service" "prod-frontend" {
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.prod-frontend.id
-    container_name = "frontend"
+    target_group_arn = aws_lb_target_group.prod-admin-frontend.id
+    container_name = "admin-frontend"
     container_port = 80
   }
 }

@@ -2,15 +2,15 @@
 Match not only Ukranian refugees with regional tandem programs -- [patenmatch.de](https://patenmatch.de) / [patenmatch.org](http://patenmatch.org).
 
 ## Directories / Components
+- [AdminFrontend](./Frontend/): Admin frontend
+    - prod deployment: https://manage.patenmatch.de
+    - staging deployment: https://manage.staging.patenmatch.de
 - [Api](./Api/): Backend API implementation (that exposes the public API)
     - prod deployment: https://api.patenmatch.de
     - staging deployment: https://api.staging.patenmatch.de
 - [ApiIntegrationTests](./ApiIntegrationTests/): Integration tests that test the REST API
 - [Deploy](./Deploy/): Deploy configurations (e.g. for AWS)
 - [Docs](./Docs/): Detailed documentation
-- [Frontend](./Frontend/): Admin frontend
-    - prod deployment: https://manage.patenmatch.de
-    - staging deployment: https://manage.staging.patenmatch.de
 
 ## Domain Workflow Overview
 The following activity diagram illustrates what domain problem the application tries to solve:
@@ -46,9 +46,9 @@ docker-compose start
 
 ### Launch components
 Check the README in the corresponding folders:
+- [AdminFrontend](./AdminFrontend/)
 - [Api](./Api/)
 - [ApiIntegrationTests](./ApiIntegrationTests/)
-- [Frontend](./Frontend/)
 
 ## Production Deployment
 ### AWS Terraform

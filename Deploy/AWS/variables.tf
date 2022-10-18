@@ -18,9 +18,9 @@ variable "prod-api-image" {
   default = "api-v1.1.1"
 }
 
-variable "prod-frontend-image" {
+variable "prod-admin-frontend-image" {
   type = string
-  default = "frontend-v1.1.1"
+  default = "admin-frontend-v1.1.1"
 }
 
 variable "staging-api-image" {
@@ -28,9 +28,9 @@ variable "staging-api-image" {
   default = "api-v1.2.0-alpha4"
 }
 
-variable "staging-frontend-image" {
+variable "staging-admin-frontend-image" {
   type = string
-  default = "frontend-v1.2.0-alpha4"
+  default = "admin-frontend-v1.2.0-alpha4"
 }
 
 variable "cert-arn" {

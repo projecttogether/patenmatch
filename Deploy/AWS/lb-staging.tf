@@ -27,20 +27,20 @@ resource "aws_lb_listener_rule" "staging-api" {
 }
 
 # Staging Frontend
-resource "aws_lb_target_group" "staging-frontend" {
-  name = "${var.prj_prefix}-staging-frontend"
+resource "aws_lb_target_group" "staging-admin-frontend" {
+  name = "${var.prj_prefix}-staging-admin-frontend"
   port = 83
   protocol = "HTTP"
   target_type = "ip"
   vpc_id = "${var.vpc}"
 }
 
-resource "aws_lb_listener_rule" "staging-frontend" {
+resource "aws_lb_listener_rule" "staging-admin-frontend" {
   listener_arn = aws_lb_listener.https.arn
 
   action {
     type = "forward"
-    target_group_arn = aws_lb_target_group.staging-frontend.id
+    target_group_arn = aws_lb_target_group.staging-admin-frontend.id
   }
 
   condition {

@@ -67,13 +67,13 @@ resource "aws_ecs_service" "staging-api" {
 }
 
 ###### Frontend
-resource "aws_ecs_task_definition" "staging-frontend" {
-  family = "${var.prj_prefix}-staging-frontend"
+resource "aws_ecs_task_definition" "staging-admin-frontend" {
+  family = "${var.prj_prefix}-staging-admin-frontend"
   cpu = 256
   memory = 512
   container_definitions = jsonencode([{
-    "name": "frontend",
-    "image": "${aws_ecr_repository.main.repository_url}:${var.staging-frontend-image}",
+    "name": "admin-frontend",
+    "image": "${aws_ecr_repository.main.repository_url}:${var.staging-admin-frontend-image}",
     "portMappings": [
       {
         "containerPort": 80,
@@ -99,10 +99,10 @@ resource "aws_ecs_task_definition" "staging-frontend" {
   network_mode = "awsvpc"
 }
 
-resource "aws_ecs_service" "staging-frontend" {
-  name = "${var.prj_prefix}-staging-frontend"
+resource "aws_ecs_service" "staging-admin-frontend" {
+  name = "${var.prj_prefix}-staging-admin-frontend"
   cluster = aws_ecs_cluster.prod.id
-  task_definition = aws_ecs_task_definition.staging-frontend.arn
+  task_definition = aws_ecs_task_definition.staging-admin-frontend.arn
   desired_count = 1
   depends_on = [
     aws_lb_listener.http
@@ -121,8 +121,8 @@ resource "aws_ecs_service" "staging-frontend" {
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.staging-frontend.id
-    container_name = "frontend"
+    target_group_arn = aws_lb_target_group.staging-admin-frontend.id
+    container_name = "admin-frontend"
     container_port = 80
   }
 }

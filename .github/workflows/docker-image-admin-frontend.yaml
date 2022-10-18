@@ -1,17 +1,17 @@
-name: Frontend main build
+name: AdminFrontend main build
 
 on: push
 
 jobs:
-  build_frontend:
+  build:
     runs-on: ubuntu-latest
     env:
-      IMAGE_NAME: frontend
+      IMAGE_NAME: admin-frontend
 
     steps:
     - uses: actions/checkout@v2
     - name: Build the Docker image
-      run: cd Frontend && docker build . -t $IMAGE_NAME
+      run: cd AdminFrontend && docker build . -t $IMAGE_NAME
     - name: Log into registry
       if: ${{ github.ref_name == 'main' }}
       run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login https://ghcr.io -u ${{ github.actor }} --password-stdin

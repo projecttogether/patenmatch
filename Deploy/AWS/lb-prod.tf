@@ -26,21 +26,21 @@ resource "aws_lb_listener_rule" "prod-api" {
   }
 }
 
-# Production Frontend
-resource "aws_lb_target_group" "prod-frontend" {
-  name = "${var.prj_prefix}-prod-frontend"
+# Production Admin Frontend
+resource "aws_lb_target_group" "prod-admin-frontend" {
+  name = "${var.prj_prefix}-prod-admin-frontend"
   port = 81
   protocol = "HTTP"
   target_type = "ip"
   vpc_id = "${var.vpc}"
 }
 
-resource "aws_lb_listener_rule" "prod-frontend" {
+resource "aws_lb_listener_rule" "prod-admin-frontend" {
   listener_arn = aws_lb_listener.https.arn
 
   action {
     type = "forward"
-    target_group_arn = aws_lb_target_group.prod-frontend.id
+    target_group_arn = aws_lb_target_group.prod-admin-frontend.id
   }
 
   condition {

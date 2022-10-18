@@ -4,8 +4,8 @@ Um ein neues Release zu erstellen und zu deployen, müssen die folgende Schritte
 ## Release vorbereiten
 1. Neue Version in `CHANGELOG.md` ausfüllen.
 2. In `variables.tf` Docker-Images Tags ändern.
-    * Staging Env: `staging-api-image` und `staging-frontend-image`
-    * Prod Env: `prod-api-image` und `prod-frontend-image`
+    * Staging Env: `staging-api-image` und `staging-admin-frontend-image`
+    * Prod Env: `prod-api-image` und `prod-admin-frontend-image`
 3. Ggf. Version in `Docs/public-api-spec.yaml` erhöhen.
 4. Änderungen zu Git pushen.
 
