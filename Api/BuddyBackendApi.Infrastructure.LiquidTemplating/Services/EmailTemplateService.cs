@@ -71,7 +71,7 @@ public class EmailTemplateService : IEmailTemplateService
 
     public FormattedEmail FormatQaReminderToOrganization(MatchStat matchStat, Organization organization)
     {
-        return ParseAndRenderTemplate("QaReminder", "backend.qa_reminder.subject", matchStat.Language,
+        return ParseAndRenderTemplate("QaReminder", "backend.qa_reminder.subject", Language.German,
             new
             {
                 organization_name = organization.Name,

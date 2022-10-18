@@ -42,4 +42,11 @@ public interface IMatchStatRepository
     /// </summary>
     /// <returns></returns>
     Task<IEnumerable<NotContactedEntry>> FindNonContactedEntries();
+
+    /// <summary>
+    /// Deletes a match stat
+    /// </summary>
+    /// <param name="id">ID</param>
+    /// <returns></returns>
+    Task Delete(Guid id);
 }

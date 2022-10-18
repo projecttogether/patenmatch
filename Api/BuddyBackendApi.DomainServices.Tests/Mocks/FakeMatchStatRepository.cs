@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.DomainServices.Tests.Fixtures;
 
 namespace BuddyBackendApi.DomainServices.Tests.Mocks;
 
@@ -62,6 +61,13 @@ public class FakeMatchStatRepository : IMatchStatRepository
                 Organization = new Organization(true, "Test Org", "", new List<TargetGroup>(), 0),
             });
         return Task.FromResult(result);
+    }
+
+    public async Task Delete(Guid id)
+    {
+        var matchStat = await FindById(id);
+        if (matchStat != null)
+            _matchStats.Remove(matchStat);
     }
 
     public Task<IEnumerable<MatchStat>> FindAll()

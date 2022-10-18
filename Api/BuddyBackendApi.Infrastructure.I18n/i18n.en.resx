@@ -116,4 +116,7 @@
     <data name="backend.email.imprint_note_privacy" xml:space="preserve">
         <value>privacy policy</value>
     </data>
+    <data name="backend.qa_request.subject" xml:space="preserve">
+        <value>[Patenmatch] Answer received? </value>
+    </data>
 </root>

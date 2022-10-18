@@ -65,4 +65,14 @@ public class EfMatchStatRepository : IMatchStatRepository
 
         return Task.FromResult<IEnumerable<NotContactedEntry>>(result.ToList());
     }
+
+    public async Task Delete(Guid id)
+    {
+        var matchStat = await FindById(id);
+        if (matchStat != null)
+        {
+            _context.MatchStats.Remove(matchStat);
+            await _context.SaveChangesAsync();
+        }
+    }
 }
