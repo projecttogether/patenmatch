@@ -6,7 +6,9 @@
 
 {{ 'backend.qa_request.no' | t }}: {{ url_no }}
 
+{% comment %} Will be added once polls are implemented
 {{ 'backend.qa_request.thank_you' | t }}
+{% endcomment %}
 {% endcapture %}
 
 {% include "Layouts/Email.txt.liquid" %}
