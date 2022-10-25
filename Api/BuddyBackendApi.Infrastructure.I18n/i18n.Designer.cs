@@ -183,12 +183,6 @@ namespace BuddyBackendApi.Infrastructure.I18n {
             }
         }
         
-        internal static string backend_match_result_subject {
-            get {
-                return ResourceManager.GetString("backend.match_result.subject", resourceCulture);
-            }
-        }
-        
         internal static string backend_email_address_user {
             get {
                 return ResourceManager.GetString("backend.email.address_user", resourceCulture);

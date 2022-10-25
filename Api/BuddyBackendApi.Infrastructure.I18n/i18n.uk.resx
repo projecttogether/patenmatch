@@ -50,9 +50,6 @@
     <data name="backend.confirm_matchquery.subject" xml:space="preserve">
         <value>[Patenmatch] Будь ласка, підтвердіть свій запит на отримання наставницької допомоги</value>
     </data>
-    <data name="backend.match_result.subject" xml:space="preserve">
-        <value>X</value>
-    </data>
     <data name="backend.confirm_matchquery.confirm_button" xml:space="preserve">
         <value>Підтвердити запит</value>
     </data>

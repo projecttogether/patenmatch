@@ -78,9 +78,6 @@
     <data name="backend.confirm_matchquery.info_text2" xml:space="preserve">
         <value>يرجى أن تضع في اعتبارك أن المنظمات لا يمكنها تلبية جميع الطلبات في الوقت الحالي ، حيث لا توجد دائما سعة كافية. يرجى أيضا ملاحظة أنه يجب أن يكون لديك مهارات اتصال أساسية باللغة الإنجليزية أو الألمانية ، حيث لا يوجد لدينا حاليا ما يكفي من المرافقين الذين يتحدثون لغات أخرى.</value>
     </data>
-    <data name="backend.match_result.subject" xml:space="preserve">
-        <value>X</value>
-    </data>
     <data name="backend.email.imprint_note1" xml:space="preserve">
         <value>
 هذه خدمة مقدمة من “ gGmbH ProjectTogether“ و هو غير ملزم بالتعليمات. </value>

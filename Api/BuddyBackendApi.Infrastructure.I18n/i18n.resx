@@ -87,9 +87,6 @@
     <data name="backend.confirm_matchquery.subject" xml:space="preserve">
         <value />
     </data>
-    <data name="backend.match_result.subject" xml:space="preserve">
-        <value />
-    </data>
     <data name="backend.email.address_user" xml:space="preserve">
         <value />
     </data>

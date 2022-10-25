@@ -80,9 +80,6 @@
     <data name="backend.confirm_matchquery.subject" xml:space="preserve">
         <value>[Patenmatch] Bestätige deine Anfrage für einen Paten / eine Patin</value>
     </data>
-    <data name="backend.match_result.subject" xml:space="preserve">
-        <value>[Patenmatch] Neue Anfrage eines Mentees für Euer Patenprogramm</value>
-    </data>
     <data name="backend.email.address_user" xml:space="preserve">
         <value>Hallo {{first_name}} {{last_name}},</value>
     </data>

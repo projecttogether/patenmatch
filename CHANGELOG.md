@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- (api) Fallback to English if translation is not available in target language
+
 ### Changed
 - (api) Increase confirmation token lifetime to 5 days and QA token to 6 months
 

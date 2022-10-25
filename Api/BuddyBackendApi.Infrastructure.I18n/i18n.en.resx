@@ -104,9 +104,6 @@
     <data name="backend.email.automated_note_user" xml:space="preserve">
         <value>Since this is an automated mail, you will not be able to reply to it. For urgent questions please contact us via {{email_link}}. Unfortunately, we cannot reply to all requests at the moment.</value>
     </data>
-    <data name="backend.match_result.subject" xml:space="preserve">
-        <value>X</value>
-    </data>
     <data name="backend.email.imprint_note1" xml:space="preserve">
         <value>This is a service from ProjectTogether gGmbH. ProjectTogether is not bound by instructions.</value>
     </data>
