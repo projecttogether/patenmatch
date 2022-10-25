@@ -14,7 +14,7 @@ public class EmailTemplateService : IEmailTemplateService
         _i18NService = i18NService;
     }
 
-    private FormattedEmail ParseAndRenderTemplate(string name, string subjectStringId, Language language, object args)
+    private FormattedEmail ParseAndRenderTemplateI18N(string name, string subjectStringId, Language language, object args)
     {
         var renderedHtml = _templateService.RenderTemplate($"Email/{name}.html.liquid",
             language, RenderMode.Html, args);
@@ -25,24 +25,37 @@ public class EmailTemplateService : IEmailTemplateService
         return new FormattedEmail(subject, renderedHtml, renderedText);
     }
 
+    private FormattedEmail ParseAndRenderTemplateNoI18N(string name, string subject, object args)
+    {
+        // The message is not subject to localization, so the language is assumed to be German
+        const Language language = Language.German;
+
+        var renderedHtml = _templateService.RenderTemplate($"Email/{name}.html.liquid",
+            language, RenderMode.Html, args);
+        var renderedText = _templateService.RenderTemplate($"Email/{name}.txt.liquid",
+            language, RenderMode.Text, args);
+
+        return new FormattedEmail(subject, renderedHtml, renderedText);
+    }
+
     public FormattedEmail FormatMatchQueryConfirmationToUser(string confirmUrl, MatchQuery matchQuery)
     {
-        var args = new
-        {
-            first_name = matchQuery.FirstName,
-            last_name = matchQuery.LastName,
-            confirm_url = confirmUrl,
-            integration_name = matchQuery.IntegrationName,
-            integration_url = matchQuery.IntegrationUrl,
-        };
-
-        return ParseAndRenderTemplate("ConfirmEmail", "backend.confirm_matchquery.subject",
-            matchQuery.Language, args);
+        return ParseAndRenderTemplateI18N("ConfirmEmail", "backend.confirm_matchquery.subject",
+            matchQuery.Language,
+            new
+             {
+                 first_name = matchQuery.FirstName,
+                 last_name = matchQuery.LastName,
+                 confirm_url = confirmUrl,
+                 integration_name = matchQuery.IntegrationName,
+                 integration_url = matchQuery.IntegrationUrl,
+             });
     }
 
     public FormattedEmail FormatMatchResultToOrganization(MatchQuery matchQuery, Organization organization)
     {
-        return ParseAndRenderTemplate("MatchResult", "backend.match_result.subject", Language.German,
+        return ParseAndRenderTemplateNoI18N("MatchResult",
+            "[Patenmatch] Neue Anfrage eines Mentees für Euer Patenprogramm",
             new
             {
                 organization_name = organization.Name,
@@ -57,7 +70,7 @@ public class EmailTemplateService : IEmailTemplateService
 
     public FormattedEmail FormatQaRequestToUser(MatchStat matchStat, string contactedUrl, string nonContactedUrl)
     {
-        return ParseAndRenderTemplate("QaRequest", "backend.qa_request.subject", matchStat.Language,
+        return ParseAndRenderTemplateI18N("QaRequest", "backend.qa_request.subject", matchStat.Language,
             new
             {
                 first_name = matchStat.FirstName,
@@ -71,7 +84,8 @@ public class EmailTemplateService : IEmailTemplateService
 
     public FormattedEmail FormatQaReminderToOrganization(MatchStat matchStat, Organization organization)
     {
-        return ParseAndRenderTemplate("QaReminder", "backend.qa_reminder.subject", Language.German,
+        return ParseAndRenderTemplateNoI18N("QaReminder",
+            "[Patenmatch] Reminder: 4 Wochen seit Vermittlung vergangen",
             new
             {
                 organization_name = organization.Name,
