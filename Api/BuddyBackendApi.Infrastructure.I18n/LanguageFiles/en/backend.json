@@ -1,0 +1,12 @@
+{
+  "target_group": {
+    "family": {
+      "name": "Family",
+      "desc": "You are looking for companionship and support in various matters for your, or a, family."
+    },
+    "child": {
+      "name": "Child (up to 12 years)",
+      "desc": "You are looking for a peer for a child, who will assist and support with schoolwork, reading, and social relationships."
+    }
+  }
+}

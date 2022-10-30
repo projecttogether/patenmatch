@@ -24,12 +24,12 @@ public static class TargetGroupNames
 {
     private static readonly Dictionary<TargetGroup, (string, string)> StringIds = new()
     {
-        {TargetGroup.Families, ("backend.target_group.family.name", "backend.target_group.family.desc")},
-        {TargetGroup.Children, ("backend.target_group.child.name", "backend.target_group.child.desc")},
-        {TargetGroup.Seniors, ("backend.target_group.seniors.name", "backend.target_group.seniors.desc")},
-        {TargetGroup.Individual, ("backend.target_group.individual.name", "backend.target_group.individual.desc")},
-        {TargetGroup.Adolescent, ("backend.target_group.adolescent.name", "backend.target_group.adolescent.desc")},
-        {TargetGroup.Student, ("backend.target_group.student.name", "backend.target_group.student.desc")},
+        {TargetGroup.Families, ("target_group.family.name", "target_group.family.desc")},
+        {TargetGroup.Children, ("target_group.child.name", "target_group.child.desc")},
+        {TargetGroup.Seniors, ("target_group.seniors.name", "target_group.seniors.desc")},
+        {TargetGroup.Individual, ("target_group.individual.name", "target_group.individual.desc")},
+        {TargetGroup.Adolescent, ("target_group.adolescent.name", "target_group.adolescent.desc")},
+        {TargetGroup.Student, ("target_group.student.name", "target_group.student.desc")},
     };
 
     /// <summary>

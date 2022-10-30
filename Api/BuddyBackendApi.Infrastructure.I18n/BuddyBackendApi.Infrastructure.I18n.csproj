@@ -12,33 +12,16 @@
     </ItemGroup>
 
     <ItemGroup>
-      <EmbeddedResource Update="i18n.resx">
-        <Generator>ResXFileCodeGenerator</Generator>
-        <LastGenOutput>i18n.Designer.cs</LastGenOutput>
-      </EmbeddedResource>
-      <EmbeddedResource Update="i18n.de.resx">
-        <DependentUpon>i18n.resx</DependentUpon>
-      </EmbeddedResource>
-      <EmbeddedResource Update="i18n.en.resx">
-        <DependentUpon>i18n.resx</DependentUpon>
-      </EmbeddedResource>
-      <EmbeddedResource Update="i18n.ar.resx">
-        <DependentUpon>i18n.resx</DependentUpon>
-      </EmbeddedResource>
-      <EmbeddedResource Update="i18n.fa.resx">
-        <DependentUpon>i18n.resx</DependentUpon>
-      </EmbeddedResource>
-      <EmbeddedResource Update="i18n.uk.resx">
-        <DependentUpon>i18n.resx</DependentUpon>
-      </EmbeddedResource>
+      <PackageReference Include="I18Next.Net" Version="1.0.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="i18n.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>i18n.resx</DependentUpon>
-      </Compile>
+      <None Update="LanguageFiles\en\backend.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="LanguageFiles\de\backend.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
     </ItemGroup>
 
 </Project>
