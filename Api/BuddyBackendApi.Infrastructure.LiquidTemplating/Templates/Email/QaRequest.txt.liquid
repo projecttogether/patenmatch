@@ -1,13 +1,13 @@
-{% capture content %}{{ 'backend.qa_request.headline' | t: first_name: first_name, last_name: last_name }}
-{{ 'backend.qa_request.description' | t: integration_link: integration_url }}
-{{ 'backend.qa_request.click_links' | t }}
+{% capture content %}{{ 'qa_request.headline' | t: first_name: first_name, last_name: last_name }}
+{{ 'qa_request.description' | t: integration_link: integration_url }}
+{{ 'qa_request.click_links' | t }}
 
-{{ 'backend.qa_request.yes' | t }}: {{ url_yes }}
+{{ 'qa_request.yes' | t }}: {{ url_yes }}
 
-{{ 'backend.qa_request.no' | t }}: {{ url_no }}
+{{ 'qa_request.no' | t }}: {{ url_no }}
 
 {% comment %} Will be added once polls are implemented
-{{ 'backend.qa_request.thank_you' | t }}
+{{ 'qa_request.thank_you' | t }}
 {% endcomment %}
 {% endcapture %}
 

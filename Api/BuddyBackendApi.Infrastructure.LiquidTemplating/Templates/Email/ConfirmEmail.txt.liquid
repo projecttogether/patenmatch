@@ -1,16 +1,16 @@
-{% capture content %}{{ 'backend.email.address_user' | t: first_name: first_name, last_name: last_name }}
+{% capture content %}{{ 'email.address_user' | t: first_name: first_name, last_name: last_name }}
 
-{{ 'backend.confirm_matchquery.introduction' | t: integration_link: integration_url }}
+{{ 'confirm_matchquery.introduction' | t: integration_link: integration_url }}
 
-{{ 'backend.confirm_matchquery.confirm_text' | t }}
+{{ 'confirm_matchquery.confirm_text' | t }}
 {{ confirm_url }}
 
 
-{{ 'backend.confirm_matchquery.proceed_headline' |  t }}
+{{ 'confirm_matchquery.proceed_headline' |  t }}
 
-{{ 'backend.confirm_matchquery.info_text1' | t }}
+{{ 'confirm_matchquery.info_text1' | t }}
 
-{{ 'backend.confirm_matchquery.info_text2' | t }}
+{{ 'confirm_matchquery.info_text2' | t }}
 {% endcapture %}
 
 {% include "Layouts/Email.txt.liquid" %}
