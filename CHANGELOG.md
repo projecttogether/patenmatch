@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - (api) Increase confirmation token lifetime to 5 days and QA token to 6 months
 - (admin-frontend) Rename folder to `AdminFrontend` to avoid confusion with the `UserFrontend`
+- (api) Use i18next translation backend instead of .NET resx
 
 ## [1.2.0-alpha4] - 2022-10-16
 ### Changed
