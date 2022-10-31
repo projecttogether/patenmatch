@@ -1,0 +1,21 @@
+{
+  "name": "multilang-csv-to-i18next",
+  "version": "1.0.0",
+  "description": "Converts multi-language CSV files to i18next json",
+  "main": "index.js",
+  "repository": "https://github.com/projecttogether/patenmatch",
+  "author": "Patenmatch",
+  "license": "MIT",
+  "private": true,
+  "bin": "index.js",
+  "scripts": {
+    "test": "jest --verbose **/*.spec.js"
+  },
+  "dependencies": {
+    "csv-parser": "^3.0.0",
+    "yargs": "^17.6.0"
+  },
+  "devDependencies": {
+    "jest": "^29.2.2"
+  }
+}
