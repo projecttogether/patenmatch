@@ -1,6 +1,8 @@
 # Verteilungssicht
 Die Anwendung läuft in der AWS Cloud und wird, soweit möglich, als *Infrastructure as Code* mittles [Terraform](https://www.terraform.io/) beschrieben.
 
+![Cloud Deployment Diagram](./Diagrams/cloud_deployment.drawio.svg)
+
 ## Terraform
 Der Großteil der Cloud-Infrastruktur ist mit Terraform abgebildet, dessen Konfiguration im Unterordner `Docs/AWS` zu finden ist.
 

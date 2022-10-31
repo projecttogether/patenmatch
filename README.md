@@ -1,5 +1,5 @@
 # ProjectTogether Patenmatch
-Match not only Ukranian refugees with regional tandem programs -- [patenmatch.de](https://patenmatch.de) / [patenmatch.org](http://patenmatch.org).
+Match not only Ukranian refugees with regional tandem programs -- [patenmatch.de](https://patenmatch.de) / [patenmatch.org](https://patenmatch.org).
 
 ## Directories / Components
 - [AdminFrontend](./Frontend/): Admin frontend
@@ -14,9 +14,9 @@ Match not only Ukranian refugees with regional tandem programs -- [patenmatch.de
 
 ## Domain Workflow Overview
 The following activity diagram illustrates what domain problem the application tries to solve:
-![Domain Workflow Activity Diagram](./Docs/Diagrams/workflow.svg)
+![Domain Workflow Activity Diagram](./Docs/src/Diagrams/workflow.svg)
 
-Further information can be found in the [architecture documentation](./Docs/Architecture.md).
+Further information can be found in the [architecture documentation](./Docs/src/SUMMARY.md).
 
 ## Docs
 For the full architecture documentation, [see here](./Docs/src/SUMMARY.md).
@@ -64,6 +64,8 @@ In addition, some external services are required to successfully launch the appl
 * AWS RDS (credentials are requested when executing `terraform apply`)
 * AWS VPC (configured via `variables.tf`)
 * TLS Cert via AWS cert manager (ARN configurable in `variables.tf`)
+
+![Cloud Deployment Diagram](./Docs/src/Diagrams/cloud_deployment.drawio.svg)
 
 ### Docker-compose
 Alternatively, you can launch a semi-production deployment via _docker-compose_. This might be a good starting point for porting the app to a different cloud platform, Kubernetes, ....
