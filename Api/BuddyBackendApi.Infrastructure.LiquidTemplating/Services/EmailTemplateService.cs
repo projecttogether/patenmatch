@@ -40,7 +40,7 @@ public class EmailTemplateService : IEmailTemplateService
 
     public FormattedEmail FormatMatchQueryConfirmationToUser(string confirmUrl, MatchQuery matchQuery)
     {
-        return ParseAndRenderTemplateI18N("ConfirmEmail", "backend.confirm_matchquery.subject",
+        return ParseAndRenderTemplateI18N("ConfirmEmail", "confirm_matchquery.subject",
             matchQuery.Language,
             new
              {
@@ -70,7 +70,7 @@ public class EmailTemplateService : IEmailTemplateService
 
     public FormattedEmail FormatQaRequestToUser(MatchStat matchStat, string contactedUrl, string nonContactedUrl)
     {
-        return ParseAndRenderTemplateI18N("QaRequest", "backend.qa_request.subject", matchStat.Language,
+        return ParseAndRenderTemplateI18N("QaRequest", "qa_request.subject", matchStat.Language,
             new
             {
                 first_name = matchStat.FirstName,

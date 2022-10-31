@@ -1,0 +1,12 @@
+{
+  "target_group": {
+    "family": {
+      "name": "Familie",
+      "desc": "Du suchst Begleitung und Unterstützung in verschiedenen Belangen für deine, bzw. eine Familie."
+    },
+    "child": {
+      "name": "Kind (bis 12 Jahre)",
+      "desc": "Du suchst nach einer Patenschaft für ein Kind, welche bei Schulaufgaben, Lesen und sozialen Beziehungen unterstützt und zur Seite steht."
+    }
+  }
+}

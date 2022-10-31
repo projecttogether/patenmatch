@@ -1,4 +1,3 @@
-using System.Globalization;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.Infrastructure.I18n.Services;
 using Xunit;
@@ -17,7 +16,7 @@ public class I18NServiceTest
     {
         // Given a i18n service and a string id that is translated
         var i18NService = NewI18NService();
-        var stringId = "backend.target_group.family.name";
+        var stringId = "target_group.family.name";
 
         // When it is translated to English
         var textEnglish = i18NService.Translate(stringId, Language.English);
@@ -35,10 +34,10 @@ public class I18NServiceTest
     {
         // Given a i18n service and a string id that is translated
         var i18NService = NewI18NService();
-        var stringId = "backend.target_group.family.name";
+        var stringId = "target_group.family.name";
 
         // When it is translated to a language that doesn't exist
-        var text = i18NService.Translate(stringId, CultureInfo.GetCultureInfoByIetfLanguageTag("not_existant"));
+        var text = i18NService.Translate(stringId, "not_existing");
 
         // Then the translation should be English
         Assert.Equal("Family", text);
