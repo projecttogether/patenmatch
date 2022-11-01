@@ -7,6 +7,52 @@
     "child": {
       "name": "Child (up to 12 years)",
       "desc": "You are looking for a peer for a child, who will assist and support with schoolwork, reading, and social relationships."
+    },
+    "seniors": {
+      "name": "Senior",
+      "desc": "You are looking for a peer who take care of the arrival process of seniors in Germany."
+    },
+    "individual": {
+      "name": "Individual (Adult)",
+      "desc": "As an adult, you are looking for a person who can help you with daily challenges within the arrival process in Germany but also to build new social contacts and friendships."
+    },
+    "adolescent": {
+      "name": "Adolescent",
+      "desc": "As an adolescent, your peer will help you arrive and make friends in the best way possible."
+    },
+    "student": {
+      "name": "Student",
+      "desc": "As a student, you will be supported in your daily studies and in making friends, so that your time at the university will be more fun."
     }
+  },
+  "email": {
+    "address_user": "Hello {{first_name}} {{last_name}},",
+    "automated_note_user": "Since this is an automated mail, you will not be able to reply to it. For urgent questions please contact us via {{email_link}}. Unfortunately, we cannot reply to all requests at the moment.",
+    "imprint_note1": "This is a service from ProjectTogether gGmbH. ProjectTogether is not bound by instructions.",
+    "imprint_note2": "For the processing of personal data, see our",
+    "imprint_note_privacy": "privacy policy"
+  },
+  "confirm_matchquery": {
+    "subject": "[Patenmatch] Please confirm your request for a peer",
+    "preheader": "Thank you for your interest in participating in a tandem program and being connected with a suitable peer for you.",
+    "introduction": "Thank you for your interest in participating in a tandem program and being connected with a suitable peer for you. You sent your request via {{integration_link}}. Before we can forward your request to a tandem organization near you, you have to confirm your email:",
+    "confirm_button": "Confirm request",
+    "confirm_text": "Please confirm your request here:",
+    "proceed_headline": "What happens next?",
+    "info_text1": "After confirming your request, we will search for a suitable tandem organization in your area and forward your request. The matching tandem organization will contact you within two weeks by e-mail.",
+    "info_text2": "Please keep in mind that the organizations cannot fulfill all requests at the moment, as there is not always enough capacity. Also, please note that you must have basic English or German communication skills, as we currently do not have enough peers who speak other languages."
+  },
+  "qa_request": {
+    "subject": "[Patenmatch] Answer received? ",
+    "description": "Four weeks ago, you submitted a request for a peer through the {{integration_link}} website. We would like to know if a peer organization contacted you.",
+    "click_links": "Please click on one of the two links:",
+    "yes": "Yes, an organization has contacted me.",
+    "no": "No, I have not yet received an email from an organization.",
+    "thank_you": "If an organization has contacted you, we would be grateful if you would fill out the survey that opens after you click on the link."
+  },
+  "qa_result": {
+    "thanks_feedback": "Thank you for your feedback!",
+    "not_contacted_sorry1": "We are sorry that you didn't get a message from the organization that was assigned to you. This can be due to different reasons, that unfortunately we don't know and therefore are not able to tell you. ",
+    "not_contacted_sorry2": "We will bring this to the attention of the organization and ask about the reasons."
   }
 }

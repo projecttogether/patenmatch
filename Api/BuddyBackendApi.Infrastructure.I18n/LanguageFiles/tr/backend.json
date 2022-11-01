@@ -1,0 +1,58 @@
+{
+  "target_group": {
+    "family": {
+      "name": "Aile",
+      "desc": "Kendi aileniz veya farkli bir aile için çeşitli konularda arkadaşlık ve destek arıyorsunuz."
+    },
+    "child": {
+      "name": "Çocuk (12 yaşına kadar)",
+      "desc": "Bir çocuk için okul çalışmaları, okuma ve sosyal ilişkiler konusunda yardımcı ve destek olacak bir akran arıyorsunuz."
+    },
+    "seniors": {
+      "name": "Yaşlı",
+      "desc": "Yaşlıların Almanya'ya geliş süreciyle ilgili, yaşlılar için bir tandem partneri arıyorsunuz,."
+    },
+    "individual": {
+      "name": "Birey (Yetişkin)",
+      "desc": "Bir yetişkin olarak, Almanya'ya gelmenin günlük zorluklarında size yardımcı olabilecek, aynı zamanda yeni sosyal bağlantılar ve dostluklar kurabilecek birini arıyorsunuz."
+    },
+    "adolescent": {
+      "name": "Genç",
+      "desc": "Size destek olan genç birey sizi en iyi şekilde destekler ve arkadaş edinmenize yardımcı olur."
+    },
+    "student": {
+      "name": "Öğrenci",
+      "desc": "Bir öğrenci olarak, üniversitedeki zamanınızın daha eğlenceli olması için günlük çalışmalarınızda ve arkadaş edinmenizde destekleneceksiniz."
+    }
+  },
+  "email": {
+    "address_user": "Merhaba {{first_name}} {{last_name}},",
+    "automated_note_user": "Bu otomatik bir e-postadır, bu nedenle yanıtlamayınız. Acil sorularınız varsa lütfen {{email_link}} ile iletişime geçin. Ne yazık ki, tüm sorulara hemen yanıt veremiyoruz.",
+    "imprint_note1": "",
+    "imprint_note2": "",
+    "imprint_note_privacy": ""
+  },
+  "confirm_matchquery": {
+    "subject": "Lütfen arkadaş desteği talebinzi onaylayın",
+    "preheader": "Tandem programına katılmaya ve sizin için uygun biri ile bağlantı kurmaya gösterdiğiniz ilgi için teşekkür ederiz.",
+    "introduction": "{{integration_link}} web sitesi aracılığıyla arkadaş desteği talebinde bulundunuz. İsteğinizi bir destek programına iletebilmemiz için e-posta adresinizi doğrulamanız gerekir:",
+    "confirm_button": "Talebi onayla",
+    "confirm_text": "Lütfen kaydınızı buradan onaylayın:",
+    "proceed_headline": "Sonraki adımlar neler?",
+    "info_text1": "Talebinizi onayladıktan sonra bölgenizde uygun bir tandem organizasyonu araştırıp talebinizi ileteceğiz. Eşleşen tandem organizasyonu iki hafta içinde sizinle e-posta yoluyla iletişime geçecektir.",
+    "info_text2": "Lütfen kuruluşların taleplere kapasiteleri dahilinde yanıt vereceklerini göz önünde bulundurun, bu nedenle tüm talepleri yerine getiremeyebilirler. Ayrıca, şu anda tüm dilleri konuşan yeterli sayıda kişi bulunmadığından, temel İngilizce veya Almanca iletişim becerilerine sahip olmanız gerektiğini lütfen unutmayın."
+  },
+  "qa_request": {
+    "subject": "[Patenmatch] Yanıt aldınız mı?",
+    "description": "Dört hafta önce {{integration_url}} web sitesi aracılığıyla bir arkadaş desteği için istek gönderdiniz. Bir emsal kuruluşun sizinle iletişime geçip geçmediğini bildirebilirseniz seviniriz.",
+    "click_links": "Lütfen iki bağlantıdan birine tıklayın:",
+    "yes": "Evet, bir kuruluş benimle iletişime geçti.",
+    "no": "Hayır, henüz bir kuruluştan e-posta almadım.",
+    "thank_you": "Bir kuruluş sizinle iletişime geçtiyse, bağlantıya tıkladıktan sonra açılan anketi doldurursanız memnun oluruz."
+  },
+  "qa_result": {
+    "thanks_feedback": "Geri bildiriminiz için teşekkür ederiz!",
+    "not_contacted_sorry1": "Size atanan kuruluştan mesaj almadığınız için üzgünüz. Ne yazık ki, bu farklı nedenlere bağlı olabilir. Bilgimiz olmadığı için size detaylı bir açıklama yapamıyoruz.",
+    "not_contacted_sorry2": "Kurumu bu konuda bilgilendireceğiz ve sebeplerini araştıracağız."
+  }
+}

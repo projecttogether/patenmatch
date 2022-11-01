@@ -7,6 +7,52 @@
     "child": {
       "name": "Kind (bis 12 Jahre)",
       "desc": "Du suchst nach einer Patenschaft für ein Kind, welche bei Schulaufgaben, Lesen und sozialen Beziehungen unterstützt und zur Seite steht."
+    },
+    "seniors": {
+      "name": "Senior:in",
+      "desc": "Du suchst eine Patenschaft für Senior:innen, die sich um den Ankunftsprozess in Deutschland kümmert. "
+    },
+    "individual": {
+      "name": "Einzelperson (Erwachsener)",
+      "desc": "Als Erwachsener suchst du eine Person, die dir bei den täglichen Herausforderungen des Ankommens in Deutschland helfen kann, aber auch um neue soziale Kontakte und Freundschaften aufzubauen."
+    },
+    "adolescent": {
+      "name": "Jugendliche:r",
+      "desc": "Als jugendliche Person unterstützt dich dein Pate bzw. deine Patin dabei bestmöglich anzukommen und Freundschaften zu knüpfen."
+    },
+    "student": {
+      "name": "Student:in",
+      "desc": "Als Student:in wirst du im Studienalltag und dem Finden von Bekanntschaften und Freundschaft unterstützt, sodass die Zeit an der Uni mehr Spaß macht."
     }
+  },
+  "email": {
+    "address_user": "Hallo {{first_name}} {{last_name}},",
+    "automated_note_user": "Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter {{email_link}}. Leider können wir nicht alle Anfragen zeitnah beantworten.",
+    "imprint_note1": "Dies ist ein Service von ProjectTogether. ProjectTogether ist dabei nicht weisungsgebunden.",
+    "imprint_note2": "Zur Verarbeitung personenbezogener Daten siehe unsere ",
+    "imprint_note_privacy": "Datenschutzerklärung"
+  },
+  "confirm_matchquery": {
+    "subject": "[Patenmatch] Bestätige deine Anfrage für einen Paten / eine Patin",
+    "preheader": "Du hast über die Website {{integration_name}} eine Anfrage für einen Paten oder Patin gestellt.",
+    "introduction": "Du hast über die Website {{integration_link}} eine Anfrage für einen Paten oder Patin gestellt. Bevor wir Deine Anfrage an ein Patenschaftsprogramm weiterleiten können, musst du noch deine Email bestätigen:",
+    "confirm_button": "Anfrage bestätigen",
+    "confirm_text": "Bitte bestätige hier Deine Anmeldung:",
+    "proceed_headline": "Wie geht es dann weiter?\n                        ",
+    "info_text1": "Wir suchen nach einer passenden Patenschaftsorganisation in Deiner Nähe und leiten deine Anfrage weiter. Es kann bis zu zwei Wochen dauern, bis du eine Rückmeldung erhältst.",
+    "info_text2": "Bitte berücksichtige, dass die Organisationen aktuell nicht alle Anfragen nach einem Paten/ einer Patin erfüllen können. Zudem beachte bitte, dass Du über grundlegende Englisch- oder Deutschkenntnisse verfügen musst, da wir aktuell unzureichend Paten haben, die andere Sprachen sprechen."
+  },
+  "qa_request": {
+    "subject": "[Patenmatch] Antwort erhalten? ",
+    "description": "Vor vier Wochen hast du über die Website {{integration_link}} eine Anfrage für einen Paten oder eine Patin gestellt. Wir würden gerne wissen, ob sich eine Patenschaftsorganisation bei dir gemeldet hat.",
+    "click_links": "Bitte klicke auf einen der beiden Links:",
+    "yes": "Ja, es hat sich eine Organisation bei mir gemeldet.",
+    "no": "Nein, ich habe noch keine E-Mail von einer Organisation erhalten.",
+    "thank_you": "Wenn sich eine Organisation bei dir gemeldet hat, wären wir dir dankbar, wenn du die Umfrage ausfüllst, die sich nach dem Klick auf den Link öffnet."
+  },
+  "qa_result": {
+    "thanks_feedback": "Vielen Dank für dein Feedback!",
+    "not_contacted_sorry1": "Es tut uns leid, dass sich die Organisation nicht bei dir gemeldet hat, welche mit dir verbunden wurde. Das kann unterschiedliche Gründe haben, die wir leider nicht einsehen und dir mitteilen können.",
+    "not_contacted_sorry2": "Wir werden die Organisation darauf aufmerksam machen und uns nach den Gründen erkundigen."
   }
 }
