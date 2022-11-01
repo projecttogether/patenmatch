@@ -1,0 +1,9 @@
+{
+  "h1": "🇩🇪",
+  "hero": "Finde einen Paten oder eine Patin",
+  "change-locale": "Wechseln Sprache",
+  "to-about": "Zur zweiten Seite",
+  "error-with-status": "Auf dem Server ist ein Fehler ({{statusCode}}) aufgetreten",
+  "error-without-status": "Auf dem Server ist ein Fehler aufgetreten",
+  "title": "Hauptseite | next-i18next"
+}
