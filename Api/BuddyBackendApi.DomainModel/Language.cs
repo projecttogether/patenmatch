@@ -1,7 +1,7 @@
 namespace BuddyBackendApi.DomainModel;
 
 /// <summary>
-/// Support languages
+/// Supported languages
 /// </summary>
 public enum Language
 {
@@ -10,6 +10,10 @@ public enum Language
     Ukrainian,
     Arabic,
     Persian,
+    French,
+    Pashto,
+    Russian,
+    Turkish,
 }
 
 public static class LanguageHelpers
@@ -28,6 +32,10 @@ public static class LanguageHelpers
             "uk" => Language.Ukrainian,
             "ar" => Language.Arabic,
             "fa" => Language.Persian,
+            "fr" => Language.French,
+            "ps" => Language.Pashto,
+            "ru" => Language.Russian,
+            "tr" => Language.Turkish,
             _ => Language.English,
         };
     }
@@ -47,6 +55,10 @@ public static class LanguageHelpers
             Language.Ukrainian => "uk",
             Language.Arabic => "ar",
             Language.Persian => "fa",
+            Language.French => "fr",
+            Language.Pashto => "ps",
+            Language.Russian => "ru",
+            Language.Turkish => "tr",
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };
     }
@@ -66,6 +78,10 @@ public static class LanguageHelpers
             Language.Ukrainian => "Ukrainisch",
             Language.Arabic => "Arabisch",
             Language.Persian => "Persisch",
+            Language.French => "Französisch",
+            Language.Pashto => "Paschtu",
+            Language.Russian => "Russisch",
+            Language.Turkish => "Türkisch",
             _ => throw new ArgumentOutOfRangeException(nameof(language), language, null)
         };
     }
@@ -81,6 +97,7 @@ public static class LanguageHelpers
         {
             Language.Arabic => true,
             Language.Persian => true,
+            Language.Pashto => true,
             _ => false
         };
     }
