@@ -27,10 +27,7 @@
   },
   "email": {
     "address_user": "Salut {{first_name}} {{last_name}},",
-    "automated_note_user": "Comme il s'agit d'un mail automatisé, tu ne peux malheureusement pas y répondre. En cas de questions urgentes, contacte-nous à {{email_link}}. Nous ne pouvons malheureusement pas répondre rapidement à toutes les demandes.",
-    "imprint_note1": "",
-    "imprint_note2": "",
-    "imprint_note_privacy": ""
+    "automated_note_user": "Comme il s'agit d'un mail automatisé, tu ne peux malheureusement pas y répondre. En cas de questions urgentes, contacte-nous à {{email_link}}. Nous ne pouvons malheureusement pas répondre rapidement à toutes les demandes."
   },
   "confirm_matchquery": {
     "subject": "[Patenmatch] Confirme ta demande pour un parrain / une marraine",

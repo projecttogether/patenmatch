@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (api) Add delay to email sending to not exceed AWS thresholds
 - (admin-frontend) Add "copy email to clipboard" functionality to QA match list
 - (operation) Build docs automatically on version tag push
+- (tools) Add tool to convert multilingual CSV files to i18next JSON
 
 ### Changed
 - (api) Increase confirmation token lifetime to 5 days and QA token to 6 months

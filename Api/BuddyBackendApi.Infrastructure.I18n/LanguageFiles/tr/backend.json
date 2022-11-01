@@ -27,10 +27,7 @@
   },
   "email": {
     "address_user": "Merhaba {{first_name}} {{last_name}},",
-    "automated_note_user": "Bu otomatik bir e-postadır, bu nedenle yanıtlamayınız. Acil sorularınız varsa lütfen {{email_link}} ile iletişime geçin. Ne yazık ki, tüm sorulara hemen yanıt veremiyoruz.",
-    "imprint_note1": "",
-    "imprint_note2": "",
-    "imprint_note_privacy": ""
+    "automated_note_user": "Bu otomatik bir e-postadır, bu nedenle yanıtlamayınız. Acil sorularınız varsa lütfen {{email_link}} ile iletişime geçin. Ne yazık ki, tüm sorulara hemen yanıt veremiyoruz."
   },
   "confirm_matchquery": {
     "subject": "Lütfen arkadaş desteği talebinzi onaylayın",

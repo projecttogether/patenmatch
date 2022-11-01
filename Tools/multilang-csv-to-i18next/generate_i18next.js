@@ -38,7 +38,9 @@ function buildI18NextForLanguage(translationData, language) {
 
   const obj = {};
   for (const [stringId, translation] of translationsInLanguage) {
-    putDotKeyIntoNestedObject(obj, stringId, translation);
+    if (translation.length > 0) { // only use non-empty fields
+      putDotKeyIntoNestedObject(obj, stringId, translation);
+    }
   }
 
   return obj;
