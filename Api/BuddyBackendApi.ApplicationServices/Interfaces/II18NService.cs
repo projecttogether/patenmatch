@@ -12,6 +12,7 @@ public interface II18NService
     /// </summary>
     /// <param name="stringId">ID of the string (see .resx files)</param>
     /// <param name="language">Language you want to translate to</param>
+    /// <param name="args">Arguments to insert into the placeholders</param>
     /// <returns>Translated string</returns>
-    string Translate(string stringId, Language language);
+    string Translate(string stringId, Language language, object? args = null);
 }

@@ -47,16 +47,15 @@ public class TemplateService : ITemplateService
 
         options.Filters.AddFilter("t", (stringId, arguments, _) =>
         {
-            var translated = _i18NService.Translate(stringId.ToStringValue(), language);
-
-            if (arguments.Count > 0)
+            var argsObj = (IDictionary<string, object?>) new ExpandoObject();
+            foreach (var name in arguments.Names)
             {
-                foreach (var (name, value) in arguments.Names.Zip(arguments.Values))
-                {
-                    if (value.Type == FluidValues.String)
-                        translated = translated.Replace("{{" + name + "}}", value.ToStringValue());
-                }
+                var value = arguments[name];
+                if (value.Type == FluidValues.String)
+                    argsObj.Add(name, value.ToStringValue());
             }
+
+            var translated = _i18NService.Translate(stringId.ToStringValue(), language, argsObj);
 
             return new StringValue(translated);
         });

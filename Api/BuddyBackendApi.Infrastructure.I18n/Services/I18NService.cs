@@ -38,10 +38,11 @@ public class I18NService : II18NService
     /// </summary>
     /// <param name="stringId">ID of the string (see .resx files)</param>
     /// <param name="language">Language you want to translate to</param>
+    /// <param name="args">Arguments to insert into the placeholders</param>
     /// <returns>Translated string</returns>
-    public string Translate(string stringId, Language language)
+    public string Translate(string stringId, Language language, object? args)
     {
-        return Translate(stringId, LanguageHelpers.ToCode(language));
+        return Translate(stringId, LanguageHelpers.ToCode(language), args);
     }
 
     /// <summary>
@@ -49,10 +50,11 @@ public class I18NService : II18NService
     /// </summary>
     /// <param name="stringId">String id</param>
     /// <param name="languageCode"></param>
+    /// <param name="args">Arguments to insert into the placeholders</param>
     /// <returns></returns>
-    public string Translate(string stringId, string languageCode)
+    public string Translate(string stringId, string languageCode, object? args)
     {
         // The namespace is equivalent to the JSON file name
-        return _i18Next.T(languageCode, "backend", stringId, new {});
+        return _i18Next.T(languageCode, "backend", stringId, args);
     }
 }
