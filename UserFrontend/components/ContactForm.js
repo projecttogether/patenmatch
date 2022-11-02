@@ -2,15 +2,38 @@ import { StaticI18nLink } from "../components/StaticI18nLink"
 import { useState } from "react"
 import { Listbox } from "@headlessui/react"
 
-const ContactForm = ({ targetGroups }) => {
+import Modal from "./Modal"
+
+import { useRouter } from "next/router"
+import { useEffect } from "react"
+
+const ContactForm = ({ targetGroups, language }) => {
+  const API_URL = "https://api.staging.patenmatch.de"
+  const INTEGRATION_NAME = "integration-example"
+
+  // Runs when component mounted, needed bc window is only defined when component finished mounting
+  useEffect(() => {
+    setFormData((prevState) => ({
+      ...prevState,
+      integration_name: INTEGRATION_NAME,
+      integration_url: window.location.href, // Refers to this page, should not contain irrelevant query parameters
+      redirect_url: window.location.href, // URL to redirect to after the email has been confirmed. Currently redirects back to the current page
+    }))
+  }, [])
+
+  const router = useRouter()
+  const matchFound = router.query?.match_found
+
+  const [submissionState, setSubmissionState] = useState("notSent")
+
   const [formData, setFormData] = useState({
-    firstname: "",
-    lastname: "",
+    first_name: "",
+    last_name: "",
     email: "",
-    postalcode: "",
-    targetGroup: targetGroups[0].id,
-    //targetGroup: 0,
-    acceptPrivacyPolicy: false,
+    postal_address: "",
+    target_group: targetGroups[0].id,
+    language: language,
+    accept_privacy_policy: false,
   })
 
   const handleInput = (event) => {
@@ -27,39 +50,40 @@ const ContactForm = ({ targetGroups }) => {
     // Stop the form from submitting and refreshing the page.
     event.preventDefault()
 
-    // Get data from the form.
-    const data = formData
-
-    // Send the data to the server in JSON format.
-    const JSONdata = JSON.stringify(data)
-
-    const API_URL = "https://api.staging.patenmatch.de"
-    const REDIRECT_URL = window.location.href
-
-    // API endpoint where we send form data.
-    const endpoint = `${API_URL}/v1/match_query?redirect_url=${REDIRECT_URL}`
-
-    // Form the request for sending data to the server.
+    const JSONdata = JSON.stringify(formData)
+    const endpoint = `${API_URL}/v1/match_query?redirect_url=${formData.redirect_url}`
     const options = {
-      // The method is POST because we are sending data.
       method: "POST",
-      // Tell the server we're sending JSON.
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      // Body of the request is the JSON data we created above.
       body: JSONdata,
     }
 
-    // Send the form data to our forms API on Vercel and get a response.
     const response = await fetch(endpoint, options)
+    const result = await response
 
-    // Get the response data from server as JSON.
-    // If server returns the name submitted, that means the form works.
-    const result = await response.json()
-    console.log(`JSON Data ${JSONdata}`)
-    console.log(`Result ${result}`)
+    result.ok === true
+      ? setSubmissionState("success")
+      : setSubmissionState("notsuccess")
+  }
+
+  const MATCH_TEXT_SUCCESS =
+    "Das Matching war erfolgreich. Die Organisation wird sich in den nächsten Tagen bei dir melden!"
+  const MATCH_TEXT_NO_MATCH =
+    "Leider gibt es zurzeit keine passende Organisation für dich. Bitte versuche es in ein paar Wochen erneut!"
+
+  const SubmissionFeedbackText = ({ state }) => {
+    if (state !== "notSent") {
+      if (state == "success") {
+        return <Modal title="Erfolgreich abgeschickt" text="" />
+      } else if (state == "notsuccess") {
+        return <Modal title="Fehler. Überprüfe die Eingaben" text="" />
+      }
+    } else {
+      return null
+    }
   }
 
   const DownArrowIcon = () => (
@@ -81,19 +105,28 @@ const ContactForm = ({ targetGroups }) => {
 
   return (
     <div className="w-full">
+      {matchFound !== undefined && (
+        <Modal
+          matchFound={matchFound}
+          title={
+            matchFound ? "Ein Match wurde gefunden!" : "Kein Match gefunden."
+          }
+          text={matchFound ? MATCH_TEXT_SUCCESS : MATCH_TEXT_NO_MATCH}
+        ></Modal>
+      )}
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-4 gap-6">
           <div className="col-span-4 md:col-span-2">
             <label
-              htmlFor="firstname"
+              htmlFor="first_name"
               className="block text-sm font-medium text-gray-700"
             >
               Vorname
             </label>
             <input
               type="text"
-              name="firstname"
-              id="firstname"
+              name="first_name"
+              id="first_name"
               autoComplete="given-name"
               onChange={handleInput}
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
@@ -101,15 +134,15 @@ const ContactForm = ({ targetGroups }) => {
           </div>
           <div className="col-span-4 md:col-span-2">
             <label
-              htmlFor="lastname"
+              htmlFor="last_name"
               className="block text-sm font-medium text-gray-700"
             >
               Nachname
             </label>
             <input
               type="text"
-              name="lastname"
-              id="lastname"
+              name="last_name"
+              id="last_name"
               autoComplete="given-name"
               onChange={handleInput}
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
@@ -133,15 +166,15 @@ const ContactForm = ({ targetGroups }) => {
           </div>
           <div className="col-span-4 md:col-span-2">
             <label
-              htmlFor="postalcode"
+              htmlFor="postal_address"
               className="block text-sm font-medium text-gray-700"
             >
               Postleitzahl
             </label>
             <input
               type="text"
-              name="postalcode"
-              id="postalcode"
+              name="postal_address"
+              id="postal_address"
               pattern="[0-9]{0,5}"
               autoComplete="given-name"
               onChange={handleInput}
@@ -150,17 +183,17 @@ const ContactForm = ({ targetGroups }) => {
           </div>
           <div className="col-span-4 md:col-span-2">
             <label
-              htmlFor="targetGroup"
+              htmlFor="target_group"
               className="block text-sm font-medium text-gray-700"
             >
               Für wen suchst Du einen Paten oder eine Patin?
             </label>
 
             <Listbox
-              name="targetGroup"
-              id="targetGroup"
-              value={formData.targetGroup}
-              onChange={(e) => setFormData({ ...formData, targetGroup: e })}
+              name="target_group"
+              id="target_group"
+              value={formData.target_group}
+              onChange={(e) => setFormData({ ...formData, target_group: e })}
             >
               <div className="relative mt-1">
                 <Listbox.Button className="relative w-full cursor-pointer rounded-md  border border-gray-300 bg-white py-2 pl-3 pr-10 text-left focus:border-slate-500  focus:ring-slate-500 sm:text-sm">
@@ -208,16 +241,22 @@ const ContactForm = ({ targetGroups }) => {
               <div className="flex items-start">
                 <div className="flex h-5 items-center">
                   <input
-                    id="acceptPrivacyPolicy"
-                    name="acceptPrivacyPolicy"
+                    id="accept_privacy_policy"
+                    name="accept_privacy_policy"
                     type="checkbox"
-                    onChange={handleInput}
+                    value={formData.accept_privacy_policy}
+                    onChange={() =>
+                      setFormData({
+                        ...formData,
+                        accept_privacy_policy: !formData.accept_privacy_policy,
+                      })
+                    }
                     className="h-4 w-4 cursor-pointer rounded border-gray-300 text-slate-600 focus:ring-slate-500"
                   />
                 </div>
                 <div className="text-sm ltr:ml-3 rtl:mr-3">
                   <label
-                    htmlFor="acceptPrivacyPolicy"
+                    htmlFor="accept_privacy_policy"
                     className="font-medium text-gray-700"
                   >
                     Hiermit stimme ich der{" "}
@@ -243,6 +282,7 @@ const ContactForm = ({ targetGroups }) => {
             Absenden
           </button>
         </div>
+        <SubmissionFeedbackText state={submissionState} />
       </form>
     </div>
   )
