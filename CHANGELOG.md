@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0-rc1] - 2022-11-03
 ### Added
 - (api) Fallback to English if translation is not available in target language
 - (api) Add delay to email sending to not exceed AWS thresholds
@@ -77,7 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 First public release
 
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha4...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-rc1...HEAD
+[1.2.0-rc1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha4...v1.2.0-rc1
 [1.2.0-alpha4]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha3...v1.2.0-alpha4
 [1.2.0-alpha3]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha2...v1.2.0-alpha3
 [1.2.0-alpha2]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha1...v1.2.0-alpha2
