@@ -2,15 +2,16 @@ import i18nextConfig from "../../next-i18next.config"
 import { useTranslation } from "next-i18next"
 import { serverSideTranslations } from "next-i18next/serverSideTranslations"
 import { getI18nPaths } from "../../getI18nPaths"
-import { Disclosure, Transition } from "@headlessui/react"
 
 import Container from "../../components/Container"
 import Section from "../../components/Section"
 import Modal from "../../components/Modal"
-
+import { Disclosure, Transition } from "@headlessui/react"
 import ContactForm from "../../components/ContactForm"
-import useSWR, { SWRConfig } from "swr"
+
+import useSWR, { SWRConfig, unstable_serialize } from "swr"
 import { useRouter } from "next/router"
+import { useState, useEffect } from "react"
 
 const HeroImage = ({ children }) => {
   return (
@@ -82,6 +83,22 @@ const Faq = () => {
 
 const Homepage = ({ targetGroupsFallback }) => {
   const { t, i18n } = useTranslation("common")
+  const router = useRouter()
+  const matchFound = router.query?.match_found
+
+  const [data, setData] = useState(null)
+  const [isLoading, setLoading] = useState(false)
+
+  useEffect(() => {
+    setLoading(true)
+    fetch(`https://api.patenmatch.de/v1/target_group?language=${i18n.language}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setData(data)
+        setLoading(false)
+      })
+  }, [i18n.language])
+
   const logoPaths = [
     "/orgs/1.png",
     "/orgs/2.jpg",
@@ -91,105 +108,80 @@ const Homepage = ({ targetGroupsFallback }) => {
     "/orgs/6.png",
   ]
 
-  const router = useRouter()
-  const matchFound = router.query?.match_found
-
-  // !-- TODO: Fix loading of the target groups --!
-  // const fetcher = async (url) => await fetch(url).then((r) => r.json())
-  // const { targetGroupsLanguage, error } = useSWR(
-  //   `https://api.patenmatch.de/v1/target_group?language=${i18n.language}`,
-  //   fetcher,
-  //   { fallbackData: targetGroupsFallback },
-  // )
-
-  const fetcher = async (url) => {
-    const res = await fetch(url)
-
-    // If the status code is not in the range 200-299,
-    // we still try to parse and throw it.
-    if (!res.ok) {
-      const error = new Error("An error occurred while fetching the data.")
-      // Attach extra info to the error object.
-      error.info = await res.json()
-      error.status = res.status
-      throw error
-    }
-
-    return res.json()
-  }
-
-  const { targetGroupsLanguage, error } = useSWR(
-    `https://api.patenmatch.de/v1/target_group?language=${i18n.language}`,
-    fetcher,
-    { fallbackData: targetGroupsFallback },
-  )
+  const MATCH_TEXT_SUCCESS =
+    "Das Matching war erfolgreich. Die Organisation wird sich in den nächsten Tagen bei dir melden!"
+  const MATCH_TEXT_NO_MATCH =
+    "Leider gibt es zurzeit keine passende Organisation für dich. Bitte versuche es in ein paar Wochen erneut!"
 
   return (
-    <SWRConfig value={{ targetGroupsFallback }}>
-      <main dir={i18n.dir(i18n.language)}>
-        {matchFound !== undefined && <Modal matchFound={matchFound}></Modal>}
-        <Container>
-          <div className="mx-auto flex max-w-4xl flex-col items-start justify-center border-gray-200  dark:border-gray-700">
-            <div className="h-4" />
-            <Section padding={false}>
-              <HeroImage>{t("hero")}</HeroImage>
-              <div className="px-4 py-4">
-                <h4 className="text-lg font-medium">
-                  Patenschaftsprogramme verbinden ankommende Geflüchtete mit
-                  Personen in Deutschland, die helfen und neue Freundschaften
-                  knüpfen wollen.
-                </h4>
-                <p className="text-sm">
-                  Paten und Patinnen unterstützen Dich, damit Du einen guten
-                  Start in Deutschland hast (z.B. Sport, Kultur, Uni, Kochen,
-                  Freundschaften…). Es gibt viele verschiedene
-                  Patenschaftsprogramme in ganz Deutschland. Wir finden für Dich
-                  und Deinen Bedarf ein passendes Patenschaftsprogramm in Deiner
-                  Stadt.
-                </p>
-                <div className="h-4" />
-                <h4 className="text-lg font-medium ">
-                  Wie funktioniert&apos;s?
-                </h4>
-                <ol className="list-inside list-decimal text-sm">
-                  <li>Fülle das Formular aus und klicke auf Absenden.</li>
-                  <li>
-                    Wir leiten Deine Anfrage an ein passendes
-                    Patenschaftsprogramm weiter.
-                  </li>
-                  <li>
-                    Das Patenschaftsprogramm meldet dir zurück, ob sie Dich mit
-                    einem passenden Paten oder Patin in Deiner Stadt verbinden
-                    können.
-                  </li>
-                </ol>
-              </div>
-            </Section>
-            <div className="h-4" />
-            <Section>
-              <h4 className="text-lg font-medium">Los geht&apos;s</h4>
-              <ContactForm
-                targetGroups={targetGroupsFallback}
-                language={i18n.language}
-              ></ContactForm>
-            </Section>
-            <div className="h-4" />
-            <Section>
-              <h4 className="text-lg font-medium">Mehr über patenmatch</h4>
-              <Faq></Faq>
-            </Section>
-            <div className="h-4" />
-            <Section>
+    <main dir={i18n.dir(i18n.language)}>
+      {matchFound !== undefined && (
+        <Modal
+          title={
+            matchFound == "true"
+              ? "Ein Match wurde gefunden!"
+              : "Kein Match gefunden."
+          }
+          text={matchFound == "true" ? MATCH_TEXT_SUCCESS : MATCH_TEXT_NO_MATCH}
+        ></Modal>
+      )}
+      <Container>
+        <div className="mx-auto flex max-w-4xl flex-col items-start justify-center border-gray-200  dark:border-gray-700">
+          <div className="h-4" />
+          <Section padding={false}>
+            <HeroImage>{t("hero")}</HeroImage>
+            <div className="px-4 py-4">
               <h4 className="text-lg font-medium">
-                Patenschaftsorganisationen
+                Patenschaftsprogramme verbinden ankommende Geflüchtete mit
+                Personen in Deutschland, die helfen und neue Freundschaften
+                knüpfen wollen.
               </h4>
-              <LogoGrid logoPaths={logoPaths}></LogoGrid>
-              <p>... und viele mehr!</p>
-            </Section>
-          </div>
-        </Container>
-      </main>
-    </SWRConfig>
+              <p className="text-sm">
+                Paten und Patinnen unterstützen Dich, damit Du einen guten Start
+                in Deutschland hast (z.B. Sport, Kultur, Uni, Kochen,
+                Freundschaften…). Es gibt viele verschiedene
+                Patenschaftsprogramme in ganz Deutschland. Wir finden für Dich
+                und Deinen Bedarf ein passendes Patenschaftsprogramm in Deiner
+                Stadt.
+              </p>
+              <div className="h-4" />
+              <h4 className="text-lg font-medium ">Wie funktioniert&apos;s?</h4>
+              <ol className="list-inside list-decimal text-sm">
+                <li>Fülle das Formular aus und klicke auf Absenden.</li>
+                <li>
+                  Wir leiten Deine Anfrage an ein passendes Patenschaftsprogramm
+                  weiter.
+                </li>
+                <li>
+                  Das Patenschaftsprogramm meldet dir zurück, ob sie Dich mit
+                  einem passenden Paten oder Patin in Deiner Stadt verbinden
+                  können.
+                </li>
+              </ol>
+            </div>
+          </Section>
+          <div className="h-4" />
+          <Section>
+            <h4 className="text-lg font-medium">Los geht&apos;s</h4>
+            <ContactForm
+              targetGroups={data || targetGroupsFallback}
+              language={i18n.language}
+            ></ContactForm>
+          </Section>
+          <div className="h-4" />
+          <Section>
+            <h4 className="text-lg font-medium">Mehr über patenmatch</h4>
+            <Faq></Faq>
+          </Section>
+          <div className="h-4" />
+          <Section>
+            <h4 className="text-lg font-medium">Patenschaftsorganisationen</h4>
+            <LogoGrid logoPaths={logoPaths}></LogoGrid>
+            <p>... und viele mehr!</p>
+          </Section>
+        </div>
+      </Container>
+    </main>
   )
 }
 

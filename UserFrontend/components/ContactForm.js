@@ -1,10 +1,8 @@
 import { StaticI18nLink } from "../components/StaticI18nLink"
-import { useState } from "react"
 import { Listbox } from "@headlessui/react"
-
 import Modal from "./Modal"
 
-import { useRouter } from "next/router"
+import { useState } from "react"
 import { useEffect } from "react"
 
 const ContactForm = ({ targetGroups, language }) => {
@@ -21,66 +19,54 @@ const ContactForm = ({ targetGroups, language }) => {
     }))
   }, [])
 
-  const router = useRouter()
-  const matchFound = router.query?.match_found
-
-  const [submissionState, setSubmissionState] = useState("notSent")
+  const [submissionState, setSubmissionState] = useState(undefined)
 
   const [formData, setFormData] = useState({
     first_name: "",
     last_name: "",
     email: "",
     postal_address: "",
-    target_group: targetGroups[0].id,
+    target_group: targetGroups[0].id || 0,
     language: language,
     accept_privacy_policy: false,
   })
-
-  const handleInput = (event) => {
-    const fieldName = event.target.name
-    const fieldValue = event.target.value
-
-    setFormData((prevState) => ({
-      ...prevState,
-      [fieldName]: fieldValue,
-    }))
-  }
 
   const handleSubmit = async (event) => {
     // Stop the form from submitting and refreshing the page.
     event.preventDefault()
 
-    const JSONdata = JSON.stringify(formData)
-    const endpoint = `${API_URL}/v1/match_query?redirect_url=${formData.redirect_url}`
-    const options = {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSONdata,
+    if (formData.accept_privacy_policy == false) {
+      return <p>Test Return</p>
+    } else {
+      const JSONdata = JSON.stringify(formData)
+      const endpoint = `${API_URL}/v1/match_query?redirect_url=${formData.redirect_url}`
+      const options = {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSONdata,
+      }
+
+      const response = await fetch(endpoint, options)
+      const result = await response
+
+      result.ok === true
+        ? setSubmissionState("success")
+        : setSubmissionState("notsuccess")
     }
-
-    const response = await fetch(endpoint, options)
-    const result = await response
-
-    result.ok === true
-      ? setSubmissionState("success")
-      : setSubmissionState("notsuccess")
   }
 
-  const MATCH_TEXT_SUCCESS =
-    "Das Matching war erfolgreich. Die Organisation wird sich in den nächsten Tagen bei dir melden!"
-  const MATCH_TEXT_NO_MATCH =
-    "Leider gibt es zurzeit keine passende Organisation für dich. Bitte versuche es in ein paar Wochen erneut!"
-
   const SubmissionFeedbackText = ({ state }) => {
-    if (state !== "notSent") {
-      if (state == "success") {
-        return <Modal title="Erfolgreich abgeschickt" text="" />
-      } else if (state == "notsuccess") {
-        return <Modal title="Fehler. Überprüfe die Eingaben" text="" />
-      }
+    if (state) {
+      const successState = state
+      setSubmissionState(undefined)
+      return successState === "success" ? (
+        <Modal title="Erfolgreich abgeschickt" text="" />
+      ) : (
+        <Modal title="Fehler. Überprüfe die Eingaben" text="" />
+      )
     } else {
       return null
     }
@@ -105,15 +91,6 @@ const ContactForm = ({ targetGroups, language }) => {
 
   return (
     <div className="w-full">
-      {matchFound !== undefined && (
-        <Modal
-          matchFound={matchFound}
-          title={
-            matchFound ? "Ein Match wurde gefunden!" : "Kein Match gefunden."
-          }
-          text={matchFound ? MATCH_TEXT_SUCCESS : MATCH_TEXT_NO_MATCH}
-        ></Modal>
-      )}
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-4 gap-6">
           <div className="col-span-4 md:col-span-2">
@@ -128,7 +105,12 @@ const ContactForm = ({ targetGroups, language }) => {
               name="first_name"
               id="first_name"
               autoComplete="given-name"
-              onChange={handleInput}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  first_name: e.target.value,
+                })
+              }
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
             />
           </div>
@@ -144,7 +126,12 @@ const ContactForm = ({ targetGroups, language }) => {
               name="last_name"
               id="last_name"
               autoComplete="given-name"
-              onChange={handleInput}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  last_name: e.target.value,
+                })
+              }
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
             />
           </div>
@@ -160,7 +147,12 @@ const ContactForm = ({ targetGroups, language }) => {
               name="email"
               id="email"
               autoComplete="given-name"
-              onChange={handleInput}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  email: e.target.value,
+                })
+              }
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
             />
           </div>
@@ -177,7 +169,12 @@ const ContactForm = ({ targetGroups, language }) => {
               id="postal_address"
               pattern="[0-9]{0,5}"
               autoComplete="given-name"
-              onChange={handleInput}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  postal_address: e.target.value,
+                })
+              }
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
             />
           </div>
@@ -196,11 +193,12 @@ const ContactForm = ({ targetGroups, language }) => {
               onChange={(e) => setFormData({ ...formData, target_group: e })}
             >
               <div className="relative mt-1">
-                <Listbox.Button className="relative w-full cursor-pointer rounded-md  border border-gray-300 bg-white py-2 pl-3 pr-10 text-left focus:border-slate-500  focus:ring-slate-500 sm:text-sm">
+                <Listbox.Button className="relative w-full cursor-pointer rounded-md  border border-gray-300 bg-white py-2 pl-3 pr-10 text-left focus:border-slate-500 focus:ring-slate-500 rtl:text-right sm:text-sm">
                   <span className="block truncate">
                     {targetGroups
                       .filter(
-                        (targetGroup) => targetGroup.id == formData.targetGroup,
+                        (targetGroup) =>
+                          targetGroup.id === formData.target_group,
                       )
                       .map((targetGroup) => (
                         <span key={targetGroup.id}>{targetGroup.name}</span>
@@ -230,14 +228,16 @@ const ContactForm = ({ targetGroups, language }) => {
             </Listbox>
             <div className="inline pt-2 text-sm text-gray-500">
               {targetGroups
-                .filter((targetGroup) => targetGroup.id == formData.targetGroup)
+                .filter(
+                  (targetGroup) => targetGroup.id === formData.target_group,
+                )
                 .map((targetGroup) => (
                   <span key={targetGroup.id}>{targetGroup.description}</span>
                 ))}
             </div>
           </div>
           <fieldset className="col-span-4 md:col-span-2">
-            <div className="mt-4 space-y-4">
+            <div className="space-y-4 sm:mt-4">
               <div className="flex items-start">
                 <div className="flex h-5 items-center">
                   <input
