@@ -31,8 +31,8 @@
   },
   "confirm_matchquery": {
     "subject": "[Patenmatch] Confirme ta demande pour un parrain / une marraine",
-    "preheader": "Tu as effectué une demande pour un parrain ou une marraine via le site {{integration_name}}.",
-    "introduction": "Tu as effectué une demande de parrainage via le site {{integration_name}}. Avant que nous puissions transmettre ta demande à un programme de parrainage, tu dois encore confirmer ton e-mail :",
+    "preheader": "Tu as effectué une demande pour un parrain ou une marraine.",
+    "introduction": "Tu as effectué une demande de parrainage via le site {{integration_link}}. Avant que nous puissions transmettre ta demande à un programme de parrainage, tu dois encore confirmer ton e-mail :",
     "confirm_button": "Confirmer la demande",
     "confirm_text": "Merci de confirmer ton inscription ici :",
     "proceed_headline": "Et ensuite, comment est-ce que ça se déroule?",
@@ -41,7 +41,7 @@
   },
   "qa_request": {
     "subject": "[Patenmatch] Réponse reçue?",
-    "description": "Quatre semaines plut tôt, tu as soumis une demande de parrain / marraine à partir du site {{integration_url}}. Nous souhaitons savoir si tu as été contacté.",
+    "description": "Quatre semaines plut tôt, tu as soumis une demande de parrain / marraine à partir du site {{integration_link}}. Nous souhaitons savoir si tu as été contacté.",
     "click_links": "Merci de cliquer sur un des deux liens suivants:",
     "yes": "Oui, j'ai été contacté par une organisation.",
     "no": "Non, je n'ai pas encore reçu de mail de la part de l'organisation.",

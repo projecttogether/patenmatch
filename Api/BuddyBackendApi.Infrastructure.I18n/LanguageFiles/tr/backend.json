@@ -41,7 +41,7 @@
   },
   "qa_request": {
     "subject": "[Patenmatch] Yanıt aldınız mı?",
-    "description": "Dört hafta önce {{integration_url}} web sitesi aracılığıyla bir arkadaş desteği için istek gönderdiniz. Bir emsal kuruluşun sizinle iletişime geçip geçmediğini bildirebilirseniz seviniriz.",
+    "description": "Dört hafta önce {{integration_link}} web sitesi aracılığıyla bir arkadaş desteği için istek gönderdiniz. Bir emsal kuruluşun sizinle iletişime geçip geçmediğini bildirebilirseniz seviniriz.",
     "click_links": "Lütfen iki bağlantıdan birine tıklayın:",
     "yes": "Evet, bir kuruluş benimle iletişime geçti.",
     "no": "Hayır, henüz bir kuruluştan e-posta almadım.",

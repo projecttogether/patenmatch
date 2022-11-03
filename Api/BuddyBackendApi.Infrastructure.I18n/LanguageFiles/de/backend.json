@@ -34,8 +34,8 @@
   },
   "confirm_matchquery": {
     "subject": "[Patenmatch] Bestätige deine Anfrage für einen Paten / eine Patin",
-    "preheader": "Du hast über die Website {{integration_name}} eine Anfrage für einen Paten oder Patin gestellt.",
-    "introduction": "Du hast über die Website {{integration_link}} eine Anfrage für einen Paten oder Patin gestellt. Bevor wir Deine Anfrage an ein Patenschaftsprogramm weiterleiten können, musst du noch deine Email bestätigen:",
+    "preheader": "Danke für dein Interesse an einer Patenschaft und an der Vermittlung zu einer Patenschaftsorganisation.",
+    "introduction": "Du hast über die Website {{integration_link}} eine Anfrage für einen Paten oder Patin gestellt. Bevor wir Deine Anfrage an ein Patenschaftsprogramm weiterleiten können, musst du noch deine E-Mail bestätigen:",
     "confirm_button": "Anfrage bestätigen",
     "confirm_text": "Bitte bestätige hier Deine Anmeldung:",
     "proceed_headline": "Wie geht es dann weiter?\n                        ",
