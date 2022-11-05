@@ -26,12 +26,12 @@ variable "prod-admin-frontend-image" {
 
 variable "staging-api-image" {
   type = string
-  default = "api-v1.2.0-rc1"
+  default = "api-v1.2.0-rc2"
 }
 
 variable "staging-admin-frontend-image" {
   type = string
-  default = "admin-frontend-v1.2.0-rc1"
+  default = "admin-frontend-v1.2.0-rc2"
 }
 
 variable "cert-arn" {
