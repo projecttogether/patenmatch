@@ -55,7 +55,6 @@ public class StubEmailSendService : IEmailSendService
 [ApiController]
 [Route("v{version:apiVersion}/[controller]")]
 [ApiVersion("1.0")]
-[TypeFilter(typeof(DevEnvOnlyAttribute))]
 public class TestingController : ControllerBase
 {
     private readonly IServiceProvider _serviceProvider;
@@ -68,6 +67,7 @@ public class TestingController : ControllerBase
     }
 
     [HttpGet("last-email")]
+    [TypeFilter(typeof(DevEnvOnlyAttribute))]
     public IActionResult GetLastEmail()
     {
         if (_serviceProvider.GetService<IEmailSendService>() is not StubEmailSendService stubEmailService)
@@ -77,6 +77,7 @@ public class TestingController : ControllerBase
     }
 
     [HttpGet("last-email/html")]
+    [TypeFilter(typeof(DevEnvOnlyAttribute))]
     public IActionResult GetLastEmailHtml()
     {
         if (_serviceProvider.GetService<IEmailSendService>() is not StubEmailSendService stubEmailService)
@@ -86,6 +87,7 @@ public class TestingController : ControllerBase
     }
 
     [HttpGet("last-email/text")]
+    [TypeFilter(typeof(DevEnvOnlyAttribute))]
     public IActionResult GetLastEmailText()
     {
         if (_serviceProvider.GetService<IEmailSendService>() is not StubEmailSendService stubEmailService)
@@ -101,6 +103,7 @@ public class TestingController : ControllerBase
     /// <param name="languageCode"></param>
     /// <returns></returns>
     [HttpGet("template")]
+    [TypeFilter(typeof(StagingEnvOnlyAttribute))]
     public IActionResult RenderTemplate([FromQuery(Name = "template_name")] string templateName,
         [FromQuery(Name = "language")] string? languageCode = "en")
     {

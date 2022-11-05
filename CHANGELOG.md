@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - (admin-frontend) Add missing languages to match query demo page
 
+### Changed
+- (api) Expose `/v1/testing/template` endpoint to staging environment to test the templates
+
 ## [1.2.0-rc1] - 2022-11-03
 ### Added
 - (api) Fallback to English if translation is not available in target language

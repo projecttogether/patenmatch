@@ -26,11 +26,11 @@ public class MatchStatController : ControllerBase
     public async Task<IActionResult> Create(CreateMatchStatInput matchStatInput)
     {
         // We only pass a subset of values here to keep the API simple
-        var matchStat = new MatchStat(Guid.NewGuid(), matchStatInput.FirstName, matchStatInput.LastName,
-            matchStatInput.Email, new GeoPosition(0, 0), TargetGroup.Families, Language.English,
+        var matchStat = new MatchStat(Guid.NewGuid(), matchStatInput.FirstName!, matchStatInput.LastName!,
+            matchStatInput.Email!, new GeoPosition(0, 0), TargetGroup.Families, Language.English,
             "", "", matchStatInput.MatchedOrganizationId)
         {
-            CreatedAt = matchStatInput.CreatedAt,
+            CreatedAt = matchStatInput.CreatedAt!.Value,
         };
 
         await _matchStatRepository.Create(matchStat);

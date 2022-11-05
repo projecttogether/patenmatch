@@ -53,7 +53,13 @@ public class TemplateService : ITemplateService
                 var value = arguments[name];
                 if (value.Type == FluidValues.String)
                     argsObj.Add(name, value.ToStringValue());
+                else if (value.Type == FluidValues.Nil)
+                    argsObj.Add(name, "{{" + name + "}}");
             }
+
+            // Output empty string if translation was applied to a nil value (this can happen if it is a variable)
+            if (stringId.IsNil())
+                return new StringValue("");
 
             var translated = _i18NService.Translate(stringId.ToStringValue(), language, argsObj);
 
