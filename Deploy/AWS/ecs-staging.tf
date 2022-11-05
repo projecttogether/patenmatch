@@ -20,7 +20,8 @@ resource "aws_ecs_task_definition" "staging-api" {
       { "name": "Postgres__ConnectionString", "value": "Host=patenmatch-db.cwpvzmpcmxwe.eu-central-1.rds.amazonaws.com;Database=patenmatch-staging;Username=patenmatch;Password=${var.postgres_password};SSL Mode=VerifyFull;Root Certificate=global-bundle.p7b" },
       { "name": "Jwt__Secret", "value": var.jwt_secret },
       { "name": "Api__ApiKey", "value": var.api_key },
-      { "name": "Api__BaseUrl", "value": "https://api.staging.patenmatch.de" }
+      { "name": "Api__BaseUrl", "value": "https://api.staging.patenmatch.de" },
+      { "name": "ASPNETCORE_ENVIRONMENT", "value": "Staging" }
     ],
     "logConfiguration": {
       "logDriver": "awslogs",
