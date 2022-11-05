@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.2.0-rc2] - 2022-11-05
 ### Added
 - (admin-frontend) Add missing languages to match query demo page
+- (admin-frontend) Allow organizations with distance = 0km
 
 ### Changed
 - (api) Expose `/v1/testing/template` endpoint to staging environment to test the templates

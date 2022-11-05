@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using System.Linq;
 using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
+using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services;
@@ -59,5 +62,27 @@ public class MatchServiceTest
 
         // Then we should get no matches
         Assert.Empty(matches);
+    }
+
+    [Fact]
+    public async void ShouldMatchToExactPlzIfMaxDistanceIsZero()
+    {
+        // Given an organization with maxDistance=0 and a match service
+        var fakeOrganizationRepository = new FakeOrganizationRepository();
+        var targetGroups = new List<TargetGroup>() { TargetGroup.Families };
+        await fakeOrganizationRepository.CreateOrganization(true, "TestOrg1", "t@e.com",
+            targetGroups, new GeoPosition(0, 0), "00000",
+            0, 3);
+
+        var matchService = new MatchService(fakeOrganizationRepository, SetupScoreEvaluator());
+
+        // When we try to find a match
+        var match = await matchService.FindTopMatch(new MatchQuery("", "",
+            "", new GeoPosition(0, 0), "00000", TargetGroup.Families,
+            Language.English, "", ""));
+
+        // Then there should be a match
+        Assert.NotNull(match);
+        Assert.Equal(fakeOrganizationRepository.First.Id, match.Organization.Id);
     }
 }

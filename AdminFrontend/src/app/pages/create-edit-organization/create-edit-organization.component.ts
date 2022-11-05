@@ -117,7 +117,7 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
     }
 
     // Manually validate address and maxDistance if it's a local organization
-    if (!this.GloballyActive && (!address || !maxDistance)) {
+    if (!this.GloballyActive && (address === null || maxDistance === null)) {
       return;
     }
 
