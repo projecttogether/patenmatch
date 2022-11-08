@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0-rc3] - 2022-11-08
+### Changed
+- (api) Fix AWS email service not being used for the staging API
+
 ## [1.2.0-rc2] - 2022-11-05
 ### Added
 - (admin-frontend) Add missing languages to match query demo page
@@ -11,7 +15,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - (api) Expose `/v1/testing/template` endpoint to staging environment to test the templates
-- (api) Fix AWS email service not being used for the staging API
 
 ## [1.2.0-rc1] - 2022-11-03
 ### Added
@@ -86,7 +89,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 First public release
 
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-rc2...HEAD
+[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-rc3...HEAD
+[1.2.0-rc3]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-rc2...v1.2.0-rc3
 [1.2.0-rc2]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-rc1...v1.2.0-rc2
 [1.2.0-rc1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha4...v1.2.0-rc1
 [1.2.0-alpha4]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0-alpha3...v1.2.0-alpha4
