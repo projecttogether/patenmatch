@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - (api) Expose `/v1/testing/template` endpoint to staging environment to test the templates
+- (api) Fix AWS email service not being used for the staging API
 
 ## [1.2.0-rc1] - 2022-11-03
 ### Added

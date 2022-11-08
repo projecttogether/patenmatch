@@ -38,7 +38,7 @@ builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
 builder.Services.AddScoped<II18NService, I18NService>();
 builder.Services.AddScoped<ITemplateService, TemplateService>();
 builder.Services.AddScoped<IEmailTemplateService, EmailTemplateService>();
-if (builder.Environment.IsProduction())
+if (builder.Environment.IsProduction() || builder.Environment.IsStaging())
     builder.Services.AddScoped<IEmailSendService, AwsSesEmailSendService>();
 else
     builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>(); // Singleton, because it has state for testing purposes
@@ -71,8 +71,8 @@ builder.Services.AddApiVersioning(options =>
 });
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("CorsApi", builder =>
-        builder.AllowAnyOrigin()
+    options.AddPolicy("CorsApi", policyBuilder =>
+        policyBuilder.AllowAnyOrigin()
         .AllowAnyHeader()
         .AllowAnyMethod());
 });
