@@ -82,7 +82,7 @@ const Faq = () => {
 }
 
 const Homepage = ({ targetGroupsFallback }) => {
-  const { t, i18n } = useTranslation("common")
+  const { t, i18n } = useTranslation("frontend")
   const router = useRouter()
   const matchFound = router.query?.match_found
 
@@ -199,7 +199,7 @@ export async function getStaticProps(context) {
     props: {
       ...(await serverSideTranslations(
         context?.params?.locale,
-        ["common", "footer"],
+        ["frontend"],
         i18nextConfig,
       )),
       targetGroupsFallback,

@@ -1,9 +1,61 @@
 {
-  "h1": "🇬🇧",
-  "hero": "Find a buddy",
-  "change-locale": "Change locale",
-  "to-about": "To second page",
-  "error-with-status": "A {{statusCode}} error occurred on server",
-  "error-without-status": "An error occurred on the server",
-  "title": "Home | next-i18next"
+  "headline": "Find your local peer",
+  "subtitle": "Tandem programs connect refugees who are new in Germany with people from Germany who want to help and build new friendships.",
+  "tandem_description": "Peers support you in the process of arriving in Germany (e.g. sports, culture, university, cooking, friendships …). There are many different tandem programs all over Germany. We will find a suitable organization for you and your needs, which which will connect you with one of their volunteers.",
+  "how_works": {
+    "heading": "How does it work?",
+    "one": "Fill out the form and click on send.",
+    "two": "We forward your request to a suitable tandem program.",
+    "three": "Within 2 weeks you will receive an answer from a tandem program in your city."
+  },
+  "language_notice": "Please note that you must have basic English or German communication skills, as we currently do not have enough peers who speak other languages.",
+  "match_query": {
+    "heading": "Form",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "email": "E-Mail",
+    "zip_code": "Zip code",
+    "whom_seek": "For whom do you seek support?",
+    "accept_privacy_policy": "I agree to the privacy policy and consent to the data I have entered being processed and forwarded to third parties (tandem organizations).",
+    "send": "Submit",
+    "successfully_sent": "Form submitted successfully. You will receive an email at ${your-email} to confirm your request shortly.",
+    "error_input": "Error: form cannot be submitted. Please check your inputs.",
+    "error_privacy": "Error: you have to accept the privacy policy in order to submit your request."
+  },
+  "positive": {
+    "alert": "Request confirmed",
+    "time": "We will now forward your request to a suitable tandem organization in your city. The organization will then contact you by email within 14 days.",
+    "process": "The tandem organization will contact you via email and explain everything to you. It may be possible that the organization has no free capacities at the moment and therefore adds you to their waiting list."
+  },
+  "negative": {
+    "title": "No suitable offer at the moment",
+    "description": "We have not found a suitable tandem program for you at the moment. Please try again in 1-2 weeks."
+  },
+  "description": {
+    "title": "Support for refugees in Germany",
+    "detail": "patenmatch.de matches refugees with people from Germany who want to support them and build new friendships."
+  },
+  "faq_1": {
+    "question": "What are tandems and what does Patenmatch.de do?",
+    "answer_1": "You are new in Germany and looking for support to arrive in a positive way? Do you want to connect and make new friends? Tandem programs bring newcomers together with people in Germany who want to help and make new friends. Together with your peer you can, for example, find your way around the city, meet new people or learn a new language.",
+    "answer_2": "Throughout Germany there are many tandem organizations in different cities and with different offers (e.g. for families, students, seniors). Patenmatch.de takes care of the search for you and forwards your request directly to a suitable organization in your area that meets your needs.",
+    "answer_3": "The participation in a tandem program is completely free of charge for you.",
+    "answer_4": "The vision of Patenmatch.de is to help all people with refugee backgrounds in Germany to find a suitable peer for themselves in order to arrive in Germany easier and faster."
+  },
+  "faq_2": {
+    "question": "What happens after clicking on “Submit”?",
+    "answer_1": "After you have registered at Patenmatch.de, you will receive an email to confirm your request.",
+    "answer_2": "We search in our database for a tandem organization that matches your request (e.g. in your region).",
+    "answer_3": "The organization will receive a notification that you would like to be matched with a peer. You should receive a response from the organization within 2 weeks after your registration."
+  },
+  "faq_3": {
+    "question": "Who operates Patenmatch.de?",
+    "answer_1": "Patenmatch.de was started and is operated by ProjectTogether. ProjectTogether is a non-profit organization that enables social transformation through new forms of collaboration.",
+    "answer_2": "The organization initiated Alliance4Ukraine a few days after the Russian attack on Ukraine began. Alliance4Ukraine is an alliance of over 400 organizations to support refugees from Ukraine as well as from all other countries in Germany. The alliance is under the joint patronage of the Federal Minister of the Interior, and the Federal Government Commissioner for Migration, Integration and Refugees."
+  },
+  "faq_4": {
+    "question": "Which organizations are part of Patenmatch.de?",
+    "answer_1": "Patenmatch.de bundles a large number of peer-matching organizations across Germany. The organizations are independent and act free from each other. All participating players are non-profit and run by charities, governmental organizations or NGOs. Participants include the German Red Cross, Start with a Friend, Balu und Du and various volunteer agencies.",
+    "answer_2": "In addition, the nonprofit organization ProjectTogether, as the initiator of Patenmatch.de, is in close exchange with the Federal Ministry of Family Affairs and the Federal Ministry of the Interior."
+  }
 }

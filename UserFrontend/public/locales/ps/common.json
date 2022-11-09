@@ -1,0 +1,61 @@
+{
+  "headline": "",
+  "subtitle": "",
+  "tandem_description": "",
+  "how_works": {
+    "heading": "",
+    "one": "",
+    "two": "",
+    "three": ""
+  },
+  "language_notice": "",
+  "match_query": {
+    "heading": "",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "zip_code": "",
+    "whom_seek": "",
+    "accept_privacy_policy": "",
+    "send": "",
+    "successfully_sent": "",
+    "error_input": "",
+    "error_privacy": ""
+  },
+  "positive": {
+    "alert": "",
+    "time": "",
+    "process": ""
+  },
+  "negative": {
+    "title": "",
+    "description": ""
+  },
+  "description": {
+    "title": "",
+    "detail": ""
+  },
+  "faq_1": {
+    "question": "",
+    "answer_1": "",
+    "answer_2": "",
+    "answer_3": "",
+    "answer_4": ""
+  },
+  "faq_2": {
+    "question": "",
+    "answer_1": "",
+    "answer_2": "",
+    "answer_3": ""
+  },
+  "faq_3": {
+    "question": "",
+    "answer_1": "",
+    "answer_2": ""
+  },
+  "faq_4": {
+    "question": "",
+    "answer_1": "",
+    "answer_2": ""
+  }
+}
