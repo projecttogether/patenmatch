@@ -65,32 +65,36 @@ public class QaProcessService
         var numEmailsSent = 0;
         foreach (var matchStat in matchStats)
         {
-            // If something doesn't work for some email, continue with the others
+            // Generate token that includes the matchstat object
+            // We need the full match stat here, because we will need to deanonymize in the future
+            // based upon the email
+            var token = _tokenService.EncodeToken(matchStat, ReportTokenLifetime);
+            var contactedUrl = _urlGenerator.GenerateQaResultUrl(token, true);
+            var nonContactedUrl = _urlGenerator.GenerateQaResultUrl(token, false);
+
+            // Format and send email
+            // If something doesn't work for some email, continue with the others, but still anonymize
+            // and mark QaState as finished
             try
             {
-                // Generate token that includes the matchstat object
-                // We need the full match stat here, because we will need to deanonymize in the future
-                // based upon the email
-                var token = _tokenService.EncodeToken(matchStat, ReportTokenLifetime);
-                var contactedUrl = _urlGenerator.GenerateQaResultUrl(token, true);
-                var nonContactedUrl = _urlGenerator.GenerateQaResultUrl(token, false);
-
-                // Format and send email
                 var formattedEmail = _emailTemplateService.FormatQaRequestToUser(matchStat, contactedUrl, nonContactedUrl);
-                await _emailSendService.Send(matchStat.Email, formattedEmail.Subject, formattedEmail.HtmlContent,
-                    formattedEmail.TextContent);
+                if (!string.IsNullOrEmpty(matchStat.Email)) // Ignore already anonymized entries
+                {
+                    await _emailSendService.Send(matchStat.Email, formattedEmail.Subject, formattedEmail.HtmlContent,
+                        formattedEmail.TextContent);
 
-                // Change the state and anonymize them immediately
-                matchStat.Anonymize();
-                matchStat.QaState = MatchStatQaState.EmailSent;
-                await _matchStatRepository.Update(matchStat);
-
-                ++numEmailsSent;
+                    ++numEmailsSent;
+                }
             }
             catch (Exception e)
             {
                 _logger.LogError(e, "error sending email");
             }
+
+            // Change the state and anonymize them immediately
+            matchStat.Anonymize();
+            matchStat.QaState = MatchStatQaState.EmailSent;
+            await _matchStatRepository.Update(matchStat);
         }
 
         return new QaProcessStats()
