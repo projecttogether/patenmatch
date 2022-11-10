@@ -2,7 +2,7 @@ const Section = ({ children, padding }) => {
   return (
     <div
       className={`${
-        padding ? "px-4 py-4" : ""
+        padding ? "px-8 py-8" : ""
       } w-full rounded-md bg-white shadow`}
     >
       {children}

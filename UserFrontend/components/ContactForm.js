@@ -2,6 +2,8 @@ import { StaticI18nLink } from "../components/StaticI18nLink"
 import { Listbox } from "@headlessui/react"
 import Modal from "./Modal"
 
+import { Trans } from "next-i18next"
+
 import { useState } from "react"
 import { useEffect } from "react"
 
@@ -141,7 +143,7 @@ const ContactForm = ({ targetGroups, language, t }) => {
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
             />
           </div>
-          <div className="col-span-4 md:col-span-2">
+          <div className="col-span-4 md:col-span-4">
             <div className="flex justify-between">
               <label
                 htmlFor="email"
@@ -164,7 +166,7 @@ const ContactForm = ({ targetGroups, language, t }) => {
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
             />
           </div>
-          <div className="col-span-4 md:col-span-2">
+          <div className="col-span-4 md:col-span-4">
             <label
               htmlFor="postal_address"
               className="block text-sm font-medium text-gray-700"
@@ -186,7 +188,7 @@ const ContactForm = ({ targetGroups, language, t }) => {
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
             />
           </div>
-          <div className="col-span-4 md:col-span-2">
+          <div className="col-span-4 md:col-span-4">
             <label
               htmlFor="target_group"
               className="block text-sm font-medium text-gray-700"
@@ -244,8 +246,8 @@ const ContactForm = ({ targetGroups, language, t }) => {
                 ))}
             </div>
           </div>
-          <fieldset className="col-span-4 md:col-span-2">
-            <div className="space-y-4 sm:mt-4">
+          <fieldset className="col-span-4 md:col-span-4">
+            <div className="space-y-4 ">
               <div className="flex items-start">
                 <div className="flex h-5 items-center">
                   <input
@@ -267,7 +269,14 @@ const ContactForm = ({ targetGroups, language, t }) => {
                     htmlFor="accept_privacy_policy"
                     className="font-medium text-gray-700"
                   >
-                    {t("match_query.accept_privacy_policy")}
+                    I agree to the{" "}
+                    <StaticI18nLink href="/privacy">
+                      <span className="cursor-pointer underline">
+                        privacy policy
+                      </span>
+                    </StaticI18nLink>{" "}
+                    and consent to the data I have entered being processed and
+                    forwarded to third parties (tandem organizations).
                     {/* Hiermit stimme ich der{" "}
                     <StaticI18nLink href="/datenschutz">
                       <span className="cursor-pointer underline">
