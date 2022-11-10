@@ -5,7 +5,7 @@ import Modal from "./Modal"
 import { useState } from "react"
 import { useEffect } from "react"
 
-const ContactForm = ({ targetGroups, language }) => {
+const ContactForm = ({ targetGroups, language, t }) => {
   const API_URL = "https://api.staging.patenmatch.de"
   const INTEGRATION_NAME = "integration-example"
 
@@ -32,11 +32,10 @@ const ContactForm = ({ targetGroups, language }) => {
   })
 
   const handleSubmit = async (event) => {
-    // Stop the form from submitting and refreshing the page.
-    event.preventDefault()
+    event.preventDefault() // Stop the form from submitting and refreshing the page.
 
     if (formData.accept_privacy_policy == false) {
-      return <p>Test Return</p>
+      setSubmissionState("acceptPrivacyPolicyNotice")
     } else {
       const JSONdata = JSON.stringify(formData)
       const endpoint = `${API_URL}/v1/match_query?redirect_url=${formData.redirect_url}`
@@ -58,14 +57,21 @@ const ContactForm = ({ targetGroups, language }) => {
     }
   }
 
-  const SubmissionFeedbackText = ({ state }) => {
+  const SubmissionFeedbackText = ({ state, t }) => {
     if (state) {
       const successState = state
-      setSubmissionState(undefined)
       return successState === "success" ? (
-        <Modal title="Erfolgreich abgeschickt" text="" />
+        <Modal
+          title={t("match_query.successfully_sent")}
+          text=""
+          callback={() => setSubmissionState(undefined)}
+        />
       ) : (
-        <Modal title="Fehler. Überprüfe die Eingaben" text="" />
+        <Modal
+          title={t("match_query.error_input")}
+          text=""
+          callback={() => setSubmissionState(undefined)}
+        />
       )
     } else {
       return null
@@ -98,7 +104,7 @@ const ContactForm = ({ targetGroups, language }) => {
               htmlFor="first_name"
               className="block text-sm font-medium text-gray-700"
             >
-              Vorname
+              {t("match_query.first_name")}
             </label>
             <input
               type="text"
@@ -119,7 +125,7 @@ const ContactForm = ({ targetGroups, language }) => {
               htmlFor="last_name"
               className="block text-sm font-medium text-gray-700"
             >
-              Nachname
+              {t("match_query.last_name")}
             </label>
             <input
               type="text"
@@ -136,12 +142,14 @@ const ContactForm = ({ targetGroups, language }) => {
             />
           </div>
           <div className="col-span-4 md:col-span-2">
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
-            >
-              E-Mail
-            </label>
+            <div className="flex justify-between">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-gray-700"
+              >
+                {t("match_query.email")}
+              </label>
+            </div>
             <input
               type="text"
               name="email"
@@ -161,7 +169,7 @@ const ContactForm = ({ targetGroups, language }) => {
               htmlFor="postal_address"
               className="block text-sm font-medium text-gray-700"
             >
-              Postleitzahl
+              {t("match_query.zip_code")}
             </label>
             <input
               type="text"
@@ -183,7 +191,7 @@ const ContactForm = ({ targetGroups, language }) => {
               htmlFor="target_group"
               className="block text-sm font-medium text-gray-700"
             >
-              Für wen suchst Du einen Paten oder eine Patin?
+              {t("match_query.whom_seek")}
             </label>
 
             <Listbox
@@ -259,7 +267,8 @@ const ContactForm = ({ targetGroups, language }) => {
                     htmlFor="accept_privacy_policy"
                     className="font-medium text-gray-700"
                   >
-                    Hiermit stimme ich der{" "}
+                    {t("match_query.accept_privacy_policy")}
+                    {/* Hiermit stimme ich der{" "}
                     <StaticI18nLink href="/datenschutz">
                       <span className="cursor-pointer underline">
                         Datenschutzerklärung
@@ -267,7 +276,7 @@ const ContactForm = ({ targetGroups, language }) => {
                     </StaticI18nLink>{" "}
                     zu und bin damit einverstanden, dass die von mir
                     eingegebenen Daten verarbeitet und an Dritte
-                    (Patenschaftsorganisationen) weitergeleitet werden.
+                    (Patenschaftsorganisationen) weitergeleitet werden. */}
                   </label>
                 </div>
               </div>
@@ -279,10 +288,10 @@ const ContactForm = ({ targetGroups, language }) => {
             type="submit"
             className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-6"
           >
-            Absenden
+            {t("match_query.send")}
           </button>
         </div>
-        <SubmissionFeedbackText state={submissionState} />
+        <SubmissionFeedbackText state={submissionState} t={t} />
       </form>
     </div>
   )
