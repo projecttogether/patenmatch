@@ -32,13 +32,13 @@ const LanguageNotice = ({ t }) => {
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
-            stroke-width="1.5"
+            strokeWidth="1.5"
             stroke="currentColor"
             className="h-6 w-6"
           >
             <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
             />
           </svg>
@@ -79,42 +79,60 @@ const Faq = ({ t }) => {
     [t("faq_4.question")]: `${t("faq_4.answer_1")} ${t("faq_4.answer_2")}`,
   }
 
-  return Object.entries(faq_list).map(([question, answer], index) => {
-    return (
-      <Disclosure key={index} as="div" className="mt-2 first:mt-0">
-        {({ open }) => (
-          <>
-            <Disclosure.Button className="flex w-full justify-between rounded-lg bg-slate-100 px-4 py-4 text-left text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring focus-visible:ring-slate-500 focus-visible:ring-opacity-75">
-              <span>{question}</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="2.5"
-                stroke="currentColor"
-                className={`${
-                  open ? "rotate-180 transform" : "rotate-0"
-                } "h-4 text-slate-700"  w-4`}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                />
-              </svg>
-            </Disclosure.Button>
-            <Disclosure.Panel className="px-4 pt-4 pb-2 text-sm text-gray-500">
-              {answer}
-            </Disclosure.Panel>
-          </>
-        )}
-      </Disclosure>
-    )
-  })
+  return (
+    <div>
+      {Object.entries(faq_list).map(([question, answer], index) => {
+        return (
+          <Disclosure key={index} as="div" className="mt-2 first:mt-0">
+            {({ open }) => (
+              <>
+                <Disclosure.Button className="flex w-full justify-between rounded-lg bg-slate-100 px-4 py-4 text-left text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring focus-visible:ring-slate-500 focus-visible:ring-opacity-75">
+                  <span>{question}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="2.5"
+                    stroke="currentColor"
+                    className={`${
+                      open ? "rotate-180 transform" : "rotate-0"
+                    } "h-4 text-slate-700"  w-4`}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                    />
+                  </svg>
+                </Disclosure.Button>
+                <Transition
+                  show={open}
+                  enter="transition duration-30 ease-out"
+                  enterFrom="transform scale-100 opacity-0"
+                  enterTo="transform scale-100 opacity-100"
+                  leave="transition duration-30 ease-out"
+                  leaveFrom="transform scale-100 opacity-100"
+                  leaveTo="transform scale-100 opacity-0"
+                >
+                  <Disclosure.Panel
+                    className="px-4 pt-4 pb-2 text-sm text-gray-500"
+                    static
+                  >
+                    {answer}
+                  </Disclosure.Panel>
+                </Transition>
+              </>
+            )}
+          </Disclosure>
+        )
+      })}
+    </div>
+  )
 }
 
 const Homepage = ({ targetGroupsFallback }) => {
   const { t, i18n } = useTranslation("common")
+
   const router = useRouter()
   const matchFound = router.query?.match_found
 
@@ -152,6 +170,7 @@ const Homepage = ({ targetGroupsFallback }) => {
               ? `${t("positive.time")} ${t("positive.process")}`
               : `${t("negative.description")}`
           }
+          callback={() => null}
         ></Modal>
       )}
       <Container>
@@ -159,11 +178,13 @@ const Homepage = ({ targetGroupsFallback }) => {
           <div className="h-4" />
           <Section padding={false}>
             <HeroImage>{t("headline")}</HeroImage>
-            <div className="px-4 py-4">
-              <h4 className="text-lg font-medium">{t("subtitle")}</h4>
+            <div className="px-8 py-8">
+              <h4 className="text-xl font-medium">{t("subtitle")}</h4>
+              <div className="h-2" />
               <p className="text-sm">{t("tandem_description")}</p>
-              <div className="h-4" />
-              <h4 className="text-lg font-medium ">{t("how_works.heading")}</h4>
+              <div className="h-8" />
+              <h4 className="text-xl font-medium ">{t("how_works.heading")}</h4>
+              <div className="h-2" />
               <ol className="list-inside list-decimal text-sm">
                 <li>{t("how_works.one")}</li>
                 <li>{t("how_works.two")}</li>
@@ -179,7 +200,8 @@ const Homepage = ({ targetGroupsFallback }) => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-lg font-medium">{t("match_query.heading")}</h4>
+            <h4 className="text-xl font-medium">{t("match_query.heading")}</h4>
+            <div className="h-4" />
             <ContactForm
               targetGroups={data || targetGroupsFallback}
               language={i18n.language}
@@ -188,12 +210,14 @@ const Homepage = ({ targetGroupsFallback }) => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-lg font-medium">Mehr über patenmatch</h4>
+            <h4 className="text-xl font-medium">Mehr über patenmatch</h4>
+            <div className="h-4" />
             <Faq t={t}></Faq>
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-lg font-medium">Patenschaftsorganisationen</h4>
+            <h4 className="text-xl font-medium">Patenschaftsorganisationen</h4>
+            <div className="h-4" />
             <LogoGrid logoPaths={logoPaths}></LogoGrid>
             <p>... und viele mehr!</p>
           </Section>
