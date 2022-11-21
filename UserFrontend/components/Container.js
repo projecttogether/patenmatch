@@ -8,7 +8,7 @@ import styles from "../styles/Container.module.css"
 export default function Container(props) {
   const { children, ...customMeta } = props
   const meta = {
-    title: "DEVELOP",
+    title: "Support for refugees in Germany",
     ...customMeta,
   }
 
@@ -18,6 +18,10 @@ export default function Container(props) {
       <div className="flex flex-col items-center bg-sky-50 px-2 font-sans md:px-8">
         <Head>
           <title>{meta.title}</title>
+          <meta
+            name="viewport"
+            content="initial-scale=1.0, width=device-width"
+          />
         </Head>
 
         <main id="skip" className="flex w-full flex-col pb-16 ">
@@ -31,7 +35,6 @@ export default function Container(props) {
 
 export function PrivacyContainer(props) {
   const { children, ...customMeta } = props
-  // const router = useRouter()
   const meta = {
     title: "DEVELOP",
     ...customMeta,
@@ -43,10 +46,15 @@ export function PrivacyContainer(props) {
       <div className="flex flex-col items-center bg-sky-50 font-sans">
         <Head>
           <title>{meta.title}</title>
+          <meta
+            name="viewport"
+            content="initial-scale=1.0, width=device-width"
+          />
         </Head>
-
-        <main id="skip" className="flex w-full max-w-7xl flex-col px-2 md:px-8">
+        <div className="h-4" />
+        <main id="skip" className="flex w-full flex-col px-2  md:px-8">
           <div className={styles.post}>{children}</div>
+          <div className="h-8" />
           <Footer />
         </main>
       </div>
