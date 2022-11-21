@@ -2,8 +2,6 @@ import { StaticI18nLink } from "../components/StaticI18nLink"
 import { Listbox } from "@headlessui/react"
 import Modal from "./Modal"
 
-import { Trans } from "next-i18next"
-
 import { useState } from "react"
 import { useEffect } from "react"
 
@@ -11,7 +9,7 @@ const ContactForm = ({ targetGroups, language, t }) => {
   const API_URL = "https://api.staging.patenmatch.de"
   const INTEGRATION_NAME = "integration-example"
 
-  // Runs when component mounted, needed bc window is only defined when component finished mounting
+  // Runs when component mounted, needed because 'window' is only defined when component finished mounting
   useEffect(() => {
     setFormData((prevState) => ({
       ...prevState,
@@ -265,28 +263,16 @@ const ContactForm = ({ targetGroups, language, t }) => {
                   />
                 </div>
                 <div className="text-sm ltr:ml-3 rtl:mr-3">
-                  <label
-                    htmlFor="accept_privacy_policy"
-                    className="font-medium text-gray-700"
-                  >
-                    I agree to the{" "}
-                    <StaticI18nLink href="/privacy">
-                      <span className="cursor-pointer underline">
-                        privacy policy
-                      </span>
-                    </StaticI18nLink>{" "}
-                    and consent to the data I have entered being processed and
-                    forwarded to third parties (tandem organizations).
-                    {/* Hiermit stimme ich der{" "}
-                    <StaticI18nLink href="/datenschutz">
-                      <span className="cursor-pointer underline">
-                        Datenschutzerklärung
-                      </span>
-                    </StaticI18nLink>{" "}
-                    zu und bin damit einverstanden, dass die von mir
-                    eingegebenen Daten verarbeitet und an Dritte
-                    (Patenschaftsorganisationen) weitergeleitet werden. */}
-                  </label>
+                  <StaticI18nLink href="/privacy">
+                    <label
+                      htmlFor="accept_privacy_policy"
+                      className="cursor-pointer font-medium text-gray-700 underline"
+                    >
+                      I agree to the privacy policy and consent to the data I
+                      have entered being processed and forwarded to third
+                      parties (tandem organizations).
+                    </label>
+                  </StaticI18nLink>
                 </div>
               </div>
             </div>
