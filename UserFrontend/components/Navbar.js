@@ -10,7 +10,7 @@ import { use } from "i18next"
 const navigation = [
   // TODO: Current site should be true for the page that is currently viewed
   { name: "Home", href: "/", current: true },
-  { name: "About", href: "/about", current: false },
+  // { name: "About", href: "/about", current: false },
 ]
 
 const isCurrentPath = (routerPath, menuItemPath) => {
