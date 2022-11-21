@@ -10,7 +10,7 @@ export default function Footer() {
       <div className=" flex grow flex-col justify-between pb-4 md:flex-row">
         <h3 className="text-2xl">patenmatch.de</h3>
         <div className="flex flex-col pt-4 md:flex-row md:space-x-4 md:pt-0">
-          <Link href="/privacy">Datenschutzerklärung</Link>
+          <StaticI18nLink href="/privacy">Datenschutzerklärung</StaticI18nLink>
           <Link href="https://projecttogether.org/impressum">Impressum</Link>
         </div>
       </div>
