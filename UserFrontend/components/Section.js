@@ -1,4 +1,4 @@
-const Section = ({ children, padding }) => {
+const Section = ({ children, padding = true }) => {
   return (
     <div
       className={`${
@@ -8,10 +8,6 @@ const Section = ({ children, padding }) => {
       {children}
     </div>
   )
-}
-
-Section.defaultProps = {
-  padding: true,
 }
 
 export default Section
