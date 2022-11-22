@@ -57,12 +57,14 @@ const ContactForm = ({ targetGroups, language, t }) => {
     }
   }
 
-  const SubmissionFeedbackText = ({ state, t }) => {
-    if (state) {
-      const successState = state
-      return successState === "success" ? (
+  // Feedback Modal that is shown after form submission
+  const SubmissionFeedbackModal = ({ submissionState, submissionEmail, t }) => {
+    if (submissionState) {
+      return submissionState === "success" ? (
         <Modal
-          title={t("match_query.successfully_sent")}
+          title={t("match_query.successfully_sent", {
+            email: submissionEmail,
+          })}
           text=""
           callback={() => setSubmissionState(undefined)}
         />
@@ -263,16 +265,16 @@ const ContactForm = ({ targetGroups, language, t }) => {
                   />
                 </div>
                 <div className="text-sm ltr:ml-3 rtl:mr-3">
-                  <StaticI18nLink href="/privacy">
-                    <label
-                      htmlFor="accept_privacy_policy"
-                      className="cursor-pointer font-medium text-gray-700 underline"
-                    >
+                  <label
+                    htmlFor="accept_privacy_policy"
+                    className="cursor-pointer font-medium text-gray-700 underline decoration-dotted decoration-1 underline-offset-4"
+                  >
+                    <StaticI18nLink href="/privacy">
                       I agree to the privacy policy and consent to the data I
                       have entered being processed and forwarded to third
                       parties (tandem organizations).
-                    </label>
-                  </StaticI18nLink>
+                    </StaticI18nLink>
+                  </label>
                 </div>
               </div>
             </div>
@@ -286,7 +288,11 @@ const ContactForm = ({ targetGroups, language, t }) => {
             {t("match_query.send")}
           </button>
         </div>
-        <SubmissionFeedbackText state={submissionState} t={t} />
+        <SubmissionFeedbackModal
+          submissionState={submissionState}
+          submissionEmail={formData.email}
+          t={t}
+        />
       </form>
     </div>
   )
