@@ -280,7 +280,7 @@ const ContactForm = ({ targetGroups, language, t }) => {
             </div>
           </fieldset>
         </div>
-        <div className="py-3 text-center sm:text-right">
+        <div className="pt-6 text-center sm:text-right">
           <button
             type="submit"
             className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-6"
