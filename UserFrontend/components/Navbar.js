@@ -1,17 +1,10 @@
 import LanguageMenu from "./LanguageMenu"
-
 import { Disclosure } from "@headlessui/react"
-
 import { MenuLink } from "./StaticI18nLink"
 
 import { useRouter } from "next/router"
-import { use } from "i18next"
 
-const navigation = [
-  // TODO: Current site should be true for the page that is currently viewed
-  { name: "Home", href: "/", current: true },
-  // { name: "About", href: "/about", current: false },
-]
+const navigation = [{ name: "Home", href: "/", current: true }]
 
 const isCurrentPath = (routerPath, menuItemPath) => {
   if (routerPath.endsWith(menuItemPath)) {
@@ -101,9 +94,9 @@ export default function Navbar() {
                         href={item.href}
                         className={`${
                           isCurrentPath(router.pathname, item.href)
-                            ? "bg-slate-500 text-white"
-                            : " text-slate-500 hover:bg-slate-500 hover:text-white"
-                        } rounded-md px-3 py-2 text-sm font-medium`}
+                            ? "font-medium"
+                            : "font-medium"
+                        } rounded-md px-3 py-2 text-sm font-medium text-slate-500 hover:underline hover:decoration-slate-500 hover:decoration-2 hover:underline-offset-4`}
                         aria-current={item.current ? "page" : undefined}
                       >
                         {item.name}
@@ -119,7 +112,7 @@ export default function Navbar() {
           </div>
 
           <Disclosure.Panel className="sm:hidden">
-            <div className=" space-y-1 px-2 pt-2 pb-3">
+            <div className="space-y-1 px-2 pt-2 pb-3">
               {navigation.map((item) => (
                 <MenuLink
                   key={item.name}
