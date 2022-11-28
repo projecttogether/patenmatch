@@ -11,7 +11,6 @@ namespace BuddyBackendApi.Controllers;
 [ApiController]
 [Route("v{version:apiVersion}/[controller]")]
 [ApiVersion("1.0")]
-[ApiKey]
 public class OrganizationController : ControllerBase
 {
     private readonly IOrganizationRepository _organizationRepository;
@@ -25,6 +24,7 @@ public class OrganizationController : ControllerBase
     }
 
     [HttpPost]
+    [ApiKey]
     public async Task<IActionResult> Create(CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
@@ -52,10 +52,25 @@ public class OrganizationController : ControllerBase
     }
 
     [HttpGet]
+    [ApiKey]
     public async Task<IActionResult> FindAll()
     {
         var organizations = await _organizationRepository.FindAll();
         return Ok(organizations.Select(OrganizationOutput.From));
+    }
+
+    /// <summary>
+    /// Returns a list of organizations for the generated privacy policy list
+    /// </summary>
+    /// <returns></returns>
+    [HttpGet("for_privacy_policy")]
+    public async Task<IActionResult> FindAllForPrivacyPolicy()
+    {
+        var organizations = await _organizationRepository.FindAll();
+        return Ok(organizations.Select(org => new OrganizationPrivacyPolicyOutput
+        {
+            Name = org.Name
+        }));
     }
 
     /// <summary>
@@ -64,6 +79,7 @@ public class OrganizationController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpGet("{id}")]
+    [ApiKey]
     public async Task<IActionResult> FindById(Guid id)
     {
         var organization = await _organizationRepository.FindById(id);
@@ -79,6 +95,7 @@ public class OrganizationController : ControllerBase
     /// <param name="id"></param>
     /// <returns></returns>
     [HttpDelete("{id}")]
+    [ApiKey]
     public async Task<IActionResult> Delete(Guid id)
     {
         await _organizationRepository.DeleteOrganization(id);
@@ -86,6 +103,7 @@ public class OrganizationController : ControllerBase
     }
 
     [HttpPut("{id}")]
+    [ApiKey]
     public async Task<IActionResult> Update(Guid id, CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
