@@ -18,7 +18,7 @@
     "whom_seek": "For whom do you seek support?",
     "accept_privacy_policy": "I agree to the privacy policy and consent to the data I have entered being processed and forwarded to third parties (tandem organizations).",
     "send": "Submit",
-    "successfully_sent": "Form submitted successfully. You will receive an email at ${your-email} to confirm your request shortly.",
+    "successfully_sent": "Form submitted successfully. You will receive an email at {{email}} to confirm your request shortly.",
     "error_input": "Error: form cannot be submitted. Please check your inputs.",
     "error_privacy": "Error: you have to accept the privacy policy in order to submit your request."
   },
