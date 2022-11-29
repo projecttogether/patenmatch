@@ -1,0 +1,61 @@
+{
+  "headline": "Yerel arkadaşlarınızı bulun",
+  "subtitle": "Tandem programları, Almanya'ya yeni gelen mülteciler ile Almanya'dan yardım etmek ve yeni dostluklar kurmak isteyen insanları buluşturuyor.",
+  "tandem_description": "Tandem partneriniz sizi Almanya'da iyi bir başlangıç ​​yapabilmeniz için destekler (örn. spor, kültür, üniversite, yemek pişirme, arkadaşlıklar...). Almanya genelinde birçok farklı tandem programı bulunmaktadır. Şehrinizde size ve ihtiyaçlarınıza uygun bir tandem programı bulacağız.",
+  "how_works": {
+    "heading": "Sistem nasıl çalışır?",
+    "one": "Formu doldurun ve göndere tıklayın.",
+    "two": "Talebinizi uygun bir tandem programına iletiyoruz.",
+    "three": "Tandem programı, sizi şehrinizdeki uygun bir tandem partner ile buluşturup buluşturamayacaklarını size bildirecektir."
+  },
+  "language_notice": "Mevcut durumda tüm dilleri konuşan yeterli sayıda kişi bulunmadığından temel İngilizce veya Almanca iletişim becerilerine sahip olmanız gerektiğini lütfen unutmayın.",
+  "match_query": {
+    "heading": "Form",
+    "first_name": "Adınız",
+    "last_name": "Soyadınız",
+    "email": "E-Mail",
+    "zip_code": "Posta kodu",
+    "whom_seek": "Kimin için destek arıyorsunuz?",
+    "accept_privacy_policy": "Gizlilik politikasını kabul ediyorum ve girdiğim verilerin kullanılmasına ve üçüncü taraflara (tandem kuruluşlar) iletilmesine izin veriyorum.",
+    "send": "Gönder",
+    "successfully_sent": "Form başarıyla gönderildi. Kısa süre içinde talebinizi onaylamak için ${your-email} adresine bir e-posta alacaksınız.",
+    "error_input": "Hata: Form gönderilemiyor. Lütfen girişlerinizi kontrol edin.",
+    "error_privacy": "Hata: Talebinizi göndermek için gizlilik politikasını kabul etmeniz gerekiyor."
+  },
+  "positive": {
+    "alert": "Talep onaylandı",
+    "time": "Talebinizi şehrinizdeki uygun bir tandem organizasyonuna ileteceğiz. Kuruluş 14 gün içinde sizinle e-posta yoluyla iletişime geçecektir.",
+    "process": "Tandem organizasyonu sizinle e-posta yoluyla iletişime geçecek ve size her şeyi açıklayacaktır. Kuruluşun şu anda boş kapasitesi olmaması ve bu nedenle sizi bekleme listesine eklemesi mümkün olabilir."
+  },
+  "negative": {
+    "title": "Şu anda uygun bir eşleşme bulunamadı",
+    "description": "Şu anda sizin için uygun bir tandem programı bulamadık. Lütfen 1-2 hafta sonra tekrar deneyin."
+  },
+  "description": {
+    "title": "Almanya'daki mültecilere destek",
+    "detail": "patenmatch.de, mültecileri Almanya'dan onları desteklemek ve yeni dostluklar kurmak isteyen insanlarla eşleştiriyor."
+  },
+  "faq_1": {
+    "question": "Tandem nedir ve Patenmatch.de ne yapar?",
+    "answer_1": "Almanya'da yenisiniz ve olumlu bir başlangıç için destek mi arıyorsunuz? Bağlanmak ve yeni arkadaşlar edinmek ister misiniz? Tandem programları yeni gelenleri Almanya'da yardım etmek ve yeni arkadaşlar edinmek isteyen insanlarla bir araya getiriyor. Örneğin tandem partnerinizle birlikte şehirde yolunuzu bulabilir, yeni insanlarla tanışabilir veya yeni bir dil öğrenebilirsiniz.",
+    "answer_2": "Almanya'nın her yerinde, farklı şehirlerde ve farklı tekliflerle (örneğin aileler, öğrenciler, yaşlılar için) birçok tandem organizasyonu vardır. Patenmatch.de sizin için arama yapar ve talebinizi doğrudan bölgenizdeki ihtiyaçlarınızı karşılayan uygun bir kuruluşa iletir.",
+    "answer_3": "Tandem programına katılım sizin için tamamen ücretsizdir.",
+    "answer_4": "Patenmatch.de'nin vizyonu, Almanya'daki mülteci geçmişine sahip tüm insanların Almanya'ya daha kolay ve hızlı gelebilmeleri için kendilerine uygun bir tandem partner bulmalarına yardımcı olmaktır."
+  },
+  "faq_2": {
+    "question": "“Gönder”e tıkladıktan sonra ne olur?",
+    "answer_1": "Patenmatch.de'ye kaydolduktan sonra, talebinizi onaylamak için bir e-posta alacaksınız.",
+    "answer_2": "Veri tabanımızda talebinize uyan bir tandem organizasyonu ararız (örneğin bölgenizde).",
+    "answer_3": "Kuruluş, bir tandem partneri eşleşmek istediğinize dair bir bildirim alacaktır. Kaydınızın ardından 2 hafta içinde kuruluştan bir yanıt almalısınız."
+  },
+  "faq_3": {
+    "question": "Patenmatch.de'yi kim yönetiyor?",
+    "answer_1": "Patenmatch.de, ProjectTogether tarafından başlatıldı ve yönetiliyor. ProjectTogether, yeni işbirliği biçimleri aracılığıyla sosyal dönüşüme olanak sağlayan kar amacı gütmeyen bir kuruluştur.",
+    "answer_2": "Organizasyin, Rusya'nın Ukrayna'ya saldırısının başlamasından birkaç gün sonra Alliance4Ukraine'i başlattı. Alliance4Ukraine, Ukrayna'dan ve Almanya'daki diğer tüm ülkelerden gelen mültecileri desteklemek için 400'den fazla kuruluşun bir ittifakıdır. İttifak, Federal İçişleri Bakanı ile Federal Hükümet Göç, Uyum ve Mülteci Komiseri'nin ortak himayesi altındadır."
+  },
+  "faq_4": {
+    "question": "Hangi kuruluşlar Patenmatch.de'nin bir parçasıdır?",
+    "answer_1": "Patenmatch.de, Almanya genelinde çok sayıda eş eşleştirme organizasyonunu bir araya getiriyor. Örgütler bağımsızdır ve birbirlerinden bağımsız hareket ederler. Katılan tüm kurumlar kar amacı gütmez ve hayır kurumları, devlet kurumları veya STK'lar tarafından yönetilir. Katılımcılar arasında Deutsche Rote Kreuz, Start with a Friend, Balu und Du ve çeşitli gönüllü kuruluşlar yer alıyor.",
+    "answer_2": "Ayrıca, kar amacı gütmeyen kuruluş ProjectTogether, Patenmatch.de'nin başlatıcısı olarak, Federal Aile İşleri Bakanlığı ve Federal İçişleri Bakanlığı ile yakın ilişki içindedir."
+  }
+}

@@ -35,10 +35,18 @@ services:
       - integration-tests
 
   admin_frontend:
-    image: frontend
+    image: admin-frontend
     build: AdminFrontend
     ports:
       - 4200:80
+    profiles:
+      - with-full
+
+  user_frontend:
+    image: user-frontend
+    build: UserFrontend
+    ports:
+      - 3000:80
     profiles:
       - with-full
   
