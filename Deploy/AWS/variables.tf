@@ -38,6 +38,11 @@ variable "cert-arn" {
   default = "arn:aws:acm:eu-central-1:865207036790:certificate/d64c492a-fdc8-402c-995f-110384e2fe0f"
 }
 
+variable "cert-arn_cloud_distribution" {
+  type = string
+  default = "arn:aws:acm:us-east-1:865207036790:certificate/74e12d77-2f9b-410e-8dba-338d7a6148c8"
+}
+
 variable "postgres_password" {
   type = string
   sensitive = true

@@ -2,6 +2,7 @@
 resource "aws_s3_bucket" "user-frontend-staging" {
   bucket = "${var.prj_prefix}-user-frontend-staging"
   acl = "public-read"
+  policy = templatefile("templates/s3-public-policy.json", { bucket = "${var.prj_prefix}-user-frontend-staging" })
 
   cors_rule {
     allowed_headers = ["Authorization", "Content-Length"]
