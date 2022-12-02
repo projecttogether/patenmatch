@@ -57,5 +57,22 @@
     "question": "Which organizations are part of Patenmatch.de?",
     "answer_1": "Patenmatch.de bundles a large number of peer-matching organizations across Germany. The organizations are independent and act free from each other. All participating players are non-profit and run by charities, governmental organizations or NGOs. Participants include the German Red Cross, Start with a Friend, Balu und Du and various volunteer agencies.",
     "answer_2": "In addition, the nonprofit organization ProjectTogether, as the initiator of Patenmatch.de, is in close exchange with the Federal Ministry of Family Affairs and the Federal Ministry of the Interior."
+  },
+  "about_section": {
+    "header": "About patenmatch"
+  },
+  "tandem_organizations_section": {
+    "header": "Tandem programs",
+    "more": "... and many more!"
+  },
+  "privacy_policy": "I agree to the privacy policy and consent to the data I have entered being processed and forwarded to third parties (tandem organizations).",
+  "modal": {
+    "close_button": "Close"
+  },
+  "menu": {
+    "home": "Home"
+  },
+  "meta": {
+    "title": "patenmatch - Support for refugees in Germany"
   }
 }

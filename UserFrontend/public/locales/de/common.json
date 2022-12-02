@@ -8,7 +8,7 @@
     "two": "Wir leiten Deine Anfrage an ein passendes Patenschaftsprogramm weiter.",
     "three": "Das Patenschaftsprogramm meldet dir zurück, ob sie Dich mit einem passenden Paten oder Patin in Deiner Stadt verbinden können."
   },
-  "language_notice": "",
+  "language_notice": "Bitte beachten Sie, dass Sie über Grundkenntnisse der englischen oder deutschen Sprache verfügen müssen, da wir derzeit nicht genügend Kollegen haben, die andere Sprachen sprechen.",
   "match_query": {
     "heading": "Los geht's",
     "first_name": "Vorname",
@@ -57,5 +57,22 @@
     "question": "Welche Organisationen sind Teil von Patenmatch.de?",
     "answer_1": "Patenmatch.de bündelt eine große Anzahl von Patenschaftsorganisationen in ganz Deutschland. Die Organisationen sind dabei unabhängig und agieren frei voneinander. Alle teilnehmenden Akteure sind gemeinnützig und werden durch Wohlfahrtsverbände, staatlichen Organisationen oder NGOs betrieben. Mit dabei sind unter anderem das Deutsche Rote Kreuz, Start with a Friend, Balu und Du und verschiedene Freiwilligenagenturen.",
     "answer_2": "Zudem steht die gemeinnützige Organisation ProjectTogether als Initiator von Patenmatch.de im engen Austausch mit den Bundesfamilienministerium sowie dem Bundesinnenministerium."
+  },
+  "about_section": {
+    "header": "Mehr über patenmatch"
+  },
+  "tandem_organizations_section": {
+    "header": "Patenschaftsorganisationen",
+    "more": "... und viele mehr!"
+  },
+  "privacy_policy": "Hiermit stimme ich der Datenschutzerklärung zu und bin damit einverstanden, dass die von mir eingegebenen Daten verarbeitet und an Dritte (Patenschaftsorganisationen) weitergeleitet werden.",
+  "modal": {
+    "close_button": "Schließen"
+  },
+  "menu": {
+    "home": "Start"
+  },
+  "meta": {
+    "title": "patenmatch - Unterstützung für Geflüchtete in Deutschland"
   }
 }

@@ -18,7 +18,7 @@
     "whom_seek": "Kimin için destek arıyorsunuz?",
     "accept_privacy_policy": "Gizlilik politikasını kabul ediyorum ve girdiğim verilerin kullanılmasına ve üçüncü taraflara (tandem kuruluşlar) iletilmesine izin veriyorum.",
     "send": "Gönder",
-    "successfully_sent": "Form başarıyla gönderildi. Kısa süre içinde talebinizi onaylamak için ${your-email} adresine bir e-posta alacaksınız.",
+    "successfully_sent": "Form başarıyla gönderildi. Kısa süre içinde talebinizi onaylamak için {{email}} adresine bir e-posta alacaksınız.",
     "error_input": "Hata: Form gönderilemiyor. Lütfen girişlerinizi kontrol edin.",
     "error_privacy": "Hata: Talebinizi göndermek için gizlilik politikasını kabul etmeniz gerekiyor."
   },
@@ -57,5 +57,22 @@
     "question": "Hangi kuruluşlar Patenmatch.de'nin bir parçasıdır?",
     "answer_1": "Patenmatch.de, Almanya genelinde çok sayıda eş eşleştirme organizasyonunu bir araya getiriyor. Örgütler bağımsızdır ve birbirlerinden bağımsız hareket ederler. Katılan tüm kurumlar kar amacı gütmez ve hayır kurumları, devlet kurumları veya STK'lar tarafından yönetilir. Katılımcılar arasında Deutsche Rote Kreuz, Start with a Friend, Balu und Du ve çeşitli gönüllü kuruluşlar yer alıyor.",
     "answer_2": "Ayrıca, kar amacı gütmeyen kuruluş ProjectTogether, Patenmatch.de'nin başlatıcısı olarak, Federal Aile İşleri Bakanlığı ve Federal İçişleri Bakanlığı ile yakın ilişki içindedir."
+  },
+  "about_section": {
+    "header": "Patenmatch hakkında"
+  },
+  "tandem_organizations_section": {
+    "header": "Tandem programları",
+    "more": "...ve çok daha fazlası!"
+  },
+  "privacy_policy": "Gizlilik politikasını kabul ediyorum ve girdiğim verilerin kullanılmasına ve üçüncü taraflara (tandem kuruluşlarına) iletilmesine izin veriyorum.",
+  "modal": {
+    "close_button": "Kapat"
+  },
+  "menu": {
+    "home": "Başa dön"
+  },
+  "meta": {
+    "title": "patenmatch - Almanya'da mültecilere yardım"
   }
 }

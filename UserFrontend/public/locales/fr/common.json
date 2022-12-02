@@ -1,31 +1,31 @@
 {
-  "headline": "Trouve ton parrain / marraine autour de toi.",
-  "subtitle": "Les programmes de parrainage mettent en relation les réfugiés récemment arrivés en Allemagne avec les personnes locales qui souhaitent aider et se faire des amis.",
-  "tandem_description": "Les Parrains / Marraines t'accompagnent dans les procédures suivant ton arrivée en Allemagne (ex: sports, culture, université, cuisine, relations sociales...). Il y a plusieurs programmes de parrainage en Allemagne. Nous allons te trouver un organisme adapté pour toi et tes besoins, qui va te connecter avec un de leurs bénévoles.",
+  "headline": "Trouvez votre parrain / marraine près de chez vous",
+  "subtitle": "Les programmes de parrainage mettent en relation les réfugiés récemment arrivés en Allemagne avec les personnes locales qui souhaitent aider et nouer de nouvelles amitiés.",
+  "tandem_description": "Les Parrains / Marraines vous accompagnent dans les procédures suivant votre arrivée en Allemagne (ex: sports, culture, université, cuisine, relations sociales...). Il y a plusieurs programmes de parrainage en Allemagne. Nous allons vous trouver un organisme adapté pour vous et vos besoins, qui va vous connecter avec un de leurs bénévoles.",
   "how_works": {
-    "heading": "Comment cela fonctionne-t-il?",
-    "one": "Complète le formulaire et clique sur envoyer.",
-    "two": "Nous transferrons ta demande à un programme de parrainage approprié.",
-    "three": "Tu recevras une réponse par un programme de parrainage de ta ville sous 2 semaines."
+    "heading": "Comment cela fonctionne-t-il ?",
+    "one": "Remplissez le formulaire et cliquez sur envoyer.",
+    "two": "Nous transferrons votre demande à un programme de parrainage approprié.",
+    "three": "Vous recevrez une réponse d'un programme de parrainage de votre ville dans 2 semaines."
   },
-  "language_notice": "Merci de noter que tu dois avoir un niveau oral aisé en Anglais ou en Allemand, car nous ne disposons pas d'assez de ressources parlant d'autres langues.",
+  "language_notice": "Merci de noter que vous devez avoir un niveau oral aisé en Anglais ou en Allemand, car nous ne disposons pas d'assez de parrains / marrains qui parlent d'autres langues.",
   "match_query": {
     "heading": "Formulaire",
     "first_name": "Prénom",
     "last_name": "Nom",
-    "email": "Email",
+    "email": "Courriel ",
     "zip_code": "Code postal",
-    "whom_seek": "Pour qui cherches-tu un parrain ou une marraine ?",
-    "accept_privacy_policy": "J'accepte la politique de confidentialité et que mes données et consens à ce que les données saisies soient traitées transmises à des tiers (organismes de parrainage).",
+    "whom_seek": "Pour qui cherchez-vous un parrain ou une marraine ?",
+    "accept_privacy_policy": "J'accepte la politique de confidentialité et je consens à ce que les données que j'ai saisies soient traitées et transmises à des tiers (organisations de parrainage).",
     "send": "Soumettre",
-    "successfully_sent": "Le formulaire est soumis avec succès. Tu vas prochainement recevoir un email à ${your-email} pour confirmer ta demande.",
-    "error_input": "Erreur: le formulaire ne peut être soumis. Merci de vérifier les informations.",
-    "error_privacy": "Erreur: tu dois accepter la politique de confidentialité afin de soumettre la demande."
+    "successfully_sent": "Le formulaire est soumis avec succès. Vous allez prochainement recevoir un courriel à {{email}} pour confirmer votre demande.",
+    "error_input": "Erreur : le formulaire ne peut pas être soumis. Merci de vérifier les informations.",
+    "error_privacy": "Erreur : vous devez accepter la politique de confidentialité afin de soumettre votre demande."
   },
   "positive": {
     "alert": "Demande confirmée",
-    "time": "Nous allons maintenant transférer ta demande à un programme de parrainage approprié. Celui-ci prendra ensuite contact avec toi sous 2 semaines.",
-    "process": "L'organisme de parrainage te contactera par email pour te donner les détails. Il se peut malheureusement que tu sois placé en liste d'attente par manque de ressources humaines."
+    "time": "Nous allons maintenant transférer votre demande à un programme de parrainage approprié. Celui-ci prendra ensuite contact avec vous dans 14 jours.",
+    "process": "L'organisme de parrainage vous contactera par courriel pour vous donner les détails. Il se peut malheureusement que vous soyez placé en liste d'attente par manque de ressources humaines."
   },
   "negative": {
     "title": "Aucune offre est disponible pour le moment.",
@@ -33,29 +33,46 @@
   },
   "description": {
     "title": "Soutien pour réfugiés en Allemagne",
-    "detail": "patenmatch.de associents les réfugiés avec les personnes vivant en Allemagne qui souhaitent proposer leur aides et constuire une relation amicale."
+    "detail": "patenmatch.de met en relation des réfugiés avec des personnes d'Allemagne qui souhaitent les soutenir et nouer de nouvelles amitiés."
   },
   "faq_1": {
-    "question": "Quels sont les organismes and que fait Patenmmatch.de?",
-    "answer_1": "Tu es nouveau en Allemagne et tu cherches du soutien pour bien t'intégrer ? Tu veux te faire de nouveaux amis ? Les programmes de parrainage mettent en contact les nouveaux arrivants avec des personnes en Allemagne qui veulent aider et nouer de nouvelles amitiés. Avec ton parrain ou ta marraine, tu peux par exemple visiter la ville, rencontrer de nouvelles personnes ou apprendre une nouvelle langue.",
-    "answer_2": "En Allemagne il y a de nombreuses organisations de parrainage réparties dans plusieurs villes (ex: pour familles, étudiants, retraités). Patenmatch.de prend en chage la recherche pour toi et transfert ta demande directement aux organismes appropriés proche de toi et qui correspond à tes besoins.",
-    "answer_3": "La participation au programme de parrainage est totalement gratuite pour toi.",
-    "answer_4": "L'objectif de Patenmatch.de est de venir en aide aux réfugiés en Allemagne qui sont à la recherche d'un parrain / marraine approprié(e) dans le but de faciliter l'intégration dans le pays."
+    "question": "Que sont les parrains / marraines et que fait Patenmatch.de ?",
+    "answer_1": "Vous êtes nouveau en Allemagne et vous cherchez un soutien pour arriver de manière positive ? Vous voulez vous connecter et vous faire de nouveaux amis ? Les programmes de parrainage mettent en contact les nouveaux arrivants avec des personnes en Allemagne qui veulent les aider et se faire de nouveaux amis. Avec votre parrain / marraine, vous pouvez, par exemple, trouver votre chemin dans la ville, rencontrer de nouvelles personnes ou apprendre une nouvelle langue.",
+    "answer_2": "Dans toute l'Allemagne, il existe de nombreuses organisations de parrainage dans différentes villes et avec différentes offres (par exemple pour les familles, les étudiants, les seniors). Patenmatch.de se charge de la recherche pour vous et transmet votre demande directement à une organisation appropriée dans votre région qui répond à vos besoins.",
+    "answer_3": "La participation à un programme de parrainage est entièrement gratuite.",
+    "answer_4": "L'objectif de Patenmatch.de est de venir en aide aux réfugiés en Allemagne qui sont à la recherche d'un parrain / marraine approprié(e) dans le but de faciliter leur intégration dans le pays."
   },
   "faq_2": {
     "question": "Que se passe-t-il en cliquant sur \"Submit\" ?",
-    "answer_1": "Suite à ton inscription sur Patenmatch.de, tu vas recevoir un email de confirmation pour confirmer ta demande.",
-    "answer_2": "Nous recherchons dans notre base de données pour trouver une organisation adapté à ta demande (ex: dans ta région).",
-    "answer_3": "L'organisation va recevoir une notification que tu souhaites être connecté avec un parrain / marraine. Tu recevras une réponse par l'organisme dans les 2 semaines suivant ton inscription."
+    "answer_1": "Suite à votre inscription sur Patenmatch.de, vous allez recevoir un courriel de confirmation pour confirmer votre demande.",
+    "answer_2": "Nous recherchons dans notre base de données pour trouver une organisation adapté à votre demande (ex: dans votre région).",
+    "answer_3": "L'organisation va recevoir une notification que vous souhaitez être connecté avec un parrain / marraine. Vous recevrez une réponse par l'organisme dans les 2 semaines suivant votre inscription."
   },
   "faq_3": {
-    "question": "Qui gère Patenmatch.de?",
-    "answer_1": "Patenmatch.de a commencé et est opéré par ProjectTogether. ProjectTogether est une organisation à but non-lucratif qui permet la transformation sociale à travers de nouvelles formes de collaboration.",
+    "question": "Qui gère Patenmatch.de ?",
+    "answer_1": "Patenmatch.de a été créé et est opéré par ProjectTogether. ProjectTogether est une organisation à but non-lucratif qui permet la transformation sociale à travers de nouvelles formes de collaboration.",
     "answer_2": "L'organisation a initié Alliance4Ukraine quelques jours après le début de l'attaque russe sur l'Ukraine. Alliance4Ukraine est une alliance de 400 oganisations pour soutenir les réfugiés d'Ukraine et aussi d'autres pays en Allemagne. L'alliance est placée sous le patronage conjoint du ministre fédéral de l'intérieur et du commissaire du gouvernement fédéral pour la migration, l'intégration et les réfugiés."
   },
   "faq_4": {
     "question": "Quelles sont les organisations qui font partie de Parenmarch.de?",
-    "answer_1": "Patenmatch.de lient un nomnbre important d'organisation de parrainage en Allemagne. Les organismes sont indépendants et agissent librement. Tous les membres participants sont à but non-lucratif et opérés par des associations caritatives, organismes gouvernementale ou ONG. Les participants inclus La Croix-Rouge allemande, Start with a Friend, Balu und Du et des organismes bénévoles divers.",
+    "answer_1": "Patenmatch.de regroupe un nomnbre important d'organisation de parrainage en Allemagne. Les organisations sont indépendants et agissent librement. Tous les membres participants opèrent à but non-lucratif et sont gérés par des associations caritatives, organismes gouvernementale ou ONG. Les participants comprennent La Croix-Rouge allemande, Start with a Friend, Balu und Du et des organismes bénévoles divers.",
     "answer_2": "En outre, l'organisation à but non lucratif ProjectTogether, en tant qu'initiateur de Patenmatch.de, entretient des échanges réguliers avec le ministère fédéral des affaires familiales et le ministère fédéral de l'intérieur."
+  },
+  "about_section": {
+    "header": "À propos de patenmatch"
+  },
+  "tandem_organizations_section": {
+    "header": "Programmes de parrainage",
+    "more": "... et bien plus encore !"
+  },
+  "privacy_policy": "J'accepte la politique de confidentialité et je consens à ce que les données que j'ai saisies soient traitées et transmises à des tiers (organisations de parrainage).",
+  "modal": {
+    "close_button": "Fermer"
+  },
+  "menu": {
+    "home": "Accueil"
+  },
+  "meta": {
+    "title": "patenmatch - Soutien aux réfugiés en Allemagne"
   }
 }
