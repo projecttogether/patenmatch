@@ -1,7 +1,10 @@
 import { Dialog, Transition } from "@headlessui/react"
 import { Fragment, useState } from "react"
+import { useTranslation } from "next-i18next"
 
 export default function Modal({ title, text, callback }) {
+  const { t } = useTranslation("common")
+
   let [isOpen, setIsOpen] = useState(true)
 
   function closeModal() {
@@ -56,7 +59,7 @@ export default function Modal({ title, text, callback }) {
                       className="inline-flex justify-center rounded-md border border-transparent bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2"
                       onClick={closeModal}
                     >
-                      Close
+                      {t("modal.close_button")}
                     </button>
                   </div>
                 </Dialog.Panel>
