@@ -15,6 +15,7 @@ const nextConfig = withMDX({
     unoptimized: true,
   },
   trailingSlash: true,
+  pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
 })
 
 module.exports = nextConfig
