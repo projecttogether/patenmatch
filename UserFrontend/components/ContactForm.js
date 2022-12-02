@@ -6,7 +6,7 @@ import { useState } from "react"
 import { useEffect } from "react"
 
 const ContactForm = ({ targetGroups, language, t }) => {
-  const API_URL = "https://api.staging.patenmatch.de"
+  const API_URL = process.env.API_URL
   const INTEGRATION_NAME = "integration-example"
 
   // Runs when component mounted, needed because 'window' is only defined when component finished mounting
@@ -67,12 +67,14 @@ const ContactForm = ({ targetGroups, language, t }) => {
           })}
           text=""
           callback={() => setSubmissionState(undefined)}
+          t={t}
         />
       ) : (
         <Modal
           title={t("match_query.error_input")}
           text=""
           callback={() => setSubmissionState(undefined)}
+          t={t}
         />
       )
     } else {
@@ -270,9 +272,7 @@ const ContactForm = ({ targetGroups, language, t }) => {
                     className="cursor-pointer font-medium text-gray-700 underline decoration-dotted decoration-1 underline-offset-4"
                   >
                     <StaticI18nLink href="/privacy">
-                      I agree to the privacy policy and consent to the data I
-                      have entered being processed and forwarded to third
-                      parties (tandem organizations).
+                      {t("privacy_policy")}
                     </StaticI18nLink>
                   </label>
                 </div>

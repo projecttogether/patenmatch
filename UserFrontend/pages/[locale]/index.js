@@ -130,7 +130,7 @@ const Faq = ({ t }) => {
   )
 }
 
-const Homepage = ({ targetGroupsFallback }) => {
+const Homepage = ({ targetGroupsFallback, API_URL }) => {
   const { t, i18n } = useTranslation("common")
 
   const router = useRouter()
@@ -141,7 +141,7 @@ const Homepage = ({ targetGroupsFallback }) => {
 
   useEffect(() => {
     setLoading(true)
-    fetch(`https://api.patenmatch.de/v1/target_group?language=${i18n.language}`)
+    fetch(`${API_URL}/v1/target_group?language=${i18n.language}`)
       .then((res) => res.json())
       .then((data) => {
         setData(data)
@@ -150,12 +150,12 @@ const Homepage = ({ targetGroupsFallback }) => {
   }, [i18n.language])
 
   const logoPaths = [
-    "/orgs/1.png",
-    "/orgs/2.jpg",
-    "/orgs/3.jpg",
+    "/orgs/1.webp",
+    "/orgs/2.webp",
+    "/orgs/3.webp",
     "/orgs/4.jpg",
-    "/orgs/5.png",
-    "/orgs/6.png",
+    "/orgs/5.webp",
+    "/orgs/6.webp",
   ]
 
   return (
@@ -171,6 +171,7 @@ const Homepage = ({ targetGroupsFallback }) => {
               : `${t("negative.description")}`
           }
           callback={() => null}
+          t={t}
         ></Modal>
       )}
       <Container>
@@ -210,16 +211,18 @@ const Homepage = ({ targetGroupsFallback }) => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-xl font-medium">Mehr über patenmatch</h4>
+            <h4 className="text-xl font-medium">{t("about_section.header")}</h4>
             <div className="h-4" />
             <Faq t={t}></Faq>
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-xl font-medium">Patenschaftsorganisationen</h4>
+            <h4 className="text-xl font-medium">
+              {t("tandem_organizations_section.header")}
+            </h4>
             <div className="h-4" />
             <LogoGrid logoPaths={logoPaths}></LogoGrid>
-            <p>... und viele mehr!</p>
+            <p>{t("tandem_organizations_section.more")}</p>
           </Section>
         </div>
       </Container>
@@ -233,7 +236,7 @@ export const getStaticPaths = () => ({
 })
 
 export async function getStaticProps(context) {
-  const API_URL = "https://api.patenmatch.de"
+  const API_URL = process.env.API_URL
   const res = await fetch(`${API_URL}/v1/target_group`)
   const targetGroupsFallback = await res.json()
 
@@ -245,6 +248,7 @@ export async function getStaticProps(context) {
         i18nextConfig,
       )),
       targetGroupsFallback,
+      API_URL,
     },
   }
 }
