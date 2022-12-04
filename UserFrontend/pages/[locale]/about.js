@@ -7,11 +7,11 @@ import Container from "../../components/Container"
 import Section from "../../components/Section"
 
 const About = () => {
-  const { t, i18n } = useTranslation("about")
+  const { t, i18n } = useTranslation("common")
 
   return (
     <main dir={i18n.dir(i18n.language)}>
-      <Container>
+      <Container t={t}>
         <div className="mx-auto flex max-w-4xl flex-col items-start justify-center border-gray-200  dark:border-gray-700">
           <Section>
             <h4 className="text-lg font-medium">

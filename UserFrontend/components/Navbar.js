@@ -1,20 +1,15 @@
 import LanguageMenu from "./LanguageMenu"
 import { Disclosure } from "@headlessui/react"
 import { MenuLink } from "./StaticI18nLink"
+import { useTranslation } from "next-i18next"
 
 import { useRouter } from "next/router"
 
-const navigation = [{ name: "Home", href: "/", current: true }]
-
 const isCurrentPath = (routerPath, menuItemPath) => {
-  if (routerPath.endsWith(menuItemPath)) {
-    return true
-  } else {
-    if (routerPath === "/[locale]" && menuItemPath === "/") {
-      return true
-    }
-    return false
-  }
+  return (
+    routerPath.endsWith(menuItemPath) ||
+    (routerPath === "/[locale]" && menuItemPath === "/")
+  )
 }
 
 const PatenmatchLogo = () => (
@@ -35,6 +30,9 @@ const PatenmatchLogo = () => (
 )
 
 export default function Navbar() {
+  const { t } = useTranslation("common")
+  const navigation = [{ name: t("menu.home"), href: "/", current: true }]
+
   const router = useRouter()
 
   return (
@@ -84,6 +82,7 @@ export default function Navbar() {
                 <div className="flex flex-shrink-0 items-center">
                   <MenuLink href="/">
                     <PatenmatchLogo />
+                    <span className="sr-only">Go to start page.</span>
                   </MenuLink>
                 </div>
                 <div className="hidden sm:ml-6 sm:block">

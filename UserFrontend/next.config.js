@@ -1,13 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-  swcMinify: true,
-  images: {
-    unoptimized: true,
-  },
-}
-
-module.exports = nextConfig
 
 const withMDX = require("@next/mdx")({
   extension: /\.mdx?$/,
@@ -16,7 +7,15 @@ const withMDX = require("@next/mdx")({
     rehypePlugins: [],
   },
 })
-module.exports = withMDX({
-  // Append the default value with md extensions
+
+const nextConfig = withMDX({
+  reactStrictMode: true,
+  swcMinify: true,
+  images: {
+    unoptimized: true,
+  },
+  trailingSlash: true,
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
 })
+
+module.exports = nextConfig

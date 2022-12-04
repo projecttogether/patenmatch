@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       backgroundImage: {
-        hero: "url('/header.jpg')",
+        hero: "url('/header.webp')",
       },
     },
   },

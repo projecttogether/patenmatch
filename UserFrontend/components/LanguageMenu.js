@@ -26,7 +26,10 @@ const LangIcon = () => {
 const LanguageMenu = () => {
   return (
     <Menu as="div" className="relative inline-block text-left">
-      <Menu.Button className="inline-flex w-full justify-center rounded-md bg-slate-500 p-2 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
+      <Menu.Button
+        className="inline-flex w-full justify-center rounded-md bg-slate-500 p-2 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75"
+        aria-label="Language Menu"
+      >
         <LangIcon />
       </Menu.Button>
       <Transition
