@@ -25,3 +25,16 @@ Zuvor wurde die integrierte Template-Engine von AWS SES verwendet. Dies bringt j
 - Fehlende Features (z.B. HTML Escaping)
 
 Daher ist nun die Entscheidung gefallen, stattdessen das Templating in die Anwendung zu integrieren und per AWS SES nur noch die vollständig zusammengestellte E-Mail zu verschicken.
+
+## AWS Lambda Function zum Triggern des QA Prozesses
+**Datum: 2022-12-04**
+
+Der QA-Prozess selbst ist im API-Backend umgesetzt, wird jedoch von Außen über den Endpunkt `/v1/qa/launch_process` aufgerufen.
+Eine Alternative wäre gewesen, diesen direkt über das API-Backend mit einem Cron-ähnlichen Dienst auszuführen.
+
+Dies hat jedoch den Nachteil, dass bei einer Replikation (Scale Out) der API-Backend Dienste, der Prozess mehrfach ausgeführt werden würde
+oder bei dem Versuch dies zu verhindern sich die einzelnen Replikationen nicht mehr gleich verhalten.
+
+In einer klassischen Microservice/DDD-Architektur würde dies über die Verwendung eines Event-Busses realisiert werden. Da die Anwendung bisher jedoch
+nicht den Umfang hat, dass ein Event-Bus sinnvoll wäre (auch aus Kostengründen), wird die Funktionalität in ein kleines externes Tool
+(als AWS Lambda Function) ausgelagert und durch CloudWatch EventBridge aufgerufen (siehe [Verteilungssicht](./Architecture_DeploymentView.md)).
