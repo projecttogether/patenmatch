@@ -28,7 +28,7 @@
   "email": {
     "address_user": "Hallo {{first_name}} {{last_name}},",
     "automated_note_user": "Da es sich um eine automatisierte Mail handelt, kannst Du hierauf leider nicht antworten. Bei dringenden Fragen melde Dich unter {{email_link}}. Leider können wir nicht alle Anfragen zeitnah beantworten.",
-    "imprint_note1": "Dies ist ein Service von ProjectTogether. ProjectTogether ist dabei nicht weisungsgebunden.",
+    "imprint_note1": "Dies ist ein Service von ProjectTogether gGmbH. ProjectTogether ist dabei nicht weisungsgebunden.",
     "imprint_note2": "Zur Verarbeitung personenbezogener Daten siehe unsere ",
     "imprint_note_privacy": "Datenschutzerklärung"
   },

@@ -27,7 +27,10 @@
   },
   "email": {
     "address_user": "Merhaba {{first_name}} {{last_name}},",
-    "automated_note_user": "Bu otomatik bir e-postadır, bu nedenle yanıtlamayınız. Acil sorularınız varsa lütfen {{email_link}} ile iletişime geçin. Ne yazık ki, tüm sorulara hemen yanıt veremiyoruz."
+    "automated_note_user": "Bu otomatik bir e-postadır, bu nedenle yanıtlamayınız. Acil sorularınız varsa lütfen {{email_link}} ile iletişime geçin. Ne yazık ki, tüm sorulara hemen yanıt veremiyoruz.",
+    "imprint_note1": "Bu bir ProjectTogether gGmbH servisidir. Bu hizmet hiçbir talimata bağlı değildir.",
+    "imprint_note2": "Kişisel verilerin işlenmesi için lütfen şuaya bakın",
+    "imprint_note_privacy": "gizlilik politikası"
   },
   "confirm_matchquery": {
     "subject": "Lütfen arkadaş desteği talebinzi onaylayın",

@@ -2,54 +2,57 @@
   "target_group": {
     "family": {
       "name": "Famille",
-      "desc": "Tu recherches un accompagnement et un soutien pour diverses questions pour votre ou une famille."
+      "desc": "Vous recherchez un accompagnement et un soutien pour diverses questions pour votre famille ou pour une famille."
     },
     "child": {
       "name": "Enfant (jusqu'à 12 ans)",
-      "desc": "Tu recherches pour un enfant un parrainage, qui l'aidera et le soutiendra dans ses travaux scolaires, sa lecture et ses relations sociales."
+      "desc": "Vous recherchez un parrain ou une marraine pour un enfant, qui l'aidera et le soutiendra dans ses travaux scolaires, sa lecture et ses relations sociales."
     },
     "seniors": {
       "name": "Sénior",
-      "desc": "Tu recherches un parrain ou une marraine pour des séniors qui s'occupent du processus d'arrivée en Allemagne."
+      "desc": "Vous recherchez un parrain ou une marraine qui s'occupent du processus d'arrivée des séniors en Allemagne."
     },
     "individual": {
       "name": "Personne seule (adulte)",
-      "desc": "En tant qu'adulte, tu recherches une personne qui puisse t'aider à relever les défis quotidiens de l'arrivée en Allemagne, mais aussi à nouer de nouveaux contacts sociaux et à te faire des amis."
+      "desc": "En tant qu'adulte, vous recherchez une personne qui puisse vous aider à relever les défis quotidiens dès votre arrivée en Allemagne, mais aussi à nouer de nouveaux contacts sociaux et d'amitié."
     },
     "adolescent": {
       "name": "Adolescent(e)",
-      "desc": "En tant qu'adolescent, ton parrain ou ta marraine t'aide à t'établir et à te faire des amis de la meilleure façon possible."
+      "desc": "En tant qu'adolescent, votre parrain / marraine vous aidera à vous établir et à vous faire des amis de la meilleure façon possible."
     },
     "student": {
       "name": "Etudiant(e)",
-      "desc": "En tant qu'étudiant(e), tu es soutenu(e) dans ton quotidien et dans la reconstruction de nouvelles connaissances et d'amitiés, afin que le temps passé à l'université soit plus agréable."
+      "desc": "En tant qu'étudiant(e), vous serez soutenu(e) dans vos études quotidiennes et et à vous faire des amis, afin que votre séjour à l'université soit plus agréable."
     }
   },
   "email": {
     "address_user": "Salut {{first_name}} {{last_name}},",
-    "automated_note_user": "Comme il s'agit d'un mail automatisé, tu ne peux malheureusement pas y répondre. En cas de questions urgentes, contacte-nous à {{email_link}}. Nous ne pouvons malheureusement pas répondre rapidement à toutes les demandes."
+    "automated_note_user": "Comme il s'agit d'un mail automatisé, vous ne pourrez malheureusement pas y répondre. Si vous avez des questions urgentes, contactez-nous à {{email_link}}. Nous ne pouvons malheureusement pas répondre à toutes les demandes pour le moment.",
+    "imprint_note1": "Ceci est un service de ProjectTogether gGmbH. ProjectTogether n'est pas lié par des instructions.",
+    "imprint_note2": "Pour le traitement des données personnelles, veuillez consulter notre",
+    "imprint_note_privacy": "politique de confidentialité"
   },
   "confirm_matchquery": {
-    "subject": "[Patenmatch] Confirme ta demande pour un parrain / une marraine",
-    "preheader": "Tu as effectué une demande pour un parrain ou une marraine.",
-    "introduction": "Tu as effectué une demande de parrainage via le site {{integration_link}}. Avant que nous puissions transmettre ta demande à un programme de parrainage, tu dois encore confirmer ton e-mail :",
+    "subject": "[Patenmatch] Veuillez confirmez votre demande pour un parrain / une marraine",
+    "preheader": "Nous vous remercions de l'intérêt que vous portez à la participation à un programme de parrainage et à la mise en relation avec un parrain / une marraine appropriée.",
+    "introduction": "Nous vous remercions de l'intérêt que vous portez à la participation à un programme de parrainage et à la mise en relation avec un parrain / une marraine appropriée. Vous avez envoyé votre demande de parrainage via {{integration_link}}. Avant que nous puissions transmettre votre demande à une organisation de parrainage près de chez vous, vous devez confirmer votre courriel :",
     "confirm_button": "Confirmer la demande",
-    "confirm_text": "Merci de confirmer ton inscription ici :",
-    "proceed_headline": "Et ensuite, comment est-ce que ça se déroule?",
-    "info_text1": "Une fois confirmée, nous allons chercher une entreprise de parrainage correspondant à ta zone et transférer ta demande. L'organisation te contactera sous deux semaines environ.",
-    "info_text2": "Merci de prendre en compte que les organisations ne sont pas en mesure de répondre à toutes les demandes. Aussi, merci de noter que tu dois avoir un niveau oral aisé en Anglais ou en Allemand, car nous ne disposons pas d'assez de ressources parlant d'autres langues."
+    "confirm_text": "Merci de confirmer votre demande ici :",
+    "proceed_headline": "Qu'est-ce qui se passe ensuite ?",
+    "info_text1": "Une fois que vous ayez confirmé votre demande, nous rechercherons une organisation de parrainage appropriée dans votre région, et nous transférerons votre demande. L'organisation vous contactera par courriel dans deux semaines environ.",
+    "info_text2": "Veuillez garder à l'esprit que les organisations ne peuvent pas répondre à toutes les demandes pour le moment, car les capacités ne sont pas toujours suffisantes. Veuillez également noter que vous devez avoir des compétences de base en communication en anglais ou en allemand, car nous n'avons actuellement pas assez de parrains / marraines qui parlent d'autres langues."
   },
   "qa_request": {
-    "subject": "[Patenmatch] Réponse reçue?",
-    "description": "Quatre semaines plut tôt, tu as soumis une demande de parrain / marraine à partir du site {{integration_link}}. Nous souhaitons savoir si tu as été contacté.",
-    "click_links": "Merci de cliquer sur un des deux liens suivants:",
+    "subject": "[Patenmatch] Avez-vous reçu une réponse ?",
+    "description": "Quatre semaines plut tôt, vous avez envoyé une demande de parrainage via {{integration_link}} du site Web. Nous aimerions savoir si une organisation de parrainage vous a contacté.",
+    "click_links": "Merci de cliquer sur l'un des deux liens suivants:",
     "yes": "Oui, j'ai été contacté par une organisation.",
-    "no": "Non, je n'ai pas encore reçu de mail de la part de l'organisation.",
-    "thank_you": "Si une organisation a prit contact avec toi, nous serons ravis de que tu puisses répondre à ce questionnaire en cliquant sur le lien."
+    "no": "Non, je n'ai pas encore reçu de courriel de la part d'une organisation.",
+    "thank_you": "Si une organisation vous a contacté, nous vous serions reconnaissants de bien vouloir répondre à ce questionnaire qui s'ouvre en cliquant sur le lien."
   },
   "qa_result": {
-    "thanks_feedback": "Merci pour votre participation!",
-    "not_contacted_sorry1": "Nous sommes navrés que tu n'aies pas reçu de communication de la part de l'organisation assignée. Ceci peut être due à différentes raisons, mais nous ignorons l'origine de cela et ne pouvons pas l'expliquer.",
-    "not_contacted_sorry2": "Nous allons signaler cela à l'organisation and demander les raisons."
+    "thanks_feedback": "Nous vous remercions pour vos commentaires !",
+    "not_contacted_sorry1": "Nous sommes navrés que vous n'ayez pas reçu de message de la part de l'organisation assignée. Ceci peut être due à différentes raisons dont nous ignorons l'origine et ne pouvons pas expliquer.",
+    "not_contacted_sorry2": "Nous allons le signaler à l'organisation et de demander les raisons."
   }
 }
