@@ -186,7 +186,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
               <div className="h-8" />
               <h4 className="text-xl font-medium ">{t("how_works.heading")}</h4>
               <div className="h-2" />
-              <ol className="list-inside list-decimal text-sm">
+              <ol className="list-outside list-decimal text-sm ml-4">
                 <li>{t("how_works.one")}</li>
                 <li>{t("how_works.two")}</li>
                 <li>{t("how_works.three")}</li>
