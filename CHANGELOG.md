@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (user-frontend) Implement new user frontend
 
 ### Changed
-- (admin-frontend) Update Angular to 15.0.1
+- (admin-frontend) Update Angular to 15.0.2
 - (api) Update translations
 
 ### Removed
