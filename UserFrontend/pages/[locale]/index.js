@@ -69,19 +69,15 @@ const LogoGrid = ({ logoPaths }) => {
 
 const Faq = ({ t }) => {
   let faq_list = {
-    [t("faq_1.question")]: `${t("faq_1.answer_1")} ${t("faq_1.answer_2")} ${t(
-      "faq_1.answer_3",
-    )} ${t("faq_1.answer_4")}`,
-    [t("faq_2.question")]: `${t("faq_2.answer_1")} ${t("faq_2.answer_2")} ${t(
-      "faq_2.answer_3",
-    )}`,
-    [t("faq_3.question")]: `${t("faq_3.answer_1")} ${t("faq_3.answer_2")}`,
-    [t("faq_4.question")]: `${t("faq_4.answer_1")} ${t("faq_4.answer_2")}`,
+    [t("faq_1.question")]: [t("faq_1.answer_1"), t("faq_1.answer_2"), t("faq_1.answer_3"), t("faq_1.answer_4")],
+    [t("faq_2.question")]: [t("faq_2.answer_1"), t("faq_2.answer_2"), t("faq_2.answer_3")],
+    [t("faq_3.question")]: [t("faq_3.answer_1"), t("faq_3.answer_2")],
+    [t("faq_4.question")]: [t("faq_4.answer_1"), t("faq_4.answer_2")],
   }
 
   return (
     <div>
-      {Object.entries(faq_list).map(([question, answer], index) => {
+      {Object.entries(faq_list).map(([question, answer_parts], index) => {
         return (
           <Disclosure key={index} as="div" className="mt-2 first:mt-0">
             {({ open }) => (
@@ -118,7 +114,7 @@ const Faq = ({ t }) => {
                     className="px-4 pt-4 pb-2 text-sm text-gray-500"
                     static
                   >
-                    {answer}
+                    {answer_parts.map((answer_part, j) => <p className="mb-2" key={j}>{answer_part}</p>)}
                   </Disclosure.Panel>
                 </Transition>
               </>
