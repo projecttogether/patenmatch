@@ -25,3 +25,12 @@ In der Produktions-Umgebung läuft die jeweils aktuelle stabile Version (i.d.R. 
 **Staging**   
 Die Staging-Umgebung (erreichbar unter [api.staging.patenmatch.de](https://api.staging.patenmatch.de) und [manage.staging.patenmatch.de](https://manage.staging.patenmatch.de)). Diese Umgebung steht explizit für Tests zur Verfügung und läuft über eine separate Datenbank.   
 In der Staging-Umgebung laufen auch neurere Zwischenreleases, die noch nicht als stabil betrachtet werden können (gekennzeichnet durch ein Suffix, das die Maturität abbildet).
+
+## QA-Prozess via AWS Lambda Function
+Die Implementierung des QA-Prozesses ist Teil des API-Backends. Die Ausführung wird jedoch über den API-Endpunkt `/v1/qa/launch_process` getriggert.
+Dies kann zum einen manuell über das Admin-Frontend geschehen oder automatisiert über eine externe AWS Lambda Function.
+
+![Cloud QA Process Deployment Diagram](./Diagrams/cloud_deployment_qa_process.drawio.svg)
+
+Eine AWS (CloudWatch) EventBridge Regel (zurzeit 1 pro Tag ausgeführt, ggf. in Zukunft öfter zur Lastreduzierung) löst eine AWS Lambda Function aus. Diese Lambda Function
+ist ein für Node.js entwickeltes (minimales) Tool), das unter `/Tools/qa-process-launcher` zu finden ist.

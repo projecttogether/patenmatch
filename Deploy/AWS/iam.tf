@@ -61,3 +61,41 @@ resource "aws_iam_role_policy_attachment" "ecsTaskExecutionRole-cloudwatchlogs" 
   role = aws_iam_role.task-execution-role.name
   policy_arn = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"
 }
+
+# Qa Process Lamda IAM role
+resource "aws_iam_role" "qa-process-lambda" {
+  name = "${var.prj_prefix}-qa-process-lambda"
+  assume_role_policy = <<EOF
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Action": "sts:AssumeRole",
+      "Principal": {
+        "Service": "lambda.amazonaws.com"
+      },
+      "Effect": "Allow",
+      "Sid": ""
+    }
+  ]
+}
+EOF
+  inline_policy {
+    name = "lambda-qa-process-policy"
+    policy = jsonencode({
+      "Version" : "2012-10-17",
+      "Statement" : [
+        {
+          "Sid" : "LambdaQaProcessTool",
+          "Effect" : "Allow",
+          "Action" : [
+            "logs:CreateLogGroup",
+            "logs:CreateLogStream",
+            "logs:PutLogEvents",
+          ],
+          "Resource" : "*"
+        }
+      ]
+    })
+  }
+}
