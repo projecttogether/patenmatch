@@ -69,8 +69,17 @@ const LogoGrid = ({ logoPaths }) => {
 
 const Faq = ({ t }) => {
   let faq_list = {
-    [t("faq_1.question")]: [t("faq_1.answer_1"), t("faq_1.answer_2"), t("faq_1.answer_3"), t("faq_1.answer_4")],
-    [t("faq_2.question")]: [t("faq_2.answer_1"), t("faq_2.answer_2"), t("faq_2.answer_3")],
+    [t("faq_1.question")]: [
+      t("faq_1.answer_1"),
+      t("faq_1.answer_2"),
+      t("faq_1.answer_3"),
+      t("faq_1.answer_4"),
+    ],
+    [t("faq_2.question")]: [
+      t("faq_2.answer_1"),
+      t("faq_2.answer_2"),
+      t("faq_2.answer_3"),
+    ],
     [t("faq_3.question")]: [t("faq_3.answer_1"), t("faq_3.answer_2")],
     [t("faq_4.question")]: [t("faq_4.answer_1"), t("faq_4.answer_2")],
   }
@@ -114,7 +123,11 @@ const Faq = ({ t }) => {
                     className="px-4 pt-4 pb-2 text-sm text-gray-500"
                     static
                   >
-                    {answer_parts.map((answer_part, j) => <p className="mb-2" key={j}>{answer_part}</p>)}
+                    {answer_parts.map((answer_part, j) => (
+                      <p className="mb-2" key={j}>
+                        {answer_part}
+                      </p>
+                    ))}
                   </Disclosure.Panel>
                 </Transition>
               </>
@@ -182,7 +195,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
               <div className="h-8" />
               <h4 className="text-xl font-medium ">{t("how_works.heading")}</h4>
               <div className="h-2" />
-              <ol className="list-outside list-decimal text-sm ml-4">
+              <ol className="list-outside list-decimal text-sm ltr:ml-4 rtl:mr-4">
                 <li>{t("how_works.one")}</li>
                 <li>{t("how_works.two")}</li>
                 <li>{t("how_works.three")}</li>
