@@ -1,7 +1,7 @@
 module.exports = {
   i18n: {
-    defaultLocale: "de",
-    locales: ["en", "de", "uk", "ru", "ar", "fa", "fr", "ps", "tr"],
+    defaultLocale: "en",
+    locales: ["de", "en", "uk", "ru", "ar", "fa", "fr", "ps", "tr"],
     localeLabels: [
       "English",
       "Deutsch",
