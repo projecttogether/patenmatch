@@ -7,7 +7,7 @@ import { useEffect } from "react"
 
 const ContactForm = ({ targetGroups, language, t }) => {
   const API_URL = process.env.API_URL
-  const INTEGRATION_NAME = "integration-example"
+  const INTEGRATION_NAME = "patenmatch.de"
 
   // Runs when component mounted, needed because 'window' is only defined when component finished mounting
   useEffect(() => {
