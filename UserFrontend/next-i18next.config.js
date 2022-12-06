@@ -3,8 +3,8 @@ module.exports = {
     defaultLocale: "en",
     locales: ["de", "en", "uk", "ru", "ar", "fa", "fr", "ps", "tr"],
     localeLabels: [
-      "English",
       "Deutsch",
+      "English",
       "українська",
       "Русский",
       "عربي",
