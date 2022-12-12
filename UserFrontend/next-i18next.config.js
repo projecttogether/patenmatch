@@ -7,7 +7,7 @@ module.exports = {
       "English",
       "українська",
       "Русский",
-      "عربي",
+      "عربي (Arabic)",
       "فارسی/دری (Persisch)",
       "French",
       "پښتو (Paschto)",
