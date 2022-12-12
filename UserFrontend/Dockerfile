@@ -2,7 +2,7 @@
 FROM node:18-alpine AS builder
 
 COPY . /build
-RUN cd /build && npm install && npm run export
+RUN cd /build && npm install && npm run export:prod
 
 # Run image
 FROM nginx:alpine
