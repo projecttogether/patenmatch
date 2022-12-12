@@ -15,12 +15,12 @@ variable "public_subnets" {
 
 variable "prod-api-image" {
   type = string
-  default = "api-v1.2.1"
+  default = "api-v1.3.0"
 }
 
 variable "prod-admin-frontend-image" {
   type = string
-  default = "admin-frontend-v1.2.1"
+  default = "admin-frontend-v1.3.0"
 }
 
 variable "staging-api-image" {
