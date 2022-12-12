@@ -154,7 +154,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
               </label>
             </div>
             <input
-              type="text"
+              type="email"
               name="email"
               id="email"
               autoComplete="given-name"
