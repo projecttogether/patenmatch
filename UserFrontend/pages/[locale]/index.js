@@ -215,6 +215,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
             <ContactForm
               targetGroups={data || targetGroupsFallback}
               language={i18n.language}
+              API_URL={API_URL}
               t={t}
             ></ContactForm>
           </Section>
@@ -245,7 +246,7 @@ export const getStaticPaths = () => ({
 })
 
 export async function getStaticProps(context) {
-  const API_URL = process.env.API_URL
+  const API_URL = process.env.NEXT_PUBLIC_API_URL
   const res = await fetch(`${API_URL}/v1/target_group`)
   const targetGroupsFallback = await res.json()
 

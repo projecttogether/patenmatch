@@ -5,8 +5,7 @@ import Modal from "./Modal"
 import { useState } from "react"
 import { useEffect } from "react"
 
-const ContactForm = ({ targetGroups, language, t }) => {
-  const API_URL = process.env.API_URL
+const ContactForm = ({ targetGroups, language, API_URL, t }) => {
   const INTEGRATION_NAME = "patenmatch.de"
 
   // Runs when component mounted, needed because 'window' is only defined when component finished mounting
