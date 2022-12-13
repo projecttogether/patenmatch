@@ -85,6 +85,13 @@ S_{Distance} = 1 - \frac{min\{5, 60\}}{60} = 1 - \frac{5}{60} \approx 0.917
 S_{Distance} = 1 - \frac{min\{100, 60\}}{60} = 1 - \frac{60}{60} = 0
 ```
 
+### Teilscore: Zufälligkeit (abhängig von Kapazität)
+Wenn alle Parameter für zwei Organisationen gleich sind (gleiche PLZ/bundesweit und gleiche Kapazität), wird aufgrund der Programmlogik immer dieselbe Organisation ausgewählt.
+
+Um dies zu kompensensieren und überdies eine "Lastverteilung" zu integrieren, soll der Score auch eine zufällige Komponente haben.
+
+Dieser Teilscore liefert ebenso immer einen Wert zwischen 0 und 1 und wird über die Konfiguration gewichtet. Daher kann er sogar dazu verwendet werden, mit einer geringen Wahrscheinlichkeit Organisationen mit einem kleineren Kapazitätsscore zu bevorzugen.
+
 ### Gesamtscore
 Um den Gesamtscore zu berechnen, wird die gewichtete Summe aus den Teilscores berechnet. Die Gewichte steuern dabei den Einfluss jedes einzelnen Teilscores auf den Gesamtscore.
 
@@ -125,8 +132,8 @@ Aus den im vorherigen Schritt berechneten Gesamtscores pro Organisation wird die
 ## Festzulegende Parameter
 Für die in dem Dokument beschriebene Implementierungen, sind folgende Parameter festzulegen:
 
-| Parameter       | Beschreibung                                                                       | Aktueller Wert |
-|-----------------|------------------------------------------------------------------------------------|----------------|
-| $w_{Capacity}$  | Gewicht für die Kapazität                                                          | 6.5            |
-| $w_{Distance}$  | Gewicht für die Distanz                                                            | 3.5            |
-| $max\_distance$ | Höchste zulässige Distanz, die zu Ergebnis führt (für Mandatory-Kriterium + Score) | 40 km          |
+| Parameter       | Beschreibung                                                                       |
+|-----------------|------------------------------------------------------------------------------------|
+| $w_{Capacity}$  | Gewicht für die Kapazität                                                          |
+| $w_{Distance}$  | Gewicht für die Distanz                                                            |
+| $max\_distance$ | Höchste zulässige Distanz, die zu Ergebnis führt (für Mandatory-Kriterium + Score) |

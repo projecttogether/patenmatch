@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - (user-frontend) Localize footer
+- (api) Implement match score randomization
 
 ### Changed
 - (api) Fix normal organizations not being converted correctly to global organizations.

@@ -56,8 +56,9 @@ builder.Services.AddScoped<QaProcessService>();
 // Add domain services
 // Setup score evaluator
 var scoreEvaluator = new ScoreEvaluatorService();
-scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 6.5);
+scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 2);
 scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
+scoreEvaluator.AddEvaluator(new RandomScoreEvaluator(), 5.5); // this is also dependent on the capacity, so this needs to be higher than the capacity
 builder.Services.AddSingleton(scoreEvaluator);
 
 builder.Services.AddControllers();
