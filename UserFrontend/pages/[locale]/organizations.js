@@ -82,7 +82,7 @@ const LocalsInfo = () => {
                   type="button"
                   className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
                 >
-                  Organisation registrieren!
+                  Organisation registrieren
                 </button>
               </div>
               <div className="h-4" />
@@ -95,8 +95,8 @@ const LocalsInfo = () => {
                 TODO: All-in-one platform
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-lg leading-8">
-                Quia est qui aut velit exercitationem repudiandae voluptatem
-                facilis. Neque est debitis dolor facilis ab amet.
+                TODO: Quia est qui aut velit exercitationem repudiandae
+                voluptatem facilis. Neque est debitis dolor facilis ab amet.
               </p>
             </div>
             <dl className="mt-12 grid grid-cols-1 gap-12 sm:grid-cols-1 sm:gap-x-6 lg:grid-cols-2 lg:gap-x-8">
@@ -268,7 +268,7 @@ const LocalsInfo = () => {
           <div className="h-4" />
           <Section>
             <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
-              Frequently asked questions
+              Häufig gestellte Fragen
             </h2>
             <div className="h-6" />
             <Faq faq_list={faq_list}></Faq>
