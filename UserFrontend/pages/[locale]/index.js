@@ -16,8 +16,10 @@ import { useState, useEffect } from "react"
 const HeroImage = ({ children }) => {
   return (
     <div className=" h-80 overflow-hidden rounded-t-md bg-hero bg-cover ">
-      <div className="flex h-full w-full items-center bg-gradient-to-b from-slate-500 align-middle">
-        <p className="p-10 text-5xl text-white md:text-6xl ">{children}</p>
+      <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-slate-500">
+        <h1 className="p-10 text-center text-5xl font-semibold tracking-tight text-white sm:text-7xl ">
+          {children}
+        </h1>
       </div>
     </div>
   )
@@ -44,7 +46,7 @@ const LanguageNotice = ({ t }) => {
           </svg>
         </div>
         <div className="flex-1 ltr:ml-3 rtl:mr-3 md:flex md:justify-between">
-          <p className="text-sm text-slate-700">{t("language_notice")}</p>
+          <p className="text-base text-slate-700">{t("language_notice")}</p>
         </div>
       </div>
     </div>
@@ -133,13 +135,19 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
           <Section padding={false}>
             <HeroImage>{t("headline")}</HeroImage>
             <div className="px-8 py-8">
-              <h4 className="text-xl font-medium">{t("subtitle")}</h4>
-              <div className="h-2" />
-              <p className="text-sm">{t("tandem_description")}</p>
-              <div className="h-8" />
-              <h4 className="text-xl font-medium ">{t("how_works.heading")}</h4>
-              <div className="h-2" />
-              <ol className="list-outside list-decimal text-sm ltr:ml-4 rtl:mr-4">
+              <h4 className="text-3xl font-medium text-slate-700">
+                {t("subtitle")}
+              </h4>
+              <div className="h-6" />
+              <p className="text-base leading-7 text-slate-700">
+                {t("tandem_description")}
+              </p>
+              <div className="h-12" />
+              <h4 className="text-3xl font-medium ">
+                {t("how_works.heading")}
+              </h4>
+              <div className="h-6" />
+              <ol className="list-outside list-decimal text-base leading-7 ltr:ml-4 rtl:mr-4">
                 <li>{t("how_works.one")}</li>
                 <li>{t("how_works.two")}</li>
                 <li>{t("how_works.three")}</li>
@@ -154,7 +162,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-xl font-medium">{t("match_query.heading")}</h4>
+            <h4 className="text-3xl font-medium">{t("match_query.heading")}</h4>
             <div className="h-4" />
             <ContactForm
               targetGroups={data || targetGroupsFallback}
@@ -165,18 +173,22 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-xl font-medium">{t("about_section.header")}</h4>
+            <h4 className="text-3xl font-medium">
+              {t("about_section.header")}
+            </h4>
             <div className="h-4" />
             <Faq faq_list={faq_list}></Faq>
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-xl font-medium">
+            <h4 className="text-3xl font-medium">
               {t("tandem_organizations_section.header")}
             </h4>
             <div className="h-4" />
             <LogoGrid logoPaths={logoPaths}></LogoGrid>
-            <p>{t("tandem_organizations_section.more")}</p>
+            <p className="text-base">
+              {t("tandem_organizations_section.more")}
+            </p>
           </Section>
         </div>
       </Container>

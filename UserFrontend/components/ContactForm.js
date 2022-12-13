@@ -105,7 +105,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
           <div className="col-span-4 md:col-span-2">
             <label
               htmlFor="first_name"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-base font-medium text-gray-700"
             >
               {t("match_query.first_name")}
             </label>
@@ -120,13 +120,13 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                   first_name: e.target.value,
                 })
               }
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-base"
             />
           </div>
           <div className="col-span-4 md:col-span-2">
             <label
               htmlFor="last_name"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-base font-medium text-gray-700"
             >
               {t("match_query.last_name")}
             </label>
@@ -141,14 +141,14 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                   last_name: e.target.value,
                 })
               }
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-base"
             />
           </div>
           <div className="col-span-4 md:col-span-4">
             <div className="flex justify-between">
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-gray-700"
+                className="block text-base font-medium text-gray-700"
               >
                 {t("match_query.email")}
               </label>
@@ -164,13 +164,13 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                   email: e.target.value,
                 })
               }
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-base"
             />
           </div>
           <div className="col-span-4 md:col-span-4">
             <label
               htmlFor="postal_address"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-base font-medium text-gray-700"
             >
               {t("match_query.zip_code")}
             </label>
@@ -186,13 +186,13 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                   postal_address: e.target.value,
                 })
               }
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-sm"
+              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-slate-500 focus:ring-slate-500 sm:text-base"
             />
           </div>
           <div className="col-span-4 md:col-span-4">
             <label
               htmlFor="target_group"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-base font-medium text-gray-700"
             >
               {t("match_query.whom_seek")}
             </label>
@@ -204,7 +204,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
               onChange={(e) => setFormData({ ...formData, target_group: e })}
             >
               <div className="relative mt-1">
-                <Listbox.Button className="relative w-full cursor-pointer rounded-md  border border-gray-300 bg-white py-2 pl-3 pr-10 text-left focus:border-slate-500 focus:ring-slate-500 rtl:text-right sm:text-sm">
+                <Listbox.Button className="relative w-full cursor-pointer rounded-md  border border-gray-300 bg-white py-2 pl-3 pr-10 text-left focus:border-slate-500 focus:ring-slate-500 rtl:text-right sm:text-base">
                   <span className="block truncate">
                     {targetGroups
                       .filter(
@@ -220,7 +220,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                   </span>
                 </Listbox.Button>
 
-                <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white  text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-base">
                   {targetGroups.map((targetGroup) => (
                     <Listbox.Option
                       key={targetGroup.id}
@@ -237,7 +237,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                 </Listbox.Options>
               </div>
             </Listbox>
-            <div className="inline pt-2 text-sm text-gray-500">
+            <div className="inline pt-2 text-base text-gray-500">
               {targetGroups
                 .filter(
                   (targetGroup) => targetGroup.id === formData.target_group,
@@ -265,7 +265,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                     className="h-4 w-4 cursor-pointer rounded border-gray-300 text-slate-600 focus:ring-slate-500"
                   />
                 </div>
-                <div className="text-sm ltr:ml-3 rtl:mr-3">
+                <div className="text-base ltr:ml-3 rtl:mr-3">
                   <label
                     htmlFor="accept_privacy_policy"
                     className="cursor-pointer font-medium text-gray-700 underline decoration-dotted decoration-1 underline-offset-4"
@@ -282,7 +282,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
         <div className="pt-6 text-center sm:text-right">
           <button
             type="submit"
-            className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-6"
+            className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
           >
             {t("match_query.send")}
           </button>

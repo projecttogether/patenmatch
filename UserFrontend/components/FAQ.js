@@ -8,7 +8,7 @@ export const Faq = ({ faq_list }) => {
           <Disclosure key={index} as="div" className="mt-2 first:mt-0">
             {({ open }) => (
               <>
-                <Disclosure.Button className="flex w-full justify-between rounded-lg bg-slate-100 px-4 py-4 text-left text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring focus-visible:ring-slate-500 focus-visible:ring-opacity-75">
+                <Disclosure.Button className="flex w-full justify-between rounded-lg bg-slate-100 px-4 py-4 text-left text-base font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring focus-visible:ring-slate-500 focus-visible:ring-opacity-75">
                   <span>{question}</span>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -37,7 +37,7 @@ export const Faq = ({ faq_list }) => {
                   leaveTo="transform scale-100 opacity-0"
                 >
                   <Disclosure.Panel
-                    className="px-4 pt-4 pb-2 text-sm text-gray-500"
+                    className="px-4 pt-4 pb-2 text-base text-gray-500"
                     static
                   >
                     {answer_parts.map((answer_part, j) => (

@@ -3,6 +3,8 @@ import { useTranslation } from "next-i18next"
 import { serverSideTranslations } from "next-i18next/serverSideTranslations"
 import { getI18nPaths } from "../../getI18nPaths"
 
+import Link from "next/link"
+
 import Container from "../../components/Container"
 import Section from "../../components/Section"
 import { Faq } from "../../components/FAQ"
@@ -61,8 +63,9 @@ const LocalsInfo = () => {
         <div className="h-4" />
         <div className="mx-auto max-w-4xl sm:px-6  lg:max-w-7xl lg:px-8">
           <Section>
-            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
-              TODO: Slogan
+            <h2 className="text-center text-3xl font-bold  sm:text-4xl">
+              Werde jetzt Teil der deutschlandweiten Community von
+              Patenschaftsorganisationen
             </h2>
             <div className="text-center text-lg leading-8">
               <div className="h-8" />
@@ -78,12 +81,14 @@ const LocalsInfo = () => {
               </p>
               <div className="h-8" />
               <div className="flex justify-center">
-                <button
-                  type="button"
-                  className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
-                >
-                  Organisation registrieren
-                </button>
+                <Link href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=patenmatch.org">
+                  <button
+                    type="button"
+                    className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
+                  >
+                    Organisation registrieren
+                  </button>
+                </Link>
               </div>
               <div className="h-4" />
             </div>
@@ -91,12 +96,12 @@ const LocalsInfo = () => {
           <div className="h-4" />
           <Section>
             <div className="mx-auto max-w-3xl text-center">
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                TODO: All-in-one platform
+              <h2 className="text-3xl font-bold  sm:text-4xl">
+                Warum du bei patenmatch dabei sein solltest
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-lg leading-8">
-                TODO: Quia est qui aut velit exercitationem repudiandae
-                voluptatem facilis. Neque est debitis dolor facilis ab amet.
+                patenmatch bietet sowohl für Geflüchtete als auch für
+                Organisationen unterschiedliche Vorteile an.
               </p>
             </div>
             <dl className="mt-12 grid grid-cols-1 gap-12 sm:grid-cols-1 sm:gap-x-6 lg:grid-cols-2 lg:gap-x-8">
@@ -128,29 +133,15 @@ const LocalsInfo = () => {
                 </div>
               ))}
             </dl>
-            <div className="h-8" />
-            <div className="flex justify-center">
-              <button
-                type="button"
-                className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
-              >
-                Werde Teil der Community
-              </button>
-            </div>
             <div className="h-4" />
           </Section>
           <div className="h-4" />
           <Section>
             <div className="mx-auto max-w-3xl text-center">
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              <h2 className="text-3xl font-bold  sm:text-4xl">
                 So einfach geht's
               </h2>
               <div className="h-6" />
-
-              {/* <p className="mx-auto mt-4 max-w-xl text-lg leading-8">
-                Quia est qui aut velit exercitationem repudiandae voluptatem
-                facilis. Neque est debitis dolor facilis ab amet.
-              </p> */}
             </div>
             <div className="divide-y divide-gray-200">
               <div className="flex items-center">
@@ -219,25 +210,28 @@ const LocalsInfo = () => {
 
             <div className="h-8" />
             <div className="flex justify-center">
-              <button
-                type="button"
-                className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
-              >
-                Werde Teil der Community
-              </button>
+              <Link href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=patenmatch.org">
+                <button
+                  type="button"
+                  href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=patenmatch.org"
+                  className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
+                >
+                  Werde Teil der Community
+                </button>
+              </Link>
             </div>
             <div className="h-4" />
           </Section>
           <div className="h-4" />
           <Section>
-            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-center text-3xl font-bold  sm:text-4xl">
               Erzähle gerne anderen Organisationen von Patenmatch und erweitere
               die Community
             </h2>
             <blockquote className="mt-12 md:flex md:flex-grow md:flex-col">
               <div className="relative text-lg font-medium text-slate-800 md:flex-grow">
                 <svg
-                  className="absolute top-0 left-0 h-8 w-8 -translate-x-3 -translate-y-2 transform text-slate-300"
+                  className="absolute top-0 left-0 h-8 w-8 -translate-x-3 -translate-y-2 transform text-slate-200"
                   fill="currentColor"
                   viewBox="0 0 32 32"
                   aria-hidden="true"
@@ -267,7 +261,7 @@ const LocalsInfo = () => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-center text-3xl font-bold  sm:text-4xl">
               Häufig gestellte Fragen
             </h2>
             <div className="h-6" />
@@ -275,9 +269,6 @@ const LocalsInfo = () => {
           </Section>
         </div>
         <div className="h-4" />
-        <div className="mx-auto max-w-4xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-12 lg:gap-8 lg:px-8">
-          <main className="space-y-2 lg:col-span-12 xl:col-span-6"></main>
-        </div>
       </Container>
     </main>
   )
