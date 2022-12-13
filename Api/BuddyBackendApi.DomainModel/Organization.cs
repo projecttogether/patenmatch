@@ -129,5 +129,6 @@ public class Organization
     {
         Location = GlobalOrganizationLocation;
         Address = GlobalOrganizationAddress;
+        MaxDistanceKm = GlobalOrganizationMaxDistance;
     }
 }
