@@ -10,19 +10,12 @@ public class CapacityScoreEvaluator : ISubScoreEvaluator
     /// <summary>
     /// Lower capacity interval bound
     /// </summary>
-    private const int MinCapacity = 1;
+    public const int MinCapacity = 1;
 
     /// <summary>
     /// Upper capacity interval bound
     /// </summary>
-    private const int MaxCapacity = 5;
-
-    /// <summary>
-    /// Constructor
-    /// </summary>
-    public CapacityScoreEvaluator()
-    {
-    }
+    public const int MaxCapacity = 5;
 
     public double Evaluate(MatchQuery matchQuery, Organization organization)
     {

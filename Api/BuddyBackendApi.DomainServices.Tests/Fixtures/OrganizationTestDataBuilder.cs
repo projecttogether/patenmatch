@@ -24,6 +24,13 @@ public static class OrganizationTestDataBuilder
         return fakeOrganizationRepository;
     }
 
+    public static Organization WithCapacity(int capacity)
+    {
+        return new Organization(true, "Test", "test@example.com",
+            new List<TargetGroup>(), new GeoPosition(0, 0), "00000",
+            50, capacity);
+    }
+
     /// <summary>
     /// Constructs a match query that leads to a successful match with the organization created here,
     /// but better matches "TestOrg1"
