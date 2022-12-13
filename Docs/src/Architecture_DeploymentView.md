@@ -11,7 +11,7 @@ Die im folgenden aufgelisteten Dienste werden nicht über Terraform provisionier
 
 * **AWS RDS:** Bessere Kostenkontrolle und ggf. geteilt zwischen mehreren Projekten
 * **VPC und Subnets:** Geteilt mit anderen Diensten (z.B. Grafana)
-* **TLS Cert:** Muss über _Cert Manager_ beantragt werden
+* **Cert Manager:** Stellt TLS Certs bereit (in *eu-central-1* UND *us-east-1*). Weiterhin müssen die Validierungsrecords einmalig bei der Einrichtung in Route S3 angelegt werden. Dies geht über die AWS Weboberfläche im Cert Manager.
 * **Grafana:** Betrieben über eine EC2-Instanz. Zurzeit hauptächlich zu Test-/Evaluierungszwecken.
 
 ## Environments

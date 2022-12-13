@@ -57,3 +57,13 @@ variable "api_key" {
   type = string
   sensitive = true
 }
+
+variable "domain" {
+  type = string
+  default = "patenmatch.de"
+}
+
+variable "grafana-cname" {
+  type = string
+  default = "ec2-3-120-235-222.eu-central-1.compute.amazonaws.com."
+}
