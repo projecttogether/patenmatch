@@ -6,8 +6,8 @@ import { getI18nPaths } from "../../getI18nPaths"
 import Container from "../../components/Container"
 import Section from "../../components/Section"
 import Modal from "../../components/Modal"
-import { Disclosure, Transition } from "@headlessui/react"
 import ContactForm from "../../components/ContactForm"
+import { Faq } from "../../components/FAQ"
 
 import useSWR, { SWRConfig, unstable_serialize } from "swr"
 import { useRouter } from "next/router"
@@ -67,78 +67,6 @@ const LogoGrid = ({ logoPaths }) => {
   )
 }
 
-const Faq = ({ t }) => {
-  let faq_list = {
-    [t("faq_1.question")]: [
-      t("faq_1.answer_1"),
-      t("faq_1.answer_2"),
-      t("faq_1.answer_3"),
-      t("faq_1.answer_4"),
-    ],
-    [t("faq_2.question")]: [
-      t("faq_2.answer_1"),
-      t("faq_2.answer_2"),
-      t("faq_2.answer_3"),
-    ],
-    [t("faq_3.question")]: [t("faq_3.answer_1"), t("faq_3.answer_2")],
-    [t("faq_4.question")]: [t("faq_4.answer_1"), t("faq_4.answer_2")],
-  }
-
-  return (
-    <div>
-      {Object.entries(faq_list).map(([question, answer_parts], index) => {
-        return (
-          <Disclosure key={index} as="div" className="mt-2 first:mt-0">
-            {({ open }) => (
-              <>
-                <Disclosure.Button className="flex w-full justify-between rounded-lg bg-slate-100 px-4 py-4 text-left text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring focus-visible:ring-slate-500 focus-visible:ring-opacity-75">
-                  <span>{question}</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2.5"
-                    stroke="currentColor"
-                    className={`${
-                      open ? "rotate-180 transform" : "rotate-0"
-                    } "h-4 text-slate-700"  w-4`}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                    />
-                  </svg>
-                </Disclosure.Button>
-                <Transition
-                  show={open}
-                  enter="transition duration-30 ease-out"
-                  enterFrom="transform scale-100 opacity-0"
-                  enterTo="transform scale-100 opacity-100"
-                  leave="transition duration-30 ease-out"
-                  leaveFrom="transform scale-100 opacity-100"
-                  leaveTo="transform scale-100 opacity-0"
-                >
-                  <Disclosure.Panel
-                    className="px-4 pt-4 pb-2 text-sm text-gray-500"
-                    static
-                  >
-                    {answer_parts.map((answer_part, j) => (
-                      <p className="mb-2" key={j}>
-                        {answer_part}
-                      </p>
-                    ))}
-                  </Disclosure.Panel>
-                </Transition>
-              </>
-            )}
-          </Disclosure>
-        )
-      })}
-    </div>
-  )
-}
-
 const Homepage = ({ targetGroupsFallback, API_URL }) => {
   const { t, i18n } = useTranslation("common")
 
@@ -166,6 +94,22 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
     "/orgs/5.webp",
     "/orgs/6.webp",
   ]
+
+  let faq_list = {
+    [t("faq_1.question")]: [
+      t("faq_1.answer_1"),
+      t("faq_1.answer_2"),
+      t("faq_1.answer_3"),
+      t("faq_1.answer_4"),
+    ],
+    [t("faq_2.question")]: [
+      t("faq_2.answer_1"),
+      t("faq_2.answer_2"),
+      t("faq_2.answer_3"),
+    ],
+    [t("faq_3.question")]: [t("faq_3.answer_1"), t("faq_3.answer_2")],
+    [t("faq_4.question")]: [t("faq_4.answer_1"), t("faq_4.answer_2")],
+  }
 
   return (
     <main dir={i18n.dir(i18n.language)}>
@@ -223,7 +167,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
           <Section>
             <h4 className="text-xl font-medium">{t("about_section.header")}</h4>
             <div className="h-4" />
-            <Faq t={t}></Faq>
+            <Faq faq_list={faq_list}></Faq>
           </Section>
           <div className="h-4" />
           <Section>
