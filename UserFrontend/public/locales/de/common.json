@@ -74,5 +74,12 @@
   },
   "meta": {
     "title": "patenmatch - Unterstützung für Geflüchtete in Deutschland"
+  },
+  "footer": {
+    "register_organization": "Organisation registrieren",
+    "privacy_policy": "Datenschutzerklärung",
+    "legal_notice": "Impressum",
+    "provided_by1": "patenmatch.de wird bereitgestellt durch",
+    "provided_by2": "ProjectTogether ist dabei nicht weisungsgebunden."
   }
 }

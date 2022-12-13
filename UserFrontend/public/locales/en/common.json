@@ -74,5 +74,12 @@
   },
   "meta": {
     "title": "patenmatch - Support for refugees in Germany"
+  },
+  "footer": {
+    "register_organization": "Register organization",
+    "privacy_policy": "Privacy policy",
+    "legal_notice": "Legal notice",
+    "provided_by1": "patenmatch.de is provided by",
+    "provided_by2": "ProjectTogether is not bound by instructions."
   }
 }
