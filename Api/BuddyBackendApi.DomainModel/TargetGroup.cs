@@ -1,5 +1,10 @@
 namespace BuddyBackendApi.DomainModel;
 
+/// <summary>
+/// Target groups
+/// ONLY APPEND VALUES TO THIS ENUM
+/// (the underlying integer values are used in the database)
+/// </summary>
 public enum TargetGroup
 {
     Families,
