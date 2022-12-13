@@ -31,7 +31,10 @@ const PatenmatchLogo = () => (
 
 export default function Navbar() {
   const { t } = useTranslation("common")
-  const navigation = [{ name: t("menu.home"), href: "/", current: true }]
+  const navigation = [
+    { name: t("menu.home"), href: "/", current: true },
+    { name: "Locals", href: "/locals", current: false },
+  ]
 
   const router = useRouter()
 
