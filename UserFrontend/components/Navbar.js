@@ -31,12 +31,15 @@ const PatenmatchLogo = () => (
 
 export default function Navbar() {
   const { t } = useTranslation("common")
-  const navigation = [{ name: t("menu.home"), href: "/", current: true }]
+  const navigation = [
+    { name: t("menu.home"), href: "/", current: true },
+    //{ name: "Organisationen", href: "/organizations", current: false },
+  ]
 
   const router = useRouter()
 
   return (
-    <Disclosure as="nav" className="bg-slate-300">
+    <Disclosure as="nav" className="bg-slate-200 drop-shadow-md">
       {({ open }) => (
         <>
           <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
@@ -93,9 +96,9 @@ export default function Navbar() {
                         href={item.href}
                         className={`${
                           isCurrentPath(router.pathname, item.href)
-                            ? "font-medium"
-                            : "font-medium"
-                        } rounded-md px-3 py-2 text-sm font-medium text-slate-500 hover:underline hover:decoration-slate-500 hover:decoration-2 hover:underline-offset-4`}
+                            ? "text-slate-900"
+                            : "text-slate-600"
+                        } rounded-md px-3 py-2 text-sm  hover:bg-slate-300`}
                         aria-current={item.current ? "page" : undefined}
                       >
                         {item.name}
@@ -118,9 +121,9 @@ export default function Navbar() {
                   href={item.href}
                   className={`${
                     isCurrentPath(router.pathname, item.href)
-                      ? "bg-slate-400 text-white"
-                      : "text-slate-500 hover:bg-slate-500 hover:text-white"
-                  } block rounded-md px-3 py-2 text-base font-medium`}
+                      ? "text-slate-900"
+                      : "text-slate-500"
+                  } block rounded-md px-3 py-2 text-base font-medium hover:bg-slate-300`}
                   aria-current={item.current ? "page" : undefined}
                 >
                   {item.name}
