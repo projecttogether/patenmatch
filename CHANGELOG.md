@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - (user-frontend) Localize footer
 - (api) Implement match score randomization
+- (user-frontend) Auto-generate privacy policy organization list
 
 ### Changed
 - (api) Fix normal organizations not being converted correctly to global organizations.
