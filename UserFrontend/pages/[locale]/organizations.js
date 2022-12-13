@@ -139,7 +139,7 @@ const LocalsInfo = () => {
           <Section>
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="text-3xl font-bold  sm:text-4xl">
-                So einfach geht's
+                So einfach geht&apos;s
               </h2>
               <div className="h-6" />
             </div>
