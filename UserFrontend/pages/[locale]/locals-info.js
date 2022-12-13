@@ -5,10 +5,32 @@ import { getI18nPaths } from "../../getI18nPaths"
 
 import Container from "../../components/Container"
 import Section from "../../components/Section"
+import { Faq } from "../../components/FAQ"
 import { useState } from "react"
 
 const LocalsInfo = () => {
   const { t, i18n } = useTranslation("common")
+
+  const faq_list = {
+    ["Wer betreibt patenmatch.de?"]: [
+      "Betreibt wird Patenmatch von der gemeinnützigen Organisation ProjectTogether. Sie hat die Alliance4Ukraine initiiert: einen Zusammenschluss von über 500 zivilgesellschaftlichen Organisationen, Stiftungen, staatlichen Institutionen und Unternehmen. Die Alliance4Ukraine steht unter der Schirmherrschaft der Bundesministerin des Innern und für Heimat, Nancy Faeser, und der Beauftragten der Bundesregierung für Migration, Integration und Flüchtlinge, Reem Alabali Radovan. Patenmatch richtet sich ausdrücklich nicht nur an Menschen aus der Ukraine sondern an Menschen aus allen Herkunftsländern.",
+    ],
+    ["Wie viel Aufwand bedeutet patenmatch.de für meine Patenschaftsorganisation?"]:
+      [
+        "Die Registrierung dauert nur wenige Minuten. Danach beschränkt sich der Aufwand auf die Verarbeitung von Anfragen per E-Mail.",
+        "So können sich die Organisationen auf ihre Kernkompetenz konzentrieren: Die Vermittlung von Patenschaften zwischen Menschen aus einer Region.",
+      ],
+    ["Ersetzt patenmatch.de die bestehenden Kanäle zur Vermittlung von Geflüchteten?"]:
+      [
+        "Nein. patenmatch.de ist ein zusätzlicher und unkomplizierter Kanal, über den Patenschaftsorganisationen mit interessierten Geflüchteten digital in Kontakt kommen können.",
+      ],
+    ["Entstehen durch die Teilnahme Verpflichtungen oder Kosten?"]: [
+      "Nein. patenmatch.de ist und bleibt kostenlos und gemeinnützig. Die Teilnahme kann jederzeit unmittelbar widerrufen werden. Patenschaftsorganisationen sind auch nicht verpflichtet, ein Gesuch in eine Patenschaft zu vermitteln. Organisationen sollen lediglich auf ein Gesuch antworten – falls keine Kapazität besteht mit einer Absage.",
+    ],
+    ["Ist patenmatch.de datenschutzkonform?"]: [
+      "Ja. Die Sammlung, Speicherung und Weiterleitung personenbezogener Daten ist datenschutzkonform. Kontaktdaten von Geflüchteten werden lediglich temporär gespeichert und nach vier Wochen automatisch gelöscht.",
+    ],
+  }
 
   return (
     <main dir={i18n.dir(i18n.language)}>
@@ -16,27 +38,35 @@ const LocalsInfo = () => {
         <div className="h-4" />
         <div className="mx-auto max-w-4xl sm:px-6  lg:max-w-7xl lg:px-8">
           <Section>
-            <h4 className="text-3xl font-medium">SLOGAN</h4>
+            <div className="text-center">
+              <h4 className="text-center text-4xl font-medium">TODO: Slogan</h4>
+              <div className="h-8" />
+              <p>
+                Pat:innenschaften sind ein zentraler Baustein des Ankommens für
+                Geflüchtete in Deutschland. Oft fällt jedoch die Suche und
+                Auswahl der richtigen Organisation schwer.
+              </p>
+              <div className="h-2" />
+              <p>
+                Wir möchten interessierte Menschen und
+                Patenschaftsorganisationen niedrigschwellig zusammenbringen.
+              </p>
+              <div className="h-8" />
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-72"
+                >
+                  Organisation registrieren!
+                </button>
+              </div>
+            </div>
+          </Section>
+          <div className="h-4" />
+          <Section>
+            <h4 className="text-3xl font-medium ">Patenmatch ist </h4>
             <div className="h-2" />
-            <button
-              type="button"
-              className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-96"
-            >
-              Jetzt deine Organisation registrieren!
-            </button>
-            <p>
-              Pat:innenschaften sind ein zentraler Baustein des Ankommens für
-              Geflüchtete in Deutschland. Oft fällt jedoch die Suche und Auswahl
-              der richtigen Organisation schwer.
-            </p>
-            <p>
-              Wir möchten interessierte Menschen und Patenschaftsorganisationen
-              niedrigschwellig zusammenbringen.
-            </p>
-
-            <h4 className="text-xl font-medium ">Patenmatch ist </h4>
-            <div className="h-2" />
-            <ol className="list-outside list-decimal text-sm ltr:ml-4 rtl:mr-4">
+            <ul className="list-outside list-disc text-sm ltr:ml-4 rtl:mr-4">
               <li>
                 die unkomplizierte Möglichkeit für Menschen, die an
                 Pat:innenschaften interessiert sind, passende Angebote zu finden
@@ -53,14 +83,19 @@ const LocalsInfo = () => {
                 ein zusätzlicher Kanal für Organisationen um mit Menschen direkt
                 in Kontakt zu kommen
               </li>
-            </ol>
-            <button
-              type="button"
-              className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-96"
-            >
-              Werde Teil der Deutschlandweiten Patenmatch Community und
-              registriere deine Organisation
-            </button>
+            </ul>
+            <div className="h-6" />
+            <div className="flex justify-center">
+              <button
+                type="button"
+                className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-72"
+              >
+                Werde Teil der Community
+              </button>
+            </div>
+          </Section>
+          <div className="h-4" />
+          <Section>
             <h4 className="text-3xl font-medium">
               Erzähle gerne anderen Organisationen von Patenmatch und erweitere
               die Community
@@ -95,6 +130,10 @@ const LocalsInfo = () => {
                 </div>
               </footer>
             </blockquote>
+          </Section>
+          <div className="h-4" />
+          <Section>
+            <Faq faq_list={faq_list}></Faq>
           </Section>
         </div>
         <div className="h-4" />
