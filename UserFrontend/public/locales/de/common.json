@@ -1,12 +1,12 @@
 {
   "headline": "Finde einen Paten oder eine Patin",
-  "subtitle": "Patenschaftsprogramme verbinden ankommende Geflüchtete mit Personen in Deutschland, die helfen und neue Freundschaften knüpfen wollen. ",
-  "tandem_description": "Paten und Patinnen unterstützen Dich, damit Du einen guten Start in Deutschland hast (z.B. Sport, Kultur, Uni, Kochen, Freundschaften…). Es gibt viele verschiedene Patenschaftsprogramme in ganz Deutschland. Wir finden für Dich und Deinen Bedarf ein passendes Patenschaftsprogramm in deiner Stadt.",
+  "subtitle": "Pat:innenschaftsprogramme verbinden ankommende Geflüchtete mit Personen in Deutschland, die helfen und neue Freundschaften knüpfen wollen. ",
+  "tandem_description": "Paten und Patinnen unterstützen Dich, damit Du einen guten Start in Deutschland hast (z.B. Sport, Kultur, Uni, Kochen, Freundschaften…). Es gibt viele verschiedene Pat:innenschaftsprogramme in ganz Deutschland. Wir finden für Dich und Deinen Bedarf ein passendes Pat:innenschaftsprogramm in deiner Stadt.",
   "how_works": {
     "heading": "Wie funktioniert's?",
     "one": "Fülle das Formular aus und klicke auf Absenden.",
-    "two": "Wir leiten Deine Anfrage an ein passendes Patenschaftsprogramm weiter.",
-    "three": "Das Patenschaftsprogramm meldet dir zurück, ob sie Dich mit einem passenden Paten oder Patin in Deiner Stadt verbinden können."
+    "two": "Wir leiten Deine Anfrage an ein passendes Pat:innenschaftsprogramm weiter.",
+    "three": "Das Pat:innenschaftsprogramm meldet dir zurück, ob sie Dich mit einem passenden Paten oder Patin in Deiner Stadt verbinden können."
   },
   "language_notice": "Bitte beachten Sie, dass Sie über Grundkenntnisse der englischen oder deutschen Sprache verfügen müssen, da wir derzeit nicht genügend Kollegen haben, die andere Sprachen sprechen.",
   "match_query": {
@@ -16,7 +16,7 @@
     "email": "E-Mail",
     "zip_code": "PLZ",
     "whom_seek": "Für wen suchst Du einen Paten oder eine Patin?",
-    "accept_privacy_policy": "Hiermit stimme ich der Datenschutzerklärung zu und bin damit einverstanden, dass die von mir eingegebenen Daten verarbeitet und an Dritte (Patenschaftsorganisationen) weitergeleitet werden.",
+    "accept_privacy_policy": "Hiermit stimme ich der Datenschutzerklärung zu und bin damit einverstanden, dass die von mir eingegebenen Daten verarbeitet und an Dritte (Pat:innenschaftsorganisationen) weitergeleitet werden.",
     "send": "Absenden",
     "successfully_sent": "Erfolgreich abgeschickt. Du erhältst gleich eine Email an {{email}}, in der Du Deine Anfrage noch bestätigen musst.",
     "error_input": "Fehler: Bitte überprüfe Deine Eingaben.",
@@ -25,7 +25,7 @@
   "positive": {
     "alert": "Anfrage bestätigt ",
     "time": "Wir leiten Deine Anfrage jetzt an ein passendes Patenprogramm in Deiner Stadt weiter. Es kann bis zu zwei Wochen dauern, bis Du eine Antwort erhältst.",
-    "process": "Die Patenschaftsorganisation wird dich dann per E-Mail kontaktieren und dir alles weitere erklären. Es kann unter Umständen sein, dass die Organisation gerade keine freien Kapazitäten hat und dich deswegen auf ihre Warteliste setzt. "
+    "process": "Die Pat:innenschaftsorganisation wird dich dann per E-Mail kontaktieren und dir alles weitere erklären. Es kann unter Umständen sein, dass die Organisation gerade keine freien Kapazitäten hat und dich deswegen auf ihre Warteliste setzt. "
   },
   "negative": {
     "title": "Zur Zeit kein passendes Angebot ",
@@ -33,19 +33,19 @@
   },
   "description": {
     "title": "Unterstützung für Geflüchtete in Deutschland",
-    "detail": "patenmatch.de verbindet ankommende Geflüchtete mit Personen in Deutschland, die helfen und neue Freundschaften knüpfen wollen."
+    "detail": "Patenmatch.de verbindet ankommende Geflüchtete mit Personen in Deutschland, die helfen und neue Freundschaften knüpfen wollen."
   },
   "faq_1": {
-    "question": "Was sind Patenschaften und was macht Patenmatch.de?",
-    "answer_1": "Du bist neu in Deutschland und suchst Unterstützung, um richtig anzukommen? Möchtest Du Anschluss und neue Freunde finden? Patenschaftsprogramme bringen Neuankömmlinge mit Personen in Deutschland zusammen, die helfen und neue Freundschaften knüpfen wollen. Gemeinsam mit Deinem Paten oder Deiner Patin kannst Du Dich zum Beispiel in der Stadt zurechtfinden, neue Leute kennen lernen oder eine neue Sprache lernen.",
-    "answer_2": "In ganz Deutschland gibt es viele Patenschaftsorganisationen in verschiedenen Städten und mit unterschiedlichen Angeboten (z.B. für Familien, Studierende, Senior:innen). Patenmatch.de nimmt Dir die Suche ab und leitet Deine Anfrage direkt an eine passende Organisation in Deiner Nähe und für Deinen Bedarf weiter.",
-    "answer_3": "Die Teilnahme an einem Patenschaftsprogramm ist dabei vollständig kostenlos für Dich.",
+    "question": "Was sind Pat:innenschaften und was macht Patenmatch.de?",
+    "answer_1": "Du bist neu in Deutschland und suchst Unterstützung, um richtig anzukommen? Möchtest Du Anschluss und neue Freunde finden? Pat:innenschaftsprogramme bringen Neuankömmlinge mit Personen in Deutschland zusammen, die helfen und neue Freundschaften knüpfen wollen. Gemeinsam mit Deinem Paten oder Deiner Patin kannst Du Dich zum Beispiel in der Stadt zurechtfinden, neue Leute kennen lernen oder eine neue Sprache lernen.",
+    "answer_2": "In ganz Deutschland gibt es viele Pat:innenschaftsorganisationen in verschiedenen Städten und mit unterschiedlichen Angeboten (z.B. für Familien, Studierende, Senior:innen). Patenmatch.de nimmt Dir die Suche ab und leitet Deine Anfrage direkt an eine passende Organisation in Deiner Nähe und für Deinen Bedarf weiter.",
+    "answer_3": "Die Teilnahme an einem Pat:innenschaftsprogramm ist dabei vollständig kostenlos für Dich.",
     "answer_4": "Die Vision von Patenmatch.de ist es, allen Menschen mit Fluchterfahrung in Deutschland dabei zu helfen einen passenden Paten / eine passende Paten für sich zu finden, um so einfacher und schneller in Deutschland anzukommen."
   },
   "faq_2": {
     "question": "Was passiert nachdem ich auf “Absenden” klicke?",
     "answer_1": "Nachdem Du Dich bei Patenmatch.de angemeldet hast, erhältst Du eine E-Mail zur Bestätigung Deiner Anfrage.",
-    "answer_2": "Wir suchen in unserer Datenbank nach einer Patenschaftsorganisation, die zu Deiner Anfrage passt (z.B. in Deiner Nähe).",
+    "answer_2": "Wir suchen in unserer Datenbank nach einer Pat:innenschaftsorganisation, die zu Deiner Anfrage passt (z.B. in Deiner Nähe).",
     "answer_3": "Die Organisation erhält eine Benachrichtigung, dass Du mit einem Paten / einer Patin zusammengebracht werden möchtest. Du solltest innerhalb von 2 Wochen nach der Anmeldung eine Antwort der Organisation erhalten."
   },
   "faq_3": {
@@ -55,17 +55,17 @@
   },
   "faq_4": {
     "question": "Welche Organisationen sind Teil von Patenmatch.de?",
-    "answer_1": "Patenmatch.de bündelt eine große Anzahl von Patenschaftsorganisationen in ganz Deutschland. Die Organisationen sind dabei unabhängig und agieren frei voneinander. Alle teilnehmenden Akteure sind gemeinnützig und werden durch Wohlfahrtsverbände, staatlichen Organisationen oder NGOs betrieben. Mit dabei sind unter anderem das Deutsche Rote Kreuz, Start with a Friend, Balu und Du und verschiedene Freiwilligenagenturen.",
+    "answer_1": "Patenmatch.de bündelt eine große Anzahl von Pat:innenschaftsorganisationen in ganz Deutschland. Die Organisationen sind dabei unabhängig und agieren frei voneinander. Alle teilnehmenden Akteure sind gemeinnützig und werden durch Wohlfahrtsverbände, staatlichen Organisationen oder NGOs betrieben. Mit dabei sind unter anderem das Deutsche Rote Kreuz, Start with a Friend, Balu und Du und verschiedene Freiwilligenagenturen.",
     "answer_2": "Zudem steht die gemeinnützige Organisation ProjectTogether als Initiator von Patenmatch.de im engen Austausch mit den Bundesfamilienministerium sowie dem Bundesinnenministerium."
   },
   "about_section": {
-    "header": "Mehr über patenmatch"
+    "header": "Mehr über Patenmatch"
   },
   "tandem_organizations_section": {
-    "header": "Patenschaftsorganisationen",
+    "header": "Pat:innenschaftsorganisationen",
     "more": "... und viele mehr!"
   },
-  "privacy_policy": "Hiermit stimme ich der Datenschutzerklärung zu und bin damit einverstanden, dass die von mir eingegebenen Daten verarbeitet und an Dritte (Patenschaftsorganisationen) weitergeleitet werden.",
+  "privacy_policy": "Hiermit stimme ich der Datenschutzerklärung zu und bin damit einverstanden, dass die von mir eingegebenen Daten verarbeitet und an Dritte (Pat:innenenschaftsorganisationen) weitergeleitet werden.",
   "modal": {
     "close_button": "Schließen"
   },
@@ -79,7 +79,7 @@
     "register_organization": "Organisation registrieren",
     "privacy_policy": "Datenschutzerklärung",
     "legal_notice": "Impressum",
-    "provided_by1": "patenmatch.de wird bereitgestellt durch",
+    "provided_by1": "Patenmatch.de wird bereitgestellt durch",
     "provided_by2": "ProjectTogether ist dabei nicht weisungsgebunden."
   }
 }

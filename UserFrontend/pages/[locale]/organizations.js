@@ -14,22 +14,22 @@ const LocalsInfo = () => {
   const { t, i18n } = useTranslation("common")
 
   const faq_list = {
-    ["Wer betreibt patenmatch.de?"]: [
+    ["Wer betreibt Patenmatch.de?"]: [
       "Betreibt wird Patenmatch von der gemeinnützigen Organisation ProjectTogether. Sie hat die Alliance4Ukraine initiiert: einen Zusammenschluss von über 500 zivilgesellschaftlichen Organisationen, Stiftungen, staatlichen Institutionen und Unternehmen. Die Alliance4Ukraine steht unter der Schirmherrschaft der Bundesministerin des Innern und für Heimat, Nancy Faeser, und der Beauftragten der Bundesregierung für Migration, Integration und Flüchtlinge, Reem Alabali Radovan. Patenmatch richtet sich ausdrücklich nicht nur an Menschen aus der Ukraine sondern an Menschen aus allen Herkunftsländern.",
     ],
-    ["Wie viel Aufwand bedeutet patenmatch.de für meine Patenschaftsorganisation?"]:
+    ["Wie viel Aufwand bedeutet Patenmatch.de für meine Pat:innenschaftsorganisation?"]:
       [
         "Die Registrierung dauert nur wenige Minuten. Danach beschränkt sich der Aufwand auf die Verarbeitung von Anfragen per E-Mail.",
-        "So können sich die Organisationen auf ihre Kernkompetenz konzentrieren: Die Vermittlung von Patenschaften zwischen Menschen aus einer Region.",
+        "So können sich die Organisationen auf ihre Kernkompetenz konzentrieren: Die Vermittlung von Pat:innenenschaften zwischen Menschen aus einer Region.",
       ],
-    ["Ersetzt patenmatch.de die bestehenden Kanäle zur Vermittlung von Geflüchteten?"]:
+    ["Ersetzt Patenmatch.de die bestehenden Kanäle zur Vermittlung von Geflüchteten?"]:
       [
-        "Nein. patenmatch.de ist ein zusätzlicher und unkomplizierter Kanal, über den Patenschaftsorganisationen mit interessierten Geflüchteten digital in Kontakt kommen können.",
+        "Nein. Patenmatch.de ist ein zusätzlicher und unkomplizierter Kanal, über den Pat:innenschaftsorganisationen mit interessierten Geflüchteten digital in Kontakt kommen können.",
       ],
     ["Entstehen durch die Teilnahme Verpflichtungen oder Kosten?"]: [
-      "Nein. patenmatch.de ist und bleibt kostenlos und gemeinnützig. Die Teilnahme kann jederzeit unmittelbar widerrufen werden. Patenschaftsorganisationen sind auch nicht verpflichtet, ein Gesuch in eine Patenschaft zu vermitteln. Organisationen sollen lediglich auf ein Gesuch antworten – falls keine Kapazität besteht mit einer Absage.",
+      "Nein. Patenmatch.de ist und bleibt kostenlos und gemeinnützig. Die Teilnahme kann jederzeit unmittelbar widerrufen werden. Pat:innenschaftsorganisationen sind auch nicht verpflichtet, ein Gesuch in eine Pat:innenschaft zu vermitteln. Organisationen sollen lediglich auf ein Gesuch antworten – falls keine Kapazität besteht mit einer Absage.",
     ],
-    ["Ist patenmatch.de datenschutzkonform?"]: [
+    ["Ist Patenmatch.de datenschutzkonform?"]: [
       "Ja. Die Sammlung, Speicherung und Weiterleitung personenbezogener Daten ist datenschutzkonform. Kontaktdaten von Geflüchteten werden lediglich temporär gespeichert und nach vier Wochen automatisch gelöscht.",
     ],
   }
@@ -43,12 +43,12 @@ const LocalsInfo = () => {
     {
       name: "Zentrale Anlaufstelle",
       description:
-        "Durch die Bündelung vieler Patenschaftsorganisationen auf einer Plattform bildet patenmatch.de die zentrale Anlaufstelle für Pat:innenschaften deutschlandweit.",
+        "Durch die Bündelung vieler Pat:innenschaftsorganisationen auf einer Plattform bildet Patenmatch.de die zentrale Anlaufstelle für Pat:innenschaften deutschlandweit.",
     },
     {
       name: "Gemeinnützig & kostenlos",
       description:
-        "patenmatch.de ist wird als gemeinnützige und kostenlose Plattform von der ProjectTogether gGmbH initiiert und entwickelt.",
+        "Patenmatch.de wurde als gemeinnützige und kostenlose Plattform von der ProjectTogether gGmbH initiiert und entwickelt.",
     },
     {
       name: "Outreachkanal",
@@ -65,7 +65,7 @@ const LocalsInfo = () => {
           <Section>
             <h2 className="text-center text-3xl font-bold  sm:text-4xl">
               Werde jetzt Teil der deutschlandweiten Community von
-              Patenschaftsorganisationen
+              Pat:innenschaftsorganisationen
             </h2>
             <div className="text-center text-lg leading-8">
               <div className="h-8" />
@@ -77,11 +77,11 @@ const LocalsInfo = () => {
               <div className="h-2" />
               <p>
                 Wir möchten interessierte Menschen und
-                Patenschaftsorganisationen niedrigschwellig zusammenbringen.
+                Pat:innenschaftsorganisationen niedrigschwellig zusammenbringen.
               </p>
               <div className="h-8" />
               <div className="flex justify-center">
-                <Link href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=patenmatch.org">
+                <Link href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=Patenmatch.de">
                   <button
                     type="button"
                     className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
@@ -97,10 +97,10 @@ const LocalsInfo = () => {
           <Section>
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="text-3xl font-bold  sm:text-4xl">
-                Warum du bei patenmatch dabei sein solltest
+                Warum du bei Patenmatch.de dabei sein solltest
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-lg leading-8">
-                patenmatch bietet sowohl für Geflüchtete als auch für
+                Patenmatch.de bietet sowohl für Geflüchtete als auch für
                 Organisationen unterschiedliche Vorteile an.
               </p>
             </div>
@@ -210,10 +210,10 @@ const LocalsInfo = () => {
 
             <div className="h-8" />
             <div className="flex justify-center">
-              <Link href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=patenmatch.org">
+              <Link href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=Patenmatch.de">
                 <button
                   type="button"
-                  href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=patenmatch.org"
+                  href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=Patenmatch.de"
                   className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
                 >
                   Werde Teil der Community
@@ -242,7 +242,7 @@ const LocalsInfo = () => {
                   Patenmatch.de ist ein nützlicher zusätzlicher Kanal, über den
                   Geflüchtete Gesuche an uns senden können. Die Plattform macht
                   es uns leicht, Kontakt mit Geflüchteten, die in unserer Stadt
-                  eine Patenschaft suchen, aufzunehmen
+                  eine Pat:innenschaft suchen, aufzunehmen
                 </p>
               </div>
               <footer className="mt-8">
