@@ -27,8 +27,14 @@ public class InvalidTokenException : ArgumentException
 /// <summary>
 /// Thrown when a token is expired. This is a separate type to decouple from the JWT infrastructure
 /// </summary>
-public class TokenExpiredException : Exception
+public class TokenExpiredException<T> : Exception
 {
+    public T DataObject { get; init; }
+
+    public TokenExpiredException(T dataObject)
+    {
+        DataObject = dataObject;
+    }
 }
 
 /// <summary>
@@ -72,11 +78,26 @@ public class TokenService
     /// <exception cref="InvalidTokenException">Thrown if token is invalid in some way</exception>
     public T DecodeToken<T>(string token)
     {
+        return DecodeTokenInternal<T>(token, true);
+    }
+
+    /// <summary>
+    /// Internal implementation of DecodeToken that additionally provides a parameter to switch off
+    /// lifetime validation.
+    /// </summary>
+    /// <param name="token"></param>
+    /// <param name="validateLifetime"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    /// <exception cref="InvalidTokenException"></exception>
+    /// <exception cref="TokenExpiredException{T}"></exception>
+    private T DecodeTokenInternal<T>(string token, bool validateLifetime)
+    {
         var validationParams = new TokenValidationParameters()
         {
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = MakeSecurityKey(),
-            ValidateLifetime = true,
+            ValidateLifetime = validateLifetime,
             ValidateIssuer = true,
             ValidIssuer = _jwtOptions.Issuer,
             ValidateAudience = false,
@@ -85,8 +106,7 @@ public class TokenService
         try
         {
             var claims = new JwtSecurityTokenHandler().ValidateToken(token, validationParams, out var validatedToken);
-            var dataJson = claims.FindFirstValue("data")
-                ?? claims.FindFirstValue("match_query"); // we need to keep this to maintain backwards compatibility, this can be removed in the next release though
+            var dataJson = claims.FindFirstValue("data");
             if (dataJson == null)
                 throw new InvalidTokenException("Token does not contain data");
 
@@ -102,7 +122,16 @@ public class TokenService
         }
         catch (SecurityTokenExpiredException)
         {
-            throw new TokenExpiredException();
+            // Try another time without validating the lifetime to at least get the underlying data object
+            // and return it with the exception (there might be data that we need for appropriate error screens)
+            if (validateLifetime)
+            {
+                var data = DecodeTokenInternal<T>(token, false);
+                throw new TokenExpiredException<T>(data);
+            }
+
+            // Rethrow exception if the 2nd try also doesn't work
+            throw;
         }
         catch (SecurityTokenValidationException e)
         {

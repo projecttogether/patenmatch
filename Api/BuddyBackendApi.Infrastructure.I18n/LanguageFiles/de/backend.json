@@ -54,5 +54,9 @@
     "thanks_feedback": "Vielen Dank für dein Feedback!",
     "not_contacted_sorry1": "Es tut uns leid, dass sich die Organisation nicht bei dir gemeldet hat, welche mit dir verbunden wurde. Das kann unterschiedliche Gründe haben, die wir leider nicht einsehen und dir mitteilen können.",
     "not_contacted_sorry2": "Wir werden die Organisation darauf aufmerksam machen und uns nach den Gründen erkundigen."
+  },
+  "token_expired": {
+    "title": "Anfrage abgelaufen",
+    "text": "Deine Anfrage ist abgelaufen. Bitte fülle das Formular erneut aus und wiederhole die Anfrage."
   }
 }

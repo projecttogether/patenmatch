@@ -1,7 +1,6 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -15,13 +14,15 @@ public class MatchQueryController : ControllerBase
 {
     private readonly MatchService _matchService;
     private readonly MatchProcessService _matchProcessService;
+    private readonly ITemplateService _templateService;
     private readonly IOptions<ApiBehaviorOptions> _apiBehaviorOptions;
 
     public MatchQueryController(MatchService matchService, MatchProcessService matchProcessService,
-        IOptions<ApiBehaviorOptions> apiBehaviorOptions)
+        ITemplateService templateService, IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         _matchService = matchService;
         _matchProcessService = matchProcessService;
+        _templateService = templateService;
         _apiBehaviorOptions = apiBehaviorOptions;
     }
 
@@ -67,10 +68,12 @@ public class MatchQueryController : ControllerBase
             ModelState.AddModelError(nameof(token), "Invalid token");
             return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
         }
-        catch (TokenExpiredException)
+        catch (TokenExpiredException<MatchQuery> e)
         {
-            // TODO: Show a fancy (localized) HTML page instead
-            return Ok("Confirmation link is expired. Please fill in the form again at https://patenmatch.de.");
+            var templateContent = _templateService.RenderTemplate("Web/TokenExpired.html.liquid",
+                e.DataObject.Language, RenderMode.Html, null);
+
+            return Content(templateContent, "text/html");
         }
     }
 
