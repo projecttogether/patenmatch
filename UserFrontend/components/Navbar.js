@@ -33,7 +33,11 @@ export default function Navbar() {
   const { t } = useTranslation("common")
   const navigation = [
     { name: t("menu.home"), href: "/", current: true },
-    //{ name: "Organisationen", href: "/organizations", current: false },
+    {
+      name: t("footer.register_organization"),
+      href: "/organizations",
+      current: false,
+    },
   ]
 
   const router = useRouter()
