@@ -5,6 +5,7 @@ import { getI18nPaths } from "../../getI18nPaths"
 
 import Container from "../../components/Container"
 import Section from "../../components/Section"
+import { ContactModal } from "../../components/Modal"
 import { useState } from "react"
 
 const localsData = [
@@ -14,6 +15,8 @@ const localsData = [
     logo: "/orgs/1.webp",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Purus in massa tempor nec feugiat nisl. Amet consectetur adipiscing elit ut. Pulvinar neque laoreet suspendisse interdum consectetur libero. Ut diam quam nulla porttitor.",
+    link: "https://www.balu-und-du.de/",
+    target_groups: ["Kinder", "Jugendliche", "Senioren"],
   },
   {
     id: 1,
@@ -21,6 +24,8 @@ const localsData = [
     logo: "/orgs/2.webp",
     description:
       "Pulvinar neque laoreet suspendisse interdum consectetur libero. Ut diam quam nulla porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    link: "https://www.biffy-berlin.de/",
+    target_groups: ["Senioren", "Erwachsene"],
   },
   {
     id: 2,
@@ -28,6 +33,8 @@ const localsData = [
     logo: "/orgs/3.webp",
     description:
       "Amet consectetur adipiscing elit ut. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Purus in massa tempor nec feugiat nisl. Pulvinar neque laoreet suspendisse interdum consectetur libero. Ut diam quam nulla porttitor.",
+    link: "https://seniorenbueros.org/",
+    target_groups: ["Senioren", "Jugendliche", "Erwachsene", "Kinder"],
   },
   {
     id: 3,
@@ -35,6 +42,8 @@ const localsData = [
     logo: "/orgs/1.webp",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Purus in massa tempor nec feugiat nisl. Amet consectetur adipiscing elit ut. Pulvinar neque laoreet suspendisse interdum consectetur libero. Ut diam quam nulla porttitor.",
+    link: "https://www.balu-und-du.de/",
+    target_groups: ["Senioren", "Jugendliche"],
   },
   {
     id: 4,
@@ -42,6 +51,8 @@ const localsData = [
     logo: "/orgs/2.webp",
     description:
       "Pulvinar neque laoreet suspendisse interdum consectetur libero. Ut diam quam nulla porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    link: "https://www.biffy-berlin.de/",
+    target_groups: ["Senioren", "Kinder", "Erwachsene"],
   },
   {
     id: 5,
@@ -49,6 +60,8 @@ const localsData = [
     logo: "/orgs/3.webp",
     description:
       "Amet consectetur adipiscing elit ut. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Purus in massa tempor nec feugiat nisl. Pulvinar neque laoreet suspendisse interdum consectetur libero. Ut diam quam nulla porttitor.",
+    link: "https://seniorenbueros.org/",
+    target_groups: ["Erwachsene", "Jugendliche"],
   },
 ]
 
@@ -56,6 +69,7 @@ const About = () => {
   const { t, i18n } = useTranslation("common")
 
   const [selected, setSelected] = useState(undefined)
+  const [showModal, setShowModal] = useState(false)
 
   return (
     <main dir={i18n.dir(i18n.language)}>
@@ -84,7 +98,7 @@ const About = () => {
               />
               <button
                 type="submit"
-                className="inline-flex w-full justify-center rounded-md bg-slate-600 py-2 px-12 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 md:w-6"
+                className="inline-flex justify-center rounded-md border border-transparent bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2"
               >
                 Search
               </button>
@@ -92,8 +106,8 @@ const About = () => {
           </Section>
         </div>
         <div className="h-4" />
-        <div className="mx-auto max-w-4xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-12 lg:gap-8 lg:px-8">
-          <main className="space-y-2 lg:col-span-12 xl:col-span-6">
+        <div className="mx-auto max-w-4xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-12 lg:gap-2 lg:px-8">
+          <main className="col-span-12 space-y-2 md:col-span-6">
             {localsData.map((local) => {
               return (
                 <button
@@ -103,7 +117,7 @@ const About = () => {
                 >
                   <Section border={selected?.id === local.id}>
                     <h1 className="text-lg font-medium">{local.name}</h1>
-                    <p>
+                    <p className="w-full">
                       {local.description.length >= 60
                         ? `${local.description.substring(0, 60)}...`
                         : local.description}
@@ -113,15 +127,52 @@ const About = () => {
               )
             })}
           </main>
-          <aside className="hidden lg:block xl:col-span-6">
+          <aside className="hidden md:col-span-6 md:block">
             {selected ? (
               <div className="sticky top-6 space-y-4">
                 <Section>
-                  <div className="">
-                    <img src={selected?.logo} alt="Logo" layout="responsive" />
+                  <div className="divide-y">
+                    <div className="pb-4">
+                      <div className="flex gap-2">
+                        <div className="h-28 w-28 border border-slate-600 bg-white p-1">
+                          <img
+                            src={selected?.logo}
+                            alt="Logo"
+                            layout="responsive"
+                            className="h-full w-full object-contain object-left"
+                          />
+                        </div>
+                        <h1 className="inline text-lg font-medium">
+                          {selected?.name}
+                        </h1>
+                      </div>
+
+                      <p className="pt-2">{selected?.description}</p>
+                      <p className="inline">Webseite: </p>
+                      <a
+                        href={selected?.link}
+                        className="inline-block cursor-pointer pt-2 font-medium text-gray-700 underline decoration-dotted decoration-1 underline-offset-4"
+                      >
+                        {selected?.link}
+                      </a>
+                    </div>
+                    <div className="pt-4">
+                      <button
+                        type="button"
+                        className="inline-flex justify-center rounded-md border border-transparent bg-slate-600 py-2 px-4 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
+                        onClick={() => setShowModal(!showModal)}
+                      >
+                        Anmelden
+                      </button>
+                    </div>
                   </div>
-                  <h1 className="text-lg font-medium">{selected?.name}</h1>
-                  <p>{selected?.description}</p>
+
+                  {showModal && (
+                    <ContactModal
+                      title={`Jetzt anmelden bei ${selected?.name}`}
+                      text="Das ist ein Text. Hier könnten wir zum Beispiel beschreiben, wie eine Anmeldung bei der Organisation funktioniert. Darüberhinaus können wir auch noch den Prozess beschreiben."
+                    />
+                  )}
                 </Section>
               </div>
             ) : (
@@ -129,13 +180,6 @@ const About = () => {
             )}
           </aside>
         </div>
-        {/* <div className="mx-auto flex max-w-full flex-col items-start justify-center border-gray-200  dark:border-gray-700">
-            <div className="h-4" />
-            <Section>
-              <h1 className="text-lg font-medium">Locals</h1>
-              <p>Hello locals page!</p>
-            </Section>
-          </div> */}
       </Container>
     </main>
   )
