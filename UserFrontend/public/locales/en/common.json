@@ -33,7 +33,7 @@
   },
   "description": {
     "title": "Support for refugees in Germany",
-    "detail": "patenmatch.de matches refugees with people from Germany who want to support them and build new friendships."
+    "detail": "Patenmatch.de matches refugees with people from Germany who want to support them and build new friendships."
   },
   "faq_1": {
     "question": "What are tandems and what does Patenmatch.de do?",
@@ -74,5 +74,12 @@
   },
   "meta": {
     "title": "patenmatch - Support for refugees in Germany"
+  },
+  "footer": {
+    "register_organization": "Register organization",
+    "privacy_policy": "Privacy policy",
+    "legal_notice": "Legal notice",
+    "provided_by1": "Patenmatch.de is provided by",
+    "provided_by2": "ProjectTogether is not bound by instructions."
   }
 }

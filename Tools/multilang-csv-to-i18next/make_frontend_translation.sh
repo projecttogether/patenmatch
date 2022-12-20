@@ -1,0 +1,1 @@
+multilang-csv-to-i18next --csv frontend.csv --out-base-path ../../UserFrontend/public/locales --name common

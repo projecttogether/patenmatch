@@ -54,5 +54,9 @@
     "thanks_feedback": "Thank you for your feedback!",
     "not_contacted_sorry1": "We are sorry that you didn't get a message from the organization that was assigned to you. This can be due to different reasons, that unfortunately we don't know and therefore are not able to tell you. ",
     "not_contacted_sorry2": "We will bring this to the attention of the organization and ask about the reasons."
+  },
+  "token_expired": {
+    "title": "Request expired",
+    "text": "Your request is expired. Please fill the form again and repeat your request."
   }
 }

@@ -1,58 +1,58 @@
 {
   "target_group": {
     "family": {
-      "name": "Famille",
-      "desc": "Vous recherchez un accompagnement et un soutien pour diverses questions pour votre famille ou pour une famille."
+      "name": "Famille.",
+      "desc": "Vous cherchez à être accompagné·e et soutenu·e par rapport à des questions relatives à votre famille ou à une famille tierce."
     },
     "child": {
-      "name": "Enfant (jusqu'à 12 ans)",
-      "desc": "Vous recherchez un parrain ou une marraine pour un enfant, qui l'aidera et le soutiendra dans ses travaux scolaires, sa lecture et ses relations sociales."
+      "name": "Enfant (jusqu'à 12 ans).",
+      "desc": "Vous cherchez un parrain ou une marraine pour un enfant afin de l'aider vis-à-vis de ses devoirs, de ses lectures et de ses relations sociales."
     },
     "seniors": {
-      "name": "Sénior",
-      "desc": "Vous recherchez un parrain ou une marraine qui s'occupent du processus d'arrivée des séniors en Allemagne."
+      "name": "Personnes âgées.",
+      "desc": "Vous cherchez un parrain ou une marraine afin de s'occuper du processus d'arrivée de personnes âgées en Allemagne."
     },
     "individual": {
-      "name": "Personne seule (adulte)",
-      "desc": "En tant qu'adulte, vous recherchez une personne qui puisse vous aider à relever les défis quotidiens dès votre arrivée en Allemagne, mais aussi à nouer de nouveaux contacts sociaux et d'amitié."
+      "name": "Personne seule (adulte).",
+      "desc": "En tant qu'adulte, vous cherchez une personne qui puisse vous aider à relever des défis du quotidien dès votre arrivée en Allemagne, mais aussi à nouer de nouveaux liens sociaux et d'amitié."
     },
     "adolescent": {
-      "name": "Adolescent(e)",
-      "desc": "En tant qu'adolescent, votre parrain / marraine vous aidera à vous établir et à vous faire des amis de la meilleure façon possible."
+      "name": "Adolescent·e.",
+      "desc": "En tant qu'adolescent·e, votre parrain ou votre marraine vous aidera à vous établir et à vous faire des amis de la meilleure des manières."
     },
     "student": {
-      "name": "Etudiant(e)",
-      "desc": "En tant qu'étudiant(e), vous serez soutenu(e) dans vos études quotidiennes et et à vous faire des amis, afin que votre séjour à l'université soit plus agréable."
+      "name": "Étudiant·e.",
+      "desc": "En tant qu'étudiant·e, vous serez soutenu·e dans vos études au quotidien ainsi que dans le processus de création de liens d'amitié, afin de rendre votre séjour à l'université plus agréable."
     }
   },
   "email": {
-    "address_user": "Salut {{first_name}} {{last_name}},",
+    "address_user": "Bonjour, {{first_name}} {{last_name}},",
     "automated_note_user": "Comme il s'agit d'un mail automatisé, vous ne pourrez malheureusement pas y répondre. Si vous avez des questions urgentes, contactez-nous à {{email_link}}. Nous ne pouvons malheureusement pas répondre à toutes les demandes pour le moment.",
-    "imprint_note1": "Ceci est un service de ProjectTogether gGmbH. ProjectTogether n'est pas lié par des instructions.",
+    "imprint_note1": "Ceci est un service de ProjectTogether gGmbH. ProjectTogether n'est pas soumis à des directives quelconques.",
     "imprint_note2": "Pour le traitement des données personnelles, veuillez consulter notre",
-    "imprint_note_privacy": "politique de confidentialité"
+    "imprint_note_privacy": "politique de confidentialité."
   },
   "confirm_matchquery": {
-    "subject": "[Patenmatch] Veuillez confirmez votre demande pour un parrain / une marraine",
-    "preheader": "Nous vous remercions de l'intérêt que vous portez à la participation à un programme de parrainage et à la mise en relation avec un parrain / une marraine appropriée.",
-    "introduction": "Nous vous remercions de l'intérêt que vous portez à la participation à un programme de parrainage et à la mise en relation avec un parrain / une marraine appropriée. Vous avez envoyé votre demande de parrainage via {{integration_link}}. Avant que nous puissions transmettre votre demande à une organisation de parrainage près de chez vous, vous devez confirmer votre courriel :",
-    "confirm_button": "Confirmer la demande",
+    "subject": "[Patenmatch] Veuillez confirmez votre demande pour un parrain ou une marraine.",
+    "preheader": "Nous vous remercions de l'intérêt que vous portez à la participation à un programme de parrainage et à la mise en relation avec un parrain ou une marraine qui vous correspond vraiment.",
+    "introduction": "Nous vous remercions de l'intérêt que vous portez à la participation à un programme de parrainage et à la mise en relation avec un parrain ou une marraine qui vous correspond vraiment. Vous avez envoyé votre demande de parrainage au lien suivant {{integration_link}}. Avant que nous puissions transmettre votre demande à une organisation de parrainage près de chez vous, vous devez confirmer votre courriel :",
+    "confirm_button": "Confirmer la demande.",
     "confirm_text": "Merci de confirmer votre demande ici :",
-    "proceed_headline": "Qu'est-ce qui se passe ensuite ?",
-    "info_text1": "Une fois que vous ayez confirmé votre demande, nous rechercherons une organisation de parrainage appropriée dans votre région, et nous transférerons votre demande. L'organisation vous contactera par courriel dans deux semaines environ.",
-    "info_text2": "Veuillez garder à l'esprit que les organisations ne peuvent pas répondre à toutes les demandes pour le moment, car les capacités ne sont pas toujours suffisantes. Veuillez également noter que vous devez avoir des compétences de base en communication en anglais ou en allemand, car nous n'avons actuellement pas assez de parrains / marraines qui parlent d'autres langues."
+    "proceed_headline": "Et maintenant, que va-t-il se passer ?",
+    "info_text1": "Une fois que vous aurez confirmé votre demande, nous rechercherons une organisation de parrainage qui vous correspond vraiment, près de chez vous ; par la suite, nous transférerons votre demande. L'organisation vous contactera par courriel dans environ deux semaines.",
+    "info_text2": "Veuillez garder à l'esprit que les organisations ne peuvent pour le moment pas répondre à toutes les demandes, étant donné que leurs capacités ne sont pas toujours suffisantes. Veuillez également noter que vous devez avoir des compétences communicatives de base en anglais ou en allemand, étant donné que nous n'avons actuellement pas assez de parrains et de marraines qui parlent d'autres langues."
   },
   "qa_request": {
     "subject": "[Patenmatch] Avez-vous reçu une réponse ?",
-    "description": "Quatre semaines plut tôt, vous avez envoyé une demande de parrainage via {{integration_link}} du site Web. Nous aimerions savoir si une organisation de parrainage vous a contacté.",
-    "click_links": "Merci de cliquer sur l'un des deux liens suivants:",
-    "yes": "Oui, j'ai été contacté par une organisation.",
+    "description": "Il y a quatre semaines, vous avez envoyé une demande de parrainage au lien suivant {{integration_link}} de notre site web. Nous aimerions savoir si une organisation de parrainage vous a contacté·e.",
+    "click_links": "Merci de cliquer sur l'un des deux liens suivants :",
+    "yes": "Oui, j'ai été contacté·e par une organisation.",
     "no": "Non, je n'ai pas encore reçu de courriel de la part d'une organisation.",
-    "thank_you": "Si une organisation vous a contacté, nous vous serions reconnaissants de bien vouloir répondre à ce questionnaire qui s'ouvre en cliquant sur le lien."
+    "thank_you": "Si une organisation vous a contacté·e, nous vous serions reconnaissants de bien vouloir répondre au questionnaire qui s'ouvre au lien suivant."
   },
   "qa_result": {
-    "thanks_feedback": "Nous vous remercions pour vos commentaires !",
-    "not_contacted_sorry1": "Nous sommes navrés que vous n'ayez pas reçu de message de la part de l'organisation assignée. Ceci peut être due à différentes raisons dont nous ignorons l'origine et ne pouvons pas expliquer.",
-    "not_contacted_sorry2": "Nous allons le signaler à l'organisation et de demander les raisons."
+    "thanks_feedback": "Nous vous remercions de votre retour !",
+    "not_contacted_sorry1": "Nous sommes navrés que vous n'ayez pas reçu de message de la part de l'organisation à laquelle vous aviez été affecté·e. Ceci peut être dû à différentes raisons dont nous ignorons l'origine et que nous ne pouvons, de ce fait, pas expliquer.",
+    "not_contacted_sorry2": "Nous allons le signaler à l'organisation et en demander les raisons."
   }
 }
