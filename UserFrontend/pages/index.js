@@ -11,26 +11,6 @@ export const getStaticProps = () => {
   }
 }
 
-// const Index = ({ locales }) => {
-//   const router = useRouter()
-
-//   useEffect(() => {
-//     for (const locale of locales) {
-//       // eslint-disable-next-line no-undef
-//       for (const lang of navigator.languages) {
-//         if (lang.startsWith(locale)) {
-//           router.replace("/" + locale)
-//           return
-//         }
-//       }
-//     }
-//   }, [router, locales])
-
-//   return <></>
-// }
-
-// export default Index
-
 const Index = ({ locales }) => {
   const router = useRouter()
 
