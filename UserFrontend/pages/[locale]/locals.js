@@ -77,6 +77,10 @@ const About = () => {
         <div className="h-4" />
         <div className="mx-auto max-w-4xl sm:px-6  lg:max-w-7xl lg:px-8">
           <Section>
+            <h2 className="text-lg font-bold  sm:text-xl">
+              Finde jetzt die passende Organisation für dich!
+            </h2>
+            <div className="h-4" />
             <div className="flex justify-between">
               <label
                 htmlFor="zipcode"
@@ -112,10 +116,13 @@ const About = () => {
               return (
                 <button
                   key={local.id}
-                  className="text-left"
+                  className="text-left  focus-visible:outline-none"
                   onClick={() => setSelected(local)}
                 >
-                  <Section border={selected?.id === local.id}>
+                  <Section
+                    className="duration-75 ease-linear hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-md hover:shadow-slate-200"
+                    border={selected?.id === local.id}
+                  >
                     <h1 className="text-lg font-medium">{local.name}</h1>
                     <p className="w-full">
                       {local.description.length >= 60
