@@ -8,8 +8,9 @@ module.exports = {
     extend: {
       backgroundImage: {
         hero: "url('/header.webp')",
+        "gradient-skew": "linear-gradient(240deg var(--tw-gradient-stops))",
       },
     },
   },
-  plugins: [require("@tailwindcss/forms")],
+  plugins: [require("@tailwindcss/forms"), require("@tailwindcss/line-clamp")],
 }
