@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - (api) Implement token expired error page
+- (user-frontend) Add organization registration page to navbar
+- (user-frontend) Add redirect from /form-ua /uk (these links are used on the Germany4Ukraine page)
 
 ### Changed
 - (api) Update translations
+- (api) Fix QA emails being sent even if the user has not been matched
+- (user-frontend) Fix word breaks on landing page
 
 ## [1.4.0]
 ### Added

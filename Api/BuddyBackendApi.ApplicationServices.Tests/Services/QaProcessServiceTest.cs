@@ -40,11 +40,11 @@ public class QaProcessServiceTest
     }
 
     private MatchStat NewMatchStatWithCreationDateAndStatus(DateTime createdAt, MatchStatQaState state,
-        Organization? matchedOrganization = null)
+        Organization? matchedOrganization)
     {
         return new MatchStat(Guid.NewGuid(), "Max", "Mustermann", "test@example.com",
             new GeoPosition(0, 0), TargetGroup.Adolescent, Language.English, "", "",
-            matchedOrganization?.Id ?? Guid.NewGuid())
+            matchedOrganization?.Id)
         {
             CreatedAt = createdAt,
             QaState = state
@@ -56,11 +56,17 @@ public class QaProcessServiceTest
     {
         // Given a qa service with two organizations that don't match the QA process criteria
         var (qaProcessService, deps) = await NewQaProcessService();
+        var organization = deps.OrganizationRepository.First;
 
+        // time doesn't qualify
         await deps.MatchStatRepository.Create(
-            NewMatchStatWithCreationDateAndStatus(DateTime.Today, MatchStatQaState.Pending));
+            NewMatchStatWithCreationDateAndStatus(DateTime.Today, MatchStatQaState.Pending, organization));
+        // state doesn't qualify
         await deps.MatchStatRepository.Create(
-            NewMatchStatWithCreationDateAndStatus(DateTime.MinValue, MatchStatQaState.Contacted));
+            NewMatchStatWithCreationDateAndStatus(DateTime.MinValue, MatchStatQaState.Contacted, organization));
+        // matched (organization) doesn't qualify
+        await deps.MatchStatRepository.Create(
+            NewMatchStatWithCreationDateAndStatus(DateTime.MinValue, MatchStatQaState.Pending, null));
 
         // When the QA process is launched
         await qaProcessService.SendEmails();
@@ -74,10 +80,13 @@ public class QaProcessServiceTest
     {
         // Given a qa service with two organizations that match the QA process criteria
         var (qaProcessService, deps) = await NewQaProcessService();
+        var organization = deps.OrganizationRepository.First;
+
         await deps.MatchStatRepository.Create(NewMatchStatWithCreationDateAndStatus(
-            DateTime.MinValue, MatchStatQaState.Pending));
+            DateTime.MinValue, MatchStatQaState.Pending, organization));
         await deps.MatchStatRepository.Create(NewMatchStatWithCreationDateAndStatus(
-            DateTime.Now.Subtract(new TimeSpan(100, 0,0, 0)), MatchStatQaState.Pending));
+            DateTime.Now.Subtract(new TimeSpan(100, 0,0, 0)),
+            MatchStatQaState.Pending, organization));
 
         // When the QA process is launched
         await qaProcessService.SendEmails();
@@ -92,7 +101,10 @@ public class QaProcessServiceTest
     {
         // Given a qa service with an organization that matches the QA process criteria
         var (qaProcessService, deps) = await NewQaProcessService();
-        var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.MinValue, MatchStatQaState.Pending);
+        var organization = deps.OrganizationRepository.First;
+
+        var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.MinValue, MatchStatQaState.Pending,
+            organization);
         Assert.NotEmpty(matchStat.FirstName);
         await deps.MatchStatRepository.Create(matchStat);
 
@@ -112,7 +124,9 @@ public class QaProcessServiceTest
     {
         // Given a qa service and a match stat token with the state "EmailSent"
         var (qaProcessService, deps) = await NewQaProcessService();
-        var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.Now, MatchStatQaState.EmailSent);
+        var organization = deps.OrganizationRepository.First;
+
+        var matchStat = NewMatchStatWithCreationDateAndStatus(DateTime.Now, MatchStatQaState.EmailSent, organization);
         await deps.MatchStatRepository.Create(matchStat);
         var token = deps.TokenService.EncodeToken(matchStat, TimeSpan.FromHours(1));
 
