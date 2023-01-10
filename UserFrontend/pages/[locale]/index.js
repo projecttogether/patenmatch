@@ -135,7 +135,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
           <Section padding={false}>
             <HeroImage>{t("headline")}</HeroImage>
             <div className="px-8 py-8">
-              <h4 className="text-3xl font-medium text-slate-700">
+              <h4 className="break-words text-3xl font-medium text-slate-700">
                 {t("subtitle")}
               </h4>
               <div className="h-6" />
@@ -181,7 +181,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-3xl font-medium">
+            <h4 className="break-words text-3xl font-medium">
               {t("tandem_organizations_section.header")}
             </h4>
             <div className="h-4" />

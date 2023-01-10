@@ -65,30 +65,34 @@ public class QaProcessService
         var numEmailsSent = 0;
         foreach (var matchStat in matchStats)
         {
-            // Generate token that includes the matchstat object
-            // We need the full match stat here, because we will need to deanonymize in the future
-            // based upon the email
-            var token = _tokenService.EncodeToken(matchStat, ReportTokenLifetime);
-            var contactedUrl = _urlGenerator.GenerateQaResultUrl(token, true);
-            var nonContactedUrl = _urlGenerator.GenerateQaResultUrl(token, false);
-
-            // Format and send email
-            // If something doesn't work for some email, continue with the others, but still anonymize
-            // and mark QaState as finished
-            try
+            // Don't do the QA process for non-matched entries
+            if (matchStat.MatchedOrganizationId.HasValue)
             {
-                var formattedEmail = _emailTemplateService.FormatQaRequestToUser(matchStat, contactedUrl, nonContactedUrl);
-                if (!string.IsNullOrEmpty(matchStat.Email)) // Ignore already anonymized entries
+                // Generate token that includes the matchstat object
+                // We need the full match stat here, because we will need to deanonymize in the future
+                // based upon the email
+                var token = _tokenService.EncodeToken(matchStat, ReportTokenLifetime);
+                var contactedUrl = _urlGenerator.GenerateQaResultUrl(token, true);
+                var nonContactedUrl = _urlGenerator.GenerateQaResultUrl(token, false);
+
+                // Format and send email
+                // If something doesn't work for some email, continue with the others, but still anonymize
+                // and mark QaState as finished
+                try
                 {
-                    await _emailSendService.Send(matchStat.Email, formattedEmail.Subject, formattedEmail.HtmlContent,
+                    var formattedEmail =
+                        _emailTemplateService.FormatQaRequestToUser(matchStat, contactedUrl, nonContactedUrl);
+
+                    await _emailSendService.Send(matchStat.Email, formattedEmail.Subject,
+                        formattedEmail.HtmlContent,
                         formattedEmail.TextContent);
 
                     ++numEmailsSent;
                 }
-            }
-            catch (Exception e)
-            {
-                _logger.LogError(e, "error sending email");
+                catch (Exception e)
+                {
+                    _logger.LogError(e, "error sending email");
+                }
             }
 
             // Change the state and anonymize them immediately

@@ -63,11 +63,11 @@ const LocalsInfo = () => {
         <div className="h-4" />
         <div className="mx-auto max-w-4xl sm:px-6  lg:max-w-7xl lg:px-8">
           <Section>
-            <h2 className="text-center text-3xl font-bold  sm:text-4xl">
+            <h2 className="break-words text-center text-3xl font-bold sm:text-4xl">
               Werde jetzt Teil der deutschlandweiten Community von
               Pat:innenschaftsorganisationen
             </h2>
-            <div className="text-center text-lg leading-8">
+            <div className="break-words text-center text-lg leading-8">
               <div className="h-8" />
               <p>
                 Pat:innenschaften sind ein zentraler Baustein des Ankommens für
@@ -96,7 +96,7 @@ const LocalsInfo = () => {
           <div className="h-4" />
           <Section>
             <div className="mx-auto max-w-3xl text-center">
-              <h2 className="text-3xl font-bold  sm:text-4xl">
+              <h2 className="break-words text-3xl font-bold sm:text-4xl">
                 Warum du bei Patenmatch.de dabei sein solltest
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-lg leading-8">
@@ -224,7 +224,7 @@ const LocalsInfo = () => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h2 className="text-center text-3xl font-bold  sm:text-4xl">
+            <h2 className="break-words text-center text-3xl font-bold sm:text-4xl">
               Erzähle gerne anderen Organisationen von Patenmatch und erweitere
               die Community
             </h2>
