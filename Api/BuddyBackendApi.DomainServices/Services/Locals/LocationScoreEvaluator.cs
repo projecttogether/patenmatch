@@ -3,7 +3,7 @@ using BuddyBackendApi.DomainModel.Locals;
 
 namespace BuddyBackendApi.DomainServices.Services.Locals;
 
-public class LocationScoreEvaluator : IMatchScoreEvaluator<MatchQuery>
+public class LocationScoreEvaluator : IMatchScoreEvaluator<SearchQuery>
 {
     private readonly double _maxDistanceKm;
 
@@ -16,10 +16,10 @@ public class LocationScoreEvaluator : IMatchScoreEvaluator<MatchQuery>
         _maxDistanceKm = maxDistanceKm;
     }
 
-    public double Evaluate(MatchQuery matchQuery, Organization organization)
+    public double Evaluate(SearchQuery searchQuery, Organization organization)
     {
         // Calculate distance and limit it by the max. distance
-        var distance = Math.Min(matchQuery.Location.DistanceTo(organization.Location), _maxDistanceKm);
+        var distance = Math.Min(searchQuery.Location.DistanceTo(organization.Location), _maxDistanceKm);
 
         // Normalize distance to [0.0, 1.0]
         var normDistance = distance / _maxDistanceKm;

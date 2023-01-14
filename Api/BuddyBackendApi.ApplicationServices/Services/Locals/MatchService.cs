@@ -14,11 +14,11 @@ public record MatchResult(Organization Organization, double Score);
 public class MatchService
 {
     private readonly IGeoResolveService _geoResolveService;
-    private readonly MatchScoreEvaluatorService<MatchQuery> _localsMatchScoreEvaluatorService;
+    private readonly MatchScoreEvaluatorService<SearchQuery> _localsMatchScoreEvaluatorService;
     private readonly IOrganizationRepository _organizationRepository;
 
     public MatchService(IGeoResolveService geoResolveService,
-        MatchScoreEvaluatorService<MatchQuery> localsMatchScoreEvaluatorService,
+        MatchScoreEvaluatorService<SearchQuery> localsMatchScoreEvaluatorService,
         IOrganizationRepository organizationRepository)
     {
         _geoResolveService = geoResolveService;
@@ -40,7 +40,7 @@ public class MatchService
         var organizations = await _organizationRepository.FindByMandatoryCriteria(true, location, targetGroup);
 
         // Sort by their match score
-        var matchQuery = new MatchQuery(location, targetGroup);
+        var matchQuery = new SearchQuery(location, targetGroup);
         var matchResults = organizations
             .Select(organization =>
                 new MatchResult(organization, _localsMatchScoreEvaluatorService.Evaluate(matchQuery, organization)))

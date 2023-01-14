@@ -57,6 +57,7 @@ builder.Services.AddScoped<ApplicationServicesMentees.MatchProcessService>();
 builder.Services.AddScoped<ApplicationServicesMentees.QaProcessService>();
 
 builder.Services.AddScoped<ApplicationServicesLocals.MatchService>();
+builder.Services.AddScoped<ApplicationServicesLocals.OrganizationContactService>();
 
 // Add domain services
 // Setup score evaluators
@@ -66,7 +67,7 @@ menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.LocationScore
 menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.RandomScoreEvaluator(), 5.5); // this is also dependent on the capacity, so this needs to be higher than the capacity
 builder.Services.AddSingleton(menteeScoreEvaluatorService);
 
-var localsScoreEvaluatorService = new MatchScoreEvaluatorService<BuddyBackendApi.DomainModel.Locals.MatchQuery>();
+var localsScoreEvaluatorService = new MatchScoreEvaluatorService<BuddyBackendApi.DomainModel.Locals.SearchQuery>();
 localsScoreEvaluatorService.AddEvaluator(new DomainServicesLocals.LocationScoreEvaluator(100), 1);
 builder.Services.AddSingleton(localsScoreEvaluatorService);
 

@@ -1,4 +1,5 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
+using BuddyBackendApi.ApplicationServices.Services.Locals;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Mentees;
 
@@ -27,6 +28,11 @@ public class StubEmailTemplateService : IEmailTemplateService
     }
 
     public FormattedEmail FormatQaReminderToOrganization(MatchStat matchStat, Organization organization)
+    {
+        return EmptyEmail();
+    }
+
+    public FormattedEmail FormatLocalsContactOrganization(LocalContactData localContactData, Organization organization)
     {
         return EmptyEmail();
     }

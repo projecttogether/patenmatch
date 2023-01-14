@@ -14,9 +14,9 @@ public class LocationScoreEvaluatorTest
             new List<TargetGroup>(), location, "00000",50, 100);
     }
 
-    private static MatchQuery NewMatchQuery(GeoPosition location)
+    private static SearchQuery NewMatchQuery(GeoPosition location)
     {
-        return new MatchQuery(location, TargetGroup.Families);
+        return new SearchQuery(location, TargetGroup.Families);
     }
 
     [Theory]

@@ -3,7 +3,7 @@ namespace BuddyBackendApi.DomainModel.Locals;
 /// <summary>
 /// Locals match query
 /// </summary>
-public class MatchQuery
+public class SearchQuery
 {
     /// <summary>
     /// Location of the local
@@ -15,7 +15,7 @@ public class MatchQuery
     /// </summary>
     public TargetGroup TargetGroup { get; }
 
-    public MatchQuery(GeoPosition location, TargetGroup targetGroup)
+    public SearchQuery(GeoPosition location, TargetGroup targetGroup)
     {
         Location = location;
         TargetGroup = targetGroup;

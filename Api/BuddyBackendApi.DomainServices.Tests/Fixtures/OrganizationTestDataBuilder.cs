@@ -32,6 +32,11 @@ public static class OrganizationTestDataBuilder
             50, capacity);
     }
 
+    public static Organization Any()
+    {
+        return WithCapacity(5);
+    }
+
     /// <summary>
     /// Constructs a match query that leads to a successful match with the organization created here,
     /// but better matches "TestOrg1"

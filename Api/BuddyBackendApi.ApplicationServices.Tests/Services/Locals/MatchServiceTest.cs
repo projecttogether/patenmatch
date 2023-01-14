@@ -12,9 +12,9 @@ namespace BuddyBackendApi.ApplicationServices.Tests.Services.Locals;
 
 public class MatchServiceTest
 {
-    private static MatchScoreEvaluatorService<MatchQuery> SetupScoreEvaluator()
+    private static MatchScoreEvaluatorService<SearchQuery> SetupScoreEvaluator()
     {
-        var evaluator = new MatchScoreEvaluatorService<MatchQuery>();
+        var evaluator = new MatchScoreEvaluatorService<SearchQuery>();
         evaluator.AddEvaluator(new LocationScoreEvaluator(50), 10.0);
         return evaluator;
     }
