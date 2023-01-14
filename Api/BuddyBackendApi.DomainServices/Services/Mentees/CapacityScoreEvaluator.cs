@@ -1,11 +1,12 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 
-namespace BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+namespace BuddyBackendApi.DomainServices.Services.Mentees;
 
 /// <summary>
 /// Calculates a score based on an organization's capacity
 /// </summary>
-public class CapacityScoreEvaluator : ISubScoreEvaluator
+public class CapacityScoreEvaluator : IMatchScoreEvaluator<MatchQuery>
 {
     /// <summary>
     /// Lower capacity interval bound

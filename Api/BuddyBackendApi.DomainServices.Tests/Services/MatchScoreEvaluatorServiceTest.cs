@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+using BuddyBackendApi.DomainServices.Services.Mentees;
 using Xunit;
 
 namespace BuddyBackendApi.DomainServices.Tests.Services;
@@ -25,11 +26,11 @@ public class OverallScoreEvaluatorTest
     [Fact]
     public void ShouldHaveGreaterScoreForGreaterWeight()
     {
-        var scoreEvaluatorLow = new ScoreEvaluatorService();
+        var scoreEvaluatorLow = new MatchScoreEvaluatorService<MatchQuery>();
         scoreEvaluatorLow.AddEvaluator(new CapacityScoreEvaluator(), 2);
         var scoreLow = scoreEvaluatorLow.Evaluate(NewMatchQuery(), NewOrganization());
 
-        var scoreEvaluatorHigh = new ScoreEvaluatorService();
+        var scoreEvaluatorHigh = new MatchScoreEvaluatorService<MatchQuery>();
         scoreEvaluatorHigh.AddEvaluator(new CapacityScoreEvaluator(), 3);
         var scoreHigh = scoreEvaluatorHigh.Evaluate(NewMatchQuery(), NewOrganization());
 
@@ -39,7 +40,7 @@ public class OverallScoreEvaluatorTest
     [Fact]
     public void ShouldHaveGreaterScoreForTwoEvaluators()
     {
-        var scoreEvaluator = new ScoreEvaluatorService();
+        var scoreEvaluator = new MatchScoreEvaluatorService<MatchQuery>();
         scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 2);
         var scoreLow = scoreEvaluator.Evaluate(NewMatchQuery(), NewOrganization());
 

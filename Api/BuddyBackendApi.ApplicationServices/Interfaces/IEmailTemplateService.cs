@@ -1,4 +1,5 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 
 namespace BuddyBackendApi.ApplicationServices.Interfaces;
 

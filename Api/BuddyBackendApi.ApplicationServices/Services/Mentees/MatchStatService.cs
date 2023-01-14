@@ -1,8 +1,9 @@
 using System.Security.Cryptography;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Repositories;
 
-namespace BuddyBackendApi.ApplicationServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 
 /// <summary>
 /// Service that manages match stats

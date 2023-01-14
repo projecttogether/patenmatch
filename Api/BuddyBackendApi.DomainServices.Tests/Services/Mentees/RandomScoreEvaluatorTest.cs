@@ -1,9 +1,10 @@
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+using BuddyBackendApi.DomainModel.Mentees;
+using BuddyBackendApi.DomainServices.Services.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using Xunit;
 
-namespace BuddyBackendApi.DomainServices.Tests.Services.ScoreEvaluators;
+namespace BuddyBackendApi.DomainServices.Tests.Services.Mentees;
 
 public class RandomScoreEvaluatorTest
 {

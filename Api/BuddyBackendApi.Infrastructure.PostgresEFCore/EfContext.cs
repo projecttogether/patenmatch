@@ -1,4 +1,5 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using Microsoft.EntityFrameworkCore;
 
 namespace BuddyBackendApi.Infrastructure.PostgresEFCore;

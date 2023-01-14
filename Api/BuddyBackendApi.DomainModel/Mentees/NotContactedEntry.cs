@@ -1,4 +1,4 @@
-namespace BuddyBackendApi.DomainModel;
+namespace BuddyBackendApi.DomainModel.Mentees;
 
 /// <summary>
 /// Not-contacted entry grouped per organization. Belongs to the MatchStat aggregate root.

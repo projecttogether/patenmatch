@@ -1,12 +1,13 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 
-namespace BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+namespace BuddyBackendApi.DomainServices.Services.Mentees;
 
 /// <summary>
 /// A random subscore that generates a normalized value and is additionally weighted by the organization's capacity.
 /// That means that organizations with a higher capacity also generate a higher random score.
 /// </summary>
-public class RandomScoreEvaluator : ISubScoreEvaluator
+public class RandomScoreEvaluator : IMatchScoreEvaluator<MatchQuery>
 {
     public double Evaluate(MatchQuery matchQuery, Organization organization)
     {

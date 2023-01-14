@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 

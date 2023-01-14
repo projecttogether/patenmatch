@@ -1,8 +1,7 @@
-namespace BuddyBackendApi.DomainModel;
+namespace BuddyBackendApi.DomainModel.Mentees;
 
 /// <summary>
-/// Represents a match query that was typed
-/// into the system by a refugee
+/// Mentee match query
 /// </summary>
 public record MatchQuery
 {

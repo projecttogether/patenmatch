@@ -1,8 +1,9 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 
-namespace BuddyBackendApi.ApplicationServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 
 /// <summary>
 /// A match result pair
@@ -12,17 +13,17 @@ namespace BuddyBackendApi.ApplicationServices.Services;
 public record MatchResult(Organization Organization, double Score);
 
 /// <summary>
-/// Service that finds matches between a MatchQuery and the organization database
+/// Matches mentees against the organization database
 /// </summary>
 public class MatchService
 {
     private readonly IOrganizationRepository _organizationRepository;
-    private readonly ScoreEvaluatorService _scoreEvaluator;
+    private readonly MatchScoreEvaluatorService<MatchQuery> _matchScoreEvaluator;
 
-    public MatchService(IOrganizationRepository organizationRepository, ScoreEvaluatorService scoreEvaluator)
+    public MatchService(IOrganizationRepository organizationRepository, MatchScoreEvaluatorService<MatchQuery> matchScoreEvaluator)
     {
         _organizationRepository = organizationRepository;
-        _scoreEvaluator = scoreEvaluator;
+        _matchScoreEvaluator = matchScoreEvaluator;
     }
 
     /// <summary>
@@ -38,7 +39,7 @@ public class MatchService
 
         return organizations.Select(organization =>
         {
-            var score = _scoreEvaluator.Evaluate(matchQuery, organization);
+            var score = _matchScoreEvaluator.Evaluate(matchQuery, organization);
             return new MatchResult(organization, score);
         });
     }

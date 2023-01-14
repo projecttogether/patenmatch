@@ -1,5 +1,6 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 
 namespace BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
 

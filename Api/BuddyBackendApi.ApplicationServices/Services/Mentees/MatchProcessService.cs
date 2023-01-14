@@ -1,9 +1,9 @@
 using System.Web;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.DomainModel.Mentees;
 
-namespace BuddyBackendApi.ApplicationServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 
 /// <summary>
 /// Implements the match process use case

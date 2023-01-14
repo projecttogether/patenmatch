@@ -2,15 +2,16 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.ApplicationServices.Tests.Mocks;
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Services;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Microsoft.Extensions.Logging;
 using Xunit;
 
-namespace BuddyBackendApi.ApplicationServices.Tests.Services;
+namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;
 
 public class QaProcessServiceTest
 {

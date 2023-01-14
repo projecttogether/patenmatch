@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Xunit;
 
-namespace BuddyBackendApi.ApplicationServices.Tests.Services;
+namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;
 
 public class MatchStatServiceTest
 {

@@ -1,20 +1,21 @@
 using System.Collections.Generic;
 using System.Linq;
-using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+using BuddyBackendApi.DomainServices.Services.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Xunit;
 
-namespace BuddyBackendApi.ApplicationServices.Tests.Services;
+namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;
 
 public class MatchServiceTest
 {
-    private static ScoreEvaluatorService SetupScoreEvaluator()
+    private static MatchScoreEvaluatorService<MatchQuery> SetupScoreEvaluator()
     {
-        var evaluator = new ScoreEvaluatorService();
+        var evaluator = new MatchScoreEvaluatorService<MatchQuery>();
         evaluator.AddEvaluator(new CapacityScoreEvaluator(), 1.0);
         evaluator.AddEvaluator(new LocationScoreEvaluator(50), 10.0);
         return evaluator;
@@ -40,7 +41,7 @@ public class MatchServiceTest
     public async void ShouldFindCorrectTopMatch()
     {
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
-        var matchService = new MatchService(organizationRepository, new ScoreEvaluatorService());
+        var matchService = new MatchService(organizationRepository, new MatchScoreEvaluatorService<MatchQuery>());
 
         var matchQuery = OrganizationTestDataBuilder.NewMatchQuerySuccessfulMatchWithTestOrg1();
         var topMatch = await matchService.FindTopMatch(matchQuery);
@@ -54,7 +55,7 @@ public class MatchServiceTest
     {
         // Given two disabled organizations
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity(false);
-        var matchService = new MatchService(organizationRepository, new ScoreEvaluatorService());
+        var matchService = new MatchService(organizationRepository, new MatchScoreEvaluatorService<MatchQuery>());
 
         // When we try to find a matches
         var matches = await matchService.FindMatches(

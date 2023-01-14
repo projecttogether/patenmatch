@@ -1,9 +1,10 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Repositories;
 using Microsoft.Extensions.Logging;
 
-namespace BuddyBackendApi.ApplicationServices.Services;
+namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 
 /// <summary>
 /// Holds information about the result of a QA process

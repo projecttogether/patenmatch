@@ -1,4 +1,4 @@
-namespace BuddyBackendApi.DomainModel;
+namespace BuddyBackendApi.DomainModel.Mentees;
 
 /// <summary>
 /// State enumeration of the QA process

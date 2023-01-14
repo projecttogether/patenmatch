@@ -1,11 +1,9 @@
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Locals;
 
-namespace BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+namespace BuddyBackendApi.DomainServices.Services.Locals;
 
-/// <summary>
-/// A score evaluator that calculates a score based on the geo location
-/// </summary>
-public class LocationScoreEvaluator : ISubScoreEvaluator
+public class LocationScoreEvaluator : IMatchScoreEvaluator<MatchQuery>
 {
     private readonly double _maxDistanceKm;
 

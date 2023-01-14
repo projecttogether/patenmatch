@@ -1,21 +1,23 @@
 using System.Threading.Tasks;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.ApplicationServices.Tests.Mocks;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+using BuddyBackendApi.DomainServices.Services.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using Xunit;
 
-namespace BuddyBackendApi.ApplicationServices.Tests.Services;
+namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;
 
 public class MatchProcessServiceTest
 {
     private async Task<(MatchProcessService, SpyEmailSendService, FakeMatchStatRepository)> NewMatchProcessService()
     {
         var organizationRepository = await OrganizationTestDataBuilder.TwoWithDifferentLocationAndCapacity();
-        var evaluator = new ScoreEvaluatorService();
+        var evaluator = new MatchScoreEvaluatorService<MatchQuery>();
         evaluator.AddEvaluator(new CapacityScoreEvaluator(), 1);
         var matchService = new MatchService(organizationRepository, evaluator);
         var matchQueryTokenService = new TokenService(new JwtOptions()
