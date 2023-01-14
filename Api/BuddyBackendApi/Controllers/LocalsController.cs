@@ -1,7 +1,9 @@
+using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services.Locals;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 
 namespace BuddyBackendApi.Controllers;
 
@@ -12,9 +14,12 @@ public class LocalsController : ControllerBase
 {
     private readonly MatchService _matchService;
 
-    public LocalsController(MatchService matchService)
+    private readonly IOptions<ApiBehaviorOptions> _apiBehaviorOptions;
+
+    public LocalsController(MatchService matchService, IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         _matchService = matchService;
+        _apiBehaviorOptions = apiBehaviorOptions;
     }
 
     /// <summary>
@@ -27,8 +32,16 @@ public class LocalsController : ControllerBase
     public async Task<IActionResult> FindMatches([FromQuery(Name = "zip_code")] int zipCode,
         [FromQuery(Name = "target_group")] TargetGroup targetGroup)
     {
-        var matchResults = await _matchService.FindMatches(zipCode, targetGroup);
+        try
+        {
+            var matchResults = await _matchService.FindMatches(zipCode, targetGroup);
+            return Ok(matchResults.Select(matchResult => LocalsOrganizationOutput.From(matchResult.Organization)));
+        }
+        catch (InvalidPostalAddressException)
+        {
+            ModelState.AddModelError(nameof(zipCode), "Invalid zip code");
+        }
 
-        return Ok(matchResults.Select(matchResult => LocalsOrganizationOutput.From(matchResult.Organization)));
+        return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
     }
 }
