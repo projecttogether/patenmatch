@@ -2,12 +2,9 @@ import { Dialog, Transition } from "@headlessui/react"
 import { Fragment, useState } from "react"
 import { useTranslation } from "next-i18next"
 
-import { Listbox } from "./Listbox"
-import { useForm } from "react-hook-form"
-
 import { XMarkIcon } from "@heroicons/react/24/outline"
 
-export default function Modal({ title, text, callback = undefined, children }) {
+export default function Modal({ title, callback = undefined, children }) {
   const { t } = useTranslation("common")
 
   let [isOpen, setIsOpen] = useState(true)
@@ -47,9 +44,9 @@ export default function Modal({ title, text, callback = undefined, children }) {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="relative w-full max-w-md transform overflow-hidden rounded-md bg-white p-6 text-left align-middle shadow-xl transition-all">
+                <Dialog.Panel className="relative w-full max-w-2xl transform overflow-hidden rounded-md bg-white p-6 text-left align-middle shadow-xl transition-all">
                   <div>
-                    <div className="absolute top-0 right-0 hidden pt-4 pr-4 sm:block">
+                    <div className="absolute top-0 right-0  block pt-4 pr-4">
                       <button
                         type="button"
                         className="rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
@@ -66,9 +63,7 @@ export default function Modal({ title, text, callback = undefined, children }) {
                       {title}
                     </Dialog.Title>
                   </div>
-                  <div className="mt-4">
-                    <p className="text-lg text-gray-500">{text}</p>
-                  </div>
+
                   {children}
                 </Dialog.Panel>
               </Transition.Child>

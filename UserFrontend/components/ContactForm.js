@@ -64,14 +64,12 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
           title={t("match_query.successfully_sent", {
             email: submissionEmail,
           })}
-          text=""
           callback={() => setSubmissionState(undefined)}
           t={t}
         />
       ) : (
         <Modal
           title={t("match_query.error_input")}
-          text=""
           callback={() => setSubmissionState(undefined)}
           t={t}
         />

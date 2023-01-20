@@ -81,5 +81,23 @@
     "legal_notice": "Legal notice",
     "provided_by1": "Patenmatch.de is provided by",
     "provided_by2": "ProjectTogether is not bound by instructions."
-  }
+  },
+  "locals_matching": {
+    "languages": "Languages",
+    "zip_code_validation_1": "A Postal address is required.",
+    "zip_code_validation_2": "A valid postal address is required (e.g. 10179).",
+    "email_validation": "An E-Mail is required.",
+    "last_name_validation": "A last name is required.",
+    "first_name_validation": "A first name is required.",
+    "sign_up": "Sign up now!",
+    "languages_validation": "Please provide a list of languages (e.g. 'English, German').",
+    "privacy_validation": "Please accept the privacy policy.",
+    "request_success": "Your request to the organisation {{org}} is being processed.",
+    "request_error": "An error has occurred with your request. Please try again later.",
+    "search_button": "Search",
+    "heading": "Find the right organisation for you now!",
+    "no_results": "Leider existieren keine Organisationen mit diesen Kriterien.",
+    "target_group": "Target Group"
+  },
+  "website_label": "Website"
 }

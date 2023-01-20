@@ -19,7 +19,8 @@
       "@/*": ["/*"],
       "@/components/*": ["components/*"],
       "@/pages/*": ["pages/*"],
-      "@/ui/*": ["ui/*"]
+      "@/ui/*": ["ui/*"],
+      "@/hooks/*": ["hooks/*"]
     }
   },
   "include": [
