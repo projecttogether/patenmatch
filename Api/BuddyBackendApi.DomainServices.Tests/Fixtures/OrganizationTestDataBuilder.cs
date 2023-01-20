@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 
@@ -29,6 +30,11 @@ public static class OrganizationTestDataBuilder
         return new Organization(true, "Test", "test@example.com",
             new List<TargetGroup>(), new GeoPosition(0, 0), "00000",
             50, capacity);
+    }
+
+    public static Organization Any()
+    {
+        return WithCapacity(5);
     }
 
     /// <summary>

@@ -1,4 +1,6 @@
+using BuddyBackendApi.ApplicationServices.Services.Locals;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 
 namespace BuddyBackendApi.ApplicationServices.Interfaces;
 
@@ -39,4 +41,12 @@ public interface IEmailTemplateService
     /// <param name="organization">Organization the match was matched with</param>
     /// <returns></returns>
     FormattedEmail FormatQaReminderToOrganization(MatchStat matchStat, Organization organization);
+
+    /// <summary>
+    /// Formats an email that is sent when a local tries to contact an organization
+    /// </summary>
+    /// <param name="localContactData"></param>
+    /// <param name="organization"></param>
+    /// <returns></returns>
+    FormattedEmail FormatLocalsContactOrganization(LocalContactData localContactData, Organization organization);
 }
