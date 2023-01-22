@@ -49,4 +49,12 @@ public interface IEmailTemplateService
     /// <param name="organization"></param>
     /// <returns></returns>
     FormattedEmail FormatLocalsContactOrganization(LocalContactData localContactData, Organization organization);
+
+    /// <summary>
+    /// Formats an email that is sent as a confirmation to the user who requested to contact the organization
+    /// </summary>
+    /// <param name="localContactData"></param>
+    /// <param name="organizationName"></param>
+    /// <returns></returns>
+    FormattedEmail FormatLocalsConfirmToUser(LocalContactData localContactData, string organizationName);
 }

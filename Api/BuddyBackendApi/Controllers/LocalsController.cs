@@ -58,7 +58,7 @@ public class LocalsController : ControllerBase
     public async Task<IActionResult> ContactOrganization(CreateContactLocalsOrganizationInput input)
     {
         var contactData = new LocalContactData(input.FirstName, input.LastName, input.Email, input.ZipCode,
-            input.SpokenLanguages);
+            input.SpokenLanguages, LanguageHelpers.ParseFromCode(input.Language));
 
         try
         {

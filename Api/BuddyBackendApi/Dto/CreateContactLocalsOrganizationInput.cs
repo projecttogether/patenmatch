@@ -37,4 +37,9 @@ public class CreateContactLocalsOrganizationInput
     [MinLength(0)]
     [MaxLength(50)]
     public string SpokenLanguages { get; init; }= null!;
+
+    [JsonPropertyName("language")]
+    [MinLength(2)]
+    [MaxLength(2)]
+    public string? Language { get; init; }
 }

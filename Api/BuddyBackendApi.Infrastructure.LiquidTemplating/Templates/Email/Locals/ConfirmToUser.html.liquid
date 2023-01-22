@@ -1,0 +1,18 @@
+{% capture title %}{{ 'locals.confirm_user.subject' | t }}{% endcapture %}
+
+{% capture preheader %}
+{{ 'locals.confirm_user.preheader' | t }}
+{% endcapture %}
+
+{% capture content %}
+    
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">{{ 'email.address_user' | t: first_name: first_name, last_name: last_name }}</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">{{ 'locals.confirm_user.thanks' | t: organization_name: organization_name }}</p>
+<p style="font-family: sans-serif; font-size: 14px; margin: 0; margin-bottom: 15px; font-weight: normal;">{{ 'locals.confirm_user.what_happens_next' | t }}</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">{{ 'locals.confirm_user.info1' | t }}</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">{{ 'locals.confirm_user.info2' | t }}</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px; white-space: pre;">{{ 'locals.confirm_user.greeting' | t }}</p>
+
+{% endcapture %}
+
+{% include "Layouts/Email.html.liquid" %}

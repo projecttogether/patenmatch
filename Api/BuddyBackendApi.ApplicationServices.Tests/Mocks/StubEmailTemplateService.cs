@@ -36,4 +36,9 @@ public class StubEmailTemplateService : IEmailTemplateService
     {
         return EmptyEmail();
     }
+
+    public FormattedEmail FormatLocalsConfirmToUser(LocalContactData localContactData, string organizationName)
+    {
+        return EmptyEmail();
+    }
 }

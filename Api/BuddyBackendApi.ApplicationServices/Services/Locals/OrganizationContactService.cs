@@ -1,4 +1,5 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
+using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Locals;
@@ -16,7 +17,8 @@ public record LocalContactData(
     string LastName,
     string Email,
     int ZipCode,
-    string SpokenLanguages
+    string SpokenLanguages,
+    Language PageLanguage
 );
 
 /// <summary>
@@ -48,8 +50,15 @@ public class OrganizationContactService
         if (organization == null)
             throw new OrganizationNotFoundException();
 
-        var formattedEmail = _emailTemplateService.FormatLocalsContactOrganization(contactData, organization);
-        await _emailSendService.Send(organization.Email, formattedEmail.Subject, formattedEmail.HtmlContent,
-            formattedEmail.TextContent);
+        // Send email to organization
+        var formattedEmailToOrg = _emailTemplateService.FormatLocalsContactOrganization(contactData, organization);
+        await _emailSendService.Send(organization.Email, formattedEmailToOrg.Subject, formattedEmailToOrg.HtmlContent,
+            formattedEmailToOrg.TextContent);
+
+        // Send confirmation email to user
+        var formattedConfirmEmailToUser =
+            _emailTemplateService.FormatLocalsConfirmToUser(contactData, organization.Name);
+        await _emailSendService.Send(contactData.Email, formattedConfirmEmailToUser.Subject,
+            formattedConfirmEmailToUser.HtmlContent, formattedConfirmEmailToUser.TextContent);
     }
 }
