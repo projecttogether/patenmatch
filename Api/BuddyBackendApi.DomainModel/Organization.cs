@@ -12,40 +12,6 @@ public class Organization
     private static readonly string GlobalOrganizationAddress = "n/a";
     private static readonly double GlobalOrganizationMaxDistance = 1000000;
 
-    /// <summary>
-    /// Constructs a local organization
-    /// </summary>
-    /// <param name="enabledNewcomer"></param>
-    /// <param name="enabledLocals"></param>
-    /// <param name="name"></param>
-    /// <param name="email"></param>
-    /// <param name="websiteUrl"></param>
-    /// <param name="targetGroups"></param>
-    /// <param name="location"></param>
-    /// <param name="address"></param>
-    /// <param name="maxDistanceKm"></param>
-    /// <param name="capacity"></param>
-    /// <param name="infoText"></param>
-    public Organization(bool enabledNewcomer, bool enabledLocals, string name, string email, string websiteUrl,
-        ICollection<TargetGroup> targetGroups, GeoPosition location, string address, double maxDistanceKm, int capacity,
-        string infoText)
-    {
-        Id = Guid.NewGuid();
-        EnabledNewcomer = enabledNewcomer;
-        EnabledLocals = enabledLocals;
-        Name = name;
-        CreatedAt = DateTime.UtcNow;
-        UpdatedAt = CreatedAt;
-        Email = email;
-        WebsiteUrl = websiteUrl;
-        TargetGroups = targetGroups;
-        Location = location;
-        Address = address;
-        MaxDistanceKm = maxDistanceKm;
-        Capacity = capacity;
-        InfoText = infoText;
-    }
-
     /**
      * Constructs a global organization
      */
@@ -76,7 +42,7 @@ public class Organization
     /// <summary>
     /// Creation timestamp
     /// </summary>
-    public DateTime CreatedAt { get; set; }
+    public DateTime CreatedAt { get; private set; }
 
     /// <summary>
     /// Last updated timestamp
@@ -116,17 +82,17 @@ public class Organization
     /// <summary>
     /// Location the organization is located at
     /// </summary>
-    public GeoPosition Location { get; set; }
+    public GeoPosition Location { get; private set; }
 
     /// <summary>
     /// Human-readable address (only for reference)
     /// </summary>
-    public string Address { get; set; }
+    public string Address { get; private set; }
 
     /// <summary>
     /// Maximum distance in kilo metres that the organization is available for
     /// </summary>
-    public double MaxDistanceKm { get; set; }
+    public double MaxDistanceKm { get; private set; }
 
     /// <summary>
     /// Capacity available yet
@@ -137,6 +103,19 @@ public class Organization
     /// Text that describes the url (especially shown on the locals matching page)
     /// </summary>
     public string InfoText { get; set; }
+
+    /// <summary>
+    /// Relocates the organization
+    /// </summary>
+    /// <param name="location">New location</param>
+    /// <param name="address">New human-friendly address</param>
+    /// <param name="maxDistanceKm">New max distance in kilometers</param>
+    public void ChangeLocation(GeoPosition location, string address, double maxDistanceKm)
+    {
+        Location = location;
+        Address = address;
+        MaxDistanceKm = maxDistanceKm;
+    }
 
     /// <summary>
     /// Checks whether an organization is globally active

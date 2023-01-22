@@ -20,7 +20,8 @@ public class FakeOrganizationRepository : IOrganizationRepository
         double maxDistanceKm, int capacity, string infoText)
     {
         var organization = new Organization(enabledNewcomer, enabledLocals, name, email, websiteUrl, targetGroups,
-            location, address, maxDistanceKm, capacity, infoText);
+            capacity, infoText);
+        organization.ChangeLocation(location, address, maxDistanceKm);
         _organizations.Add(organization);
         return Task.FromResult(organization);
     }

@@ -39,7 +39,9 @@ public class OrganizationService
         var location = await _geoResolveService.ResolveAddress(address);
 
         var organization = new Organization(enabledNewcomer, enabledLocals, name, email, websiteUrl, targetGroups,
-            location, address, maxDistanceKm, capacity, infoText);
+            capacity, infoText);
+        organization.ChangeLocation(location, address, maxDistanceKm);
+
         await _organizationRepository.Create(organization);
         return organization;
     }
@@ -61,6 +63,8 @@ public class OrganizationService
     {
         var organization = new Organization(enabledNewcomer, enabledLocals, name, email, websiteUrl, targetGroups,
             capacity, infoText);
+        organization.MakeGlobal();
+
         await _organizationRepository.Create(organization);
         return organization;
     }
@@ -69,6 +73,7 @@ public class OrganizationService
     /// Updates a locally active organization
     /// </summary>
     /// <param name="id"></param>
+    /// <param name="enabledNewcomer"></param>
     /// <param name="enabledLocals"></param>
     /// <param name="name"></param>
     /// <param name="email"></param>
@@ -77,7 +82,6 @@ public class OrganizationService
     /// <param name="address"></param>
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
-    /// <param name="enabledNewcomer"></param>
     /// <param name="infoText"></param>
     /// <returns></returns>
     public async Task<Organization> UpdateAsLocalOrganization(Guid id, bool enabledNewcomer, bool enabledLocals,
@@ -91,15 +95,14 @@ public class OrganizationService
         if (organization == null)
             throw new OrganizationNotFoundException();
 
+        organization.ChangeLocation(location, address, maxDistanceKm);
+
         organization.EnabledNewcomer = enabledNewcomer;
         organization.EnabledLocals = enabledLocals;
         organization.Name = name;
         organization.Email = email;
         organization.WebsiteUrl = websiteUrl;
         organization.TargetGroups = targetGroups;
-        organization.Location = location;
-        organization.Address = address;
-        organization.MaxDistanceKm = maxDistanceKm;
         organization.Capacity = capacity;
         organization.InfoText = infoText;
 
@@ -113,13 +116,13 @@ public class OrganizationService
     /// Updates a globally active organization
     /// </summary>
     /// <param name="id"></param>
+    /// <param name="enabledNewcomer"></param>
     /// <param name="enabledLocals"></param>
     /// <param name="name"></param>
     /// <param name="email"></param>
     /// <param name="websiteUrl"></param>
     /// <param name="targetGroups"></param>
     /// <param name="capacity"></param>
-    /// <param name="enabledNewcomer"></param>
     /// <param name="infoText"></param>
     /// <returns></returns>
     public async Task<Organization> UpdateAsGlobalOrganization(Guid id, bool enabledNewcomer, bool enabledLocals,

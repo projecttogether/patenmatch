@@ -28,8 +28,7 @@ public static class OrganizationTestDataBuilder
     public static Organization WithCapacity(int capacity)
     {
         return new Organization(true, true, "Test", "test@example.com",
-            "http://example.com", new List<TargetGroup>(),
-            new GeoPosition(0, 0), "00000", 50, capacity, "Info text");
+            "http://example.com", new List<TargetGroup>(), capacity, "Info text");
     }
 
     public static Organization Any()

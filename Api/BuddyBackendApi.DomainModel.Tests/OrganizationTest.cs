@@ -10,6 +10,7 @@ public class OrganizationTest
     {
         var org = new Organization(true, true, "Org Name", "test@example.com", "http://example.com",
             new List<TargetGroup>() { }, 1, "Info text");
+        org.MakeGlobal();
         Assert.True(org.IsGlobal());
     }
 
@@ -17,7 +18,8 @@ public class OrganizationTest
     public void ShouldGlobalConstructedOrganizationBeLocal()
     {
         var org = new Organization(true, true, "Org Name", "test@example.com", "http://example.com",
-            new List<TargetGroup>() { }, new GeoPosition(0, 0), "", 10, 1, "Info text");
+            new List<TargetGroup>() { }, 1, "Info text");
+        org.ChangeLocation(new GeoPosition(0, 0), "23564", 10);
         Assert.False(org.IsGlobal());
     }
 }

@@ -11,9 +11,10 @@ public class OverallScoreEvaluatorTest
 {
     private static Organization NewOrganization()
     {
-        return new Organization(true, true, "Test", "test@example.com",
-            "", new List<TargetGroup>(), new GeoPosition(0, 0), "00000",
-            50, 2, "");
+        var organization = new Organization(true, true, "Test", "test@example.com",
+            "", new List<TargetGroup>(), 2, "");
+        organization.ChangeLocation(new GeoPosition(0, 0), "00000", 50);
+        return organization;
     }
 
     private static MatchQuery NewMatchQuery()

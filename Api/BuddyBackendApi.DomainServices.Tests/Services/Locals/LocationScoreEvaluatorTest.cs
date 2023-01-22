@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Locals;
 using BuddyBackendApi.DomainServices.Services.Locals;
+using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using Xunit;
 
 namespace BuddyBackendApi.DomainServices.Tests.Services.Locals;
@@ -10,9 +11,9 @@ public class LocationScoreEvaluatorTest
 {
     private static Organization NewOrganization(GeoPosition location)
     {
-        return new Organization(true, true, "Test", "test@example.com",
-            "http://example.com" ,new List<TargetGroup>(), location, "00000",50,
-            100, "");
+        var organization = OrganizationTestDataBuilder.Any();
+        organization.ChangeLocation(location, "00000",50);
+        return organization;
     }
 
     private static SearchQuery NewMatchQuery(GeoPosition location)
