@@ -71,9 +71,9 @@ public class MatchServiceTest
         // Given an organization with maxDistance=0 and a match service
         var fakeOrganizationRepository = new FakeOrganizationRepository();
         var targetGroups = new List<TargetGroup>() { TargetGroup.Families };
-        await fakeOrganizationRepository.CreateOrganization(true, "TestOrg1", "t@e.com",
-            targetGroups, new GeoPosition(0, 0), "00000",
-            0, 3);
+        await fakeOrganizationRepository.CreateOrganization(true, true, "TestOrg1",
+            "t@e.com", "", targetGroups, new GeoPosition(0, 0), "00000",
+            0, 3, "");
 
         var matchService = new MatchService(fakeOrganizationRepository, SetupScoreEvaluator());
 

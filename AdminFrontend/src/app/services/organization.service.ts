@@ -33,24 +33,31 @@ export class OrganizationService {
 
   /**
    * Creates a new organization
-   * @param enabled Whether the organization is enabled
+   * @param enabledNewcomer Whether the organization is enabled for newcomer matching
+   * @param enabledLocals Whether the organization is enabled for local matching
    * @param name Organization name
    * @param email E-Mail
+   * @param websiteUrl Website URL
    * @param targetGroups List of target groups
    * @param address Address
    * @param maxDistance Maximum distance in km
    * @param capacity Organization capacity
+   * @param infoText Text that describes the organization
    * @returns Observable organization
    */
-  create(enabled: boolean, name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
+  create(enabledNewcomer: boolean, enabledLocals: boolean, name: string, email: string, websiteUrl: string,
+    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string) {
     return this.http.post<Organization>(`${environment.API_URL}/v1/organization`, {
-      enabled,
+      enabled_newcomer: enabledNewcomer,
+      enabled_locals: enabledLocals,
       name,
       email,
+      website_url: websiteUrl,
       target_groups: targetGroups,
       address,
       max_distance: maxDistance,
       capacity,
+      info_text: infoText,
     });
   }
 
@@ -66,24 +73,31 @@ export class OrganizationService {
   /**
    * Updates the organization by replacing all its data
    * @param id Organization id
-   * @param enabled Whether the organization is enabled
+   * @param enabledNewcomer Whether the organization is enabled for newcomer matching
+   * @param enabledLocals Whether the organization is enabled for local matching
    * @param name Organization name
    * @param email E-Mail
+   * @param websiteUrl Website URL
    * @param targetGroups List of target groups
    * @param address Address
    * @param maxDistance Maximum distance in km
    * @param capacity Organization capacity
+   * @param infoText Text that describes the organization
    * @returns Observable changed organization
    */
-  update(id: string, enabled: boolean, name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
+  update(id: string, enabledNewcomer: boolean, enabledLocals: boolean, name: string, email: string, websiteUrl: string,
+    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string) {
     return this.http.put<Organization>(`${environment.API_URL}/v1/organization/${id}`, {
-      enabled,
+      enabled_newcomer: enabledNewcomer,
+      enabled_locals: enabledLocals,
       name,
       email,
+      website_url: websiteUrl,
       target_groups: targetGroups,
       address,
       max_distance: maxDistance,
       capacity,
+      info_text: infoText,
     });
   }
 }

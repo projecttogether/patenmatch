@@ -15,46 +15,57 @@ public class Organization
     /// <summary>
     /// Constructs a local organization
     /// </summary>
-    /// <param name="enabled"></param>
+    /// <param name="enabledNewcomer"></param>
+    /// <param name="enabledLocals"></param>
     /// <param name="name"></param>
     /// <param name="email"></param>
+    /// <param name="websiteUrl"></param>
     /// <param name="targetGroups"></param>
     /// <param name="location"></param>
     /// <param name="address"></param>
     /// <param name="maxDistanceKm"></param>
     /// <param name="capacity"></param>
-    public Organization(bool enabled, string name, string email, ICollection<TargetGroup> targetGroups,
-        GeoPosition location, string address, double maxDistanceKm, int capacity)
+    /// <param name="infoText"></param>
+    public Organization(bool enabledNewcomer, bool enabledLocals, string name, string email, string websiteUrl,
+        ICollection<TargetGroup> targetGroups, GeoPosition location, string address, double maxDistanceKm, int capacity,
+        string infoText)
     {
         Id = Guid.NewGuid();
-        Enabled = enabled;
+        EnabledNewcomer = enabledNewcomer;
+        EnabledLocals = enabledLocals;
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         Email = email;
+        WebsiteUrl = websiteUrl;
         TargetGroups = targetGroups;
         Location = location;
         Address = address;
         MaxDistanceKm = maxDistanceKm;
         Capacity = capacity;
+        InfoText = infoText;
     }
 
     /**
      * Constructs a global organization
      */
-    public Organization(bool enabled, string name, string email, ICollection<TargetGroup> targetGroups, int capacity)
+    public Organization(bool enabledNewcomer, bool enabledLocals, string name, string email, string websiteUrl,
+        ICollection<TargetGroup> targetGroups, int capacity, string infoText)
     {
         Id = Guid.NewGuid();
-        Enabled = enabled;
+        EnabledNewcomer = enabledNewcomer;
+        EnabledLocals = enabledLocals;
         Name = name;
         CreatedAt = DateTime.UtcNow;
         UpdatedAt = CreatedAt;
         Email = email;
+        WebsiteUrl = websiteUrl;
         TargetGroups = targetGroups;
         Location = GlobalOrganizationLocation;
         Address = GlobalOrganizationAddress;
         MaxDistanceKm = GlobalOrganizationMaxDistance;
         Capacity = capacity;
+        InfoText = infoText;
     }
 
     /// <summary>
@@ -73,9 +84,14 @@ public class Organization
     public DateTime UpdatedAt { get; set; }
 
     /// <summary>
-    /// Whether the organization is respected in match queries
+    /// Whether the organization is enabled for newcomer matching
     /// </summary>
-    public bool Enabled { get; set; }
+    public bool EnabledNewcomer { get; set; }
+
+    /// <summary>
+    /// Whether the organization is enabled for locals matching
+    /// </summary>
+    public bool EnabledLocals { get; set; }
 
     /// <summary>
     /// Organization name
@@ -86,6 +102,11 @@ public class Organization
     /// E-Mail address the organization can be reached at
     /// </summary>
     public string Email { get; set; }
+
+    /// <summary>
+    /// Website URL of the organization
+    /// </summary>
+    public string WebsiteUrl { get; set; }
 
     /// <summary>
     /// Target groups the organization provides
@@ -110,7 +131,12 @@ public class Organization
     /// <summary>
     /// Capacity available yet
     /// </summary>
-    public int Capacity { get; set; } = 0;
+    public int Capacity { get; set; }
+
+    /// <summary>
+    /// Text that describes the url (especially shown on the locals matching page)
+    /// </summary>
+    public string InfoText { get; set; }
 
     /// <summary>
     /// Checks whether an organization is globally active

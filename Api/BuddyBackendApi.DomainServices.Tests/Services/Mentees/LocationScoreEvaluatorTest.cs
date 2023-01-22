@@ -10,8 +10,9 @@ public class LocationScoreEvaluatorTest
 {
     private static Organization NewOrganization(GeoPosition location)
     {
-        return new Organization(true, "Test", "test@example.com",
-            new List<TargetGroup>(), location, "00000",50, 100);
+        return new Organization(true, true, "Test", "test@example.com",
+            "http://example.com", new List<TargetGroup>(), location, "00000",50,
+            100, "");
     }
 
     private static MatchQuery NewMatchQuery(GeoPosition location)

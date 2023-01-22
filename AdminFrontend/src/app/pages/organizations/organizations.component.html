@@ -16,7 +16,7 @@
     </thead>
     <tbody>
       <tr *ngFor="let organization of organizations$|async" [routerLink]="['/organization', organization.id]" class="cursor-pointer"
-        [class.text-slate-300]="!organization.enabled">
+        [class.text-slate-300]="!organization.enabled_newcomer && !organization.enabled_locals">
         <td class="break-words whitespace-normal">{{organization.name}}</td>
         <td>{{organization.email}}</td>
         <td>{{organization.address}}</td>

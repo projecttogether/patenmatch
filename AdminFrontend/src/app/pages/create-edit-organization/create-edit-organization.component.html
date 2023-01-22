@@ -1,10 +1,18 @@
 <h1 class="text-2xl mb-4" *ngIf="!isEditing()">Neue Organisation anlegen</h1>
 <h1 class="text-2xl mb-4" *ngIf="isEditing()">Organisation bearbeiten</h1>
 
-<form class="w-96" [formGroup]="form">
-  <div class="form-control">
-    <label class="label"><span class="label-text">Aktiv</span></label>
-    <input type="checkbox" class="toggle" formControlName="enabled" />
+<form class="min-w-96 max-w-3xl" [formGroup]="form">
+  <label class="label"><span class="label-text">Aktiv für</span></label>
+  <div class="flex gap-6 ml-6 mb-4">
+    <div class="form-control">
+      <label class="label"><span class="label-text">Newcomer</span></label>
+      <input type="checkbox" class="toggle" formControlName="enabledNewcomer" />
+    </div>
+
+    <div class="form-control">
+      <label class="label"><span class="label-text">Locals</span></label>
+      <input type="checkbox" class="toggle" formControlName="enabledLocals" />
+    </div>
   </div>
 
   <div class="form-control">
@@ -15,6 +23,17 @@
   <div class="form-control">
     <label class="label"><span class="label-text">E-Mail</span></label>
     <input type="email" placeholder="E-Mail eingeben" formControlName="email" class="input input-bordered">
+  </div>
+
+  <div class="form-control">
+    <label class="label"><span class="label-text">Website-URL</span></label>
+    <input type="email" placeholder="Website-URL (z.B. https://patenmatch.de)" formControlName="websiteUrl" class="input input-bordered">
+  </div>
+
+  <div class="form-control">
+    <label class="label"><span class="label-text">Logo</span></label>
+    <input type="file" class="file-input file-input-md w-full max-w-xs" />
+    <img class="max-w-sm mt-2" title="Logo Preview" src="https://via.placeholder.com/350x150" />
   </div>
 
   <div class="form-control">
@@ -52,6 +71,11 @@
         <span class="label-text pl-1">{{targetGroup.name}}</span>
       </label>
     </div>
+  </div>
+
+  <div class="form-control">
+    <label class="label"><span class="label-text">Info Text</span></label>
+    <textarea class="textarea" rows="7" placeholder="Text, der die Organisation beschreibt und beim Locals-Matching angezeigt wird" formControlName="infoText"></textarea>
   </div>
 
   <button class="btn btn-primary mt-3 w-full" (click)="save()"><i class="fa-solid fa-save mr-1"></i>Speichern</button>

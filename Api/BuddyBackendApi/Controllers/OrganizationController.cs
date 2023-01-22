@@ -28,19 +28,24 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Create(CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
+        if (!ValidateWebsiteUrl(input.WebsiteUrl))
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+
         try
         {
             // If address and maxDistance are not passed, create a global organization
             if (input.Address == null || input.MaxDistance == null)
             {
-                var organization = await _organizationService.CreateGlobalOrganization(input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Capacity);
+                var organization = await _organizationService.CreateGlobalOrganization(input.EnabledNewcomer,
+                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
+                    input.InfoText);
                 return Ok(OrganizationOutput.From(organization));
             }
             else
             {
-                var organization = await _organizationService.CreateLocalOrganization(input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
+                var organization = await _organizationService.CreateLocalOrganization(input.EnabledNewcomer,
+                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Address,
+                    input.MaxDistance.Value, input.Capacity, input.InfoText);
                 return Ok(OrganizationOutput.From(organization));
             }
         }
@@ -107,20 +112,25 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Update(Guid id, CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
+        if (!ValidateWebsiteUrl(input.WebsiteUrl))
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+
         try
         {
             // If address and maxDistance are not passed, update as a global organization
             if (input.Address == null || input.MaxDistance == null)
             {
-                var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Capacity);
+                var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.EnabledNewcomer,
+                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
+                    input.InfoText);
                 return Ok(OrganizationOutput.From(organization));
             }
             else
             {
                 // Otherwise, update as a local organization
-                var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
+                var organization = await _organizationService.UpdateAsLocalOrganization(id, input.EnabledNewcomer,
+                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Address,
+                    input.MaxDistance.Value, input.Capacity, input.InfoText);
 
                 return Ok(OrganizationOutput.From(organization));
             }
@@ -134,5 +144,16 @@ public class OrganizationController : ControllerBase
             ModelState.AddModelError(nameof(input.Address), "Invalid postal address");
             return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
         }
+    }
+
+    private bool ValidateWebsiteUrl(string websiteUrl)
+    {
+        if (websiteUrl.Length > 0 && !Uri.TryCreate(websiteUrl, UriKind.Absolute, out _))
+        {
+            ModelState.AddModelError(nameof(websiteUrl), "Invalid website url");
+            return false;
+        }
+
+        return true;
     }
 }

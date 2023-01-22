@@ -8,14 +8,20 @@ public class OrganizationOutput
     [JsonPropertyName("id")]
     public string? Id { get; set; }
 
-    [JsonPropertyName("enabled")]
-    public bool? Enabled { get; set; }
+    [JsonPropertyName("enabled_newcomer")]
+    public bool EnabledNewcomer { get; set; }
+
+    [JsonPropertyName("enabled_locals")]
+    public bool EnabledLocals { get; set; }
 
     [JsonPropertyName("name")]
     public string? Name { get; set; }
 
     [JsonPropertyName("email")]
     public string? Email { get; set; }
+
+    [JsonPropertyName("website_url")]
+    public string? WebsiteUrl { get; set; }
 
     [JsonPropertyName("target_groups")]
     public ICollection<TargetGroup>? TargetGroups { get; set; }
@@ -32,19 +38,25 @@ public class OrganizationOutput
     [JsonPropertyName("capacity")]
     public int Capacity { get; set; }
 
+    [JsonPropertyName("info_text")]
+    public string? InfoText { get; set; }
+
     public static OrganizationOutput From(Organization organization)
     {
         return new OrganizationOutput()
         {
             Id = organization.Id.ToString(),
-            Enabled = organization.Enabled,
+            EnabledNewcomer = organization.EnabledNewcomer,
+            EnabledLocals = organization.EnabledLocals,
             Name = organization.Name,
             Email = organization.Email,
+            WebsiteUrl = organization.WebsiteUrl,
             Location = !organization.IsGlobal() ? organization.Location : null,
             Address = !organization.IsGlobal() ? organization.Address : null,
             MaxDistance = !organization.IsGlobal() ? organization.MaxDistanceKm : null,
             TargetGroups = organization.TargetGroups,
             Capacity = organization.Capacity,
+            InfoText = organization.InfoText,
         };
     }
 }
