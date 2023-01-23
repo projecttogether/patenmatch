@@ -16,6 +16,8 @@ resource "aws_ecs_task_definition" "staging-api" {
     "essential": true,
     "environment": [
       { "name": "AWS__ProjectPrefix", "value": var.prj_prefix },
+      { "name": "AWS__LogoUploadBucketName", "value": aws_s3_bucket.organization-logos.bucket },
+      { "name": "AWS__LogoUploadBucketUrl", "value": aws_s3_bucket_website_configuration.organization-logos.website_endpoint },
       { "name": "DatabaseType", "value": "Postgres" },
       { "name": "Postgres__ConnectionString", "value": "Host=patenmatch-db.cwpvzmpcmxwe.eu-central-1.rds.amazonaws.com;Database=patenmatch-staging;Username=patenmatch;Password=${var.postgres_password};SSL Mode=VerifyFull;Root Certificate=global-bundle.p7b" },
       { "name": "Jwt__Secret", "value": var.jwt_secret },

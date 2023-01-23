@@ -33,21 +33,20 @@ public class OrganizationController : ControllerBase
 
         try
         {
-            // If address and maxDistance are not passed, create a global organization
-            if (input.Address == null || input.MaxDistance == null)
+            var organization = await _organizationService.CreateOrganization(input.EnabledNewcomer,
+                input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
+                input.InfoText);
+
+            // If address and maxDistance are passed, change the location
+            if (input.Address != null && input.MaxDistance != null)
             {
-                var organization = await _organizationService.CreateGlobalOrganization(input.EnabledNewcomer,
-                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
-                    input.InfoText);
-                return Ok(OrganizationOutput.From(organization));
+                await _organizationService.ChangeOrganizationLocation(organization.Id, input.Address,
+                    input.MaxDistance.Value);
             }
-            else
-            {
-                var organization = await _organizationService.CreateLocalOrganization(input.EnabledNewcomer,
-                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Address,
-                    input.MaxDistance.Value, input.Capacity, input.InfoText);
-                return Ok(OrganizationOutput.From(organization));
-            }
+
+            await UploadLogoIfExists(input.LogoDataBase64, organization.Id);
+
+            return Ok(OrganizationOutput.From(organization));
         }
         catch (InvalidPostalAddressException)
         {
@@ -61,7 +60,7 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> FindAll()
     {
         var organizations = await _organizationRepository.FindAll();
-        return Ok(organizations.Select(OrganizationOutput.From));
+        return Ok(organizations.Select(org => OrganizationOutput.From(org)));
     }
 
     /// <summary>
@@ -91,7 +90,7 @@ public class OrganizationController : ControllerBase
         if (organization == null)
             return NotFound();
 
-        return Ok(OrganizationOutput.From(organization));
+        return Ok(OrganizationOutput.From(organization, _organizationService.GetOrganizationLogo(organization.Id)));
     }
 
     /// <summary>
@@ -117,23 +116,20 @@ public class OrganizationController : ControllerBase
 
         try
         {
-            // If address and maxDistance are not passed, update as a global organization
-            if (input.Address == null || input.MaxDistance == null)
-            {
-                var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.EnabledNewcomer,
-                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
-                    input.InfoText);
-                return Ok(OrganizationOutput.From(organization));
-            }
-            else
-            {
-                // Otherwise, update as a local organization
-                var organization = await _organizationService.UpdateAsLocalOrganization(id, input.EnabledNewcomer,
-                    input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Address,
-                    input.MaxDistance.Value, input.Capacity, input.InfoText);
+            var organization = await _organizationService.UpdateOrganization(id, input.EnabledNewcomer,
+                input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
+                input.InfoText);
 
-                return Ok(OrganizationOutput.From(organization));
+            // If address and maxDistance are passed, change the location
+            if (input.Address != null && input.MaxDistance != null)
+            {
+                await _organizationService.ChangeOrganizationLocation(organization.Id, input.Address,
+                    input.MaxDistance.Value);
             }
+
+            await UploadLogoIfExists(input.LogoDataBase64, organization.Id);
+
+            return Ok(OrganizationOutput.From(organization));
         }
         catch (OrganizationNotFoundException)
         {
@@ -155,5 +151,15 @@ public class OrganizationController : ControllerBase
         }
 
         return true;
+    }
+
+    private async Task UploadLogoIfExists(string? logoDataBase64, Guid organizationId)
+    {
+        if (logoDataBase64 != null)
+        {
+            var logoData = Convert.FromBase64String(logoDataBase64);
+            await _organizationService.UploadLogo(organizationId, new MemoryStream(logoData),
+                "image/webp");
+        }
     }
 }

@@ -1,52 +1,10 @@
 using System.Text;
-using System.Text.Json.Serialization;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.Infrastructure.AWSStubs.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuddyBackendApi.Controllers;
-
-public class StubEmailSendService : IEmailSendService
-{
-    public class LastEmailT
-    {
-        [JsonPropertyName("recipient")]
-        public string? Recipient { get; set; }
-
-        [JsonPropertyName("subject")]
-        public string? Subject { get; set; }
-
-        [JsonPropertyName("html")]
-        public string? HtmlContent { get; set; }
-
-        [JsonPropertyName("text")]
-        public string? TextContent { get; set; }
-    }
-
-    private LastEmailT? LastEmail { get; set; }
-
-    public Task Send(string destinationEmail, string subject, string htmlContent, string textContent)
-    {
-        Console.WriteLine($"[testing] Send email with subject '{subject}' to '{destinationEmail}'");
-
-        LastEmail = new LastEmailT()
-        {
-            Recipient = destinationEmail,
-            Subject = subject,
-            HtmlContent = htmlContent,
-            TextContent = textContent,
-        };
-        return Task.CompletedTask;
-    }
-
-    public LastEmailT? PopEmail()
-    {
-        var lastEmail = LastEmail;
-        LastEmail = null;
-        return lastEmail;
-    }
-}
-
 
 /// <summary>
 /// Testing controller that is only available in the development environment

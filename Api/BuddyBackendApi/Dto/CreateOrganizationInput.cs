@@ -26,6 +26,9 @@ public class CreateOrganizationInput
     [JsonPropertyName("website_url")]
     public string WebsiteUrl { get; init; } = "";
 
+    /// <summary>
+    /// Logo data, expected to be base64 encoded webp image
+    /// </summary>
     [JsonPropertyName("logo_data")]
     public string? LogoDataBase64 { get; init; }
 

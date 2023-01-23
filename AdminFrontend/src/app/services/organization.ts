@@ -13,4 +13,5 @@ export interface Organization {
   capacity: number;
   target_groups: number[];
   info_text: string;
+  logo_url?: string;
 }

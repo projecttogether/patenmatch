@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { from, mergeMap, of } from 'rxjs';
 
 import { environment } from 'src/environments/environment';
 
@@ -46,8 +47,12 @@ export class OrganizationService {
    * @returns Observable organization
    */
   create(enabledNewcomer: boolean, enabledLocals: boolean, name: string, email: string, websiteUrl: string,
-    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string) {
-    return this.http.post<Organization>(`${environment.API_URL}/v1/organization`, {
+    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string, logoBlob?: Blob) {
+
+    const logoDataBase64$ = logoBlob ? from(this.blobToBase64(logoBlob)) : of(undefined as unknown);
+
+    return logoDataBase64$.pipe(
+      mergeMap(logoDataBase64 => this.http.post<Organization>(`${environment.API_URL}/v1/organization`, {
       enabled_newcomer: enabledNewcomer,
       enabled_locals: enabledLocals,
       name,
@@ -58,7 +63,8 @@ export class OrganizationService {
       max_distance: maxDistance,
       capacity,
       info_text: infoText,
-    });
+      logo_data: logoDataBase64,
+    })));
   }
 
   /**
@@ -86,18 +92,32 @@ export class OrganizationService {
    * @returns Observable changed organization
    */
   update(id: string, enabledNewcomer: boolean, enabledLocals: boolean, name: string, email: string, websiteUrl: string,
-    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string) {
-    return this.http.put<Organization>(`${environment.API_URL}/v1/organization/${id}`, {
-      enabled_newcomer: enabledNewcomer,
-      enabled_locals: enabledLocals,
-      name,
-      email,
-      website_url: websiteUrl,
-      target_groups: targetGroups,
-      address,
-      max_distance: maxDistance,
-      capacity,
-      info_text: infoText,
+    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string, logoBlob?: Blob) {
+
+    const logoDataBase64$ = logoBlob ? from(this.blobToBase64(logoBlob)) : of(undefined as unknown);
+
+    return logoDataBase64$.pipe(
+      mergeMap(logoDataBase64 => this.http.put<Organization>(`${environment.API_URL}/v1/organization/${id}`, {
+        enabled_newcomer: enabledNewcomer,
+        enabled_locals: enabledLocals,
+        name,
+        email,
+        website_url: websiteUrl,
+        target_groups: targetGroups,
+        address,
+        max_distance: maxDistance,
+        capacity,
+        info_text: infoText,
+        logo_data: logoDataBase64,
+      })));
+  }
+
+  private blobToBase64(blob: Blob) {
+    return new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      reader.onload = () => resolve((reader.result as string).replace('data:', '').replace(/^.+,/, ''));
+      reader.onerror = reject;
     });
   }
 }

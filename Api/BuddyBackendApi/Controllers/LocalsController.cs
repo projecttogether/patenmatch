@@ -1,4 +1,5 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
+using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.ApplicationServices.Services.Locals;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Repositories;
@@ -15,14 +16,16 @@ public class LocalsController : ControllerBase
 {
     private readonly MatchService _matchService;
     private readonly OrganizationContactService _organizationContactService;
+    private readonly OrganizationService _organizationService;
 
     private readonly IOptions<ApiBehaviorOptions> _apiBehaviorOptions;
 
     public LocalsController(MatchService matchService, OrganizationContactService organizationContactService,
-        IOptions<ApiBehaviorOptions> apiBehaviorOptions)
+        OrganizationService organizationService, IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         _matchService = matchService;
         _organizationContactService = organizationContactService;
+        _organizationService = organizationService;
         _apiBehaviorOptions = apiBehaviorOptions;
     }
 
@@ -39,7 +42,8 @@ public class LocalsController : ControllerBase
         try
         {
             var matchResults = await _matchService.FindMatches(zipCode, targetGroup);
-            return Ok(matchResults.Select(matchResult => LocalsOrganizationOutput.From(matchResult.Organization)));
+            return Ok(matchResults.Select(matchResult => LocalsOrganizationOutput.From(matchResult.Organization,
+                _organizationService.GetOrganizationLogo(matchResult.Organization.Id))));
         }
         catch (InvalidPostalAddressException)
         {

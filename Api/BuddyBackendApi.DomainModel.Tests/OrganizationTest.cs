@@ -10,7 +10,6 @@ public class OrganizationTest
     {
         var org = new Organization(true, true, "Org Name", "test@example.com", "http://example.com",
             new List<TargetGroup>() { }, 1, "Info text");
-        org.MakeGlobal();
         Assert.True(org.IsGlobal());
     }
 

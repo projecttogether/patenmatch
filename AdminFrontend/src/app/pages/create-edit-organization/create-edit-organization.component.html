@@ -32,8 +32,8 @@
 
   <div class="form-control">
     <label class="label"><span class="label-text">Logo</span></label>
-    <input type="file" class="file-input file-input-md w-full max-w-xs" />
-    <img class="max-w-sm mt-2" title="Logo Preview" src="https://via.placeholder.com/350x150" />
+    <input type="file" class="file-input file-input-md w-full max-w-xs" #logoUpload />
+    <img *ngIf="logoUrl" class="max-w-sm mt-2" title="Logo Preview" [src]="logoUrl" />
   </div>
 
   <div class="form-control">

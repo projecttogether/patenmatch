@@ -26,7 +26,7 @@ public class LocalsOrganizationOutput
     [JsonPropertyName("info_text")]
     public string? InfoText { get; init; }
 
-    public static LocalsOrganizationOutput From(Organization organization)
+    public static LocalsOrganizationOutput From(Organization organization, string? logoUrl)
     {
         return new LocalsOrganizationOutput()
         {
@@ -34,9 +34,9 @@ public class LocalsOrganizationOutput
             Name = organization.Name,
             Address = !organization.IsGlobal() ? organization.Address : null,
             TargetGroups = organization.TargetGroups,
-            LogoUrl = "https://www.biffy-berlin.de/wordpress/wp-content/uploads/2018/06/biffy_logo_bunt.png",
-            WebsiteUrl = "https://www.biffy-berlin.de/",
-            InfoText = "Lorem ipsum dolor sit amet",
+            LogoUrl = logoUrl,
+            WebsiteUrl = organization.WebsiteUrl,
+            InfoText = organization.InfoText,
         };
     }
 }

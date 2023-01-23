@@ -5,10 +5,9 @@ using BuddyBackendApi.ApplicationServices.Interfaces;
 
 namespace BuddyBackendApi.Infrastructure.AWS.Services;
 
-public sealed class AwsSesEmailSendService : IEmailSendService, IDisposable
+public sealed class SesEmailSendService : IEmailSendService, IDisposable
 {
     private readonly EmailConfig _emailConfig;
-    private readonly AwsConfig _awsConfig;
 
     private readonly AmazonSimpleEmailServiceClient _client;
 
@@ -17,10 +16,9 @@ public sealed class AwsSesEmailSendService : IEmailSendService, IDisposable
     /// </summary>
     private const int WaitMillisecondsAfterSend = 100;
 
-    public AwsSesEmailSendService(EmailConfig emailConfig, AwsConfig awsConfig)
+    public SesEmailSendService(EmailConfig emailConfig, AwsConfig awsConfig)
     {
         _emailConfig = emailConfig;
-        _awsConfig = awsConfig;
 
         _client = new AmazonSimpleEmailServiceClient(RegionEndpoint.GetBySystemName(awsConfig.Region));
     }

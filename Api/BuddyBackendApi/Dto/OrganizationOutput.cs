@@ -41,7 +41,10 @@ public class OrganizationOutput
     [JsonPropertyName("info_text")]
     public string? InfoText { get; set; }
 
-    public static OrganizationOutput From(Organization organization)
+    [JsonPropertyName("logo_url")]
+    public string? LogoUrl { get; init; }
+
+    public static OrganizationOutput From(Organization organization, string? logoUrl = null)
     {
         return new OrganizationOutput()
         {
@@ -57,6 +60,7 @@ public class OrganizationOutput
             TargetGroups = organization.TargetGroups,
             Capacity = organization.Capacity,
             InfoText = organization.InfoText,
+            LogoUrl = logoUrl,
         };
     }
 }
