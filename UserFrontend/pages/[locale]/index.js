@@ -9,9 +9,9 @@ import Modal from "../../components/Modal"
 import ContactForm from "../../components/ContactForm"
 import { Faq } from "../../components/FAQ"
 
-import useSWR, { SWRConfig, unstable_serialize } from "swr"
 import { useRouter } from "next/router"
 import { useState, useEffect } from "react"
+import { Alert } from "../../components/Alert"
 
 const HeroImage = ({ children }) => {
   return (
@@ -20,34 +20,6 @@ const HeroImage = ({ children }) => {
         <h1 className="p-10 text-center text-5xl font-semibold tracking-tight text-white sm:text-7xl ">
           {children}
         </h1>
-      </div>
-    </div>
-  )
-}
-
-const LanguageNotice = ({ t }) => {
-  return (
-    <div className="rounded-md bg-slate-100 p-4">
-      <div className="flex">
-        <div className="flex-shrink-0">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            className="h-6 w-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
-            />
-          </svg>
-        </div>
-        <div className="flex-1 ltr:ml-3 rtl:mr-3 md:flex md:justify-between">
-          <p className="text-base text-slate-700">{t("language_notice")}</p>
-        </div>
       </div>
     </div>
   )
@@ -155,7 +127,8 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
 
               {i18n.language !== "de" ? (
                 <>
-                  <div className="h-8" /> <LanguageNotice t={t} />
+                  <div className="h-8" />
+                  <Alert text={t("language_notice")} />
                 </>
               ) : null}
             </div>
