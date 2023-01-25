@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Tests.Fixtures;
 
 namespace BuddyBackendApi.DomainServices.Tests.Mocks;
 
@@ -59,7 +60,7 @@ public class FakeMatchStatRepository : IMatchStatRepository
                 LastMatchDate = group.OrderByDescending(matchStat => matchStat.CreatedAt).First().CreatedAt,
                 NumTotal = group.Count(),
                 NumOpen = group.Count(matchStat => !matchStat.QaResolved),
-                Organization = new Organization(true, "Test Org", "", new List<TargetGroup>(), 0),
+                Organization = OrganizationTestDataBuilder.Any(),
             });
         return Task.FromResult(result);
     }

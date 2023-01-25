@@ -1,4 +1,4 @@
-import { Component, Directive, ElementRef, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, Directive, ElementRef, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -39,17 +39,25 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
   @ViewChildren(PurposeCheckboxDirective)
   private targetGroupsCheckboxes!: QueryList<PurposeCheckboxDirective>;
 
+  @ViewChild('logoUpload')
+  private logoUploadElement!: ElementRef<HTMLInputElement>;
+
+  logoUrl?: string;
+
   constructor(private targetGroupService: TargetGroupService, private organizationService: OrganizationService,
     private router: Router, private activatedRoute: ActivatedRoute, formBuilder: FormBuilder,
     private changeDetector: ChangeDetectorRef) {
 
     this.form = formBuilder.group({
-      enabled: new FormControl(true, [Validators.required]),
+      enabledNewcomer: new FormControl(false, [Validators.required]),
+      enabledLocals: new FormControl(false, [Validators.required]),
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
+      websiteUrl: new FormControl(''),
       address: new FormControl(''),
       maxDistance: new FormControl(0.0),
       capacity: new FormControl(1, [Validators.required]),
+      infoText: new FormControl(''),
     });
   }
 
@@ -84,12 +92,15 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
   private loadOrganization(id: string){
     this.organizationService.findById(id).subscribe(organization => {
       this.form.setValue({
-        enabled: organization.enabled,
+        enabledNewcomer: organization.enabled_newcomer,
+        enabledLocals: organization.enabled_locals,
         name: organization.name,
         email: organization.email,
+        websiteUrl: organization.website_url,
         address: organization.address,
         maxDistance: organization.max_distance,
         capacity: organization.capacity,
+        infoText: organization.info_text,
       });
 
       if (organization.address == null) {
@@ -98,6 +109,7 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
       }
 
       this.setSelectedTargetGroups(organization.target_groups);
+      this.logoUrl = organization.logo_url;
     });
   }
 
@@ -121,14 +133,22 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
       return;
     }
 
+    const logoBlob = this.logoUploadElement.nativeElement.files?.item(0) ?? undefined;
+    if (this.form.value.enabledLocals && !logoBlob && !this.logoUrl) {
+      alert('Du musst ein Logo hochladen, wenn Locals Matching aktiviert ist.');
+      return;
+    }
+
     if (this.changedOrganizationId === undefined) {
-      this.organizationService.create(this.form.value.enabled, this.form.value.name, this.form.value.email,
-        targetGroups, address, maxDistance, this.form.value.capacity).subscribe(() => {
+      this.organizationService.create(this.form.value.enabledNewcomer, this.form.value.enabledLocals,
+        this.form.value.name, this.form.value.email, this.form.value.websiteUrl, targetGroups,
+        address, maxDistance, this.form.value.capacity, this.form.value.infoText, logoBlob).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     } else {
-      this.organizationService.update(this.changedOrganizationId, this.form.value.enabled, this.form.value.name,
-        this.form.value.email, targetGroups, address, maxDistance, this.form.value.capacity).subscribe(() => {
+      this.organizationService.update(this.changedOrganizationId, this.form.value.enabledNewcomer,
+        this.form.value.enabledLocals, this.form.value.name, this.form.value.email, this.form.value.websiteUrl,
+        targetGroups, address, maxDistance, this.form.value.capacity, this.form.value.infoText, logoBlob).subscribe(() => {
         this.router.navigateByUrl('/organizations');
       });
     }

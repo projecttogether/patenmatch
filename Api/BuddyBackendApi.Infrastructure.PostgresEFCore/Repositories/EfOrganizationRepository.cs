@@ -29,10 +29,16 @@ public class EfOrganizationRepository : IOrganizationRepository
         return Task.FromResult(_context.Organizations.AsEnumerable());
     }
 
-    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool enabled, GeoPosition userLocation, TargetGroup targetGroup)
+    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool? enabledNewcomer, bool? enabledLocals,
+        GeoPosition userLocation, TargetGroup targetGroup)
     {
-        return Task.FromResult(_context.Organizations
-            .Where(org => org.Enabled == enabled)
+        var query = _context.Organizations.AsQueryable();
+        if (enabledNewcomer.HasValue)
+            query = query.Where(org => org.EnabledNewcomer == enabledNewcomer);
+        if (enabledLocals.HasValue)
+            query = query.Where(org => org.EnabledLocals == enabledLocals);
+
+        return Task.FromResult(query
             .ToList()
             .Where(org => org.TargetGroups.Contains(targetGroup))
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm));

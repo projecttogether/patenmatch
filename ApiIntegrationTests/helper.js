@@ -10,13 +10,16 @@ module.exports = {
 
   createOrganization: async (name, email, postalAddress, maxDistance, capacity, targetGroups) => {
     const response = await request(config.API_URL).post('/v1/organization').set('API_KEY', config.API_KEY).send({
-      enabled: true,
+      enabled_newcomer: true,
+      enabled_locals: true,
       name,
       email,
+      website_url: 'http://example.com',
       target_groups: targetGroups,
       address: postalAddress,
       max_distance: maxDistance,
       capacity,
+      info_text: 'This is a test org',
     });
     expect(response.statusCode).toBe(200);
     return response.body;

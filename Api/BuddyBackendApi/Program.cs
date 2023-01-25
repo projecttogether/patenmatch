@@ -3,12 +3,12 @@ using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using ApplicationServicesLocals = BuddyBackendApi.ApplicationServices.Services.Locals;
 using ApplicationServicesMentees = BuddyBackendApi.ApplicationServices.Services.Mentees;
-using BuddyBackendApi.Controllers;
 using BuddyBackendApi.DomainServices.Services;
 using DomainServicesMentees = BuddyBackendApi.DomainServices.Services.Mentees;
 using DomainServicesLocals = BuddyBackendApi.DomainServices.Services.Locals;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
+using BuddyBackendApi.Infrastructure.AWSStubs.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.I18n.Services;
 using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
@@ -42,9 +42,15 @@ builder.Services.AddScoped<II18NService, I18NService>();
 builder.Services.AddScoped<ITemplateService, TemplateService>();
 builder.Services.AddScoped<IEmailTemplateService, EmailTemplateService>();
 if (builder.Environment.IsProduction() || builder.Environment.IsStaging())
-    builder.Services.AddScoped<IEmailSendService, AwsSesEmailSendService>();
+{
+    builder.Services.AddScoped<IEmailSendService, SesEmailSendService>();
+    builder.Services.AddScoped<IOrganizationLogoUploadService, S3OrganizationLogoUploadService>();
+}
 else
+{
     builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>(); // Singleton, because it has state for testing purposes
+    builder.Services.AddSingleton<IOrganizationLogoUploadService, FakeOrganizationLogoUploadService>();
+}
 
 // Add application services
 builder.Services.AddScoped<OrganizationService>();

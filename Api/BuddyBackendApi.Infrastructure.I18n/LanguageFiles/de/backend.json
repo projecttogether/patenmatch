@@ -58,5 +58,16 @@
   "token_expired": {
     "title": "Anfrage abgelaufen",
     "text": "Deine Anfrage ist abgelaufen. Bitte fülle das Formular erneut aus und wiederhole die Anfrage."
+  },
+  "locals": {
+    "confirm_user": {
+      "subject": "[Patenmatch] Ihre Anfrage an eine Pat:innenschaftsorganisation",
+      "preheader": "Ihre Anfrage an eine Pat:innenschaftsorganisation",
+      "thanks": "vielen Dank für dein Interesse an der Teilnahme an einem Pat:innenschaftsprogramm. Du hast {{organization_name}} ausgewählt und wir werden uns sofort mit der Organisation in Verbindung setzen.",
+      "what_happens_next": "Wie geht es weiter?",
+      "info1": "Wir kontaktieren die Organisation und leiten deine Anfrage weiter. Die Organisation wird sich innerhalb von zwei Wochen per E-Mail bei dir melden.",
+      "info2": "Jede Organisation hat ihr eigenes Verfahren für Locals und wird dich dabei unterstützen. Es gibt kein Standardverfahren, daher erfährst du alle relevanten Informationen direkt von der Organisation.",
+      "greeting": "Herzliche Grüße,\ndas Patenmatch-Team"
+    }
   }
 }

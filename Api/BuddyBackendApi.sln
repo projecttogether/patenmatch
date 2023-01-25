@@ -28,6 +28,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastruct
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.I18n.Tests", "BuddyBackendApi.Infrastructure.I18n.Tests\BuddyBackendApi.Infrastructure.I18n.Tests.csproj", "{199B4184-ADD5-4FDE-B9FC-AE8663087A49}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.AWSStubs", "BuddyBackendApi.Infrastructure.AWSStubs\BuddyBackendApi.Infrastructure.AWSStubs.csproj", "{8575126B-CD96-4FA8-850E-7C7ADE13AE17}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -90,5 +92,9 @@ Global
 		{199B4184-ADD5-4FDE-B9FC-AE8663087A49}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{199B4184-ADD5-4FDE-B9FC-AE8663087A49}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{199B4184-ADD5-4FDE-B9FC-AE8663087A49}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8575126B-CD96-4FA8-850E-7C7ADE13AE17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8575126B-CD96-4FA8-850E-7C7ADE13AE17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8575126B-CD96-4FA8-850E-7C7ADE13AE17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8575126B-CD96-4FA8-850E-7C7ADE13AE17}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

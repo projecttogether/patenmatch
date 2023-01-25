@@ -37,7 +37,8 @@ public class MatchService
         var location = await _geoResolveService.ResolveAddress(zipCode.ToString());
 
         // Filter by mandatory criteria
-        var organizations = await _organizationRepository.FindByMandatoryCriteria(true, location, targetGroup);
+        var organizations = await _organizationRepository.FindByMandatoryCriteria(
+            null, true, location, targetGroup);
 
         // Sort by their match score
         var matchQuery = new SearchQuery(location, targetGroup);

@@ -25,7 +25,7 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("BuddyBackendApi.DomainModel.MatchStat", b =>
+            modelBuilder.Entity("BuddyBackendApi.DomainModel.Mentees.MatchStat", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -100,8 +100,15 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<bool>("Enabled")
+                    b.Property<bool>("EnabledLocals")
                         .HasColumnType("boolean");
+
+                    b.Property<bool>("EnabledNewcomer")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("InfoText")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<NpgsqlPoint>("Location")
                         .HasColumnType("point");
@@ -119,6 +126,10 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("WebsiteUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 

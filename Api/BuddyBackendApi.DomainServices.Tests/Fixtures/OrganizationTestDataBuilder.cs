@@ -14,22 +14,21 @@ public static class OrganizationTestDataBuilder
         var fakeOrganizationRepository = new FakeOrganizationRepository();
         var targetGroups = new List<TargetGroup>() { TargetGroup.Families };
 
-        await fakeOrganizationRepository.CreateOrganization(orgsEnabled, "TestOrg1", "t@e.com",
-            targetGroups, new GeoPosition(0, 0), "00000",
-            200, 3);
+        await fakeOrganizationRepository.CreateOrganization(orgsEnabled, orgsEnabled, "TestOrg1", "t@e.com",
+            "http://testorg1.com", targetGroups, new GeoPosition(0, 0), "00000",
+            200, 3, "Info Text Org 1");
 
-        await fakeOrganizationRepository.CreateOrganization(orgsEnabled, "TestOrg2", "t@e.com",
-            targetGroups, new GeoPosition(1, 0), "00000",
-            200, 1);
+        await fakeOrganizationRepository.CreateOrganization(orgsEnabled, orgsEnabled, "TestOrg2", "t@e.com",
+            "http://testorg2.com", targetGroups, new GeoPosition(1, 0), "00000",
+            200, 1, "Info Text Org 2");
 
         return fakeOrganizationRepository;
     }
 
     public static Organization WithCapacity(int capacity)
     {
-        return new Organization(true, "Test", "test@example.com",
-            new List<TargetGroup>(), new GeoPosition(0, 0), "00000",
-            50, capacity);
+        return new Organization(true, true, "Test", "test@example.com",
+            "http://example.com", new List<TargetGroup>(), capacity, "Info text");
     }
 
     public static Organization Any()

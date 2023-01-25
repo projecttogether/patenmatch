@@ -109,4 +109,17 @@ public class EmailTemplateService : IEmailTemplateService
                 spoken_languages = localContactData.SpokenLanguages,
             });
     }
+
+    public FormattedEmail FormatLocalsConfirmToUser(LocalContactData localContactData, string organizationName)
+    {
+        return ParseAndRenderTemplateI18N("Locals/ConfirmToUser",
+            "locals.confirm_user.subject",
+            localContactData.PageLanguage,
+            new
+            {
+                organization_name = organizationName,
+                first_name = localContactData.FirstName,
+                last_name = localContactData.LastName,
+            });
+    }
 }
