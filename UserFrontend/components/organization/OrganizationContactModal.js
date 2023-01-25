@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/Checkbox"
 import { Alert } from "@/components/Alert"
 
 export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
-  const { t } = useTranslation("common")
+  const { t, i18n } = useTranslation("common")
 
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isResponseOk, setIsResponseOk] = useState(false)
@@ -22,10 +22,16 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
   const onSubmit = async (data) => {
     setIsSubmitted(true)
 
-    const JSONdata = JSON.stringify(data)
-    const endpoint = `${API_URL}/v1/locals/match_results?zip_code=${
-      data.postal_address || ""
-    }&target_group=${data.target_group || ""}`
+    const JSONdata = JSON.stringify({
+      organization_id: org.id,
+      first_name: data.first_name,
+      last_name: data.last_name,
+      email: data.email,
+      zip_code: data.zip_code,
+      spoken_languages: data.spoken_languages,
+      language: i18n.language,
+    })
+    const endpoint = `${API_URL}/v1/locals/contact`
     const options = {
       method: "POST",
       headers: {
@@ -143,7 +149,7 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
                   </div>
                   <div className="col-span-2 md:col-span-1">
                     <Input
-                      name="postal_address"
+                      name="zip_code"
                       labelText={t("match_query.zip_code")}
                       register={register}
                       errors={errors}
@@ -162,7 +168,7 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
                   </div>
                   <div className="col-span-2">
                     <Input
-                      name="languages"
+                      name="spoken_languages"
                       labelText={t("locals_matching.languages")}
                       register={register}
                       errors={errors}
@@ -192,10 +198,6 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
                   </div>
 
                   <div className="col-span-2">
-                    {/* <p className="text-gray-500">
-                      Indem du hier auf abschicken klickst, wird ein sehr
-                      wichtiger Prozess angestoßen.
-                    </p> */}
                     <div className="mt-4">
                       <button
                         type="submit"
