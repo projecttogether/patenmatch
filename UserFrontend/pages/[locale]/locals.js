@@ -14,69 +14,64 @@ import { OrganizationCard } from "@/components/organization/OrganizationCard"
 
 const localsData = [
   {
-    id: 0,
+    id: "0",
     name: "Balu und du",
-    logo: "/orgs/1.webp",
-    description:
+    logo_url: "/orgs/1.webp",
+    info_text:
       "'Balu und du' ist eine bundesweite Patenschaftsorganisation, die sich darauf konzentriert, Grundschulkinder im außerschulischen Bereich zu fördern. Durch persönliche Zugewandtheit und aktive Freizeitgestaltung unterstützen die Paten Kinder dabei, sich in unserer Gesellschaft zu entwickeln und zu lernen, wie man die Herausforderungen des Alltags erfolgreich meistern kann. Mit 'Balu und du' können Sie einen wichtigen Beitrag dazu leisten, Kinder auf ihrem Weg zu einer erfolgreichen Zukunft zu unterstützen. Werden Sie jetzt Pate und helfen Sie einem Kind dabei, sein volles Potenzial zu entfalten.",
-    link: "https://www.balu-und-du.de/",
-    postal_adress: 10179,
-    target_groups: ["Child (up to 12 years)", "Adolescent", "Senior"],
+    website_url: "https://www.balu-und-du.de/",
+    address: 10179,
+    target_groups: [0, 2, 4],
   },
   {
-    id: 1,
+    id: "1",
     name: "biffy berlin",
-    logo: "/orgs/2.webp",
-    description:
+    logo_url: "/orgs/2.webp",
+    info_text:
       "'biffy Berlin' ist eine Patenschaftsorganisation, die Kinder und Jugendliche dabei unterstützt, sich zu selbstbewussten Persönlichkeiten zu entwickeln. Durch Vermittlung von freiwillig engagierten Erwachsenen, die Zeit und Zuwendung schenken, bauen Patenkind und Pate eine lebendige 1-zu-1 Beziehung auf. Unsere Koordinator*innen begleiten die Patenschaften und bieten Workshops, Gruppentreffen und individuelle Beratung an. Werden Sie jetzt Pate bei 'biffy Berlin' und unterstützen Sie Kinder und Jugendliche dabei, ihr volles Potenzial zu entfalten.",
-    link: "https://www.biffy-berlin.de/",
-    postal_adress: 10179,
-    target_groups: ["Senior", "Individual (Adult)"],
+    website_url: "https://www.biffy-berlin.de/",
+    address: 10179,
+    target_groups: [1, 3, 5],
   },
   {
-    id: 2,
+    id: "2",
     name: "Bundesarbeitsgemeinschaft Seniorenbüros",
-    logo: "/orgs/3.webp",
-    description:
+    logo_url: "/orgs/3.webp",
+    info_text:
       "Die 'Bundesarbeitsgemeinschaft Seniorenbüros' ist eine Patenschaftsorganisation, die sich auf die Förderung des bürgerschaftlichen Engagements älterer Menschen konzentriert. Durch Vermittlung von Engagement im lokalen Umfeld und die Organisation eigener Projekte, sowie Begleitung und Qualifizierung, schaffen sie angemessene Rahmenbedingungen für Senioren. Werden Sie jetzt Pate und unterstützen Sie ältere Menschen dabei, sich aktiv am gesellschaftlichen Leben zu beteiligen.",
-    link: "https://seniorenbueros.org/",
-    postal_adress: 12001,
-    target_groups: [
-      "Senior",
-      "Adolescent",
-      "Individual (Adult)",
-      "Child (up to 12 years)",
-    ],
+    website_url: "https://seniorenbueros.org/",
+    address: 12001,
+    target_groups: [1, 2, 3, 4, 5],
   },
   {
-    id: 3,
+    id: "3",
     name: "Balu und du",
-    logo: "/orgs/1.webp",
-    description:
+    logo_url: "/orgs/1.webp",
+    info_text:
       "'Balu und du' ist eine bundesweite Patenschaftsorganisation, die sich darauf konzentriert, Grundschulkinder im außerschulischen Bereich zu fördern. Durch persönliche Zugewandtheit und aktive Freizeitgestaltung unterstützen die Paten Kinder dabei, sich in unserer Gesellschaft zu entwickeln und zu lernen, wie man die Herausforderungen des Alltags erfolgreich meistern kann. Mit 'Balu und du' können Sie einen wichtigen Beitrag dazu leisten, Kinder auf ihrem Weg zu einer erfolgreichen Zukunft zu unterstützen. Werden Sie jetzt Pate und helfen Sie einem Kind dabei, sein volles Potenzial zu entfalten.",
-    link: "https://www.balu-und-du.de/",
-    postal_adress: 10179,
-    target_groups: ["Senior", "Adolescent", "Family"],
+    website_url: "https://www.balu-und-du.de/",
+    address: 10179,
+    target_groups: [0, 4, 5],
   },
   {
-    id: 4,
+    id: "4",
     name: "biffy berlin",
-    logo: "/orgs/2.webp",
-    description:
+    logo_url: "/orgs/2.webp",
+    info_text:
       "'biffy Berlin' ist eine Patenschaftsorganisation, die Kinder und Jugendliche dabei unterstützt, sich zu selbstbewussten Persönlichkeiten zu entwickeln. Durch Vermittlung von freiwillig engagierten Erwachsenen, die Zeit und Zuwendung schenken, bauen Patenkind und Pate eine lebendige 1-zu-1 Beziehung auf. Unsere Koordinator*innen begleiten die Patenschaften und bieten Workshops, Gruppentreffen und individuelle Beratung an. Werden Sie jetzt Pate bei 'biffy Berlin' und unterstützen Sie Kinder und Jugendliche dabei, ihr volles Potenzial zu entfalten.",
-    link: "https://www.biffy-berlin.de/",
-    postal_adress: 10178,
-    target_groups: ["Senior", "Child (up to 12 years)", "Individual (Adult)"],
+    website_url: "https://www.biffy-berlin.de/",
+    address: 10178,
+    target_groups: [0, 1, 2, 3, 4, 5],
   },
   {
-    id: 5,
+    id: "5",
     name: "Bundesarbeitsgemeinschaft Seniorenbüros",
-    logo: "/orgs/3.webp",
-    description:
+    logo_url: "/orgs/3.webp",
+    info_text:
       "Die 'Bundesarbeitsgemeinschaft Seniorenbüros' ist eine Patenschaftsorganisation, die sich auf die Förderung des bürgerschaftlichen Engagements älterer Menschen konzentriert. Durch Vermittlung von Engagement im lokalen Umfeld und die Organisation eigener Projekte, sowie Begleitung und Qualifizierung, schaffen sie angemessene Rahmenbedingungen für Senioren. Werden Sie jetzt Pate und unterstützen Sie ältere Menschen dabei, sich aktiv am gesellschaftlichen Leben zu beteiligen.",
-    link: "https://seniorenbueros.org/",
-    postal_adress: 10179,
-    target_groups: ["Child (up to 12 years)", "Adolescent", "Student"],
+    website_url: "https://seniorenbueros.org/",
+    address: 10179,
+    target_groups: [2, 3, 4, 5],
   },
 ]
 
@@ -92,9 +87,9 @@ const OrganizationPage = ({ API_URL }) => {
     selectedTargetGroup: {},
   })
 
-  const url = `test.com/${API_URL}/locals/match_results?zip_code=${
-    searchArgs.zip_code || ""
-  }?target_group=${searchArgs.selectedTargetGroup?.id || ""}`
+  const url = `${API_URL}/v1/locals/match_results?zip_code=${
+    searchArgs.zip_code || "23564"
+  }&target_group=${searchArgs.selectedTargetGroup?.id || "0"}`
 
   // function to filter localsData REMOVE IN PRODUCTION
   const filterLocalsData = (zipCode, targetGroup) => {
@@ -108,12 +103,12 @@ const OrganizationPage = ({ API_URL }) => {
     }
     if (!targetGroup) {
       return localsData.filter((org) => {
-        return org.postal_adress == parseInt(zipCode)
+        return org.address == parseInt(zipCode)
       })
     }
     return localsData.filter((org) => {
       return (
-        org.postal_adress == parseInt(zipCode) &&
+        org.address == parseInt(zipCode) &&
         org.target_groups.includes(targetGroup)
       )
     })
@@ -129,6 +124,8 @@ const OrganizationPage = ({ API_URL }) => {
       ),
     },
   )
+
+  console.log("data", data)
 
   return (
     <main dir={i18n.dir(i18n.language)}>

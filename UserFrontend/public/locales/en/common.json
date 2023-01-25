@@ -96,8 +96,26 @@
     "request_error": "An error has occurred with your request. Please try again later.",
     "search_button": "Search",
     "heading": "Find the right organisation for you now!",
-    "no_results": "Leider existieren keine Organisationen mit diesen Kriterien.",
+    "no_results": "Unfortunately, there are no organisations that fulfill these criteria.",
     "target_group": "Target Group"
   },
-  "website_label": "Website"
+  "website_label": "Website",
+  "target_group": {
+    "title": {
+      "0": "Family",
+      "1": "Child (up to 12 years)",
+      "2": "Senior",
+      "3": "Individual (Adult)",
+      "4": "Adolescent",
+      "5": "Student"
+    },
+    "description": {
+      "0": "You are looking for companionship and support in various matters for your, or a, family.",
+      "1": "You are looking for a peer for a child, who will assist and support with schoolwork, reading, and social relationships.",
+      "2": "You are looking for a peer who take care of the arrival process of seniors in Germany.",
+      "3": "As an adult, you are looking for a person who can help you with daily challenges within the arrival process in Germany but also to build new social contacts and friendships.",
+      "4": "As an adolescent, your peer will help you arrive and make friends in the best way possible.",
+      "5": "As a student, you will be supported in your daily studies and in making friends, so that your time at the university will be more fun."
+    }
+  }
 }

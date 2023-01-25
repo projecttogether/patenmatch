@@ -1,9 +1,12 @@
 import { useState } from "react"
+import { useTranslation } from "next-i18next"
 import Section from "@/components/Section"
 import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
 import { OrganizationContactModal } from "@/components/organization/OrganizationContactModal"
 
 export const OrganizationCard = ({ org, ...props }) => {
+  const { t, i18n } = useTranslation("common")
+
   const [isHovered, setIsHovered] = useState(false)
   const [selected, setSelected] = useState(false)
 
@@ -23,7 +26,7 @@ export const OrganizationCard = ({ org, ...props }) => {
       <div className="grid grid-cols-8 gap-1 lg:gap-8">
         <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1">
           <img
-            src={org.logo}
+            src={org.logo_url}
             alt="Logo"
             layout="responsive"
             className="h-full w-full object-contain object-left"
@@ -38,19 +41,25 @@ export const OrganizationCard = ({ org, ...props }) => {
               className="flex cursor-pointer flex-row items-center space-x-2 hover:text-slate-700"
             >
               <LinkIcon className="h-4 w-4" />
-              <a href={org.link}>Webseite</a>
+              <a href={org.website_url}>Webseite</a>
             </div>
             <div className="flex flex-row items-center space-x-2">
               <MapPinIcon className="h-4 w-4" />
-              <p>{org.postal_adress}</p>
+              <p>{org.address}</p>
             </div>
             <div className="flex flex-row items-center space-x-2">
               <TargetGroupIcon className="h-4 w-4" />
-              <p>{org.target_groups.join(", ")}</p>
+              <p>
+                {org.target_groups
+                  .map((target_group) =>
+                    t(`target_group.title.${target_group}`),
+                  )
+                  .join(", ")}
+              </p>
             </div>
           </div>
           <div className="h-2" />
-          <p className={`w-full line-clamp-2`}>{org.description}</p>
+          <p className={`w-full line-clamp-2`}>{org.info_text}</p>
         </div>
       </div>
       {selected && (

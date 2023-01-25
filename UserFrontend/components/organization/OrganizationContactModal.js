@@ -49,7 +49,7 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
           <div className="mt-4 grid grid-cols-12">
             <div className="col-span-8 h-20 w-20 p-1 md:col-span-2">
               <img
-                src={org.logo}
+                src={org.logo_url}
                 alt="Logo"
                 layout="responsive"
                 className="h-full w-full object-contain object-left"
@@ -64,21 +64,27 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
                   className="flex cursor-pointer flex-row items-start space-x-2 hover:text-slate-700 md:items-center"
                 >
                   <LinkIcon className="h-4 w-4" />
-                  <a href={org.link}>{t("website_label")}</a>
+                  <a href={org.website_url}>{t("website_label")}</a>
                 </div>
                 <div className="flex flex-row items-start space-x-2 md:items-center">
                   <MapPinIcon className="h-4 w-4" />
-                  <p>{org.postal_adress}</p>
+                  <p>{org.address}</p>
                 </div>
                 <div className="flex flex-row items-start space-x-2 md:items-center">
                   <TargetGroupIcon className="h-4 w-4" />
-                  <p>{org.target_groups.join(", ")}</p>
+                  <p>
+                    {org.target_groups
+                      .map((target_group) =>
+                        t(`target_group.title.${target_group}`),
+                      )
+                      .join(", ")}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
           <div className="h-2" />
-          <p className="w-full">{org.description}</p>
+          <p className="w-full">{org.info_text}</p>
         </div>
         <div>
           <div className="h-4 " />
