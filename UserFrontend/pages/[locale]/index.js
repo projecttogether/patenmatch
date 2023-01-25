@@ -8,6 +8,7 @@ import Section from "../../components/Section"
 import Modal from "../../components/Modal"
 import ContactForm from "../../components/ContactForm"
 import { Faq } from "../../components/FAQ"
+import { LogoGrid } from "@/components/LogoGrid"
 
 import { useRouter } from "next/router"
 import { useState, useEffect } from "react"
@@ -21,22 +22,6 @@ const HeroImage = ({ children }) => {
           {children}
         </h1>
       </div>
-    </div>
-  )
-}
-
-const LogoGrid = ({ logoPaths }) => {
-  return (
-    <div className="grid grid-cols-12 items-center gap-8 py-3 sm:gap-10">
-      {logoPaths.map((logoPath, index) => {
-        return (
-          <div key={index} className="col-span-10 sm:col-span-6 md:col-span-4">
-            <div className="mx-auto w-1/2 sm:w-5/6">
-              <img src={logoPath} alt="Patenmatch Logo" layout="responsive" />
-            </div>
-          </div>
-        )
-      })}
     </div>
   )
 }
@@ -125,12 +110,9 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
                 <li>{t("how_works.three")}</li>
               </ol>
 
-              {i18n.language !== "de" ? (
-                <>
-                  <div className="h-8" />
-                  <Alert text={t("language_notice")} />
-                </>
-              ) : null}
+              {i18n.language === "de" && (
+                <Alert className="mt-8" text={t("language_notice")} />
+              )}
             </div>
           </Section>
           <div className="h-4" />
@@ -150,7 +132,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
               {t("about_section.header")}
             </h4>
             <div className="h-4" />
-            <Faq faq_list={faq_list}></Faq>
+            <Faq faq_list={faq_list} />
           </Section>
           <div className="h-4" />
           <Section>
@@ -158,7 +140,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
               {t("tandem_organizations_section.header")}
             </h4>
             <div className="h-4" />
-            <LogoGrid logoPaths={logoPaths}></LogoGrid>
+            <LogoGrid logoPaths={logoPaths} />
             <p className="text-base">
               {t("tandem_organizations_section.more")}
             </p>
