@@ -118,6 +118,16 @@ public class Organization
     }
 
     /// <summary>
+    /// Changes its location in a way that it gets a global organization
+    /// </summary>
+    public void ChangeLocationToGlobal()
+    {
+        Location = GlobalOrganizationLocation;
+        Address = GlobalOrganizationAddress;
+        MaxDistanceKm = GlobalOrganizationMaxDistance;
+    }
+
+    /// <summary>
     /// Checks whether an organization is globally active
     /// </summary>
     /// <returns>true if globally active, false otherwise</returns>
@@ -125,15 +135,5 @@ public class Organization
     {
         return Location.Equals(GlobalOrganizationLocation)
                && Address == GlobalOrganizationAddress;
-    }
-
-    /// <summary>
-    /// Sets location and address to the global address/location
-    /// </summary>
-    public void MakeGlobal()
-    {
-        Location = GlobalOrganizationLocation;
-        Address = GlobalOrganizationAddress;
-        MaxDistanceKm = GlobalOrganizationMaxDistance;
     }
 }
