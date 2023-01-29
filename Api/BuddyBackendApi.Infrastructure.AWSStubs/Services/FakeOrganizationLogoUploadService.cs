@@ -11,7 +11,7 @@ public class FakeOrganizationLogoUploadService : IOrganizationLogoUploadService
         var memoryStream = new MemoryStream();
         data.CopyTo(memoryStream);
 
-        _logos.Add(organizationId, memoryStream);
+        _logos[organizationId] = memoryStream;
 
         return Task.CompletedTask;
     }

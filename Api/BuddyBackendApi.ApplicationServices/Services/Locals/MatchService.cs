@@ -6,7 +6,7 @@ using BuddyBackendApi.DomainServices.Services;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Locals;
 
-public record MatchResult(Organization Organization, double Score);
+public record MatchResult(Organization Organization, double Score, string? LogoUrl);
 
 /// <summary>
 /// Locals match services that matches locals against organizations
@@ -16,14 +16,17 @@ public class MatchService
     private readonly IGeoResolveService _geoResolveService;
     private readonly MatchScoreEvaluatorService<SearchQuery> _localsMatchScoreEvaluatorService;
     private readonly IOrganizationRepository _organizationRepository;
+    private readonly OrganizationService _organizationService;
 
     public MatchService(IGeoResolveService geoResolveService,
         MatchScoreEvaluatorService<SearchQuery> localsMatchScoreEvaluatorService,
-        IOrganizationRepository organizationRepository)
+        IOrganizationRepository organizationRepository,
+        OrganizationService organizationService)
     {
         _geoResolveService = geoResolveService;
         _localsMatchScoreEvaluatorService = localsMatchScoreEvaluatorService;
         _organizationRepository = organizationRepository;
+        _organizationService = organizationService;
     }
 
     /// <summary>
@@ -44,7 +47,9 @@ public class MatchService
         var matchQuery = new SearchQuery(location, targetGroup);
         var matchResults = organizations
             .Select(organization =>
-                new MatchResult(organization, _localsMatchScoreEvaluatorService.Evaluate(matchQuery, organization)))
+                new MatchResult(organization,
+                    _localsMatchScoreEvaluatorService.Evaluate(matchQuery, organization),
+                    _organizationService.GetOrganizationLogo(organization)))
             .OrderByDescending(matchResult => matchResult.Score);
 
         return matchResults;

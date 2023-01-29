@@ -134,10 +134,6 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
     }
 
     const logoBlob = this.logoUploadElement.nativeElement.files?.item(0) ?? undefined;
-    if (this.form.value.enabledLocals && !logoBlob && !this.logoUrl) {
-      alert('Du musst ein Logo hochladen, wenn Locals Matching aktiviert ist.');
-      return;
-    }
 
     if (this.changedOrganizationId === undefined) {
       this.organizationService.create(this.form.value.enabledNewcomer, this.form.value.enabledLocals,

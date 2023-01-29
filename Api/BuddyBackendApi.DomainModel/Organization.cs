@@ -9,8 +9,9 @@ public class Organization
     /// A globally active organization is defined by its location at (0,0) at a high distance
     /// </summary>
     private static readonly GeoPosition GlobalOrganizationLocation = new GeoPosition(0, 0);
-    private static readonly string GlobalOrganizationAddress = "n/a";
-    private static readonly double GlobalOrganizationMaxDistance = 1000000;
+
+    private const string GlobalOrganizationAddress = "n/a";
+    private const double GlobalOrganizationMaxDistance = 1000000;
 
     /**
      * Constructs a global organization
@@ -103,6 +104,11 @@ public class Organization
     /// Text that describes the url (especially shown on the locals matching page)
     /// </summary>
     public string InfoText { get; set; }
+
+    /// <summary>
+    /// Whether the organization has a logo uploaded
+    /// </summary>
+    public bool HasLogo { get; set; } = false;
 
     /// <summary>
     /// Relocates the organization

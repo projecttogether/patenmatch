@@ -16,16 +16,14 @@ public class LocalsController : ControllerBase
 {
     private readonly MatchService _matchService;
     private readonly OrganizationContactService _organizationContactService;
-    private readonly OrganizationService _organizationService;
 
     private readonly IOptions<ApiBehaviorOptions> _apiBehaviorOptions;
 
     public LocalsController(MatchService matchService, OrganizationContactService organizationContactService,
-        OrganizationService organizationService, IOptions<ApiBehaviorOptions> apiBehaviorOptions)
+        IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         _matchService = matchService;
         _organizationContactService = organizationContactService;
-        _organizationService = organizationService;
         _apiBehaviorOptions = apiBehaviorOptions;
     }
 
@@ -43,7 +41,7 @@ public class LocalsController : ControllerBase
         {
             var matchResults = await _matchService.FindMatches(zipCode, targetGroup);
             return Ok(matchResults.Select(matchResult => LocalsOrganizationOutput.From(matchResult.Organization,
-                _organizationService.GetOrganizationLogo(matchResult.Organization.Id))));
+                matchResult.LogoUrl)));
         }
         catch (InvalidPostalAddressException)
         {

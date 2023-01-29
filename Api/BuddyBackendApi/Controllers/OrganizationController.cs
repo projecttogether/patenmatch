@@ -86,7 +86,8 @@ public class OrganizationController : ControllerBase
         if (organization == null)
             return NotFound();
 
-        return Ok(OrganizationOutput.From(organization, _organizationService.GetOrganizationLogo(organization.Id)));
+        // TODO: Refactor this app logic into the organization service
+        return Ok(OrganizationOutput.From(organization, _organizationService.GetOrganizationLogo(organization)));
     }
 
     /// <summary>

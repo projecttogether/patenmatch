@@ -103,13 +103,25 @@ public class OrganizationService
         return organization;
     }
 
-    public Task UploadLogo(Guid id, Stream data, string contentType)
+    public async Task UploadLogo(Guid organizationId, Stream data, string contentType)
     {
-        return _organizationLogoUploadService.UploadLogo(id, data, contentType);
+        var organization = await _organizationRepository.FindById(organizationId);
+        if (organization == null)
+            throw new OrganizationNotFoundException();
+
+        // Upload logo to blob storage (e.g. S3)
+        await _organizationLogoUploadService.UploadLogo(organizationId, data, contentType);
+
+        // Store that we have a logo (to be able to distinguish between available/not available logos)
+        organization.HasLogo = true;
+        await _organizationRepository.Update(organization);
     }
 
-    public string? GetOrganizationLogo(Guid id)
+    public string? GetOrganizationLogo(Organization organization)
     {
-        return _organizationLogoUploadService.GetLogoUrl(id);
+        if (!organization.HasLogo)
+            return null;
+
+        return _organizationLogoUploadService.GetLogoUrl(organization.Id);
     }
 }
