@@ -25,15 +25,24 @@ public static class OrganizationTestDataBuilder
         return fakeOrganizationRepository;
     }
 
-    public static Organization WithCapacity(int capacity)
-    {
-        return new Organization(true, true, "Test", "test@example.com",
-            "http://example.com", new List<TargetGroup>(), capacity, "Info text");
-    }
-
     public static Organization Any()
     {
-        return WithCapacity(5);
+        return new Organization(true, true, "Test", "test@example.com",
+            "http://example.com", new List<TargetGroup>(), 1, "Info text");
+    }
+
+    public static Organization WithCapacity(int capacity)
+    {
+        var organization = Any();
+        organization.Capacity = capacity;
+        return organization;
+    }
+
+    public static Organization WithTargetGroups(params TargetGroup[] targetGroups)
+    {
+        var organization = Any();
+        organization.TargetGroups = targetGroups;
+        return organization;
     }
 
     /// <summary>

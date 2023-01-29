@@ -33,18 +33,18 @@ public class MatchService
     /// Finds matches for locals against organizations
     /// </summary>
     /// <param name="zipCode">Zip code the local is located in</param>
-    /// <param name="targetGroup">Target group that is searched for</param>
+    /// <param name="targetGroups">Target group that is searched for. If empty, all target groups are matched.</param>
     /// <returns>List of match results (tuple of organization and match score)</returns>
-    public async Task<IEnumerable<MatchResult>> FindMatches(int zipCode, TargetGroup targetGroup)
+    public async Task<IEnumerable<MatchResult>> FindMatches(int zipCode, IEnumerable<TargetGroup> targetGroups)
     {
         var location = await _geoResolveService.ResolveAddress(zipCode.ToString());
 
         // Filter by mandatory criteria
         var organizations = await _organizationRepository.FindByMandatoryCriteria(
-            null, true, location, targetGroup);
+            null, true, location, targetGroups);
 
         // Sort by their match score
-        var matchQuery = new SearchQuery(location, targetGroup);
+        var matchQuery = new SearchQuery(location, targetGroups);
         var matchResults = organizations
             .Select(organization =>
                 new MatchResult(organization,
