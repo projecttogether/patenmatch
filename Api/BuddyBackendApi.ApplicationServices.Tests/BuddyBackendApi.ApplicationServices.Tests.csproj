@@ -23,6 +23,7 @@
     <ItemGroup>
       <ProjectReference Include="..\BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.DomainServices.Tests\BuddyBackendApi.DomainServices.Tests.csproj" />
+      <ProjectReference Include="..\BuddyBackendApi.Infrastructure.AWSStubs\BuddyBackendApi.Infrastructure.AWSStubs.csproj" />
     </ItemGroup>
 
 </Project>

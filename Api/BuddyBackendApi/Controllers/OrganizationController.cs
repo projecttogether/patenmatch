@@ -37,12 +37,8 @@ public class OrganizationController : ControllerBase
                 input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
                 input.InfoText);
 
-            // If address and maxDistance are passed, change the location
-            if (input.Address != null && input.MaxDistance != null)
-            {
-                await _organizationService.ChangeOrganizationLocation(organization.Id, input.Address,
-                    input.MaxDistance.Value);
-            }
+            await _organizationService.ChangeOrganizationLocation(organization.Id, input.Address,
+                input.MaxDistance);
 
             await UploadLogoIfExists(input.LogoDataBase64, organization.Id);
 
@@ -90,7 +86,8 @@ public class OrganizationController : ControllerBase
         if (organization == null)
             return NotFound();
 
-        return Ok(OrganizationOutput.From(organization, _organizationService.GetOrganizationLogo(organization.Id)));
+        // TODO: Refactor this app logic into the organization service
+        return Ok(OrganizationOutput.From(organization, _organizationService.GetOrganizationLogo(organization)));
     }
 
     /// <summary>

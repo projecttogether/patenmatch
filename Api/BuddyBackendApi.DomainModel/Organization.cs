@@ -9,8 +9,9 @@ public class Organization
     /// A globally active organization is defined by its location at (0,0) at a high distance
     /// </summary>
     private static readonly GeoPosition GlobalOrganizationLocation = new GeoPosition(0, 0);
-    private static readonly string GlobalOrganizationAddress = "n/a";
-    private static readonly double GlobalOrganizationMaxDistance = 1000000;
+
+    private const string GlobalOrganizationAddress = "n/a";
+    private const double GlobalOrganizationMaxDistance = 1000000;
 
     /**
      * Constructs a global organization
@@ -105,6 +106,11 @@ public class Organization
     public string InfoText { get; set; }
 
     /// <summary>
+    /// Whether the organization has a logo uploaded
+    /// </summary>
+    public bool HasLogo { get; set; } = false;
+
+    /// <summary>
     /// Relocates the organization
     /// </summary>
     /// <param name="location">New location</param>
@@ -118,6 +124,16 @@ public class Organization
     }
 
     /// <summary>
+    /// Changes its location in a way that it gets a global organization
+    /// </summary>
+    public void ChangeLocationToGlobal()
+    {
+        Location = GlobalOrganizationLocation;
+        Address = GlobalOrganizationAddress;
+        MaxDistanceKm = GlobalOrganizationMaxDistance;
+    }
+
+    /// <summary>
     /// Checks whether an organization is globally active
     /// </summary>
     /// <returns>true if globally active, false otherwise</returns>
@@ -125,15 +141,5 @@ public class Organization
     {
         return Location.Equals(GlobalOrganizationLocation)
                && Address == GlobalOrganizationAddress;
-    }
-
-    /// <summary>
-    /// Sets location and address to the global address/location
-    /// </summary>
-    public void MakeGlobal()
-    {
-        Location = GlobalOrganizationLocation;
-        Address = GlobalOrganizationAddress;
-        MaxDistanceKm = GlobalOrganizationMaxDistance;
     }
 }

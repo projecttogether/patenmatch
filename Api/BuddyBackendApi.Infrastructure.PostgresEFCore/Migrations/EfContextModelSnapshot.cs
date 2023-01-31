@@ -106,6 +106,9 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                     b.Property<bool>("EnabledNewcomer")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("HasLogo")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("InfoText")
                         .IsRequired()
                         .HasColumnType("text");

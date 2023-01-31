@@ -40,16 +40,30 @@ public class OrganizationService
         return organization;
     }
 
-    public async Task ChangeOrganizationLocation(Guid organizationId, string address, double maxDistanceKm)
+    /// <summary>
+    /// Changes an organization's location attributes
+    /// </summary>
+    /// <param name="organizationId">Organization Id</param>
+    /// <param name="address">New address (null for a global organization)</param>
+    /// <param name="maxDistanceKm">New max km distance (null for a global organization)</param>
+    /// <exception cref="OrganizationNotFoundException"></exception>
+    public async Task ChangeOrganizationLocation(Guid organizationId, string? address, double? maxDistanceKm)
     {
-        // Resolve address into geo coordinates
-        var location = await _geoResolveService.ResolveAddress(address);
-
         var organization = await _organizationRepository.FindById(organizationId);
         if (organization == null)
             throw new OrganizationNotFoundException();
 
-        organization.ChangeLocation(location, address, maxDistanceKm);
+        if (address != null && maxDistanceKm.HasValue)
+        {
+            // Resolve address into geo coordinates
+            var location = await _geoResolveService.ResolveAddress(address);
+            organization.ChangeLocation(location, address, maxDistanceKm.Value);
+        }
+        else
+        {
+            organization.ChangeLocationToGlobal();
+        }
+
         organization.UpdatedAt = DateTime.UtcNow;
         await _organizationRepository.Update(organization);
     }
@@ -89,13 +103,25 @@ public class OrganizationService
         return organization;
     }
 
-    public Task UploadLogo(Guid id, Stream data, string contentType)
+    public async Task UploadLogo(Guid organizationId, Stream data, string contentType)
     {
-        return _organizationLogoUploadService.UploadLogo(id, data, contentType);
+        var organization = await _organizationRepository.FindById(organizationId);
+        if (organization == null)
+            throw new OrganizationNotFoundException();
+
+        // Upload logo to blob storage (e.g. S3)
+        await _organizationLogoUploadService.UploadLogo(organizationId, data, contentType);
+
+        // Store that we have a logo (to be able to distinguish between available/not available logos)
+        organization.HasLogo = true;
+        await _organizationRepository.Update(organization);
     }
 
-    public string? GetOrganizationLogo(Guid id)
+    public string? GetOrganizationLogo(Organization organization)
     {
-        return _organizationLogoUploadService.GetLogoUrl(id);
+        if (!organization.HasLogo)
+            return null;
+
+        return _organizationLogoUploadService.GetLogoUrl(organization.Id);
     }
 }

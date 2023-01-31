@@ -30,7 +30,7 @@ public class EfOrganizationRepository : IOrganizationRepository
     }
 
     public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool? enabledNewcomer, bool? enabledLocals,
-        GeoPosition userLocation, TargetGroup targetGroup)
+        GeoPosition userLocation, IEnumerable<TargetGroup> targetGroups)
     {
         var query = _context.Organizations.AsQueryable();
         if (enabledNewcomer.HasValue)
@@ -38,9 +38,14 @@ public class EfOrganizationRepository : IOrganizationRepository
         if (enabledLocals.HasValue)
             query = query.Where(org => org.EnabledLocals == enabledLocals);
 
+        // TODO: Add pre-filtering based on database methods to make the result set smaller
+        // TODO: e.g. consider the a heuristics on the location
+
+        var targetGroupsEmpty = !targetGroups.Any();
+
         return Task.FromResult(query
             .ToList()
-            .Where(org => org.TargetGroups.Contains(targetGroup))
+            .Where(org => org.TargetGroups.Any(targetGroups.Contains) || targetGroupsEmpty)
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm));
     }
 

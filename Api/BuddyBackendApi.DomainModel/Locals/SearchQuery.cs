@@ -13,11 +13,11 @@ public class SearchQuery
     /// <summary>
     /// Addressed target groups
     /// </summary>
-    public TargetGroup TargetGroup { get; }
+    public IEnumerable<TargetGroup> TargetGroups { get; }
 
-    public SearchQuery(GeoPosition location, TargetGroup targetGroup)
+    public SearchQuery(GeoPosition location, IEnumerable<TargetGroup> targetGroups)
     {
         Location = location;
-        TargetGroup = targetGroup;
+        TargetGroups = targetGroups;
     }
 }

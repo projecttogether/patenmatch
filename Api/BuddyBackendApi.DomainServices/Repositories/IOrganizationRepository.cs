@@ -40,10 +40,10 @@ public interface IOrganizationRepository
     /// <param name="enabledNewcomer">Whether the organization is enabled for newcomer</param>
     /// <param name="enabledLocals">Whether the organization is enabled for locals</param>
     /// <param name="userLocation">Location of the user</param>
-    /// <param name="targetGroup"></param>
+    /// <param name="targetGroups"></param>
     /// <returns></returns>
     Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool? enabledNewcomer, bool? enabledLocals,
-        GeoPosition userLocation, TargetGroup targetGroup);
+        GeoPosition userLocation, IEnumerable<TargetGroup> targetGroups);
 
     /// <summary>
     /// Finds an organization by its ID

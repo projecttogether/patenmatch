@@ -45,7 +45,7 @@ public class FakeOrganizationRepository : IOrganizationRepository
     }
 
     public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool? enabledNewcomer, bool? enabledLocals,
-        GeoPosition userLocation, TargetGroup targetGroup)
+        GeoPosition userLocation, IEnumerable<TargetGroup> targetGroups)
     {
         var query = _organizations.AsQueryable();
         if (enabledNewcomer.HasValue)
@@ -53,10 +53,11 @@ public class FakeOrganizationRepository : IOrganizationRepository
         if (enabledLocals.HasValue)
             query = query.Where(org => org.EnabledLocals == enabledLocals);
 
+        var targetGroupsEmpty = !targetGroups.Any();
         return Task.FromResult(query
             .ToList()
-            .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm)
-            .Where(org => org.TargetGroups.Contains(targetGroup)));
+            .Where(org => org.TargetGroups.Any(targetGroups.Contains) || targetGroupsEmpty)
+            .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm));
     }
 
     public Task<Organization?> FindById(Guid id)

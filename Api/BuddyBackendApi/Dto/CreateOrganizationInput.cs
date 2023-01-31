@@ -16,12 +16,12 @@ public class CreateOrganizationInput
 
     [JsonPropertyName("name")]
     [Required]
-    public string Name { get; set; } = null!;
+    public string Name { get; init; } = null!;
 
     [JsonPropertyName("email")]
     [Required]
     [EmailAddress]
-    public string Email { get; set; } = null!;
+    public string Email { get; init; } = null!;
 
     [JsonPropertyName("website_url")]
     public string WebsiteUrl { get; init; } = "";
@@ -34,18 +34,19 @@ public class CreateOrganizationInput
 
     [JsonPropertyName("target_groups")]
     [Required]
-    public ICollection<TargetGroup> TargetGroups { get; set; } = null!;
+    public ICollection<TargetGroup> TargetGroups { get; init; } = null!;
 
     [JsonPropertyName("address")]
-    public string? Address { get; set; }
+    public string? Address { get; init; }
 
     [JsonPropertyName("max_distance")]
-    public double? MaxDistance { get; set; }
+    public double? MaxDistance { get; init; }
 
     [JsonPropertyName("capacity")]
     [Required]
-    public int Capacity { get; set; }
+    public int Capacity { get; init; }
 
     [JsonPropertyName("info_text")]
+    [MaxLength(500)]
     public string InfoText { get; init; } = "";
 }

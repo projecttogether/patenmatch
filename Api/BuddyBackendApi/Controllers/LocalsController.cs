@@ -16,16 +16,14 @@ public class LocalsController : ControllerBase
 {
     private readonly MatchService _matchService;
     private readonly OrganizationContactService _organizationContactService;
-    private readonly OrganizationService _organizationService;
 
     private readonly IOptions<ApiBehaviorOptions> _apiBehaviorOptions;
 
     public LocalsController(MatchService matchService, OrganizationContactService organizationContactService,
-        OrganizationService organizationService, IOptions<ApiBehaviorOptions> apiBehaviorOptions)
+        IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
         _matchService = matchService;
         _organizationContactService = organizationContactService;
-        _organizationService = organizationService;
         _apiBehaviorOptions = apiBehaviorOptions;
     }
 
@@ -33,17 +31,17 @@ public class LocalsController : ControllerBase
     /// Retrieves the match results for a locals query
     /// </summary>
     /// <param name="zipCode">Zip code to search in</param>
-    /// <param name="targetGroup">Target group that is addressed</param>
+    /// <param name="targetGroups">Target group that is addressed</param>
     /// <returns>List of matching organizations, ordered by their score</returns>
     [HttpGet("match_results")]
     public async Task<IActionResult> FindMatches([FromQuery(Name = "zip_code")] int zipCode,
-        [FromQuery(Name = "target_group")] TargetGroup targetGroup)
+        [FromQuery(Name = "target_group")] IEnumerable<TargetGroup> targetGroups)
     {
         try
         {
-            var matchResults = await _matchService.FindMatches(zipCode, targetGroup);
+            var matchResults = await _matchService.FindMatches(zipCode, targetGroups);
             return Ok(matchResults.Select(matchResult => LocalsOrganizationOutput.From(matchResult.Organization,
-                _organizationService.GetOrganizationLogo(matchResult.Organization.Id))));
+                matchResult.LogoUrl)));
         }
         catch (InvalidPostalAddressException)
         {
