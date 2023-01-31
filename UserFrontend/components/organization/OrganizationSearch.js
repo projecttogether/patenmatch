@@ -1,8 +1,10 @@
-import { useTargetGroups } from "@/hooks/useTargetGroups"
-import { ListboxControlled } from "@/components/Listbox"
 import { useTranslation } from "next-i18next"
-import { useForm, Controller } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
+
+import { useTargetGroups } from "@/hooks/useTargetGroups"
+
 import { Input } from "@/components/Input"
+import { ListboxMultipleControlled } from "@/components/Listbox"
 
 export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
   const {
@@ -10,20 +12,58 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
     i18n: { language },
   } = useTranslation("common")
 
-  const {
-    data: targetGroups,
-    selectedTargetGroup,
-    setSelectedTargetGroup,
-  } = useTargetGroups(language, API_URL)
+  const { data: targetGroups } = useTargetGroups(language, API_URL)
 
-  const targetGroupsValues = targetGroups.map((targetGroup) => targetGroup.name)
+  const fallbackTargetGroups = [
+    {
+      id: 0,
+      name: "Family",
+      description:
+        "You are looking for companionship and support in various matters for your, or a, family.",
+    },
+    {
+      id: 1,
+      name: "Child (up to 12 years)",
+      description:
+        "You are looking for a peer for a child, who will assist and support with schoolwork, reading, and social relationships.",
+    },
+    {
+      id: 2,
+      name: "Senior",
+      description:
+        "You are looking for a peer who take care of the arrival process of seniors in Germany.",
+    },
+    {
+      id: 3,
+      name: "Individual (Adult)",
+      description:
+        "As an adult, you are looking for a person who can help you with daily challenges within the arrival process in Germany but also to build new social contacts and friendships.",
+    },
+    {
+      id: 4,
+      name: "Adolescent",
+      description:
+        "As an adolescent, your peer will help you arrive and make friends in the best way possible.",
+    },
+    {
+      id: 5,
+      name: "Student",
+      description:
+        "As a student, you will be supported in your daily studies and in making friends, so that your time at the university will be more fun.",
+    },
+  ]
+
+  const defaultValues = { multiSelectTargetGroup: [] }
 
   const {
     register,
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm()
+  } = useForm({
+    mode: "onChange",
+    defaultValues,
+  })
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -36,10 +76,6 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
             errors={errors}
             className="w-full"
             registerOptions={{
-              // required: {
-              //   value: true,
-              //   message: "A Zip code is required",
-              // },
               pattern: {
                 value: /\d{5}/,
                 message: t("locals_matching.zip_code_validation_2"),
@@ -50,16 +86,16 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
         <div className="col-span-12 md:col-span-5">
           <Controller
             control={control}
-            defaultValue={targetGroups[0]}
-            name="selectedTargetGroup"
-            render={({ field: { onChange } }) => (
-              <ListboxControlled
-                values={targetGroups}
-                selected={selectedTargetGroup}
-                onChange={(e) => {
-                  onChange(e)
-                  setSelectedTargetGroup(e)
+            name="multiSelectTargetGroup"
+            render={({ field }) => (
+              <ListboxMultipleControlled
+                selectedValues={field.value}
+                options={targetGroups || fallbackTargetGroups}
+                onChange={(newSelected) => {
+                  console.log("Listbox callback onChange: ", newSelected)
+                  field.onChange(newSelected)
                 }}
+                name={field.name}
                 label_text={t("locals_matching.target_group")}
               />
             )}

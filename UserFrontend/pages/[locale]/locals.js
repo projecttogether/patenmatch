@@ -1,16 +1,15 @@
 import { useState } from "react"
+
+import { getI18nPaths } from "@/getI18nPaths"
+import i18nextConfig from "@/next-i18next.config"
+import { useTranslation } from "next-i18next"
+import { serverSideTranslations } from "next-i18next/serverSideTranslations"
 import useSWR from "swr"
 
 import Container from "@/components/Container"
-import Section from "@/components/Section"
-
-import { getI18nPaths } from "@/getI18nPaths"
-import { serverSideTranslations } from "next-i18next/serverSideTranslations"
-import { useTranslation } from "next-i18next"
-import i18nextConfig from "@/next-i18next.config"
-
-import { OrganizationPageSearch } from "@/components/organization/OrganizationSearch"
 import { OrganizationCard } from "@/components/organization/OrganizationCard"
+import { OrganizationPageSearch } from "@/components/organization/OrganizationSearch"
+import Section from "@/components/Section"
 
 const localsData = [
   {
@@ -54,44 +53,37 @@ const OrganizationPage = ({ API_URL }) => {
 
   const [searchArgs, setSearchArgs] = useState({
     zip_code: "",
-    selectedTargetGroup: {},
+    multiSelectTargetGroup: [],
   })
+
+  console.log("searchArgs", searchArgs)
 
   const url = `${API_URL}/v1/locals/match_results?zip_code=${
     searchArgs.zip_code || "23564"
-  }&target_group=${searchArgs.selectedTargetGroup?.id || "0"}`
+  }${
+    searchArgs.multiSelectTargetGroup
+      .map((target_group) => "&target_group=" + target_group)
+      .join("") || "&target_group=0"
+  }`
 
-  // function to filter localsData REMOVE IN PRODUCTION
-  const filterLocalsData = (zipCode, targetGroup) => {
-    if (!zipCode && !targetGroup) {
-      return localsData
-    }
-    if (!zipCode) {
-      return localsData.filter((org) => {
-        return org.target_groups.includes(targetGroup)
-      })
-    }
-    if (!targetGroup) {
-      return localsData.filter((org) => {
-        return org.address == parseInt(zipCode)
-      })
-    }
-    return localsData.filter((org) => {
-      return (
-        org.address == parseInt(zipCode) &&
-        org.target_groups.includes(targetGroup)
-      )
-    })
-  }
-
-  const { data, error, isLoading, isValidating } = useSWR(
+  const {
+    data: organizations,
+    error,
+    isValidating,
+  } = useSWR(
     url,
-    (...args) => fetch(...args).then((res) => res.json()),
+    (...args) =>
+      fetch(...args).then((res) => {
+        if (!res.ok) {
+          const error = new Error(res.statusText)
+          error.info = res.json()
+          error.status = res.status
+          throw error
+        }
+        res.json()
+      }),
     {
-      fallbackData: filterLocalsData(
-        searchArgs.zip_code,
-        searchArgs.selectedTargetGroup.name,
-      ),
+      fallbackData: localsData.slice(0, 2),
     },
   )
 
@@ -103,17 +95,19 @@ const OrganizationPage = ({ API_URL }) => {
             <h2 className="text-2xl font-bold sm:text-3xl">
               {t("locals_matching.heading")}
             </h2>
-            {/* {isValidating && <p>VALIDATING</p>} */}
+            {isValidating && <p>VALIDATING</p>}
             <OrganizationPageSearch
-              onSubmit={(data) => setSearchArgs(data)}
+              onSubmit={(newSearchArgs) => {
+                setSearchArgs(newSearchArgs)
+              }}
               API_URL={API_URL}
             />
           </Section>
         </div>
         <div className="mx-auto mt-4 max-w-4xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-12 lg:gap-2 lg:px-8">
           <main className="col-span-12 space-y-2">
-            {data.length !== 0 ? (
-              data.map((org) => {
+            {!error && organizations.length !== 0 ? (
+              organizations?.map((org) => {
                 return (
                   <OrganizationCard key={org.id} org={org} API_URL={API_URL} />
                 )

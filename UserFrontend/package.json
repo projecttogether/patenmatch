@@ -14,12 +14,13 @@
     "export:staging": "NODE_ENV=test next build && next export"
   },
   "dependencies": {
-    "@headlessui/react": "^1.7.3",
+    "@headlessui/react": "^1.7.8",
     "@heroicons/react": "^2.0.13",
     "@mdx-js/loader": "^2.1.5",
     "@mdx-js/react": "^2.1.5",
     "@next/mdx": "^12.3.1",
     "@tailwindcss/forms": "^0.5.3",
+    "@tremor/react": "^1.6.1",
     "i18next": "^21.10.0",
     "i18next-browser-languagedetector": "^6.1.8",
     "next": "12.3.1",
@@ -31,6 +32,7 @@
     "swr": "^1.3.0"
   },
   "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "^3.7.1",
     "@tailwindcss/line-clamp": "^0.4.2",
     "@types/node": "18.8.5",
     "@types/react": "18.0.21",
