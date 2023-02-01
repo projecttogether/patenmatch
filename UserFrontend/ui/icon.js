@@ -98,8 +98,8 @@ export const CheckIcon = ({ className }) => (
     className={className}
   >
     <path
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       d="M4.5 12.75l6 6 9-13.5"
     />
   </svg>
@@ -115,8 +115,8 @@ export const XIcon = ({ className }) => (
     className={className}
   >
     <path
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       d="M6 18L18 6M6 6l12 12"
     />
   </svg>
