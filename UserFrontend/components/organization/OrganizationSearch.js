@@ -1,59 +1,19 @@
-import { useTranslation } from "next-i18next"
-import { Controller, useForm } from "react-hook-form"
+import { useTranslation } from "next-i18next";
+import { Controller, useForm } from "react-hook-form";
 
-import { useTargetGroups } from "@/hooks/useTargetGroups"
-
-import { Input } from "@/components/Input"
-import { ListboxMultipleControlled } from "@/components/Listbox"
+import { Input } from "@/components/Input";
+import { MultiselectUncontrolled } from "@/components/Listbox";
+import { useTargetGroups } from "@/hooks/useTargetGroups";
 
 export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
   const {
     t,
     i18n: { language },
-  } = useTranslation("common")
+  } = useTranslation("common");
 
-  const { data: targetGroups } = useTargetGroups(language, API_URL)
+  const { data: targetGroups } = useTargetGroups(language, API_URL);
 
-  const fallbackTargetGroups = [
-    {
-      id: 0,
-      name: "Family",
-      description:
-        "You are looking for companionship and support in various matters for your, or a, family.",
-    },
-    {
-      id: 1,
-      name: "Child (up to 12 years)",
-      description:
-        "You are looking for a peer for a child, who will assist and support with schoolwork, reading, and social relationships.",
-    },
-    {
-      id: 2,
-      name: "Senior",
-      description:
-        "You are looking for a peer who take care of the arrival process of seniors in Germany.",
-    },
-    {
-      id: 3,
-      name: "Individual (Adult)",
-      description:
-        "As an adult, you are looking for a person who can help you with daily challenges within the arrival process in Germany but also to build new social contacts and friendships.",
-    },
-    {
-      id: 4,
-      name: "Adolescent",
-      description:
-        "As an adolescent, your peer will help you arrive and make friends in the best way possible.",
-    },
-    {
-      id: 5,
-      name: "Student",
-      description:
-        "As a student, you will be supported in your daily studies and in making friends, so that your time at the university will be more fun.",
-    },
-  ]
-
-  const defaultValues = { multiSelectTargetGroup: [] }
+  const defaultValues = { multiSelectTargetGroup: [] };
 
   const {
     register,
@@ -63,7 +23,7 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
   } = useForm({
     mode: "onChange",
     defaultValues,
-  })
+  });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -88,12 +48,11 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
             control={control}
             name="multiSelectTargetGroup"
             render={({ field }) => (
-              <ListboxMultipleControlled
+              <MultiselectUncontrolled
                 selectedValues={field.value}
-                options={targetGroups || fallbackTargetGroups}
+                options={targetGroups}
                 onChange={(newSelected) => {
-                  console.log("Listbox callback onChange: ", newSelected)
-                  field.onChange(newSelected)
+                  field.onChange(newSelected);
                 }}
                 name={field.name}
                 label_text={t("locals_matching.target_group")}
@@ -102,7 +61,7 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
           />
         </div>
 
-        <div className="col-span-12 md:col-span-2 md:mt-5 md:items-center md:justify-self-end">
+        <div className="col-span-12 md:col-span-2 md:mt-5 md:items-stretch">
           <button
             type="submit"
             className="w-full rounded-md border border-transparent bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-300"
@@ -112,5 +71,5 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
         </div>
       </div>
     </form>
-  )
-}
+  );
+};

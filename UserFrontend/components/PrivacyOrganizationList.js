@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react";
 
-const PrivacyOrganizationList = ({ API_URL }) => {
-  const [orgs, setOrgs] = useState(null)
+export const PrivacyOrganizationList = ({ API_URL }) => {
+  const [orgs, setOrgs] = useState(null);
 
   useEffect(() => {
     fetch(`${API_URL}/v1/organization/for_privacy_policy`)
       .then((res) => res.json())
-      .then((data) => setOrgs(data))
-  }, [API_URL])
+      .then((data) => setOrgs(data));
+  }, [API_URL]);
 
   return (
     <ul>
@@ -15,7 +15,5 @@ const PrivacyOrganizationList = ({ API_URL }) => {
         <li key={i}>{org.name}</li>
       ))}
     </ul>
-  )
-}
-
-export default PrivacyOrganizationList
+  );
+};

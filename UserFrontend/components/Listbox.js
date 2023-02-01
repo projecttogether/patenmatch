@@ -1,8 +1,8 @@
-import { useRef } from "react"
+import { useRef } from "react";
 
-import { Listbox } from "@headlessui/react"
+import { Listbox } from "@headlessui/react";
 
-import { CheckIcon, DownArrowIcon } from "@/ui/icon"
+import { CheckIcon, DownArrowIcon } from "@/ui/icon";
 
 export const ListboxControlled = ({
   selected,
@@ -41,17 +41,17 @@ export const ListboxControlled = ({
         </Listbox.Options>
       </div>
     </Listbox>
-  )
-}
+  );
+};
 
-export const ListboxMultipleControlled = ({
+export const MultiselectUncontrolled = ({
   selectedValues,
   onChange,
   label_text,
   options,
   name,
 }) => {
-  const ref = useRef(null)
+  const ref = useRef(null);
   return (
     <>
       <select className="hidden" ref={ref} />
@@ -59,10 +59,10 @@ export const ListboxMultipleControlled = ({
         value={selectedValues}
         multiple
         onChange={(newValue) => {
-          console.log("Listbox onChange internal", newValue)
-          onChange(newValue)
+          console.log("Listbox onChange internal", newValue);
+          onChange(newValue);
           if (ref.current) {
-            ref.current.dispatchEvent(new Event("change", { bubbles: true }))
+            ref.current.dispatchEvent(new Event("change", { bubbles: true }));
           }
         }}
         name={name}
@@ -111,5 +111,5 @@ export const ListboxMultipleControlled = ({
         </div>
       </Listbox>
     </>
-  )
-}
+  );
+};

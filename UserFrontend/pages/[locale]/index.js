@@ -1,18 +1,19 @@
-import i18nextConfig from "../../next-i18next.config"
-import { useTranslation } from "next-i18next"
-import { serverSideTranslations } from "next-i18next/serverSideTranslations"
-import { getI18nPaths } from "../../getI18nPaths"
+import { useEffect, useState } from "react";
 
-import Container from "../../components/Container"
-import Section from "../../components/Section"
-import Modal from "../../components/Modal"
-import ContactForm from "../../components/ContactForm"
-import { Faq } from "../../components/FAQ"
-import { LogoGrid } from "@/components/LogoGrid"
+import { useRouter } from "next/router";
 
-import { useRouter } from "next/router"
-import { useState, useEffect } from "react"
-import { Alert } from "../../components/Alert"
+import { useTranslation } from "next-i18next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+
+import { Alert } from "@/components/Alert";
+import { ContactForm } from "@/components/ContactForm";
+import { Container } from "@/components/Container";
+import { Faq } from "@/components/FAQ";
+import { LogoGrid } from "@/components/LogoGrid";
+import { Modal } from "@/components/Modal";
+import { Section } from "@/components/Section";
+import { getI18nPaths } from "@/getI18nPaths";
+import i18nextConfig from "@/next-i18next.config";
 
 const HeroImage = ({ children }) => {
   return (
@@ -23,27 +24,27 @@ const HeroImage = ({ children }) => {
         </h1>
       </div>
     </div>
-  )
-}
+  );
+};
 
 const Homepage = ({ targetGroupsFallback, API_URL }) => {
-  const { t, i18n } = useTranslation("common")
+  const { t, i18n } = useTranslation("common");
 
-  const router = useRouter()
-  const matchFound = router.query?.match_found
+  const router = useRouter();
+  const matchFound = router.query?.match_found;
 
-  const [data, setData] = useState(null)
-  const [isLoading, setLoading] = useState(false)
+  const [data, setData] = useState(null);
+  const [isLoading, setLoading] = useState(false);
 
   useEffect(() => {
-    setLoading(true)
+    setLoading(true);
     fetch(`${API_URL}/v1/target_group?language=${i18n.language}`)
       .then((res) => res.json())
       .then((data) => {
-        setData(data)
-        setLoading(false)
-      })
-  }, [i18n.language])
+        setData(data);
+        setLoading(false);
+      });
+  }, [i18n.language]);
 
   const logoPaths = [
     "/orgs/1.webp",
@@ -52,7 +53,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
     "/orgs/4.jpg",
     "/orgs/5.webp",
     "/orgs/6.webp",
-  ]
+  ];
 
   let faq_list = {
     [t("faq_1.question")]: [
@@ -68,7 +69,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
     ],
     [t("faq_3.question")]: [t("faq_3.answer_1"), t("faq_3.answer_2")],
     [t("faq_4.question")]: [t("faq_4.answer_1"), t("faq_4.answer_2")],
-  }
+  };
 
   return (
     <main dir={i18n.dir(i18n.language)}>
@@ -82,7 +83,6 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
               ? `${t("positive.time")} ${t("positive.process")}`
               : `${t("negative.description")}`
           }
-          callback={() => null}
           t={t}
         ></Modal>
       )}
@@ -148,18 +148,18 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
         </div>
       </Container>
     </main>
-  )
-}
+  );
+};
 
 export const getStaticPaths = () => ({
   fallback: false,
   paths: getI18nPaths(),
-})
+});
 
 export async function getStaticProps(context) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL
-  const res = await fetch(`${API_URL}/v1/target_group`)
-  const targetGroupsFallback = await res.json()
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const res = await fetch(`${API_URL}/v1/target_group`);
+  const targetGroupsFallback = await res.json();
 
   return {
     props: {
@@ -171,7 +171,7 @@ export async function getStaticProps(context) {
       targetGroupsFallback,
       API_URL,
     },
-  }
+  };
 }
 
-export default Homepage
+export default Homepage;

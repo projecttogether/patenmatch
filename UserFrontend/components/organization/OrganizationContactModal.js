@@ -1,11 +1,13 @@
 import { useState } from "react"
+
 import { useTranslation } from "next-i18next"
 import { useForm } from "react-hook-form"
-import Modal from "@/components/Modal"
-import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
-import { Input } from "@/components/Input"
-import { Checkbox } from "@/components/Checkbox"
+
 import { Alert } from "@/components/Alert"
+import { Checkbox } from "@/components/Checkbox"
+import { Input } from "@/components/Input"
+import { Modal } from "@/components/Modal"
+import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
 
 export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
   const { t, i18n } = useTranslation("common")

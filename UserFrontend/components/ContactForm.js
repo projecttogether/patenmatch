@@ -1,12 +1,13 @@
-import { StaticI18nLink } from "../components/StaticI18nLink"
-import { Listbox } from "@headlessui/react"
-import Modal from "./Modal"
+import { useEffect, useState } from "react";
 
-import { useState } from "react"
-import { useEffect } from "react"
+import { Listbox } from "@headlessui/react";
 
-const ContactForm = ({ targetGroups, language, API_URL, t }) => {
-  const INTEGRATION_NAME = "patenmatch.de"
+import { Modal } from "@/components/Modal";
+import { StaticI18nLink } from "@/components/StaticI18nLink";
+import { DownArrowIcon } from "@/ui/icon";
+
+export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
+  const INTEGRATION_NAME = "patenmatch.de";
 
   // Runs when component mounted, needed because 'window' is only defined when component finished mounting
   useEffect(() => {
@@ -15,10 +16,10 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
       integration_name: INTEGRATION_NAME,
       integration_url: window.location.href, // Refers to this page, should not contain irrelevant query parameters
       redirect_url: window.location.href, // URL to redirect to after the email has been confirmed. Currently redirects back to the current page
-    }))
-  }, [])
+    }));
+  }, []);
 
-  const [submissionState, setSubmissionState] = useState(undefined)
+  const [submissionState, setSubmissionState] = useState(undefined);
 
   const [formData, setFormData] = useState({
     first_name: "",
@@ -28,16 +29,16 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
     target_group: targetGroups[0].id || 0,
     language: language,
     accept_privacy_policy: false,
-  })
+  });
 
   const handleSubmit = async (event) => {
-    event.preventDefault() // Stop the form from submitting and refreshing the page.
+    event.preventDefault(); // Stop the form from submitting and refreshing the page.
 
     if (formData.accept_privacy_policy == false) {
-      setSubmissionState("acceptPrivacyPolicyNotice")
+      setSubmissionState("acceptPrivacyPolicyNotice");
     } else {
-      const JSONdata = JSON.stringify(formData)
-      const endpoint = `${API_URL}/v1/match_query?redirect_url=${formData.redirect_url}`
+      const JSONdata = JSON.stringify(formData);
+      const endpoint = `${API_URL}/v1/match_query?redirect_url=${formData.redirect_url}`;
       const options = {
         method: "POST",
         headers: {
@@ -45,16 +46,16 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
           "Content-Type": "application/json",
         },
         body: JSONdata,
-      }
+      };
 
-      const response = await fetch(endpoint, options)
-      const result = await response
+      const response = await fetch(endpoint, options);
+      const result = await response;
 
       result.ok === true
         ? setSubmissionState("success")
-        : setSubmissionState("notsuccess")
+        : setSubmissionState("notsuccess");
     }
-  }
+  };
 
   // Feedback Modal that is shown after form submission
   const SubmissionFeedbackModal = ({ submissionState, submissionEmail, t }) => {
@@ -64,37 +65,20 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
           title={t("match_query.successfully_sent", {
             email: submissionEmail,
           })}
-          callback={() => setSubmissionState(undefined)}
+          onClose={() => setSubmissionState(undefined)}
           t={t}
         />
       ) : (
         <Modal
           title={t("match_query.error_input")}
-          callback={() => setSubmissionState(undefined)}
+          onClose={() => setSubmissionState(undefined)}
           t={t}
         />
-      )
+      );
     } else {
-      return null
+      return null;
     }
-  }
-
-  const DownArrowIcon = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      strokeWidth="2.5"
-      stroke="currentColor"
-      className="h-4 text-slate-500"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-      />
-    </svg>
-  )
+  };
 
   return (
     <div className="w-full">
@@ -214,7 +198,7 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                       ))}
                   </span>
                   <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                    <DownArrowIcon />
+                    <DownArrowIcon className="h-5 w-5" />
                   </span>
                 </Listbox.Button>
 
@@ -292,7 +276,5 @@ const ContactForm = ({ targetGroups, language, API_URL, t }) => {
         />
       </form>
     </div>
-  )
-}
-
-export default ContactForm
+  );
+};

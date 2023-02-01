@@ -1,4 +1,6 @@
-import { Disclosure, Transition } from "@headlessui/react"
+import { Disclosure, Transition } from "@headlessui/react";
+
+import { DownArrowIcon } from "@/ui/icon";
 
 export const Faq = ({ faq_list }) => {
   return (
@@ -8,24 +10,14 @@ export const Faq = ({ faq_list }) => {
           <Disclosure key={index} as="div" className="mt-2 first:mt-0">
             {({ open }) => (
               <>
-                <Disclosure.Button className="flex w-full justify-between rounded-lg bg-slate-100 px-4 py-4 text-left text-base font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring focus-visible:ring-slate-500 focus-visible:ring-opacity-75">
+                <Disclosure.Button className="flex w-full justify-between rounded-lg bg-slate-100 p-4 text-left  font-medium text-slate-900 space-x-2">
                   <span>{question}</span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
+                  <DownArrowIcon
                     strokeWidth="2.5"
-                    stroke="currentColor"
                     className={`${
                       open ? "rotate-180 transform" : "rotate-0"
-                    } "h-4 text-slate-700"  w-4`}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                    />
-                  </svg>
+                    } h-4 w-4 text-slate-700 shrink-0 mt-1`}
+                  />
                 </Disclosure.Button>
                 <Transition
                   show={open}
@@ -37,11 +29,11 @@ export const Faq = ({ faq_list }) => {
                   leaveTo="transform scale-100 opacity-0"
                 >
                   <Disclosure.Panel
-                    className="px-4 pt-4 pb-2 text-base text-gray-500"
+                    className="px-4 pt-4 pb-2 text-base text-slate-700"
                     static
                   >
-                    {answer_parts.map((answer_part, j) => (
-                      <p className="mb-2" key={j}>
+                    {answer_parts.map((answer_part, index) => (
+                      <p className="mb-2" key={index}>
                         {answer_part}
                       </p>
                     ))}
@@ -50,8 +42,8 @@ export const Faq = ({ faq_list }) => {
               </>
             )}
           </Disclosure>
-        )
+        );
       })}
     </div>
-  )
-}
+  );
+};

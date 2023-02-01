@@ -1,6 +1,6 @@
-import Container from "../../components/Container"
-import Section from "../../components/Section"
-import PrivacyOrganizationList from "../../components/PrivacyOrganizationList"
+import { Container } from "../../components/Container"
+import { Section } from "../../components/Section"
+import { PrivacyOrganizationList } from "../../components/PrivacyOrganizationList"
 
 import i18nextConfig from "../../next-i18next.config"
 import { useTranslation } from "next-i18next"
@@ -15,16 +15,16 @@ export const getStaticPaths = () => ({
 export async function getStaticProps(context) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL
 
-  return {
-    props: {
-      ...(await serverSideTranslations(
-        context?.params?.locale,
-        ["common"],
-        i18nextConfig,
-      )),
-      API_URL,
-    },
-  }
+return {
+props: {
+...(await serverSideTranslations(
+context?.params?.locale,
+["common"],
+i18nextConfig,
+)),
+API_URL,
+},
+}
 }
 
 <Container markdown={true}>
@@ -396,6 +396,7 @@ Die Daten werden entweder verarbeitet, um ein Vertragsverhältnis (Nutzungsvertr
 Bitte beachten Sie auch die allgemeine Datenschutzerklärung der ProjectTogether gGmbH: [https://projecttogether.org/datenschutz/](https://projecttogether.org/datenschutz/)
 
 ## Anhang 1 Buddy-Programme
+
 <PrivacyOrganizationList API_URL={props.API_URL} />
 
 </Section>

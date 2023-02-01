@@ -1,7 +1,5 @@
-import Container from "@/components/Container"
-import Section from "@/components/Section"
-import { PatenmatchLogo } from "@/ui/logo"
-import { MenuLink } from "@/components/StaticI18nLink"
+import { MenuLink } from "@/components/StaticI18nLink";
+import { PatenmatchLogo } from "@/ui/logo";
 
 const Page404 = () => {
   return (
@@ -19,7 +17,7 @@ const Page404 = () => {
         </p>
       </div>
     </main>
-  )
-}
+  );
+};
 
-export default Page404
+export default Page404;

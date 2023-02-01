@@ -1,17 +1,15 @@
-import { Dialog, Transition } from "@headlessui/react"
 import { Fragment, useState } from "react"
-import { useTranslation } from "next-i18next"
 
-import { XMarkIcon } from "@heroicons/react/24/outline"
+import { Dialog, Transition } from "@headlessui/react"
 
-export default function Modal({ title, callback = undefined, children }) {
-  const { t } = useTranslation("common")
+import { XIcon } from "@/ui/icon"
 
+export const Modal = ({ title, onClose = undefined, children }) => {
   let [isOpen, setIsOpen] = useState(true)
 
   function closeModal() {
     setIsOpen(false)
-    callback()
+    onClose()
   }
 
   function openModal() {
@@ -53,7 +51,7 @@ export default function Modal({ title, callback = undefined, children }) {
                         onClick={closeModal}
                       >
                         <span className="sr-only">Close</span>
-                        <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+                        <XIcon className="h-6 w-6" aria-hidden="true" />
                       </button>
                     </div>
                     <Dialog.Title

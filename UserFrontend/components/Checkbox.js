@@ -5,7 +5,6 @@ export const Checkbox = ({
   registerOptions,
   errors,
   className,
-  ...props
 }) => {
   return (
     <>
@@ -36,5 +35,5 @@ export const Checkbox = ({
         </label>
       </div>
     </>
-  )
-}
+  );
+};

@@ -1,17 +1,23 @@
-import i18nextConfig from "../../next-i18next.config"
-import { useTranslation } from "next-i18next"
-import { serverSideTranslations } from "next-i18next/serverSideTranslations"
-import { getI18nPaths } from "../../getI18nPaths"
+import Link from "next/link";
 
-import Link from "next/link"
+import { useTranslation } from "next-i18next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-import Container from "../../components/Container"
-import Section from "../../components/Section"
-import { Faq } from "../../components/FAQ"
-import { useState } from "react"
+import { Container } from "@/components/Container";
+import { Faq } from "@/components/FAQ";
+import { Section } from "@/components/Section";
+import { getI18nPaths } from "@/getI18nPaths";
+import i18nextConfig from "@/next-i18next.config";
+import {
+  CheckIcon,
+  GroupIcon,
+  MailIcon,
+  PenPaperIcon,
+  QuoteIcon,
+} from "@/ui/icon";
 
 const LocalsInfo = () => {
-  const { t, i18n } = useTranslation("common")
+  const { t, i18n } = useTranslation("common");
 
   const faq_list = {
     ["Wer betreibt Patenmatch.de?"]: [
@@ -32,7 +38,7 @@ const LocalsInfo = () => {
     ["Ist Patenmatch.de datenschutzkonform?"]: [
       "Ja. Die Sammlung, Speicherung und Weiterleitung personenbezogener Daten ist datenschutzkonform. Kontaktdaten von Geflüchteten werden lediglich temporär gespeichert und nach vier Wochen automatisch gelöscht.",
     ],
-  }
+  };
 
   const features = [
     {
@@ -55,7 +61,7 @@ const LocalsInfo = () => {
       description:
         "Organisationen erhalten durch die Plattform einen zusätzlichen Kanal, um mit Menschen direkt in Kontakt zu treten.",
     },
-  ]
+  ];
 
   return (
     <main dir={i18n.dir(i18n.language)}>
@@ -108,21 +114,7 @@ const LocalsInfo = () => {
               {features.map((feature) => (
                 <div key={feature.name} className="relative">
                   <dt>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth={1.5}
-                      stroke="currentColor"
-                      className="absolute mt-1 h-6 w-6 text-slate-600"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M4.5 12.75l6 6 9-13.5"
-                      />
-                    </svg>
-
+                    <CheckIcon className="absolute mt-1 h-6 w-6 text-slate-600" />
                     <p className="ml-10 text-lg font-semibold leading-8 text-gray-900">
                       {feature.name}
                     </p>
@@ -145,62 +137,20 @@ const LocalsInfo = () => {
             </div>
             <div className="divide-y divide-gray-200">
               <div className="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="currentColor"
-                  className="h-6 w-6"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-                  />
-                </svg>
-
+                <PenPaperIcon className="h-6 w-6" />
                 <p className="py-6 px-4 sm:px-6">
                   Registriere deine Organisation in weniger als 5 Minuten
                 </p>
               </div>
               <div className="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="currentColor"
-                  className="h-6 w-6"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-                  />
-                </svg>
-
+                <MailIcon className="h-6 w-6" />
                 <p className="py-6 px-4 sm:px-6">
                   Du bekommst interessierte Personen unkompliziert per E-Mail
                   vermittelt
                 </p>
               </div>
               <div className="flex items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="currentColor"
-                  className="h-6 w-6"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"
-                  />
-                </svg>
-
+                <GroupIcon className="h-6 w-6" />
                 <p className="py-6 px-4 sm:px-6">
                   Du nimmst Kontakt zu den Personen auf und nimmst sie in euren
                   Prozess auf
@@ -214,7 +164,7 @@ const LocalsInfo = () => {
                 <button
                   type="button"
                   href="https://projecttogether.typeform.com/to/u8HjaXjV?typeform-source=Patenmatch.de"
-                  className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-md bg-slate-600 py-3 px-5  font-medium text-white hover:bg-slate-700 sm:w-auto"
                 >
                   Werde Teil der Community
                 </button>
@@ -228,16 +178,9 @@ const LocalsInfo = () => {
               Erzähle gerne anderen Organisationen von Patenmatch und erweitere
               die Community
             </h2>
-            <blockquote className="mt-12 md:flex md:flex-grow md:flex-col">
-              <div className="relative text-lg font-medium text-slate-800 md:flex-grow">
-                <svg
-                  className="absolute top-0 left-0 h-8 w-8 -translate-x-3 -translate-y-2 transform text-slate-200"
-                  fill="currentColor"
-                  viewBox="0 0 32 32"
-                  aria-hidden="true"
-                >
-                  <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z" />
-                </svg>
+            <blockquote className="mt-12 md:flex font-medium md:flex-grow md:flex-col">
+              <div className="relative text-lg text-slate-800 md:flex-grow">
+                <QuoteIcon className="absolute top-0 left-0 h-8 w-8 -translate-x-3 -translate-y-2 transform text-slate-200" />
                 <p className="relative">
                   Patenmatch.de ist ein nützlicher zusätzlicher Kanal, über den
                   Geflüchtete Gesuche an uns senden können. Die Plattform macht
@@ -248,10 +191,10 @@ const LocalsInfo = () => {
               <footer className="mt-8">
                 <div className="flex items-start">
                   <div>
-                    <div className="text-base font-medium text-slate-500">
+                    <div className="text-slate-500">
                       Willma Freiwilligenagentur
                     </div>
-                    <div className="text-base font-medium text-slate-400">
+                    <div className="text-slate-400">
                       Friedrichshain-Kreuzberg
                     </div>
                   </div>
@@ -271,13 +214,13 @@ const LocalsInfo = () => {
         <div className="h-4" />
       </Container>
     </main>
-  )
-}
+  );
+};
 
 export const getStaticPaths = () => ({
   fallback: false,
   paths: getI18nPaths(),
-})
+});
 
 export const getStaticProps = async (ctx) => ({
   props: {
@@ -287,6 +230,6 @@ export const getStaticProps = async (ctx) => ({
       i18nextConfig,
     )),
   },
-})
+});
 
-export default LocalsInfo
+export default LocalsInfo;

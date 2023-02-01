@@ -1,4 +1,5 @@
-import { InfoIcon } from "@/ui/icon"
+import { InfoIcon } from "@/ui/icon";
+
 export const Alert = ({ text, className = "", type = "info" }) => {
   if (type === "success") {
     return (
@@ -12,7 +13,7 @@ export const Alert = ({ text, className = "", type = "info" }) => {
           </div>
         </div>
       </div>
-    )
+    );
   } else if (type === "error") {
     return (
       <div className={`${className} rounded-md bg-red-50 p-4`}>
@@ -25,7 +26,7 @@ export const Alert = ({ text, className = "", type = "info" }) => {
           </div>
         </div>
       </div>
-    )
+    );
   } else {
     return (
       <div className={`${className} rounded-md bg-slate-50 p-4`}>
@@ -38,6 +39,6 @@ export const Alert = ({ text, className = "", type = "info" }) => {
           </div>
         </div>
       </div>
-    )
+    );
   }
-}
+};

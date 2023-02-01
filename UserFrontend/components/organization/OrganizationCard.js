@@ -1,8 +1,10 @@
 import { useState } from "react"
+
 import { useTranslation } from "next-i18next"
-import Section from "@/components/Section"
-import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
+
 import { OrganizationContactModal } from "@/components/organization/OrganizationContactModal"
+import { Section } from "@/components/Section"
+import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
 
 export const OrganizationCard = ({ org, ...props }) => {
   const { t, i18n } = useTranslation("common")
@@ -65,7 +67,7 @@ export const OrganizationCard = ({ org, ...props }) => {
       {selected && (
         <OrganizationContactModal
           title=""
-          callback={() => {
+          onClose={() => {
             setSelected(false)
             setIsHovered(false)
           }}
