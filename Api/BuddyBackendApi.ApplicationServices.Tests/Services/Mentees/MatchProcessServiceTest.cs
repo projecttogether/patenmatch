@@ -7,7 +7,7 @@ using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.DomainServices.Services.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
-using BuddyBackendApi.DomainServices.Tests.Mocks;
+using BuddyBackendApi.DomainServices.Tests.Mocks.Mentees;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;

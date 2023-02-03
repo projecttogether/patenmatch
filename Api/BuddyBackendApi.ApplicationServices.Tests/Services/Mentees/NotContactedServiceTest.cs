@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Tests.Mocks;
+using BuddyBackendApi.DomainServices.Tests.Mocks.Mentees;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;

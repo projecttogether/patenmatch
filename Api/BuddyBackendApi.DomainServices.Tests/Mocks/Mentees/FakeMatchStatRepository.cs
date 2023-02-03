@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Repositories.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 
-namespace BuddyBackendApi.DomainServices.Tests.Mocks;
+namespace BuddyBackendApi.DomainServices.Tests.Mocks.Mentees;
 
 public class FakeMatchStatRepository : IMatchStatRepository
 {

@@ -47,6 +47,6 @@ public class CreateOrganizationInput
     public int Capacity { get; init; }
 
     [JsonPropertyName("info_text")]
-    [MaxLength(500)]
+    [MaxLength(700)]
     public string InfoText { get; init; } = "";
 }

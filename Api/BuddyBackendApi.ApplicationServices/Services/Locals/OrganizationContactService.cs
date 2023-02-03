@@ -1,6 +1,8 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Locals;
 using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Repositories.Locals;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Locals;
 
@@ -12,13 +14,15 @@ namespace BuddyBackendApi.ApplicationServices.Services.Locals;
 /// <param name="Email"></param>
 /// <param name="ZipCode"></param>
 /// <param name="SpokenLanguages"></param>
+/// <param name="TargetGroups"></param>
 public record LocalContactData(
     string FirstName,
     string LastName,
     string Email,
     int ZipCode,
     string SpokenLanguages,
-    Language PageLanguage
+    Language PageLanguage,
+    IEnumerable<TargetGroup> TargetGroups
 );
 
 /// <summary>
@@ -28,14 +32,21 @@ public class OrganizationContactService
 {
     private readonly IEmailTemplateService _emailTemplateService;
     private readonly IEmailSendService _emailSendService;
+    private readonly IGeoResolveService _geoResolveService;
+
     private readonly IOrganizationRepository _organizationRepository;
+    private readonly IContactOrganizationStatRepository _contactOrganizationStatRepository;
 
     public OrganizationContactService(IEmailTemplateService emailTemplateService, IEmailSendService emailSendService,
-        IOrganizationRepository organizationRepository)
+        IGeoResolveService geoResolveService,
+        IOrganizationRepository organizationRepository, IContactOrganizationStatRepository contactOrganizationStatRepository)
     {
         _emailTemplateService = emailTemplateService;
         _emailSendService = emailSendService;
+        _geoResolveService = geoResolveService;
+
         _organizationRepository = organizationRepository;
+        _contactOrganizationStatRepository = contactOrganizationStatRepository;
     }
 
     /// <summary>
@@ -44,11 +55,15 @@ public class OrganizationContactService
     /// <param name="contactData">Local's contact data</param>
     /// <param name="organizationId">Organization id of the addressed organization</param>
     /// <exception cref="OrganizationNotFoundException">Thrown if an invalid organization id is passed</exception>
+    /// <exception cref="InvalidPostalAddressException">If the passed address was invalid in some way</exception>
     public async Task ContactOrganization(LocalContactData contactData, Guid organizationId)
     {
         var organization = await _organizationRepository.FindById(organizationId);
         if (organization == null)
             throw new OrganizationNotFoundException();
+
+        // Resolve the address here to fail early if an invalid zip code was passed
+        var location = await _geoResolveService.ResolveAddress(contactData.ZipCode.ToString());
 
         // Send email to organization
         var formattedEmailToOrg = _emailTemplateService.FormatLocalsContactOrganization(contactData, organization);
@@ -60,5 +75,9 @@ public class OrganizationContactService
             _emailTemplateService.FormatLocalsConfirmToUser(contactData, organization.Name);
         await _emailSendService.Send(contactData.Email, formattedConfirmEmailToUser.Subject,
             formattedConfirmEmailToUser.HtmlContent, formattedConfirmEmailToUser.TextContent);
+
+        // Store statistic
+        await _contactOrganizationStatRepository.Create(new ContactOrganizationStat(organization.Id, location,
+            contactData.TargetGroups));
     }
 }

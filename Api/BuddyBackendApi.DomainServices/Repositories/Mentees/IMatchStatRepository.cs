@@ -1,7 +1,6 @@
-using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Mentees;
 
-namespace BuddyBackendApi.DomainServices.Repositories;
+namespace BuddyBackendApi.DomainServices.Repositories.Mentees;
 
 /// <summary>
 /// Repository interface for the match stat aggregate

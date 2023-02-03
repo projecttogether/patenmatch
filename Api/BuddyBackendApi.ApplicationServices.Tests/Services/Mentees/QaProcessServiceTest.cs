@@ -8,6 +8,7 @@ using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
+using BuddyBackendApi.DomainServices.Tests.Mocks.Mentees;
 using Microsoft.Extensions.Logging;
 using Xunit;
 

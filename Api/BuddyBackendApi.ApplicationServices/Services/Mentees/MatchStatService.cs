@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainServices.Repositories.Mentees;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 

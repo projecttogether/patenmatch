@@ -60,7 +60,7 @@ public class LocalsController : ControllerBase
     public async Task<IActionResult> ContactOrganization(CreateContactLocalsOrganizationInput input)
     {
         var contactData = new LocalContactData(input.FirstName, input.LastName, input.Email, input.ZipCode,
-            input.SpokenLanguages, LanguageHelpers.ParseFromCode(input.Language));
+            input.SpokenLanguages, LanguageHelpers.ParseFromCode(input.Language), input.TargetGroups);
 
         try
         {
@@ -70,6 +70,10 @@ public class LocalsController : ControllerBase
         catch (OrganizationNotFoundException)
         {
             ModelState.AddModelError(nameof(input.OrganizationId), "Invalid organization id");
+        }
+        catch (InvalidPostalAddressException)
+        {
+            ModelState.AddModelError(nameof(input.ZipCode), "Invalid zip code");
         }
 
         return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);

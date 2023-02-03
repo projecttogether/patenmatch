@@ -25,6 +25,30 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("BuddyBackendApi.DomainModel.Locals.ContactOrganizationStat", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<NpgsqlPoint>("Location")
+                        .HasColumnType("point");
+
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<IEnumerable<TargetGroup>>("TargetGroups")
+                        .IsRequired()
+                        .HasColumnType("json");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LocalsContactOrganizationStats");
+                });
+
             modelBuilder.Entity("BuddyBackendApi.DomainModel.Mentees.MatchStat", b =>
                 {
                     b.Property<Guid>("Id")

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using BuddyBackendApi.DomainModel;
 
 namespace BuddyBackendApi.Dto;
 
@@ -36,10 +37,14 @@ public class CreateContactLocalsOrganizationInput
     [Required]
     [MinLength(0)]
     [MaxLength(50)]
-    public string SpokenLanguages { get; init; }= null!;
+    public string SpokenLanguages { get; init; } = null!;
 
     [JsonPropertyName("language")]
     [MinLength(2)]
     [MaxLength(2)]
     public string? Language { get; init; }
+
+    [JsonPropertyName("target_groups")]
+    [Required]
+    public IEnumerable<TargetGroup> TargetGroups { get; init; } = null!;
 }
