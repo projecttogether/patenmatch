@@ -24,6 +24,16 @@ public class TestingController : ControllerBase
         _templateService = templateService;
     }
 
+    [HttpGet("last-emails")]
+    [TypeFilter(typeof(DevEnvOnlyAttribute))]
+    public IActionResult GetLastEmails()
+    {
+        if (_serviceProvider.GetService<IEmailSendService>() is not StubEmailSendService stubEmailService)
+            return NotFound();
+
+        return Ok(stubEmailService.PopEmails());
+    }
+
     [HttpGet("last-email")]
     [TypeFilter(typeof(DevEnvOnlyAttribute))]
     public IActionResult GetLastEmail()

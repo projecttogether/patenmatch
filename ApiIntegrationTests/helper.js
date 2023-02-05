@@ -8,6 +8,13 @@ module.exports = {
     return response.body;
   },
 
+  getLastEmails: async () => {
+    const response = await request(config.API_URL).get(`/v1/testing/last-emails`);
+    return response.body;
+  },
+
+  clearLastEmails: () => module.exports.getLastEmails(),
+
   createOrganization: async (name, email, postalAddress, maxDistance, capacity, targetGroups) => {
     const response = await request(config.API_URL).post('/v1/organization').set('API_KEY', config.API_KEY).send({
       enabled_newcomer: true,

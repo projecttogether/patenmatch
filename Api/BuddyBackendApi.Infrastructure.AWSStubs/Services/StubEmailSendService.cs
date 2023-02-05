@@ -20,26 +20,34 @@ public class StubEmailSendService : IEmailSendService
         public string? TextContent { get; set; }
     }
 
-    private LastEmailT? LastEmail { get; set; }
+    private readonly Queue<LastEmailT> _lastEmails = new Queue<LastEmailT>();
 
     public Task Send(string destinationEmail, string subject, string htmlContent, string textContent)
     {
         Console.WriteLine($"[testing] Send email with subject '{subject}' to '{destinationEmail}'");
 
-        LastEmail = new LastEmailT()
+        _lastEmails.Enqueue(new LastEmailT()
         {
             Recipient = destinationEmail,
             Subject = subject,
             HtmlContent = htmlContent,
             TextContent = textContent,
-        };
+        });
         return Task.CompletedTask;
     }
 
     public LastEmailT? PopEmail()
     {
-        var lastEmail = LastEmail;
-        LastEmail = null;
-        return lastEmail;
+        if (_lastEmails.Count == 0)
+            return null;
+
+        return _lastEmails.Dequeue();
+    }
+
+    public ICollection<LastEmailT> PopEmails()
+    {
+        var emails = _lastEmails.ToList();
+        _lastEmails.Clear();
+        return emails;
     }
 }

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (user-frontend) Use real API for locals matching
 - (api) Allow multiple or no target groups to be passed to the locals matching endpoint
 - (api) Store stats when contacting an organization
+- (api-integration-tests) Add API integration tests for the locals endpoint and workflow
 
 ## [2.0.0-alpha2]
 ### Added
