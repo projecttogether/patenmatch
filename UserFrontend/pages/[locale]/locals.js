@@ -64,16 +64,19 @@ const OrganizationPage = ({ API_URL }) => {
       .join("") || ""
   }`;
 
-  const { data: organizations, isValidating } = useSWR(url, (...args) =>
-    fetch(...args).then((res) => {
-      if (!res.ok) {
-        const error = new Error(res.statusText);
-        error.info = res.json();
-        error.status = res.status;
-        throw error;
-      }
-      return res.json();
-    }),
+  const { data: organizations, isValidating } = useSWR(
+    url,
+    (...args) =>
+      fetch(...args).then((res) => {
+        if (!res.ok) {
+          const error = new Error(res.statusText);
+          error.info = res.json();
+          error.status = res.status;
+          throw error;
+        }
+        return res.json();
+      }),
+    { revalidateIfStale: false, revalidateOnFocus: false },
   );
 
   return (
