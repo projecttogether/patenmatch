@@ -16,6 +16,7 @@ using BuddyBackendApi.Infrastructure.PostgresEFCore;
 using BuddyBackendApi.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Patenmatch.Infrastructure.HCaptcha;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,7 @@ builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<Emai
 builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
 var awsConfig = builder.Configuration.GetSection("AWS").Get<AwsConfig>();
 builder.Services.AddSingleton(awsConfig);
+builder.Services.AddSingleton(builder.Configuration.GetSection("HCaptcha").Get<HCaptchaOptions>());
 
 // Add infrastructure
 var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
@@ -41,6 +43,7 @@ builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
 builder.Services.AddScoped<II18NService, I18NService>();
 builder.Services.AddScoped<ITemplateService, TemplateService>();
 builder.Services.AddScoped<IEmailTemplateService, EmailTemplateService>();
+builder.Services.AddScoped<ICaptchaVerifyService, HCaptchaVerifyService>();
 if (builder.Environment.IsProduction() || builder.Environment.IsStaging())
 {
     builder.Services.AddScoped<IEmailSendService, SesEmailSendService>();

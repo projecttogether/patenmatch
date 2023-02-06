@@ -47,4 +47,8 @@ public class CreateContactLocalsOrganizationInput
     [JsonPropertyName("target_groups")]
     [Required]
     public IEnumerable<TargetGroup> TargetGroups { get; init; } = null!;
+
+    [JsonPropertyName("captcha_token")]
+    [Required]
+    public string CaptchaToken { get; init; }
 }

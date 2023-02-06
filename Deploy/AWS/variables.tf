@@ -67,3 +67,8 @@ variable "grafana-cname" {
   type = string
   default = "ec2-3-120-235-222.eu-central-1.compute.amazonaws.com."
 }
+
+variable "hcaptcha-secret" {
+  type = string
+  sensitive = true
+}

@@ -64,7 +64,8 @@ public class LocalsController : ControllerBase
 
         try
         {
-            await _organizationContactService.ContactOrganization(contactData, input.OrganizationId);
+            await _organizationContactService.ContactOrganization(contactData, input.OrganizationId,
+                input.CaptchaToken);
             return Ok();
         }
         catch (OrganizationNotFoundException)
@@ -74,6 +75,10 @@ public class LocalsController : ControllerBase
         catch (InvalidPostalAddressException)
         {
             ModelState.AddModelError(nameof(input.ZipCode), "Invalid zip code");
+        }
+        catch (InvalidTokenException)
+        {
+            ModelState.AddModelError(nameof(input.CaptchaToken), "Invalid captcha token");
         }
 
         return _apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);

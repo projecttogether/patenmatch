@@ -30,6 +30,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastruct
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.AWSStubs", "BuddyBackendApi.Infrastructure.AWSStubs\BuddyBackendApi.Infrastructure.AWSStubs.csproj", "{8575126B-CD96-4FA8-850E-7C7ADE13AE17}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.HCaptcha", "Patenmatch.Infrastructure.HCaptcha\Patenmatch.Infrastructure.HCaptcha.csproj", "{2A6A4CA6-5EC3-4DF1-830E-459BEEC7A1AD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.HCaptcha.Tests", "Patenmatch.Infrastructure.HCaptcha.Tests\Patenmatch.Infrastructure.HCaptcha.Tests.csproj", "{AFE19BAD-AF7C-4292-8F06-3579B91271B9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -96,5 +100,13 @@ Global
 		{8575126B-CD96-4FA8-850E-7C7ADE13AE17}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8575126B-CD96-4FA8-850E-7C7ADE13AE17}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8575126B-CD96-4FA8-850E-7C7ADE13AE17}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A6A4CA6-5EC3-4DF1-830E-459BEEC7A1AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A6A4CA6-5EC3-4DF1-830E-459BEEC7A1AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A6A4CA6-5EC3-4DF1-830E-459BEEC7A1AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A6A4CA6-5EC3-4DF1-830E-459BEEC7A1AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AFE19BAD-AF7C-4292-8F06-3579B91271B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFE19BAD-AF7C-4292-8F06-3579B91271B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFE19BAD-AF7C-4292-8F06-3579B91271B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFE19BAD-AF7C-4292-8F06-3579B91271B9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

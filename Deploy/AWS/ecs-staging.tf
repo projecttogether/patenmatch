@@ -23,6 +23,7 @@ resource "aws_ecs_task_definition" "staging-api" {
       { "name": "Jwt__Secret", "value": var.jwt_secret },
       { "name": "Api__ApiKey", "value": var.api_key },
       { "name": "Api__BaseUrl", "value": "https://api.staging.patenmatch.de" },
+      { "name": "HCaptcha__Secret", "value": var.hcaptcha-secret },
       { "name": "ASPNETCORE_ENVIRONMENT", "value": "Staging" }
     ],
     "logConfiguration": {

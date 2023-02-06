@@ -21,6 +21,7 @@
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.LiquidTemplating\BuddyBackendApi.Infrastructure.LiquidTemplating.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.GeoPlzDB\BuddyBackendApi.Infrastructure.GeoPlzDB.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.PostgresEFCore\BuddyBackendApi.Infrastructure.PostgresEFCore.csproj" />
+      <ProjectReference Include="..\Patenmatch.Infrastructure.HCaptcha\Patenmatch.Infrastructure.HCaptcha.csproj" />
     </ItemGroup>
 
 </Project>

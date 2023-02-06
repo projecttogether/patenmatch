@@ -18,16 +18,18 @@ public class OrganizationContactServiceTest
         SpyEmailSendService EmailSendService,
         StubGeoResolveService GeoResolveService,
         FakeOrganizationRepository OrganizationRepository,
-        FakeContactOrganizationStatRepository ContactOrganizationStatRepository
+        FakeContactOrganizationStatRepository ContactOrganizationStatRepository,
+        StubCaptchaVerifierService CaptchaVerifierService
     );
 
     private static (OrganizationContactService, Deps) NewOrganizationContactService()
     {
         var deps = new Deps(new SpyEmailSendService(), new StubGeoResolveService(),
-            new FakeOrganizationRepository(), new FakeContactOrganizationStatRepository());
+            new FakeOrganizationRepository(), new FakeContactOrganizationStatRepository(),
+            new StubCaptchaVerifierService());
 
         var organizationContactService = new OrganizationContactService(new StubEmailTemplateService(),
-            deps.EmailSendService, deps.GeoResolveService, deps.OrganizationRepository,
+            deps.EmailSendService, deps.GeoResolveService, deps.CaptchaVerifierService, deps.OrganizationRepository,
             deps.ContactOrganizationStatRepository);
         return (organizationContactService, deps);
     }
@@ -36,7 +38,7 @@ public class OrganizationContactServiceTest
     {
         return organizationContactService.ContactOrganization(new LocalContactData("Max", "Mustermann",
             "max@mustermann.com", 23564, "Deutsch, Englisch", Language.English,
-            Array.Empty<TargetGroup>()), org.Id);
+            Array.Empty<TargetGroup>()), org.Id, "");
     }
 
     [Fact]

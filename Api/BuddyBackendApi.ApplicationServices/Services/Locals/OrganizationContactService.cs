@@ -25,6 +25,10 @@ public record LocalContactData(
     IEnumerable<TargetGroup> TargetGroups
 );
 
+public class InvalidCaptchaException : Exception
+{
+}
+
 /// <summary>
 /// Manages contact to the organization via the contact form
 /// </summary>
@@ -33,17 +37,19 @@ public class OrganizationContactService
     private readonly IEmailTemplateService _emailTemplateService;
     private readonly IEmailSendService _emailSendService;
     private readonly IGeoResolveService _geoResolveService;
+    private readonly ICaptchaVerifyService _captchaVerifyService;
 
     private readonly IOrganizationRepository _organizationRepository;
     private readonly IContactOrganizationStatRepository _contactOrganizationStatRepository;
 
     public OrganizationContactService(IEmailTemplateService emailTemplateService, IEmailSendService emailSendService,
-        IGeoResolveService geoResolveService,
+        IGeoResolveService geoResolveService, ICaptchaVerifyService captchaVerifyService,
         IOrganizationRepository organizationRepository, IContactOrganizationStatRepository contactOrganizationStatRepository)
     {
         _emailTemplateService = emailTemplateService;
         _emailSendService = emailSendService;
         _geoResolveService = geoResolveService;
+        _captchaVerifyService = captchaVerifyService;
 
         _organizationRepository = organizationRepository;
         _contactOrganizationStatRepository = contactOrganizationStatRepository;
@@ -54,13 +60,19 @@ public class OrganizationContactService
     /// </summary>
     /// <param name="contactData">Local's contact data</param>
     /// <param name="organizationId">Organization id of the addressed organization</param>
+    /// <param name="captchaToken">Captcha token response</param>
     /// <exception cref="OrganizationNotFoundException">Thrown if an invalid organization id is passed</exception>
     /// <exception cref="InvalidPostalAddressException">If the passed address was invalid in some way</exception>
-    public async Task ContactOrganization(LocalContactData contactData, Guid organizationId)
+    /// <exception cref="InvalidCaptchaException">Captcha answer was incorrect</exception>
+    public async Task ContactOrganization(LocalContactData contactData, Guid organizationId, string captchaToken)
     {
         var organization = await _organizationRepository.FindById(organizationId);
         if (organization == null)
             throw new OrganizationNotFoundException();
+
+        // Verify captcha
+        if (!await _captchaVerifyService.Verify(captchaToken))
+            throw new InvalidCaptchaException();
 
         // Resolve the address here to fail early if an invalid zip code was passed
         var location = await _geoResolveService.ResolveAddress(contactData.ZipCode.ToString());
