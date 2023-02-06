@@ -5,6 +5,8 @@ const helper = require('../helper');
 describe('Locals workflow', () => {
   let organization;
 
+  const HCAPTCHA_TEST_TOKEN = '10000000-aaaa-bbbb-cccc-000000000001';
+
   beforeAll(async () => {
     organization = await helper.createOrganization('Locals Org', 'test-org@example.com', '23564', 100, 5, [0, 1]);
     expect(organization).toHaveProperty('id');
@@ -22,7 +24,6 @@ describe('Locals workflow', () => {
     const organization = searchResponse.body[0];
     expect(organization).toBeDefined();
 
-
     await helper.clearLastEmails();
 
     const contactResponse = await request(config.API_URL).post('/v1/locals/contact').send({
@@ -34,6 +35,7 @@ describe('Locals workflow', () => {
       spoken_languages: 'Deutsch und Englisch',
       language: 'de',
       target_groups: [0, 3],
+      captcha_token: HCAPTCHA_TEST_TOKEN,
     });
     expect(contactResponse.statusCode).toBe(200);
 
