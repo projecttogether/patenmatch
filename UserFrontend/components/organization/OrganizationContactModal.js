@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import Image from "next/image";
+
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { useTranslation } from "next-i18next";
 import { useForm } from "react-hook-form";
@@ -65,13 +67,22 @@ export const OrganizationContactModal = ({
       <div className="divide-y-2">
         <div className="pb-6">
           <div className="mt-4 grid grid-cols-12">
-            <div className="col-span-8 h-20 w-20 p-1 md:col-span-2">
-              <img
-                src={org.logo_url}
-                alt="Logo"
-                layout="responsive"
-                className="h-full w-full object-contain object-left"
-              />
+            <div className="col-span-8 h-20 w-20 p-1 md:col-span-2 relative">
+              {org.logo_url ? (
+                <img
+                  src={org.logo_url}
+                  alt="Logo"
+                  layout="responsive"
+                  className="h-full w-full object-contain object-left"
+                />
+              ) : (
+                <Image
+                  src="/logo_patenmatch_text.png"
+                  layout="fill"
+                  objectFit="contain"
+                  unoptimized
+                />
+              )}
             </div>
             <div className="col-span-12 md:col-span-10">
               <h1 className="break-words text-2xl font-semibold">{org.name}</h1>
@@ -208,7 +219,7 @@ export const OrganizationContactModal = ({
                       }}
                     />
                   </div>
-                  <div className="col-span-2">
+                  <div className="col-span-2 flex justify-center my-3">
                     <HCaptcha
                       // sitekey="bfa1496a-d4a4-40be-b1f7-175fb926dca1"
                       sitekey="10000000-ffff-ffff-ffff-000000000001"
@@ -231,14 +242,12 @@ export const OrganizationContactModal = ({
                   </div>
 
                   <div className="col-span-2">
-                    <div className="mt-4">
-                      <button
-                        type="submit"
-                        className="inline-flex justify-center rounded-md border border-transparent bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2"
-                      >
-                        {t("match_query.send")}
-                      </button>
-                    </div>
+                    <button
+                      type="submit"
+                      className="rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300 w-full"
+                    >
+                      {t("match_query.send")}
+                    </button>
                   </div>
                 </div>
               </form>
