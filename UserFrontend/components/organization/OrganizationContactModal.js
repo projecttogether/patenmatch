@@ -224,6 +224,7 @@ export const OrganizationContactModal = ({
                     <HCaptcha
                       sitekey="bfa1496a-d4a4-40be-b1f7-175fb926dca1"
                       // sitekey="10000000-ffff-ffff-ffff-000000000001"
+                      languageOverride={i18n.language}
                       onVerify={(token) => {
                         setToken(token);
                         setValue("hCaptcha", true);
