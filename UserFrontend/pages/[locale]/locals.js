@@ -56,8 +56,6 @@ const OrganizationPage = ({ API_URL }) => {
     multiSelectTargetGroup: [],
   });
 
-  console.log("searchArgs", searchArgs);
-
   const url = `${API_URL}/v1/locals/match_results?zip_code=${
     searchArgs.zip_code || "23564"
   }${
@@ -110,7 +108,12 @@ const OrganizationPage = ({ API_URL }) => {
             {!error && organizations.length !== 0 ? (
               organizations?.map((org) => {
                 return (
-                  <OrganizationCard key={org.id} org={org} API_URL={API_URL} />
+                  <OrganizationCard
+                    key={org.id}
+                    org={org}
+                    API_URL={API_URL}
+                    searchTargetGroups={searchArgs.multiSelectTargetGroup}
+                  />
                 );
               })
             ) : (

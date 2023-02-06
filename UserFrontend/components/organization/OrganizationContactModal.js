@@ -1,28 +1,37 @@
-import { useState } from "react"
+import { useState } from "react";
 
-import { useTranslation } from "next-i18next"
-import { useForm } from "react-hook-form"
+import HCaptcha from "@hcaptcha/react-hcaptcha";
+import { useTranslation } from "next-i18next";
+import { useForm } from "react-hook-form";
 
-import { Alert } from "@/components/Alert"
-import { Checkbox } from "@/components/Checkbox"
-import { Input } from "@/components/Input"
-import { Modal } from "@/components/Modal"
-import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
+import { Alert } from "@/components/Alert";
+import { Checkbox } from "@/components/Checkbox";
+import { Input } from "@/components/Input";
+import { Modal } from "@/components/Modal";
+import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
 
-export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
-  const { t, i18n } = useTranslation("common")
+export const OrganizationContactModal = ({
+  org,
+  API_URL,
+  searchTargetGroups,
+  ...props
+}) => {
+  const { t, i18n } = useTranslation("common");
 
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isResponseOk, setIsResponseOk] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isResponseOk, setIsResponseOk] = useState(false);
+  const [token, setToken] = useState(null);
 
   const {
     register,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors },
-  } = useForm()
+  } = useForm({ mode: "onChange" });
 
   const onSubmit = async (data) => {
-    setIsSubmitted(true)
+    setIsSubmitted(true);
 
     const JSONdata = JSON.stringify({
       organization_id: org.id,
@@ -32,8 +41,9 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
       zip_code: data.zip_code,
       spoken_languages: data.spoken_languages,
       language: i18n.language,
-    })
-    const endpoint = `${API_URL}/v1/locals/contact`
+      target_groups: searchTargetGroups,
+    });
+    const endpoint = `${API_URL}/v1/locals/contact`;
     const options = {
       method: "POST",
       headers: {
@@ -41,14 +51,14 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
         "Content-Type": "application/json",
       },
       body: JSONdata,
-    }
+    };
 
-    const response = await fetch(endpoint, options)
+    const response = await fetch(endpoint, options);
 
     if (response.ok != isResponseOk) {
-      setIsResponseOk(response.ok)
+      setIsResponseOk(response.ok);
     }
-  }
+  };
 
   return (
     <Modal {...props}>
@@ -198,6 +208,27 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
                       }}
                     />
                   </div>
+                  <div className="col-span-2">
+                    <HCaptcha
+                      // sitekey="bfa1496a-d4a4-40be-b1f7-175fb926dca1"
+                      sitekey="10000000-ffff-ffff-ffff-000000000001"
+                      onVerify={(token) => {
+                        setToken(token);
+                        setValue("hCaptcha", true);
+                      }}
+                      {...register("hCaptcha", {
+                        required: {
+                          value: true,
+                          message: "Please verify that you are not a robot",
+                        },
+                      })}
+                    />
+                    {errors["hCaptcha"] && (
+                      <span className="block text-sm text-red-600">
+                        {errors["hCaptcha"].message}
+                      </span>
+                    )}
+                  </div>
 
                   <div className="col-span-2">
                     <div className="mt-4">
@@ -227,5 +258,5 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
         </div>
       </div>
     </Modal>
-  )
-}
+  );
+};

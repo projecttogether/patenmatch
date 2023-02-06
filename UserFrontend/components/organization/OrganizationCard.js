@@ -1,20 +1,20 @@
-import { useState } from "react"
+import { useState } from "react";
 
-import { useTranslation } from "next-i18next"
+import { useTranslation } from "next-i18next";
 
-import { OrganizationContactModal } from "@/components/organization/OrganizationContactModal"
-import { Section } from "@/components/Section"
-import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
+import { OrganizationContactModal } from "@/components/organization/OrganizationContactModal";
+import { Section } from "@/components/Section";
+import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
 
 export const OrganizationCard = ({ org, ...props }) => {
-  const { t, i18n } = useTranslation("common")
+  const { t, i18n } = useTranslation("common");
 
-  const [isHovered, setIsHovered] = useState(false)
-  const [selected, setSelected] = useState(false)
+  const [isHovered, setIsHovered] = useState(false);
+  const [selected, setSelected] = useState(false);
 
   const handleChildElementClick = (e) => {
-    e.stopPropagation()
-  }
+    e.stopPropagation();
+  };
 
   return (
     <Section
@@ -68,13 +68,14 @@ export const OrganizationCard = ({ org, ...props }) => {
         <OrganizationContactModal
           title=""
           onClose={() => {
-            setSelected(false)
-            setIsHovered(false)
+            setSelected(false);
+            setIsHovered(false);
           }}
           org={org}
           API_URL={props.API_URL}
+          searchTargetGroups={props.searchTargetGroups || []}
         />
       )}
     </Section>
-  )
-}
+  );
+};

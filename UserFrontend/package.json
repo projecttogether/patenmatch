@@ -14,6 +14,7 @@
     "export:staging": "NODE_ENV=test next build && next export"
   },
   "dependencies": {
+    "@hcaptcha/react-hcaptcha": "^1.4.4",
     "@headlessui/react": "^1.7.8",
     "@heroicons/react": "^2.0.13",
     "@mdx-js/loader": "^2.1.5",
