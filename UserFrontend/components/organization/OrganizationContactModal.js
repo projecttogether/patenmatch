@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/Checkbox";
 import { Input } from "@/components/Input";
 import { Modal } from "@/components/Modal";
 import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
+import { LoadingSpinner } from "@/ui/spinner";
 
 export const OrganizationContactModal = ({
   org,
@@ -21,7 +22,7 @@ export const OrganizationContactModal = ({
   const { t, i18n } = useTranslation("common");
 
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isResponseOk, setIsResponseOk] = useState(false);
+  const [isResponseOk, setIsResponseOk] = useState(undefined);
   const [token, setToken] = useState(null);
 
   const {
@@ -117,7 +118,7 @@ export const OrganizationContactModal = ({
         </div>
         <div>
           <div className="h-4 " />
-          {!isSubmitted && (
+          {(!isSubmitted || isResponseOk === undefined) && (
             <>
               <p className="text-lg font-semibold">
                 {t("locals_matching.sign_up")}
@@ -244,8 +245,11 @@ export const OrganizationContactModal = ({
                   <div className="col-span-2">
                     <button
                       type="submit"
-                      className="rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300 w-full"
+                      className="inline-flex justify-center rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300 w-full"
                     >
+                      {isSubmitted && (
+                        <LoadingSpinner className="text-slate-600" />
+                      )}
                       {t("match_query.send")}
                     </button>
                   </div>
@@ -254,7 +258,8 @@ export const OrganizationContactModal = ({
             </>
           )}
           {isSubmitted &&
-            (isResponseOk ? (
+            isResponseOk !== undefined &&
+            (isResponseOk == true ? (
               <Alert
                 type="success"
                 text={t("locals_matching.request_success", {
