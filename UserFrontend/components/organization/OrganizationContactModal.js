@@ -44,6 +44,7 @@ export const OrganizationContactModal = ({
       zip_code: data.zip_code,
       spoken_languages: data.spoken_languages,
       language: i18n.language,
+      captcha_token: token,
       target_groups: searchTargetGroups,
     });
     const endpoint = `${API_URL}/v1/locals/contact`;
