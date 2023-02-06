@@ -19,7 +19,7 @@ export const Checkbox = ({
               errors[name]
                 ? "border-red-300 focus:border-red-500 focus:outline-none focus:ring-red-500"
                 : "border-gray-300 focus:border-slate-500 focus:ring-slate-500"
-            } ${className} h-4 w-4 rounded-md text-slate-500 shadow-sm`}
+            } ${className} h-4 w-4 rounded text-slate-500 shadow-sm`}
           />
         </div>
         <label

@@ -97,7 +97,8 @@
     "search_button": "Suche",
     "heading": "Finde jetzt die passende Organisation für dich!",
     "no_results": "Leider existieren keine Organisationen mit diesen Kriterien.",
-    "target_group": "Zielgruppe"
+    "target_group": "Zielgruppe",
+    "target_group_notice": "Wähle eine oder mehrere aus"
   },
   "website_label": "Webseite",
   "target_group": {

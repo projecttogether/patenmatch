@@ -56,21 +56,15 @@ const OrganizationPage = ({ API_URL }) => {
     multiSelectTargetGroup: [],
   });
 
-  console.log("searchArgs", searchArgs);
-
   const url = `${API_URL}/v1/locals/match_results?zip_code=${
     searchArgs.zip_code || "23564"
   }${
     searchArgs.multiSelectTargetGroup
       .map((target_group) => "&target_group=" + target_group)
-      .join("") || "&target_group=0"
+      .join("") || ""
   }`;
 
-  const {
-    data: organizations,
-    error,
-    isValidating,
-  } = useSWR(
+  const { data: organizations, isValidating } = useSWR(
     url,
     (...args) =>
       fetch(...args).then((res) => {
@@ -80,11 +74,9 @@ const OrganizationPage = ({ API_URL }) => {
           error.status = res.status;
           throw error;
         }
-        res.json();
+        return res.json();
       }),
-    {
-      fallbackData: localsData.slice(0, 2),
-    },
+    { revalidateIfStale: false, revalidateOnFocus: false },
   );
 
   return (
@@ -107,10 +99,15 @@ const OrganizationPage = ({ API_URL }) => {
         </div>
         <div className="mx-auto mt-4 max-w-4xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-12 lg:gap-2 lg:px-8">
           <main className="col-span-12 space-y-2">
-            {!error && organizations.length !== 0 ? (
-              organizations?.map((org) => {
+            {organizations ? (
+              organizations.map((org) => {
                 return (
-                  <OrganizationCard key={org.id} org={org} API_URL={API_URL} />
+                  <OrganizationCard
+                    key={org.id}
+                    org={org}
+                    API_URL={API_URL}
+                    searchTargetGroups={searchArgs.multiSelectTargetGroup}
+                  />
                 );
               })
             ) : (

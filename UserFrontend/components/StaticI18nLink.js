@@ -23,6 +23,8 @@ export const StaticI18nLink = (props) => {
   }
 };
 
+StaticI18nLink.displayName = "StaticI18nLink";
+
 // The MenuLink works like the StaticI18nLink but exposes the child <a> tag
 // which is needed for the Language Menu to properly close on click.
 export const MenuLink = forwardRef((props, ref) => {
@@ -55,3 +57,5 @@ export const MenuLink = forwardRef((props, ref) => {
     );
   }
 });
+
+MenuLink.displayName = "MenuLink";

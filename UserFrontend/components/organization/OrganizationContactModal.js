@@ -1,28 +1,40 @@
-import { useState } from "react"
+import { useState } from "react";
 
-import { useTranslation } from "next-i18next"
-import { useForm } from "react-hook-form"
+import Image from "next/image";
 
-import { Alert } from "@/components/Alert"
-import { Checkbox } from "@/components/Checkbox"
-import { Input } from "@/components/Input"
-import { Modal } from "@/components/Modal"
-import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
+import HCaptcha from "@hcaptcha/react-hcaptcha";
+import { useTranslation } from "next-i18next";
+import { useForm } from "react-hook-form";
 
-export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
-  const { t, i18n } = useTranslation("common")
+import { Alert } from "@/components/Alert";
+import { Checkbox } from "@/components/Checkbox";
+import { Input } from "@/components/Input";
+import { Modal } from "@/components/Modal";
+import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
+import { LoadingSpinner } from "@/ui/spinner";
 
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isResponseOk, setIsResponseOk] = useState(false)
+export const OrganizationContactModal = ({
+  org,
+  API_URL,
+  searchTargetGroups,
+  ...props
+}) => {
+  const { t, i18n } = useTranslation("common");
+
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isResponseOk, setIsResponseOk] = useState(undefined);
+  const [token, setToken] = useState(null);
 
   const {
     register,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors },
-  } = useForm()
+  } = useForm({ mode: "onChange" });
 
   const onSubmit = async (data) => {
-    setIsSubmitted(true)
+    setIsSubmitted(true);
 
     const JSONdata = JSON.stringify({
       organization_id: org.id,
@@ -32,8 +44,10 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
       zip_code: data.zip_code,
       spoken_languages: data.spoken_languages,
       language: i18n.language,
-    })
-    const endpoint = `${API_URL}/v1/locals/contact`
+      captcha_token: token,
+      target_groups: searchTargetGroups,
+    });
+    const endpoint = `${API_URL}/v1/locals/contact`;
     const options = {
       method: "POST",
       headers: {
@@ -41,27 +55,36 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
         "Content-Type": "application/json",
       },
       body: JSONdata,
-    }
+    };
 
-    const response = await fetch(endpoint, options)
+    const response = await fetch(endpoint, options);
 
     if (response.ok != isResponseOk) {
-      setIsResponseOk(response.ok)
+      setIsResponseOk(response.ok);
     }
-  }
+  };
 
   return (
     <Modal {...props}>
       <div className="divide-y-2">
         <div className="pb-6">
           <div className="mt-4 grid grid-cols-12">
-            <div className="col-span-8 h-20 w-20 p-1 md:col-span-2">
-              <img
-                src={org.logo_url}
-                alt="Logo"
-                layout="responsive"
-                className="h-full w-full object-contain object-left"
-              />
+            <div className="col-span-8 h-20 w-20 p-1 md:col-span-2 relative">
+              {org.logo_url ? (
+                <img
+                  src={org.logo_url}
+                  alt="Logo"
+                  layout="responsive"
+                  className="h-full w-full object-contain object-left"
+                />
+              ) : (
+                <Image
+                  src="/logo_patenmatch_text.png"
+                  layout="fill"
+                  objectFit="contain"
+                  unoptimized
+                />
+              )}
             </div>
             <div className="col-span-12 md:col-span-10">
               <h1 className="break-words text-2xl font-semibold">{org.name}</h1>
@@ -96,7 +119,7 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
         </div>
         <div>
           <div className="h-4 " />
-          {!isSubmitted && (
+          {(!isSubmitted || isResponseOk === undefined) && (
             <>
               <p className="text-lg font-semibold">
                 {t("locals_matching.sign_up")}
@@ -198,23 +221,47 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
                       }}
                     />
                   </div>
+                  <div className="col-span-2 flex flex-col items-center my-3">
+                    <HCaptcha
+                      sitekey="bfa1496a-d4a4-40be-b1f7-175fb926dca1"
+                      // sitekey="10000000-ffff-ffff-ffff-000000000001"
+                      languageOverride={i18n.language}
+                      onVerify={(token) => {
+                        setToken(token);
+                        setValue("hCaptcha", true);
+                      }}
+                      {...register("hCaptcha", {
+                        required: {
+                          value: true,
+                          message: "Please verify that you are not a robot",
+                        },
+                      })}
+                    />
+                    {errors["hCaptcha"] && (
+                      <span className="block text-sm text-red-600">
+                        {errors["hCaptcha"].message}
+                      </span>
+                    )}
+                  </div>
 
                   <div className="col-span-2">
-                    <div className="mt-4">
-                      <button
-                        type="submit"
-                        className="inline-flex justify-center rounded-md border border-transparent bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2"
-                      >
-                        {t("match_query.send")}
-                      </button>
-                    </div>
+                    <button
+                      type="submit"
+                      className="inline-flex justify-center rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300 w-full"
+                    >
+                      {isSubmitted && (
+                        <LoadingSpinner className="text-slate-600" />
+                      )}
+                      {t("match_query.send")}
+                    </button>
                   </div>
                 </div>
               </form>
             </>
           )}
           {isSubmitted &&
-            (isResponseOk ? (
+            isResponseOk !== undefined &&
+            (isResponseOk == true ? (
               <Alert
                 type="success"
                 text={t("locals_matching.request_success", {
@@ -227,5 +274,5 @@ export const OrganizationContactModal = ({ org, API_URL, ...props }) => {
         </div>
       </div>
     </Modal>
-  )
-}
+  );
+};

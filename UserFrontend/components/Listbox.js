@@ -48,6 +48,7 @@ export const MultiselectUncontrolled = ({
   selectedValues,
   onChange,
   label_text,
+  help_text,
   options,
   name,
 }) => {
@@ -76,7 +77,7 @@ export const MultiselectUncontrolled = ({
             <span className="block truncate">
               {selectedValues
                 .map((id) => options.find((option) => option.id === id)?.name)
-                .join(", ") || "Select one or more"}
+                .join(", ") || help_text}
             </span>
             <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
               <DownArrowIcon className="h-4 w-4 text-slate-500" />

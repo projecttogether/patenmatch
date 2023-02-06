@@ -1,20 +1,22 @@
-import { useState } from "react"
+import { useState } from "react";
 
-import { useTranslation } from "next-i18next"
+import Image from "next/image";
 
-import { OrganizationContactModal } from "@/components/organization/OrganizationContactModal"
-import { Section } from "@/components/Section"
-import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon"
+import { useTranslation } from "next-i18next";
+
+import { OrganizationContactModal } from "@/components/organization/OrganizationContactModal";
+import { Section } from "@/components/Section";
+import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
 
 export const OrganizationCard = ({ org, ...props }) => {
-  const { t, i18n } = useTranslation("common")
+  const { t, i18n } = useTranslation("common");
 
-  const [isHovered, setIsHovered] = useState(false)
-  const [selected, setSelected] = useState(false)
+  const [isHovered, setIsHovered] = useState(false);
+  const [selected, setSelected] = useState(false);
 
   const handleChildElementClick = (e) => {
-    e.stopPropagation()
-  }
+    e.stopPropagation();
+  };
 
   return (
     <Section
@@ -26,13 +28,22 @@ export const OrganizationCard = ({ org, ...props }) => {
           cursor-pointer text-left focus-visible:outline-none lg:duration-75 lg:ease-linear`}
     >
       <div className="grid grid-cols-8 gap-1 lg:gap-8">
-        <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1">
-          <img
-            src={org.logo_url}
-            alt="Logo"
-            layout="responsive"
-            className="h-full w-full object-contain object-left"
-          />
+        <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1 relative">
+          {org.logo_url ? (
+            <img
+              src={org.logo_url}
+              alt="Logo"
+              layout="responsive"
+              className="h-full w-full object-contain object-left"
+            />
+          ) : (
+            <Image
+              src="/logo_patenmatch_text.png"
+              layout="fill"
+              objectFit="contain"
+              unoptimized
+            />
+          )}
         </div>
         <div className="col-span-7">
           <h1 className="break-words text-2xl font-bold">{org.name}</h1>
@@ -68,13 +79,14 @@ export const OrganizationCard = ({ org, ...props }) => {
         <OrganizationContactModal
           title=""
           onClose={() => {
-            setSelected(false)
-            setIsHovered(false)
+            setSelected(false);
+            setIsHovered(false);
           }}
           org={org}
           API_URL={props.API_URL}
+          searchTargetGroups={props.searchTargetGroups || []}
         />
       )}
     </Section>
-  )
-}
+  );
+};

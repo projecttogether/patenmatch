@@ -97,7 +97,8 @@
     "search_button": "Search",
     "heading": "Find the right organisation for you now!",
     "no_results": "Unfortunately, there are no organisations that fulfill these criteria.",
-    "target_group": "Target Group"
+    "target_group": "Target Group",
+    "target_group_notice": "Select one or more"
   },
   "website_label": "Website",
   "target_group": {

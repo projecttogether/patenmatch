@@ -76,6 +76,7 @@ locals_matching.search_button,Search,Suche,,,,,,,
 locals_matching.heading,Find the right organisation for you now!,Finde jetzt die passende Organisation für dich!,,,,,,,
 locals_matching.no_results,"Unfortunately, there are no organisations that fulfill these criteria.",Leider existieren keine Organisationen mit diesen Kriterien.,,,,,,,
 locals_matching.target_group,Target Group,Zielgruppe,,,,,,,
+locals_matching.target_group_notice,Select one or more,Wähle eine oder mehrere aus,,,,,,,
 target_group.title.0,Family,Familie,Родина,أسرة,خانواده,Семья,کورنۍ,Aile,Famille.
 target_group.title.1,Child (up to 12 years),Kind (bis 12 Jahre),Дитина (до 12 років),طفل,کودک,Ребёнок (до 12 лет),ماشوم (تر 12 کلونو پورې),Çocuk (12 yaşına kadar),Enfant (jusqu'à 12 ans).
 target_group.title.2,Senior,Senior:in,Літні люди,كبير السن,سالمند,Пожилой/ая,مشر(سپینګیری),Yaşlı,Personnes âgées.

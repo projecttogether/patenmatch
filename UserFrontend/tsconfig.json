@@ -36,5 +36,5 @@
     "pages/index.js",
     "pages/_app.js"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "cypress"]
 }

@@ -56,6 +56,7 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
                 }}
                 name={field.name}
                 label_text={t("locals_matching.target_group")}
+                help_text={t("locals_matching.target_group_notice")}
               />
             )}
           />

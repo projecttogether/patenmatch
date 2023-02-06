@@ -14,4 +14,4 @@ export const PatenmatchLogo = ({ className }) => (
       fill="#64748b"
     ></path>
   </svg>
-)
+);
