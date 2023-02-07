@@ -224,8 +224,6 @@ export const OrganizationContactModal = ({
                   </div>
                   <div className="col-span-2 flex flex-col items-center my-3">
                     <HCaptcha
-                      // sitekey="bfa1496a-d4a4-40be-b1f7-175fb926dca1"
-                      // sitekey="10000000-ffff-ffff-ffff-000000000001"
                       sitekey={HCAPTCHA_KEY}
                       languageOverride={i18n.language}
                       onVerify={(token) => {
