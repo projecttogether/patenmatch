@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0-rc1]
 ### Added
 - (user-frontend) (api) Add hCaptcha to contact organization form (locals)
 
@@ -117,7 +117,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 First public release
 
 
-[Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha2...HEAD
+[Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc1...HEAD
+[2.0.0-rc1]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha3...v2.0.0-rc1
 [2.0.0-alpha3]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha2...v2.0.0-alpha3
 [2.0.0-alpha2]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha1...v2.0.0-alpha2
 [2.0.0-alpha1]: https://github.com/projecttogether/patenmatch/compare/v1.4.1...v2.0.0-alpha1
