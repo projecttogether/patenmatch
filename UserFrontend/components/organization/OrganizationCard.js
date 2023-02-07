@@ -84,6 +84,7 @@ export const OrganizationCard = ({ org, ...props }) => {
           }}
           org={org}
           API_URL={props.API_URL}
+          HCAPTCHA_KEY={props.HCAPTCHA_KEY}
           searchTargetGroups={props.searchTargetGroups || []}
         />
       )}

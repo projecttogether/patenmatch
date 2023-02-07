@@ -48,7 +48,7 @@ const localsData = [
 // The user can search for organizations by zip code.
 // The API URL is passed in as a prop.
 
-const OrganizationPage = ({ API_URL }) => {
+const OrganizationPage = ({ API_URL, HCAPTCHA_KEY }) => {
   const { t, i18n } = useTranslation("common");
 
   const [searchArgs, setSearchArgs] = useState({
@@ -106,6 +106,7 @@ const OrganizationPage = ({ API_URL }) => {
                     key={org.id}
                     org={org}
                     API_URL={API_URL}
+                    HCAPTCHA_KEY={HCAPTCHA_KEY}
                     searchTargetGroups={searchArgs.multiSelectTargetGroup}
                   />
                 );
@@ -129,6 +130,7 @@ export const getStaticPaths = () => ({
 
 export async function getStaticProps(ctx) {
   const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const HCAPTCHA_KEY = process.env.NEXT_PUBLIC_HCAPTCHA_KEY;
   return {
     props: {
       ...(await serverSideTranslations(
@@ -137,6 +139,7 @@ export async function getStaticProps(ctx) {
         i18nextConfig,
       )),
       API_URL,
+      HCAPTCHA_KEY,
     },
   };
 }
