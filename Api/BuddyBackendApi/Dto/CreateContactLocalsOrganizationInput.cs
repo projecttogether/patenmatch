@@ -50,5 +50,5 @@ public class CreateContactLocalsOrganizationInput
 
     [JsonPropertyName("captcha_token")]
     [Required]
-    public string CaptchaToken { get; init; }
+    public string CaptchaToken { get; init; } = null!;
 }

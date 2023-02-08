@@ -9,13 +9,18 @@ public class OrganizationService
     private readonly IOrganizationRepository _organizationRepository;
     private readonly IGeoResolveService _geoResolveService;
     private readonly IOrganizationLogoUploadService _organizationLogoUploadService;
+    private readonly IImageConvertScaleService _imageConvertScaleService;
+
+    private const int MaxLogoWidth = 72;
+    private const int MaxLogoHeight = 72;
 
     public OrganizationService(IOrganizationRepository organizationRepository, IGeoResolveService geoResolveService,
-        IOrganizationLogoUploadService organizationLogoUploadService)
+        IOrganizationLogoUploadService organizationLogoUploadService, IImageConvertScaleService imageConvertScaleService)
     {
         _organizationRepository = organizationRepository;
         _geoResolveService = geoResolveService;
         _organizationLogoUploadService = organizationLogoUploadService;
+        _imageConvertScaleService = imageConvertScaleService;
     }
 
     /// <summary>
@@ -103,14 +108,17 @@ public class OrganizationService
         return organization;
     }
 
-    public async Task UploadLogo(Guid organizationId, Stream data, string contentType)
+    public async Task UploadLogo(Guid organizationId, Stream data)
     {
         var organization = await _organizationRepository.FindById(organizationId);
         if (organization == null)
             throw new OrganizationNotFoundException();
 
+        // Convert logo to target format and scale
+        var (convertedLogo, mimeType) = _imageConvertScaleService.ConvertAndScale(data, MaxLogoWidth, MaxLogoHeight);
+
         // Upload logo to blob storage (e.g. S3)
-        await _organizationLogoUploadService.UploadLogo(organizationId, data, contentType);
+        await _organizationLogoUploadService.UploadLogo(organizationId, convertedLogo, mimeType);
 
         // Store that we have a logo (to be able to distinguish between available/not available logos)
         organization.HasLogo = true;

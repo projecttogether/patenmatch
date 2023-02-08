@@ -11,6 +11,7 @@ using BuddyBackendApi.DomainServices.Services.Locals;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using BuddyBackendApi.Infrastructure.AWSStubs.Services;
+using Patenmatch.Infrastructure.ImageSharp;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services.Locals;
@@ -28,7 +29,7 @@ public class MatchServiceTest
     {
         var geoResolveService = new StubGeoResolveService();
         var organizationService = new OrganizationService(organizationRepository, geoResolveService,
-            new FakeOrganizationLogoUploadService());
+            new FakeOrganizationLogoUploadService(), new ImageSharpConvertScaleService());
         var matchService = new MatchService(geoResolveService, SetupScoreEvaluator(), organizationRepository,
             organizationService);
 

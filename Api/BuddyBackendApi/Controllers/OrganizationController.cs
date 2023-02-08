@@ -155,8 +155,7 @@ public class OrganizationController : ControllerBase
         if (logoDataBase64 != null)
         {
             var logoData = Convert.FromBase64String(logoDataBase64);
-            await _organizationService.UploadLogo(organizationId, new MemoryStream(logoData),
-                "image/webp");
+            await _organizationService.UploadLogo(organizationId, new MemoryStream(logoData));
         }
     }
 }

@@ -17,6 +17,7 @@ using BuddyBackendApi.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Patenmatch.Infrastructure.HCaptcha;
+using Patenmatch.Infrastructure.ImageSharp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,6 +45,7 @@ builder.Services.AddScoped<II18NService, I18NService>();
 builder.Services.AddScoped<ITemplateService, TemplateService>();
 builder.Services.AddScoped<IEmailTemplateService, EmailTemplateService>();
 builder.Services.AddScoped<ICaptchaVerifyService, HCaptchaVerifyService>();
+builder.Services.AddScoped<IImageConvertScaleService, ImageSharpConvertScaleService>();
 if (builder.Environment.IsProduction() || builder.Environment.IsStaging())
 {
     builder.Services.AddScoped<IEmailSendService, SesEmailSendService>();

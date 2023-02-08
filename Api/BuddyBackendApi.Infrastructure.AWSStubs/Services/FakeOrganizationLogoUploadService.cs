@@ -21,7 +21,7 @@ public class FakeOrganizationLogoUploadService : IOrganizationLogoUploadService
         if (_logos.TryGetValue(organizationId, out var logoStream))
         {
             var logoBase64 = Convert.ToBase64String(logoStream.GetBuffer());
-            return "data:image/png;base64," + logoBase64;
+            return "data:image/webp;base64," + logoBase64;
         }
 
         return null;

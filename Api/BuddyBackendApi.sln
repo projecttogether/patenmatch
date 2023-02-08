@@ -34,6 +34,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.H
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.HCaptcha.Tests", "Patenmatch.Infrastructure.HCaptcha.Tests\Patenmatch.Infrastructure.HCaptcha.Tests.csproj", "{AFE19BAD-AF7C-4292-8F06-3579B91271B9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.ImageSharp", "Patenmatch.Infrastructure.ImageSharp\Patenmatch.Infrastructure.ImageSharp.csproj", "{1E5ACAF7-725F-4B6F-B89B-41ED49225E3D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -108,5 +110,9 @@ Global
 		{AFE19BAD-AF7C-4292-8F06-3579B91271B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AFE19BAD-AF7C-4292-8F06-3579B91271B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AFE19BAD-AF7C-4292-8F06-3579B91271B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E5ACAF7-725F-4B6F-B89B-41ED49225E3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E5ACAF7-725F-4B6F-B89B-41ED49225E3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E5ACAF7-725F-4B6F-B89B-41ED49225E3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E5ACAF7-725F-4B6F-B89B-41ED49225E3D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

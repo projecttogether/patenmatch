@@ -5,6 +5,7 @@ using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.DomainServices.Tests.Mocks;
 using BuddyBackendApi.Infrastructure.AWSStubs.Services;
+using Patenmatch.Infrastructure.ImageSharp;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services;
@@ -14,16 +15,17 @@ public class OrganizationServiceTest
     private record Deps(
         FakeOrganizationRepository OrganizationRepository,
         StubGeoResolveService GeoResolveService,
-        FakeOrganizationLogoUploadService OrganizationLogoUploadService
+        FakeOrganizationLogoUploadService OrganizationLogoUploadService,
+        IImageConvertScaleService ImageConvertScaleService
     );
 
     private static (OrganizationService, Deps) NewOrganizationService()
     {
         var deps = new Deps(new FakeOrganizationRepository(), new StubGeoResolveService(),
-            new FakeOrganizationLogoUploadService());
+            new FakeOrganizationLogoUploadService(), new ImageSharpConvertScaleService());
 
         var organizationService = new OrganizationService(deps.OrganizationRepository, deps.GeoResolveService,
-            deps.OrganizationLogoUploadService);
+            deps.OrganizationLogoUploadService, deps.ImageConvertScaleService);
 
         return (organizationService, deps);
     }
@@ -49,7 +51,7 @@ public class OrganizationServiceTest
         Assert.False(organization.IsGlobal());
 
         // And when it is changed back to global
-        organizationService.ChangeOrganizationLocation(organization.Id, null, null);
+        await organizationService.ChangeOrganizationLocation(organization.Id, null, null);
         // Then it should be global
         Assert.True(organization.IsGlobal());
     }
