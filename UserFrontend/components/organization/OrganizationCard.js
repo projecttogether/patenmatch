@@ -28,7 +28,7 @@ export const OrganizationCard = ({ org, ...props }) => {
           cursor-pointer text-left focus-visible:outline-none lg:duration-75 lg:ease-linear`}
     >
       <div className="grid grid-cols-8 gap-1 lg:gap-8">
-        <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1 relative">
+        <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1 relative z-0">
           {org.logo_url ? (
             <img
               src={org.logo_url}

@@ -83,7 +83,7 @@ export const MultiselectUncontrolled = ({
               <DownArrowIcon className="h-4 w-4 text-slate-500" />
             </span>
           </Listbox.Button>
-          <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none ">
+          <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none ">
             {options.map((target_group) => (
               <Listbox.Option key={target_group.id} value={target_group.id}>
                 {({ active, selected }) => (
