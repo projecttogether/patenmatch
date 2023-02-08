@@ -88,7 +88,6 @@ const OrganizationPage = ({ API_URL, HCAPTCHA_KEY }) => {
             <h2 className="text-3xl font-bold sm:text-4xl">
               {t("locals_matching.heading")}
             </h2>
-            {isValidating && <p>VALIDATING</p>}
             <div className="h-2" />
             <OrganizationPageSearch
               onSubmit={(newSearchArgs) => {
@@ -105,23 +104,23 @@ const OrganizationPage = ({ API_URL, HCAPTCHA_KEY }) => {
                 <LoadingSpinner className="text-slate-600 h-10 w-10" />
               </div>
             )}
-            {organizations && organizations?.length !== 0 ? (
-              organizations.map((org) => {
-                return (
-                  <OrganizationCard
-                    key={org.id}
-                    org={org}
-                    API_URL={API_URL}
-                    HCAPTCHA_KEY={HCAPTCHA_KEY}
-                    searchTargetGroups={searchArgs.multiSelectTargetGroup}
-                  />
-                );
-              })
-            ) : (
-              <Section>
-                <p>{t("locals_matching.no_results")}</p>
-              </Section>
-            )}
+            {organizations && organizations?.length !== 0
+              ? organizations.map((org) => {
+                  return (
+                    <OrganizationCard
+                      key={org.id}
+                      org={org}
+                      API_URL={API_URL}
+                      HCAPTCHA_KEY={HCAPTCHA_KEY}
+                      searchTargetGroups={searchArgs.multiSelectTargetGroup}
+                    />
+                  );
+                })
+              : !isValidating && (
+                  <Section>
+                    <p>{t("locals_matching.no_results")}</p>
+                  </Section>
+                )}
           </main>
         </div>
       </Container>
