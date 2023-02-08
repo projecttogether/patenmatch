@@ -1,6 +1,6 @@
 export const LoadingSpinner = ({ className }) => (
   <svg
-    className={`${className} animate-spin mr-3 h-6 w-6`}
+    className={`${className} animate-spin`}
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"

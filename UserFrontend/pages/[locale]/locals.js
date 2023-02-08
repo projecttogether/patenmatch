@@ -10,6 +10,7 @@ import { OrganizationPageSearch } from "@/components/organization/OrganizationSe
 import { Section } from "@/components/Section";
 import { getI18nPaths } from "@/getI18nPaths";
 import i18nextConfig from "@/next-i18next.config";
+import { LoadingSpinner } from "@/ui/spinner";
 
 const localsData = [
   {
@@ -99,7 +100,12 @@ const OrganizationPage = ({ API_URL, HCAPTCHA_KEY }) => {
         </div>
         <div className="mx-auto mt-4 max-w-4xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-12 lg:gap-2 lg:px-8">
           <main className="col-span-12 space-y-2">
-            {organizations ? (
+            {isValidating && (
+              <div className="flex justify-center my-5">
+                <LoadingSpinner className="text-slate-600 h-10 w-10" />
+              </div>
+            )}
+            {organizations && organizations?.length !== 0 ? (
               organizations.map((org) => {
                 return (
                   <OrganizationCard
