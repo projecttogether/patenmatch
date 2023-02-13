@@ -13,7 +13,7 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
 
   const { data: targetGroups } = useTargetGroups(language, API_URL);
 
-  const defaultValues = { multiSelectTargetGroup: [] };
+  const defaultValues = { zip_code: "10179", multiSelectTargetGroup: [] };
 
   const {
     register,

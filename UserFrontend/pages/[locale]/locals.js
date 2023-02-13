@@ -58,7 +58,7 @@ const OrganizationPage = ({ API_URL, HCAPTCHA_KEY }) => {
   });
 
   const url = `${API_URL}/v1/locals/match_results?zip_code=${
-    searchArgs.zip_code || "23564"
+    searchArgs.zip_code || "10179"
   }${
     searchArgs.multiSelectTargetGroup
       .map((target_group) => "&target_group=" + target_group)
