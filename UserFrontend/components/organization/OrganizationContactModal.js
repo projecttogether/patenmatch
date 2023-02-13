@@ -247,10 +247,10 @@ export const OrganizationContactModal = ({
                   <div className="col-span-2">
                     <button
                       type="submit"
-                      className="inline-flex justify-center rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300 w-full"
+                      className="inline-flex justify-center items-center rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300 w-full"
                     >
                       {isSubmitted && (
-                        <LoadingSpinner className="text-slate-600" />
+                        <LoadingSpinner className="text-slate-600 h-4 w-4 mr-2" />
                       )}
                       {t("match_query.send")}
                     </button>
