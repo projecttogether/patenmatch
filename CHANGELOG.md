@@ -4,6 +4,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Added
+- (api) Scale organization logo during upload and convert it to webp
+- (user-frontend) Add hCaptcha section to privacy policy
+
+## [2.0.0-rc1]
+### Added
+- (user-frontend) (api) Add hCaptcha to contact organization form (locals)
+
+## [2.0.0-alpha3]
+### Added
+- (user-frontend) Add custom 404 page
+- (user-frontend) Use real API for locals matching
+- (api) Allow multiple or no target groups to be passed to the locals matching endpoint
+- (api) Store stats when contacting an organization
+- (api-integration-tests) Add API integration tests for the locals endpoint and workflow
+
+## [2.0.0-alpha2]
+### Added
+- (admin-frontend) (api) Add new locals organization properties
+- (admin-frontend) (api) Implement logo upload
+
+## [2.0.0-alpha1]
+### Added
+- (user-frontend) Implement locals page with search/filter bar with mock data
+- (user-frontend) Implement locals contact organization popup with mock data
+- (api) Implement locals match search algorithm and associated API endpoints
+- (api) Add endpoint to contact organization after a successful search
+- (api) Send a confirmation email to the user when contacting the organization
+
 ## [1.4.1]
 ### Added
 - (api) Implement token expired error page
@@ -92,12 +122,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 First public release
 
 
-[Unreleased]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.4.1...HEAD
-[1.4.1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.4.0...v1.4.1
-[1.4.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.3.0...v1.4.0
-[1.3.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.1...v1.3.0
-[1.2.1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.2.0...v1.2.1
-[1.2.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.1.1...v1.2.0
-[1.1.1]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/jushar/projecttogether-buddy-matching/compare/v1.0.0-rc12...v1.0.0
+[Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc1...HEAD
+[2.0.0-rc1]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha3...v2.0.0-rc1
+[2.0.0-alpha3]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha2...v2.0.0-alpha3
+[2.0.0-alpha2]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha1...v2.0.0-alpha2
+[2.0.0-alpha1]: https://github.com/projecttogether/patenmatch/compare/v1.4.1...v2.0.0-alpha1
+[1.4.1]: https://github.com/projecttogether/patenmatch/compare/v1.4.0...v1.4.1
+[1.4.0]: https://github.com/projecttogether/patenmatch/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/projecttogether/patenmatch/compare/v1.2.1...v1.3.0
+[1.2.1]: https://github.com/projecttogether/patenmatch/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/projecttogether/patenmatch/compare/v1.1.1...v1.2.0
+[1.1.1]: https://github.com/projecttogether/patenmatch/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/projecttogether/patenmatch/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/projecttogether/patenmatch/compare/v1.0.0-rc12...v1.0.0

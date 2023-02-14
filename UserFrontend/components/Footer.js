@@ -1,9 +1,11 @@
-import { useTranslation } from "next-i18next"
-import Link from "next/link"
-import { StaticI18nLink } from "./StaticI18nLink"
+import Link from "next/link";
 
-export default function Footer() {
-  const { t } = useTranslation("common")
+import { useTranslation } from "next-i18next";
+
+import { StaticI18nLink } from "@/components/StaticI18nLink";
+
+export const Footer = () => {
+  const { t } = useTranslation("common");
 
   return (
     <footer className="w-full pb-16">
@@ -34,5 +36,5 @@ export default function Footer() {
         </p>
       </div>
     </footer>
-  )
-}
+  );
+};

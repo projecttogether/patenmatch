@@ -28,21 +28,21 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Create(CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
+        if (!ValidateWebsiteUrl(input.WebsiteUrl))
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+
         try
         {
-            // If address and maxDistance are not passed, create a global organization
-            if (input.Address == null || input.MaxDistance == null)
-            {
-                var organization = await _organizationService.CreateGlobalOrganization(input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Capacity);
-                return Ok(OrganizationOutput.From(organization));
-            }
-            else
-            {
-                var organization = await _organizationService.CreateLocalOrganization(input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
-                return Ok(OrganizationOutput.From(organization));
-            }
+            var organization = await _organizationService.CreateOrganization(input.EnabledNewcomer,
+                input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
+                input.InfoText);
+
+            await _organizationService.ChangeOrganizationLocation(organization.Id, input.Address,
+                input.MaxDistance);
+
+            await UploadLogoIfExists(input.LogoDataBase64, organization.Id);
+
+            return Ok(OrganizationOutput.From(organization));
         }
         catch (InvalidPostalAddressException)
         {
@@ -56,7 +56,7 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> FindAll()
     {
         var organizations = await _organizationRepository.FindAll();
-        return Ok(organizations.Select(OrganizationOutput.From));
+        return Ok(organizations.Select(org => OrganizationOutput.From(org)));
     }
 
     /// <summary>
@@ -86,7 +86,8 @@ public class OrganizationController : ControllerBase
         if (organization == null)
             return NotFound();
 
-        return Ok(OrganizationOutput.From(organization));
+        // TODO: Refactor this app logic into the organization service
+        return Ok(OrganizationOutput.From(organization, _organizationService.GetOrganizationLogo(organization)));
     }
 
     /// <summary>
@@ -107,23 +108,25 @@ public class OrganizationController : ControllerBase
     public async Task<IActionResult> Update(Guid id, CreateOrganizationInput input,
         [FromServices] IOptions<ApiBehaviorOptions> apiBehaviorOptions)
     {
+        if (!ValidateWebsiteUrl(input.WebsiteUrl))
+            return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+
         try
         {
-            // If address and maxDistance are not passed, update as a global organization
-            if (input.Address == null || input.MaxDistance == null)
-            {
-                var organization = await _organizationService.UpdateAsGlobalOrganization(id, input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Capacity);
-                return Ok(OrganizationOutput.From(organization));
-            }
-            else
-            {
-                // Otherwise, update as a local organization
-                var organization = await _organizationService.UpdateAsLocalOrganization(id, input.Enabled, input.Name,
-                    input.Email, input.TargetGroups, input.Address, input.MaxDistance.Value, input.Capacity);
+            var organization = await _organizationService.UpdateOrganization(id, input.EnabledNewcomer,
+                input.EnabledLocals, input.Name, input.Email, input.WebsiteUrl, input.TargetGroups, input.Capacity,
+                input.InfoText);
 
-                return Ok(OrganizationOutput.From(organization));
+            // If address and maxDistance are passed, change the location
+            if (input.Address != null && input.MaxDistance != null)
+            {
+                await _organizationService.ChangeOrganizationLocation(organization.Id, input.Address,
+                    input.MaxDistance.Value);
             }
+
+            await UploadLogoIfExists(input.LogoDataBase64, organization.Id);
+
+            return Ok(OrganizationOutput.From(organization));
         }
         catch (OrganizationNotFoundException)
         {
@@ -133,6 +136,26 @@ public class OrganizationController : ControllerBase
         {
             ModelState.AddModelError(nameof(input.Address), "Invalid postal address");
             return apiBehaviorOptions.Value.InvalidModelStateResponseFactory(ControllerContext);
+        }
+    }
+
+    private bool ValidateWebsiteUrl(string websiteUrl)
+    {
+        if (websiteUrl.Length > 0 && !Uri.TryCreate(websiteUrl, UriKind.Absolute, out _))
+        {
+            ModelState.AddModelError(nameof(websiteUrl), "Invalid website url");
+            return false;
+        }
+
+        return true;
+    }
+
+    private async Task UploadLogoIfExists(string? logoDataBase64, Guid organizationId)
+    {
+        if (logoDataBase64 != null)
+        {
+            var logoData = Convert.FromBase64String(logoDataBase64);
+            await _organizationService.UploadLogo(organizationId, new MemoryStream(logoData));
         }
     }
 }

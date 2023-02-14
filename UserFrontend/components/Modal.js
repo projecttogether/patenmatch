@@ -1,15 +1,15 @@
-import { Dialog, Transition } from "@headlessui/react"
 import { Fragment, useState } from "react"
-import { useTranslation } from "next-i18next"
 
-export default function Modal({ title, text, callback }) {
-  const { t } = useTranslation("common")
+import { Dialog, Transition } from "@headlessui/react"
 
+import { XIcon } from "@/ui/icon"
+
+export const Modal = ({ title, onClose = undefined, children }) => {
   let [isOpen, setIsOpen] = useState(true)
 
   function closeModal() {
     setIsOpen(false)
-    callback()
+    onClose()
   }
 
   function openModal() {
@@ -42,26 +42,27 @@ export default function Modal({ title, text, callback }) {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-md bg-white p-6 text-left align-middle shadow-xl transition-all">
-                  <Dialog.Title
-                    as="h3"
-                    className="text-lg font-medium leading-6 text-gray-900"
-                  >
-                    {title}
-                  </Dialog.Title>
-                  <div className="mt-2">
-                    <p className="text-sm text-gray-500">{text}</p>
+                <Dialog.Panel className="relative w-full max-w-2xl transform overflow-hidden rounded-md bg-white p-6 text-left align-middle shadow-xl transition-all">
+                  <div>
+                    <div className="absolute top-0 right-0  block pt-4 pr-4">
+                      <button
+                        type="button"
+                        className="rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
+                        onClick={closeModal}
+                      >
+                        <span className="sr-only">Close</span>
+                        <XIcon className="h-6 w-6" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <Dialog.Title
+                      as="h2"
+                      className="text-2xl font-medium leading-6 text-gray-900"
+                    >
+                      {title}
+                    </Dialog.Title>
                   </div>
 
-                  <div className="mt-4">
-                    <button
-                      type="button"
-                      className="inline-flex justify-center rounded-md border border-transparent bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2"
-                      onClick={closeModal}
-                    >
-                      {t("modal.close_button")}
-                    </button>
-                  </div>
+                  {children}
                 </Dialog.Panel>
               </Transition.Child>
             </div>

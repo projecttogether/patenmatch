@@ -1,18 +1,14 @@
-import Head from "next/head"
-import Navbar from "./Navbar"
-import Footer from "./Footer"
+import Head from "next/head";
 
-import styles from "../styles/Container.module.css"
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import styles from "@/styles/Container.module.css";
 
-export default function Container({
-  children,
-  markdown = false,
-  ...customMeta
-}) {
+export const Container = ({ children, markdown = false, ...customMeta }) => {
   const meta = {
     title: "Support for refugees in Germany",
     ...customMeta,
-  }
+  };
 
   return (
     <>
@@ -51,5 +47,5 @@ export default function Container({
         <Footer />
       </div>
     </>
-  )
-}
+  );
+};

@@ -25,12 +25,12 @@ variable "prod-admin-frontend-image" {
 
 variable "staging-api-image" {
   type = string
-  default = "api-v1.4.1"
+  default = "api-v2.0.0-rc1"
 }
 
 variable "staging-admin-frontend-image" {
   type = string
-  default = "admin-frontend-v1.4.1"
+  default = "admin-frontend-v2.0.0-rc1"
 }
 
 variable "cert-arn" {
@@ -66,4 +66,9 @@ variable "domain" {
 variable "grafana-cname" {
   type = string
   default = "ec2-3-120-235-222.eu-central-1.compute.amazonaws.com."
+}
+
+variable "hcaptcha-secret" {
+  type = string
+  sensitive = true
 }

@@ -74,5 +74,23 @@
   },
   "meta": {
     "title": "patenmatch - Almanya'da mültecilere yardım"
+  },
+  "target_group": {
+    "title": {
+      "0": "Aile",
+      "1": "Çocuk (12 yaşına kadar)",
+      "2": "Yaşlı",
+      "3": "Birey (Yetişkin)",
+      "4": "Genç",
+      "5": "Öğrenci"
+    },
+    "description": {
+      "0": "Kendi aileniz veya farkli bir aile için çeşitli konularda arkadaşlık ve destek arıyorsunuz.",
+      "1": "Bir çocuk için okul çalışmaları, okuma ve sosyal ilişkiler konusunda yardımcı ve destek olacak bir akran arıyorsunuz.",
+      "2": "Yaşlıların Almanya'ya geliş süreciyle ilgili, yaşlılar için bir tandem partneri arıyorsunuz,.",
+      "3": "Bir yetişkin olarak, Almanya'ya gelmenin günlük zorluklarında size yardımcı olabilecek, aynı zamanda yeni sosyal bağlantılar ve dostluklar kurabilecek birini arıyorsunuz.",
+      "4": "Size destek olan genç birey sizi en iyi şekilde destekler ve arkadaş edinmenize yardımcı olur.",
+      "5": "Bir öğrenci olarak, üniversitedeki zamanınızın daha eğlenceli olması için günlük çalışmalarınızda ve arkadaş edinmenizde destekleneceksiniz."
+    }
   }
 }

@@ -1,5 +1,6 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
+using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.DomainServices.Services;
 using BuddyBackendApi.Dto;

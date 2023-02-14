@@ -1,11 +1,14 @@
 using BuddyBackendApi;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
-using BuddyBackendApi.Controllers;
+using ApplicationServicesLocals = BuddyBackendApi.ApplicationServices.Services.Locals;
+using ApplicationServicesMentees = BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.DomainServices.Services.ScoreEvaluators;
+using DomainServicesMentees = BuddyBackendApi.DomainServices.Services.Mentees;
+using DomainServicesLocals = BuddyBackendApi.DomainServices.Services.Locals;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
+using BuddyBackendApi.Infrastructure.AWSStubs.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
 using BuddyBackendApi.Infrastructure.I18n.Services;
 using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
@@ -13,6 +16,8 @@ using BuddyBackendApi.Infrastructure.PostgresEFCore;
 using BuddyBackendApi.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Patenmatch.Infrastructure.HCaptcha;
+using Patenmatch.Infrastructure.ImageSharp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +27,7 @@ builder.Services.AddSingleton(builder.Configuration.GetSection("Email").Get<Emai
 builder.Services.AddSingleton(builder.Configuration.GetSection("Jwt").Get<JwtOptions>());
 var awsConfig = builder.Configuration.GetSection("AWS").Get<AwsConfig>();
 builder.Services.AddSingleton(awsConfig);
+builder.Services.AddSingleton(builder.Configuration.GetSection("HCaptcha").Get<HCaptchaOptions>());
 
 // Add infrastructure
 var databaseType = builder.Configuration.GetValue<string>("DatabaseType");
@@ -38,28 +44,43 @@ builder.Services.AddScoped<IUrlGenerator, UrlGenerator>();
 builder.Services.AddScoped<II18NService, I18NService>();
 builder.Services.AddScoped<ITemplateService, TemplateService>();
 builder.Services.AddScoped<IEmailTemplateService, EmailTemplateService>();
+builder.Services.AddScoped<ICaptchaVerifyService, HCaptchaVerifyService>();
+builder.Services.AddScoped<IImageConvertScaleService, ImageSharpConvertScaleService>();
 if (builder.Environment.IsProduction() || builder.Environment.IsStaging())
-    builder.Services.AddScoped<IEmailSendService, AwsSesEmailSendService>();
+{
+    builder.Services.AddScoped<IEmailSendService, SesEmailSendService>();
+    builder.Services.AddScoped<IOrganizationLogoUploadService, S3OrganizationLogoUploadService>();
+}
 else
+{
     builder.Services.AddSingleton<IEmailSendService, StubEmailSendService>(); // Singleton, because it has state for testing purposes
+    builder.Services.AddSingleton<IOrganizationLogoUploadService, FakeOrganizationLogoUploadService>();
+}
 
 // Add application services
-builder.Services.AddScoped<MatchService>();
-builder.Services.AddScoped<MatchStatService>();
 builder.Services.AddScoped<OrganizationService>();
-builder.Services.AddScoped<NotContactedService>();
 builder.Services.AddScoped<TokenService>();
 
-builder.Services.AddScoped<MatchProcessService>();
-builder.Services.AddScoped<QaProcessService>();
+builder.Services.AddScoped<ApplicationServicesMentees.MatchService>();
+builder.Services.AddScoped<ApplicationServicesMentees.MatchStatService>();
+builder.Services.AddScoped<ApplicationServicesMentees.NotContactedService>();
+builder.Services.AddScoped<ApplicationServicesMentees.MatchProcessService>();
+builder.Services.AddScoped<ApplicationServicesMentees.QaProcessService>();
+
+builder.Services.AddScoped<ApplicationServicesLocals.MatchService>();
+builder.Services.AddScoped<ApplicationServicesLocals.OrganizationContactService>();
 
 // Add domain services
-// Setup score evaluator
-var scoreEvaluator = new ScoreEvaluatorService();
-scoreEvaluator.AddEvaluator(new CapacityScoreEvaluator(), 2);
-scoreEvaluator.AddEvaluator(new LocationScoreEvaluator(40), 3.5);
-scoreEvaluator.AddEvaluator(new RandomScoreEvaluator(), 5.5); // this is also dependent on the capacity, so this needs to be higher than the capacity
-builder.Services.AddSingleton(scoreEvaluator);
+// Setup score evaluators
+var menteeScoreEvaluatorService = new MatchScoreEvaluatorService<BuddyBackendApi.DomainModel.Mentees.MatchQuery>();
+menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.CapacityScoreEvaluator(), 2);
+menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.LocationScoreEvaluator(40), 3.5);
+menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.RandomScoreEvaluator(), 5.5); // this is also dependent on the capacity, so this needs to be higher than the capacity
+builder.Services.AddSingleton(menteeScoreEvaluatorService);
+
+var localsScoreEvaluatorService = new MatchScoreEvaluatorService<BuddyBackendApi.DomainModel.Locals.SearchQuery>();
+localsScoreEvaluatorService.AddEvaluator(new DomainServicesLocals.LocationScoreEvaluator(100), 1);
+builder.Services.AddSingleton(localsScoreEvaluatorService);
 
 builder.Services.AddControllers();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);

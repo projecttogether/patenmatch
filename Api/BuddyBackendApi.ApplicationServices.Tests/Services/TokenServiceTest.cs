@@ -1,6 +1,7 @@
 using System;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 using BuddyBackendApi.DomainServices.Tests.Fixtures;
 using Xunit;
 

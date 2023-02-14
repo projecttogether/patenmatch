@@ -1,13 +1,17 @@
-const Section = ({ children, padding = true }) => {
+export const Section = ({
+  padding = true,
+  className = "",
+  children,
+  ...props
+}) => {
   return (
     <div
       className={`${
         padding ? "px-8 py-8" : ""
-      } w-full rounded-md bg-white shadow`}
+      } ${className} w-full rounded-md bg-white shadow`}
+      {...props}
     >
       {children}
     </div>
   )
 }
-
-export default Section

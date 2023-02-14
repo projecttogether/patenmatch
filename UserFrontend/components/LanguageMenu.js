@@ -1,36 +1,19 @@
-import { Menu, Transition } from "@headlessui/react"
-import { Fragment } from "react"
+import { Fragment } from "react";
 
-import { MenuLink } from "./StaticI18nLink"
-import i18nConfig from "../next-i18next.config"
+import { Menu, Transition } from "@headlessui/react";
 
-const LangIcon = () => {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      strokeWidth={1.5}
-      stroke="currentColor"
-      className="h-5 w-5"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"
-      />
-    </svg>
-  )
-}
+import { MenuLink } from "@/components/StaticI18nLink";
+import i18nConfig from "@/next-i18next.config";
+import { LangIcon } from "@/ui/icon";
 
-const LanguageMenu = () => {
+export const LanguageMenu = () => {
   return (
     <Menu as="div" className="relative inline-block text-left">
       <Menu.Button
-        className="inline-flex w-full justify-center rounded-md bg-slate-500 p-2 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75"
+        className="inline-flex w-full justify-center rounded-md bg-slate-500 p-2 text-sm font-medium text-white hover:bg-slate-700 "
         aria-label="Language Menu"
       >
-        <LangIcon />
+        <LangIcon className="h-5 w-5" />
       </Menu.Button>
       <Transition
         as={Fragment}
@@ -41,7 +24,7 @@ const LanguageMenu = () => {
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="absolute right-0 mt-2 w-56 origin-top-right divide-y divide-gray-100 rounded-md bg-white p-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+        <Menu.Items className="absolute right-0 z-20 mt-2 w-56 origin-top-right divide-y space-y-1 divide-gray-100 rounded-md bg-white p-1 shadow-lg">
           {i18nConfig.i18n.locales.map((lang, index) => {
             return (
               <Menu.Item key={index}>
@@ -51,18 +34,16 @@ const LanguageMenu = () => {
                     locale={lang}
                     className={`${
                       active ? "bg-slate-500 text-white" : "bg-white text-black"
-                    } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
+                    } group flex w-full items-center rounded-md px-2 py-2 `}
                   >
                     {i18nConfig.i18n.localeLabels[index]}
                   </MenuLink>
                 )}
               </Menu.Item>
-            )
+            );
           })}
         </Menu.Items>
       </Transition>
     </Menu>
-  )
-}
-
-export default LanguageMenu
+  );
+};

@@ -15,10 +15,13 @@ public class FakeOrganizationRepository : IOrganizationRepository
     private ICollection<Organization> _organizations = new List<Organization>();
 
 #region IOrganizationRepo implementation
-    public Task<Organization> CreateOrganization(bool enabled, string name, string email,
-        ICollection<TargetGroup> targetGroups, GeoPosition location, string address, double maxDistanceKm, int capacity)
+    public Task<Organization> CreateOrganization(bool enabledNewcomer, bool enabledLocals, string name, string email,
+        string websiteUrl, ICollection<TargetGroup> targetGroups, GeoPosition location, string address,
+        double maxDistanceKm, int capacity, string infoText)
     {
-        var organization = new Organization(enabled, name, email, targetGroups, location, address, maxDistanceKm, capacity);
+        var organization = new Organization(enabledNewcomer, enabledLocals, name, email, websiteUrl, targetGroups,
+            capacity, infoText);
+        organization.ChangeLocation(location, address, maxDistanceKm);
         _organizations.Add(organization);
         return Task.FromResult(organization);
     }
@@ -41,13 +44,20 @@ public class FakeOrganizationRepository : IOrganizationRepository
         return Task.FromResult<IEnumerable<Organization>>(_organizations);
     }
 
-    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool enabled, GeoPosition userLocation,
-        TargetGroup targetGroup)
+    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool? enabledNewcomer, bool? enabledLocals,
+        GeoPosition userLocation, IEnumerable<TargetGroup> targetGroups)
     {
-        return Task.FromResult(_organizations
-            .Where(org => org.Enabled == enabled)
-            .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm)
-            .Where(org => org.TargetGroups.Contains(targetGroup)));
+        var query = _organizations.AsQueryable();
+        if (enabledNewcomer.HasValue)
+            query = query.Where(org => org.EnabledNewcomer == enabledNewcomer);
+        if (enabledLocals.HasValue)
+            query = query.Where(org => org.EnabledLocals == enabledLocals);
+
+        var targetGroupsEmpty = !targetGroups.Any();
+        return Task.FromResult(query
+            .ToList()
+            .Where(org => org.TargetGroups.Any(targetGroups.Contains) || targetGroupsEmpty)
+            .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm));
     }
 
     public Task<Organization?> FindById(Guid id)

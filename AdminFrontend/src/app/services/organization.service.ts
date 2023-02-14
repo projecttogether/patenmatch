@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { from, mergeMap, of } from 'rxjs';
 
 import { environment } from 'src/environments/environment';
 
@@ -33,25 +34,37 @@ export class OrganizationService {
 
   /**
    * Creates a new organization
-   * @param enabled Whether the organization is enabled
+   * @param enabledNewcomer Whether the organization is enabled for newcomer matching
+   * @param enabledLocals Whether the organization is enabled for local matching
    * @param name Organization name
    * @param email E-Mail
+   * @param websiteUrl Website URL
    * @param targetGroups List of target groups
    * @param address Address
    * @param maxDistance Maximum distance in km
    * @param capacity Organization capacity
+   * @param infoText Text that describes the organization
    * @returns Observable organization
    */
-  create(enabled: boolean, name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
-    return this.http.post<Organization>(`${environment.API_URL}/v1/organization`, {
-      enabled,
+  create(enabledNewcomer: boolean, enabledLocals: boolean, name: string, email: string, websiteUrl: string,
+    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string, logoBlob?: Blob) {
+
+    const logoDataBase64$ = logoBlob ? from(this.blobToBase64(logoBlob)) : of(undefined as unknown);
+
+    return logoDataBase64$.pipe(
+      mergeMap(logoDataBase64 => this.http.post<Organization>(`${environment.API_URL}/v1/organization`, {
+      enabled_newcomer: enabledNewcomer,
+      enabled_locals: enabledLocals,
       name,
       email,
+      website_url: websiteUrl,
       target_groups: targetGroups,
       address,
       max_distance: maxDistance,
       capacity,
-    });
+      info_text: infoText,
+      logo_data: logoDataBase64,
+    })));
   }
 
   /**
@@ -66,24 +79,45 @@ export class OrganizationService {
   /**
    * Updates the organization by replacing all its data
    * @param id Organization id
-   * @param enabled Whether the organization is enabled
+   * @param enabledNewcomer Whether the organization is enabled for newcomer matching
+   * @param enabledLocals Whether the organization is enabled for local matching
    * @param name Organization name
    * @param email E-Mail
+   * @param websiteUrl Website URL
    * @param targetGroups List of target groups
    * @param address Address
    * @param maxDistance Maximum distance in km
    * @param capacity Organization capacity
+   * @param infoText Text that describes the organization
    * @returns Observable changed organization
    */
-  update(id: string, enabled: boolean, name: string, email: string, targetGroups: number[], address: string, maxDistance: number, capacity: number) {
-    return this.http.put<Organization>(`${environment.API_URL}/v1/organization/${id}`, {
-      enabled,
-      name,
-      email,
-      target_groups: targetGroups,
-      address,
-      max_distance: maxDistance,
-      capacity,
+  update(id: string, enabledNewcomer: boolean, enabledLocals: boolean, name: string, email: string, websiteUrl: string,
+    targetGroups: number[], address: string, maxDistance: number, capacity: number, infoText: string, logoBlob?: Blob) {
+
+    const logoDataBase64$ = logoBlob ? from(this.blobToBase64(logoBlob)) : of(undefined as unknown);
+
+    return logoDataBase64$.pipe(
+      mergeMap(logoDataBase64 => this.http.put<Organization>(`${environment.API_URL}/v1/organization/${id}`, {
+        enabled_newcomer: enabledNewcomer,
+        enabled_locals: enabledLocals,
+        name,
+        email,
+        website_url: websiteUrl,
+        target_groups: targetGroups,
+        address,
+        max_distance: maxDistance,
+        capacity,
+        info_text: infoText,
+        logo_data: logoDataBase64,
+      })));
+  }
+
+  private blobToBase64(blob: Blob) {
+    return new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      reader.onload = () => resolve((reader.result as string).replace('data:', '').replace(/^.+,/, ''));
+      reader.onerror = reject;
     });
   }
 }

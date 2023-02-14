@@ -1,0 +1,21 @@
+{% capture content %}Liebes Team von {{organization_name}},
+
+ihr habt eine neue Anfrage über patenmatch.de von einem Local für die Teilnahme an Eurem Patenschaftsprogramm erhalten.
+
+Hier die Kontaktdaten der Person:
+{{first_name}} {{last_name}}
+{{email}}
+Postleitzahl: {{zip_code}}
+
+{{first_name}} hat das Anfrageformular in {{language}} ausgefüllt.
+
+Bitte schreibt direkt proaktiv an diese Email-Adresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.
+
+
+Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit bei Sebastian von ProjectTogether: patenmatch@projecttogether.org
+
+Danke für Eure großartige Arbeit und herzliche Grüße
+das Team von ProjectTogether
+{% endcapture %}
+
+{% include "Layouts/Email.txt.liquid" %}

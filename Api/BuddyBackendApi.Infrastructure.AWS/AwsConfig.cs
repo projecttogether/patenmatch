@@ -14,4 +14,8 @@ public class AwsConfig
     /// Prefix name for the project (as used for email templates)
     /// </summary>
     public string ProjectPrefix { get; set; } = null!;
+
+    public string LogoUploadBucketName { get; set; } = null!;
+
+    public string LogoUploadBucketUrl { get; set; } = null!;
 }

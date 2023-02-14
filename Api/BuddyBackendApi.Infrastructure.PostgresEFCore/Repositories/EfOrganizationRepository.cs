@@ -29,12 +29,23 @@ public class EfOrganizationRepository : IOrganizationRepository
         return Task.FromResult(_context.Organizations.AsEnumerable());
     }
 
-    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool enabled, GeoPosition userLocation, TargetGroup targetGroup)
+    public Task<IEnumerable<Organization>> FindByMandatoryCriteria(bool? enabledNewcomer, bool? enabledLocals,
+        GeoPosition userLocation, IEnumerable<TargetGroup> targetGroups)
     {
-        return Task.FromResult(_context.Organizations
-            .Where(org => org.Enabled == enabled)
+        var query = _context.Organizations.AsQueryable();
+        if (enabledNewcomer.HasValue)
+            query = query.Where(org => org.EnabledNewcomer == enabledNewcomer);
+        if (enabledLocals.HasValue)
+            query = query.Where(org => org.EnabledLocals == enabledLocals);
+
+        // TODO: Add pre-filtering based on database methods to make the result set smaller
+        // TODO: e.g. consider the a heuristics on the location
+
+        var targetGroupsEmpty = !targetGroups.Any();
+
+        return Task.FromResult(query
             .ToList()
-            .Where(org => org.TargetGroups.Contains(targetGroup))
+            .Where(org => org.TargetGroups.Any(targetGroups.Contains) || targetGroupsEmpty)
             .Where(org => org.Location.DistanceTo(userLocation) <= org.MaxDistanceKm));
     }
 

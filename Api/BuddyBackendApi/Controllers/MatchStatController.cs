@@ -1,5 +1,6 @@
 using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Repositories;
+using BuddyBackendApi.DomainModel.Mentees;
+using BuddyBackendApi.DomainServices.Repositories.Mentees;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
 

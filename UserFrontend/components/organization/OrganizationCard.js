@@ -1,0 +1,93 @@
+import { useState } from "react";
+
+import Image from "next/image";
+
+import { useTranslation } from "next-i18next";
+
+import { OrganizationContactModal } from "@/components/organization/OrganizationContactModal";
+import { Section } from "@/components/Section";
+import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
+
+export const OrganizationCard = ({ org, ...props }) => {
+  const { t, i18n } = useTranslation("common");
+
+  const [isHovered, setIsHovered] = useState(false);
+  const [selected, setSelected] = useState(false);
+
+  const handleChildElementClick = (e) => {
+    e.stopPropagation();
+  };
+
+  return (
+    <Section
+      key={org.id}
+      onClick={() => setSelected(!selected)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`${isHovered ? "bg-slate-50" : "bg-white"}
+          cursor-pointer text-left focus-visible:outline-none lg:duration-75 lg:ease-linear`}
+    >
+      <div className="grid grid-cols-8 gap-1 lg:gap-8">
+        <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1 relative z-0">
+          {org.logo_url ? (
+            <img
+              src={org.logo_url}
+              alt="Logo"
+              layout="responsive"
+              className="h-full w-full object-contain object-left"
+            />
+          ) : (
+            <Image
+              src="/logo_patenmatch_text.png"
+              layout="fill"
+              objectFit="contain"
+              unoptimized
+            />
+          )}
+        </div>
+        <div className="col-span-7">
+          <h1 className="break-words text-2xl font-bold">{org.name}</h1>
+          <div className="h-2" />
+          <div className="flex flex-col space-y-2 text-sm text-slate-500 sm:flex-row sm:space-y-0 sm:space-x-6">
+            <div
+              onClick={(e) => handleChildElementClick(e)}
+              className="flex cursor-pointer flex-row items-center space-x-2 hover:text-slate-700"
+            >
+              <LinkIcon className="h-4 w-4" />
+              <a href={org.website_url}>Webseite</a>
+            </div>
+            <div className="flex flex-row items-center space-x-2">
+              <MapPinIcon className="h-4 w-4" />
+              <p>{org.address}</p>
+            </div>
+            <div className="flex flex-row items-center space-x-2">
+              <TargetGroupIcon className="h-4 w-4" />
+              <p>
+                {org.target_groups
+                  .map((target_group) =>
+                    t(`target_group.title.${target_group}`),
+                  )
+                  .join(", ")}
+              </p>
+            </div>
+          </div>
+          <div className="h-2" />
+          <p className={`w-full line-clamp-2`}>{org.info_text}</p>
+        </div>
+      </div>
+      {selected && (
+        <OrganizationContactModal
+          title=""
+          onClose={() => {
+            setSelected(false);
+            setIsHovered(false);
+          }}
+          org={org}
+          API_URL={props.API_URL}
+          HCAPTCHA_KEY={props.HCAPTCHA_KEY}
+          searchTargetGroups={props.searchTargetGroups || []}
+        />
+      )}
+    </Section>
+  );
+};

@@ -1,0 +1,24 @@
+{% capture title %}Neuer Local für Euer Patenprogramm{% endcapture %}
+
+{% capture preheader %}
+Neuer Local für Euer Patenprogramm
+{% endcapture %}
+
+{% capture content %}
+
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Liebes Team von {{organization_name}},</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: bold; margin: 0; margin-bottom: 15px;">ihr habt eine neue Anfrage über patenmatch.de von einem Local für die Teilnahme an Eurem Patenschaftsprogramm erhalten.</p>
+<p style="font-family: sans-serif; font-size: 14px; margin: 0; margin-bottom: 15px; font-weight: normal;">Hier die Kontaktdaten der Person:<br>
+    {{first_name}} {{last_name}}<br>
+    <a href="mailto:{{email}}">{{email}}</a><br>
+    Postleitzahl: {{zip_code}}<br>
+    Gesprochene Sprachen: {{spoken_languages}}</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Bitte schreibt direkt proaktiv an diese E-Mail-Adresse und nehmt die Anfrage in Euren bestehenden Prozess auf. Es ist sehr wichtig, dass ihr dieser Anfrage nachgeht, da {{first_name}} {{last_name}} auf eine Nachricht von Euch wartet und sich darauf sehr freut.</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 35px;">
+    Sollte es Eurerseits Fragen oder Anmerkungen geben, meldet Euch gerne jederzeit bei Sebastian von ProjectTogether: <a href="mailto:patenmatch@projecttogether.org?subject=Patenmatch Anfrage an unser Patenprogramm">patenmatch@projecttogether.org</a>.</p>
+<p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; margin-bottom: 15px;">Danke für Eure großartige Arbeit und herzliche Grüße<br>
+    das Team von ProjectTogether</p>
+
+{% endcapture %}
+
+{% include "Layouts/Email.html.liquid" %}

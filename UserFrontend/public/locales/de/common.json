@@ -81,5 +81,42 @@
     "legal_notice": "Impressum",
     "provided_by1": "Patenmatch.de wird bereitgestellt durch",
     "provided_by2": "ProjectTogether ist dabei nicht weisungsgebunden."
+  },
+  "locals_matching": {
+    "languages": "Sprachen",
+    "zip_code_validation_1": "Eine Postleitzahl ist erforderlich.",
+    "zip_code_validation_2": "Eine gültige Postleitzahl ist erforderlich (z.B. 10179).",
+    "email_validation": "Eine E-Mail Adresse ist erforderlich.",
+    "last_name_validation": "Ein Nachname ist erforderlich.",
+    "first_name_validation": "Ein Vorname ist erforderlich.",
+    "sign_up": "Jetzt anmelden!",
+    "languages_validation": "Bitte geben Sie eine Liste an Sprachen an (z.B. \"Deutsch, Englisch\").",
+    "privacy_validation": "Bitte akzeptieren Sie die Datenschutzerklärung.",
+    "request_success": "Deine Anfrage an die Organisation {{org}} wird bearbeitet.",
+    "request_error": "Bei deiner Anfrage ist ein Fehler aufgetreten. Bitte versuche es später noch einmal.",
+    "search_button": "Suche",
+    "heading": "Finde jetzt die passende Organisation für dich!",
+    "no_results": "Leider existieren keine Organisationen mit diesen Kriterien.",
+    "target_group": "Zielgruppe",
+    "target_group_notice": "Wähle eine oder mehrere aus"
+  },
+  "website_label": "Webseite",
+  "target_group": {
+    "title": {
+      "0": "Familie",
+      "1": "Kind (bis 12 Jahre)",
+      "2": "Senior:in",
+      "3": "Einzelperson (Erwachsener)",
+      "4": "Jugendliche:r",
+      "5": "Student:in"
+    },
+    "description": {
+      "0": "Du suchst Begleitung und Unterstützung in verschiedenen Belangen für deine, bzw. eine Familie.",
+      "1": "Du suchst nach einer Patenschaft für ein Kind, welche bei Schulaufgaben, Lesen und sozialen Beziehungen unterstützt und zur Seite steht.",
+      "2": "Du suchst eine Patenschaft für Senior:innen, die sich um den Ankunftsprozess in Deutschland kümmert.",
+      "3": "Als Erwachsener suchst du eine Person, die dir bei den täglichen Herausforderungen des Ankommens in Deutschland helfen kann, aber auch um neue soziale Kontakte und Freundschaften aufzubauen.",
+      "4": "Als jugendliche Person unterstützt dich dein Pate bzw. deine Patin dabei bestmöglich anzukommen und Freundschaften zu knüpfen.",
+      "5": "Als Student:in wirst du im Studienalltag und dem Finden von Bekanntschaften und Freundschaft unterstützt, sodass die Zeit an der Uni mehr Spaß macht."
+    }
   }
 }

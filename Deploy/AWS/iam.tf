@@ -27,6 +27,13 @@ resource "aws_iam_role" "api-task-role" {
             "ses:SendEmail"
           ],
           "Resource": "*"
+        },
+        {
+          "Effect": "Allow",
+          "Action": [
+            "s3:PutObject"
+          ],
+          "Resource": "${aws_s3_bucket.organization-logos.arn}/*"
         }
       ]
     })

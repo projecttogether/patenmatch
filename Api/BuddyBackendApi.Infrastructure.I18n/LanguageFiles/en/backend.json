@@ -58,5 +58,16 @@
   "token_expired": {
     "title": "Request expired",
     "text": "Your request is expired. Please fill the form again and repeat your request."
+  },
+  "locals": {
+    "confirm_user": {
+      "subject": "[Patenmatch] Your request to a tandem organization",
+      "preheader": "Your request to a tandem organization",
+      "thanks": "Thank you for your interest in participating in a tandem program. You chose {{organization_name}} and we will contact them immediately.  ",
+      "what_happens_next": "What happens next?",
+      "info1": "We will contact the tandem organization and forward your request. The tandem organization will contact you within two weeks via email.",
+      "info2": "Each organization has its own process for locals and will guide you through it. There is no standard procedure, therefore the organization will contact you with all relevant information.",
+      "greeting": "Kind regards\nthe Patenmatch Team"
+    }
   }
 }

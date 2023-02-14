@@ -74,5 +74,23 @@
   },
   "meta": {
     "title": "Patenmatch.de — Soutien aux réfugié·es en Allemagne."
+  },
+  "target_group": {
+    "title": {
+      "0": "Famille.",
+      "1": "Enfant (jusqu'à 12 ans).",
+      "2": "Personnes âgées.",
+      "3": "Personne seule (adulte).",
+      "4": "Adolescent·e.",
+      "5": "Étudiant·e."
+    },
+    "description": {
+      "0": "Vous cherchez à être accompagné·e et soutenu·e par rapport à des questions relatives à votre famille ou à une famille tierce.",
+      "1": "Vous cherchez un parrain ou une marraine pour un enfant afin de l'aider vis-à-vis de ses devoirs, de ses lectures et de ses relations sociales.",
+      "2": "Vous cherchez un parrain ou une marraine afin de s'occuper du processus d'arrivée de personnes âgées en Allemagne.",
+      "3": "En tant qu'adulte, vous cherchez une personne qui puisse vous aider à relever des défis du quotidien dès votre arrivée en Allemagne, mais aussi à nouer de nouveaux liens sociaux et d'amitié.",
+      "4": "En tant qu'adolescent·e, votre parrain ou votre marraine vous aidera à vous établir et à vous faire des amis de la meilleure des manières.",
+      "5": "En tant qu'étudiant·e, vous serez soutenu·e dans vos études au quotidien ainsi que dans le processus de création de liens d'amitié, afin de rendre votre séjour à l'université plus agréable."
+    }
   }
 }

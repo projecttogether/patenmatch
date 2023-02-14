@@ -1,5 +1,7 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
+using BuddyBackendApi.ApplicationServices.Services.Locals;
 using BuddyBackendApi.DomainModel;
+using BuddyBackendApi.DomainModel.Mentees;
 
 namespace BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
 
@@ -90,6 +92,34 @@ public class EmailTemplateService : IEmailTemplateService
             {
                 organization_name = organization.Name,
                 query_date = matchStat.CreatedAt,
+            });
+    }
+
+    public FormattedEmail FormatLocalsContactOrganization(LocalContactData localContactData, Organization organization)
+    {
+        return ParseAndRenderTemplateNoI18N("Locals/ContactOrganization",
+            "[Patenmatch] Neuer Local für Euer Patenprogramm",
+            new
+            {
+                organization_name = organization.Name,
+                first_name = localContactData.FirstName,
+                last_name = localContactData.LastName,
+                email = localContactData.Email,
+                zip_code = localContactData.ZipCode,
+                spoken_languages = localContactData.SpokenLanguages,
+            });
+    }
+
+    public FormattedEmail FormatLocalsConfirmToUser(LocalContactData localContactData, string organizationName)
+    {
+        return ParseAndRenderTemplateI18N("Locals/ConfirmToUser",
+            "locals.confirm_user.subject",
+            localContactData.PageLanguage,
+            new
+            {
+                organization_name = organizationName,
+                first_name = localContactData.FirstName,
+                last_name = localContactData.LastName,
             });
     }
 }
