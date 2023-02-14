@@ -10,6 +10,7 @@ import { Alert } from "@/components/Alert";
 import { Checkbox } from "@/components/Checkbox";
 import { Input } from "@/components/Input";
 import { Modal } from "@/components/Modal";
+import { StaticI18nLink } from "@/components/StaticI18nLink";
 import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
 import { LoadingSpinner } from "@/ui/spinner";
 
@@ -220,7 +221,13 @@ export const OrganizationContactModal = ({
                           message: t("locals_matching.privacy_validation"),
                         },
                       }}
-                    />
+                    >
+                      <StaticI18nLink href="/privacy">
+                        <span className="cursor-pointer underline decoration-dotted decoration-1 underline-offset-4">
+                          {t("privacy_policy")}
+                        </span>
+                      </StaticI18nLink>
+                    </Checkbox>
                   </div>
                   <div className="col-span-2 flex flex-col items-center my-3">
                     <HCaptcha

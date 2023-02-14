@@ -1,6 +1,6 @@
 export const Checkbox = ({
   name,
-  labelText,
+  children,
   register,
   registerOptions,
   errors,
@@ -26,7 +26,7 @@ export const Checkbox = ({
           htmlFor={name}
           className="ml-3 block text-sm font-medium text-gray-700"
         >
-          {labelText}
+          {children}
           {errors[name] && (
             <span className="block text-sm text-red-600">
               {errors[name].message}
