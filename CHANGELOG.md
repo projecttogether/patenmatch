@@ -17,22 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.0.0-rc1]
 ### Added
 - (user-frontend) (api) Add hCaptcha to contact organization form (locals)
-
-## [2.0.0-alpha3]
-### Added
 - (user-frontend) Add custom 404 page
-- (user-frontend) Use real API for locals matching
-- (api) Allow multiple or no target groups to be passed to the locals matching endpoint
 - (api) Store stats when contacting an organization
 - (api-integration-tests) Add API integration tests for the locals endpoint and workflow
-
-## [2.0.0-alpha2]
-### Added
 - (admin-frontend) (api) Add new locals organization properties
 - (admin-frontend) (api) Implement logo upload
-
-## [2.0.0-alpha1]
-### Added
 - (user-frontend) Implement locals page with search/filter bar with mock data
 - (user-frontend) Implement locals contact organization popup with mock data
 - (api) Implement locals match search algorithm and associated API endpoints
