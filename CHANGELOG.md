@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (api) Scale organization logo during upload and convert it to webp
 - (user-frontend) Add hCaptcha section to privacy policy
 
+### Changed
+- (api) (user-frontend) (admin-frontend) Update dependencies
+- (api) Fix ordering of non-contacted QA stats
+
 ## [2.0.0-rc1]
 ### Added
 - (user-frontend) (api) Add hCaptcha to contact organization form (locals)

@@ -51,9 +51,10 @@ public class EfMatchStatRepository : IMatchStatRepository
 
     public Task<IEnumerable<NotContactedEntry>> FindNonContactedEntries()
     {
-        var result =_context.MatchStats
+        var result = _context.MatchStats
             .Where(matchStat => matchStat.QaState == MatchStatQaState.NotContacted)
-            .Join(_context.Organizations, stat => stat.MatchedOrganizationId, org => org.Id, (stat, org) => new {stat, org})
+            .Join(_context.Organizations, stat => stat.MatchedOrganizationId, org => org.Id,
+                (stat, org) => new { stat, org })
             .GroupBy(res => res.stat.MatchedOrganizationId)
             .Select(group => new NotContactedEntry()
             {
@@ -61,7 +62,8 @@ public class EfMatchStatRepository : IMatchStatRepository
                 NumTotal = group.Count(),
                 NumOpen = group.Count(matchStat => !matchStat.stat.QaResolved),
                 Organization = group.First().org,
-            });
+            })
+            .OrderByDescending(entry => entry.NumOpen);
 
         return Task.FromResult<IEnumerable<NotContactedEntry>>(result.ToList());
     }

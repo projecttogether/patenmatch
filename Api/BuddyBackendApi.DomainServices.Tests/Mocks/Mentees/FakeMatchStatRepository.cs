@@ -60,8 +60,10 @@ public class FakeMatchStatRepository : IMatchStatRepository
                 NumTotal = group.Count(),
                 NumOpen = group.Count(matchStat => !matchStat.QaResolved),
                 Organization = OrganizationTestDataBuilder.Any(),
-            });
-        return Task.FromResult(result);
+            })
+            .OrderByDescending(entry => entry.NumOpen);
+
+        return Task.FromResult<IEnumerable<NotContactedEntry>>(result.ToList());
     }
 
     public async Task Delete(Guid id)
