@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "csv-parser": "^3.0.0",
-    "yargs": "^17.6.0"
+    "yargs": "^17.6.2"
   },
   "devDependencies": {
-    "jest": "^29.2.2"
+    "jest": "^29.4.2"
   }
 }
