@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0-rc2] - 2023-02-14
 ### Added
 - (api) Scale organization logo during upload and convert it to webp
 - (user-frontend) Add hCaptcha section to privacy policy
@@ -14,7 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (api) (user-frontend) (admin-frontend) Update dependencies
 - (api) Fix ordering of non-contacted QA stats
 
-## [2.0.0-rc1]
+### Removed
+- (docs) Remove public api spec and integration example (we no longer maintain it, because integration is not a goal anymore)
+
+## [2.0.0-rc1] - 2023-02-07
 ### Added
 - (user-frontend) (api) Add hCaptcha to contact organization form (locals)
 - (user-frontend) Add custom 404 page
@@ -28,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (api) Add endpoint to contact organization after a successful search
 - (api) Send a confirmation email to the user when contacting the organization
 
-## [1.4.1]
+## [1.4.1] - 2023-01-14
 ### Added
 - (api) Implement token expired error page
 - (user-frontend) Add organization registration page to navbar
@@ -39,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (api) Fix QA emails being sent even if the user has not been matched
 - (user-frontend) Fix word breaks on landing page
 
-## [1.4.0]
+## [1.4.0] - 2022-12-13
 ### Added
 - (user-frontend) Localize footer
 - (api) Implement match score randomization
@@ -50,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (api) Fix normal organizations not being converted correctly to global organizations.
   This has already been fixed manually for existing organizations.
 
-## [1.3.0]
+## [1.3.0] - 2022-12-12
 ### Added
 - (api) Add `/v1/organization/for_privacy_policy` endpoint to query the organizations for the privacy policy list
 - (user-frontend) Implement new user frontend
@@ -116,11 +119,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 First public release
 
 
-[Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc1...HEAD
-[2.0.0-rc1]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha3...v2.0.0-rc1
-[2.0.0-alpha3]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha2...v2.0.0-alpha3
-[2.0.0-alpha2]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-alpha1...v2.0.0-alpha2
-[2.0.0-alpha1]: https://github.com/projecttogether/patenmatch/compare/v1.4.1...v2.0.0-alpha1
+[Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc2...HEAD
+[2.0.0-rc2]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc1...v2.0.0-rc2
+[2.0.0-rc1]: https://github.com/projecttogether/patenmatch/compare/v1.4.1...v2.0.0-rc1
 [1.4.1]: https://github.com/projecttogether/patenmatch/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/projecttogether/patenmatch/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/projecttogether/patenmatch/compare/v1.2.1...v1.3.0
