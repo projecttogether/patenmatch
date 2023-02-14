@@ -1,5 +1,6 @@
 import { Component, Directive, ElementRef, QueryList, ViewChildren, Input, AfterViewInit, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { OrganizationService } from 'src/app/services/organization.service';
@@ -42,11 +43,11 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
   @ViewChild('logoUpload')
   private logoUploadElement!: ElementRef<HTMLInputElement>;
 
-  logoUrl?: string;
+  logoUrl?: SafeUrl|string;
 
   constructor(private targetGroupService: TargetGroupService, private organizationService: OrganizationService,
     private router: Router, private activatedRoute: ActivatedRoute, formBuilder: FormBuilder,
-    private changeDetector: ChangeDetectorRef) {
+    private changeDetector: ChangeDetectorRef, private sanitizer: DomSanitizer) {
 
     this.form = formBuilder.group({
       enabledNewcomer: new FormControl(false, [Validators.required]),
@@ -166,5 +167,14 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
 
   get GloballyActive() {
     return !this.form.controls['address'].enabled;
+  }
+
+  updateLogoPreview() {
+    const blob = this.logoUploadElement.nativeElement.files?.item(0);
+    if (!blob) {
+      return;
+    }
+
+    this.logoUrl = this.sanitizer.bypassSecurityTrustUrl(URL.createObjectURL(blob));
   }
 }

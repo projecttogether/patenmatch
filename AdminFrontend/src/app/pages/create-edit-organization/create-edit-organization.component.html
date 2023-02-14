@@ -31,8 +31,8 @@
   </div>
 
   <div class="form-control">
-    <label class="label"><span class="label-text">Logo</span></label>
-    <input type="file" class="file-input file-input-md w-full max-w-xs" #logoUpload />
+    <label class="label"><span class="label-text">Logo (wird zu 72x72px runterskaliert)</span></label>
+    <input type="file" accept="image/*" class="file-input file-input-md w-full max-w-xs" (change)="updateLogoPreview()" #logoUpload />
     <img *ngIf="logoUrl" class="max-w-sm mt-2" title="Logo Preview" [src]="logoUrl" />
   </div>
 
