@@ -12,39 +12,6 @@ import { getI18nPaths } from "@/getI18nPaths";
 import i18nextConfig from "@/next-i18next.config";
 import { LoadingSpinner } from "@/ui/spinner";
 
-const localsData = [
-  {
-    id: "0",
-    name: "Balu und du",
-    logo_url: "/orgs/1.webp",
-    info_text:
-      "'Balu und du' ist eine bundesweite Patenschaftsorganisation, die sich darauf konzentriert, Grundschulkinder im außerschulischen Bereich zu fördern. Durch persönliche Zugewandtheit und aktive Freizeitgestaltung unterstützen die Paten Kinder dabei, sich in unserer Gesellschaft zu entwickeln und zu lernen, wie man die Herausforderungen des Alltags erfolgreich meistern kann. Mit 'Balu und du' können Sie einen wichtigen Beitrag dazu leisten, Kinder auf ihrem Weg zu einer erfolgreichen Zukunft zu unterstützen. Werden Sie jetzt Pate und helfen Sie einem Kind dabei, sein volles Potenzial zu entfalten.",
-    website_url: "https://www.balu-und-du.de/",
-    address: 10179,
-    target_groups: [0, 2, 4],
-  },
-  {
-    id: "1",
-    name: "biffy berlin",
-    logo_url: "/orgs/2.webp",
-    info_text:
-      "'biffy Berlin' ist eine Patenschaftsorganisation, die Kinder und Jugendliche dabei unterstützt, sich zu selbstbewussten Persönlichkeiten zu entwickeln. Durch Vermittlung von freiwillig engagierten Erwachsenen, die Zeit und Zuwendung schenken, bauen Patenkind und Pate eine lebendige 1-zu-1 Beziehung auf. Unsere Koordinator*innen begleiten die Patenschaften und bieten Workshops, Gruppentreffen und individuelle Beratung an. Werden Sie jetzt Pate bei 'biffy Berlin' und unterstützen Sie Kinder und Jugendliche dabei, ihr volles Potenzial zu entfalten.",
-    website_url: "https://www.biffy-berlin.de/",
-    address: 10179,
-    target_groups: [1, 3, 5],
-  },
-  {
-    id: "2",
-    name: "Bundesarbeitsgemeinschaft Seniorenbüros",
-    logo_url: "/orgs/3.webp",
-    info_text:
-      "Die 'Bundesarbeitsgemeinschaft Seniorenbüros' ist eine Patenschaftsorganisation, die sich auf die Förderung des bürgerschaftlichen Engagements älterer Menschen konzentriert. Durch Vermittlung von Engagement im lokalen Umfeld und die Organisation eigener Projekte, sowie Begleitung und Qualifizierung, schaffen sie angemessene Rahmenbedingungen für Senioren. Werden Sie jetzt Pate und unterstützen Sie ältere Menschen dabei, sich aktiv am gesellschaftlichen Leben zu beteiligen.",
-    website_url: "https://seniorenbueros.org/",
-    address: 12001,
-    target_groups: [1, 2, 3, 4, 5],
-  },
-];
-
 // This code fetches data from an API and displays it in a card format.
 // The user can search for organizations by zip code.
 // The API URL is passed in as a prop.
