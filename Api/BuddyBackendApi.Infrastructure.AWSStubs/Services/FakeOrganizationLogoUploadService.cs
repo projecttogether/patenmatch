@@ -6,19 +6,27 @@ public class FakeOrganizationLogoUploadService : IOrganizationLogoUploadService
 {
     private readonly Dictionary<Guid, MemoryStream> _logos = new();
 
-    public Task UploadLogo(Guid organizationId, Stream data, string contentType)
+    public Task<Guid> UploadLogo(Stream data, string contentType)
     {
+        var logoId = Guid.NewGuid();
+
         var memoryStream = new MemoryStream();
         data.CopyTo(memoryStream);
 
-        _logos[organizationId] = memoryStream;
+        _logos[logoId] = memoryStream;
 
+        return Task.FromResult(logoId);
+    }
+
+    public Task DeleteLogo(Guid logoId)
+    {
+        _logos.Remove(logoId);
         return Task.CompletedTask;
     }
 
-    public string? GetLogoUrl(Guid organizationId)
+    public string? GetLogoUrl(Guid logoId)
     {
-        if (_logos.TryGetValue(organizationId, out var logoStream))
+        if (_logos.TryGetValue(logoId, out var logoStream))
         {
             var logoBase64 = Convert.ToBase64String(logoStream.GetBuffer());
             return "data:image/webp;base64," + logoBase64;

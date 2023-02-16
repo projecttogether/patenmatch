@@ -31,6 +31,7 @@ resource "aws_iam_role" "api-task-role" {
         {
           "Effect": "Allow",
           "Action": [
+            "s3:DeleteObject",
             "s3:PutObject"
           ],
           "Resource": "${aws_s3_bucket.organization-logos.arn}/*"

@@ -20,7 +20,7 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.9")
+                .HasAnnotation("ProductVersion", "6.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -130,15 +130,15 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                     b.Property<bool>("EnabledNewcomer")
                         .HasColumnType("boolean");
 
-                    b.Property<bool>("HasLogo")
-                        .HasColumnType("boolean");
-
                     b.Property<string>("InfoText")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<NpgsqlPoint>("Location")
                         .HasColumnType("point");
+
+                    b.Property<Guid?>("LogoId")
+                        .HasColumnType("uuid");
 
                     b.Property<double>("MaxDistanceKm")
                         .HasColumnType("double precision");
