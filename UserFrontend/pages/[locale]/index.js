@@ -11,6 +11,7 @@ import { Container } from "@/components/Container";
 import { Faq } from "@/components/FAQ";
 import { LogoGrid } from "@/components/LogoGrid";
 import { Modal } from "@/components/Modal";
+import { Progress } from "@/components/Progress";
 import { Section } from "@/components/Section";
 import { getI18nPaths } from "@/getI18nPaths";
 import i18nextConfig from "@/next-i18next.config";
@@ -114,6 +115,11 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
                 <Alert className="mt-8" text={t("language_notice")} />
               )}
             </div>
+          </Section>
+          <div className="h-4" />
+          <Section>
+            <h4 className="text-3xl font-medium">Flow</h4>
+            <Progress className="mt-5" />
           </Section>
           <div className="h-4" />
           <Section>
