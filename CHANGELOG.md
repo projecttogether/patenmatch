@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - (api) Assign organizations a logo UUID to bypass S3's eventual cache consistency
 - (api) Increase logo size to 128x128px
+- (api) Add two weeks max. to organization emails
 
 ## [2.0.0-rc2] - 2023-02-14
 ### Added
