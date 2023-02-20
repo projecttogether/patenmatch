@@ -11,8 +11,8 @@ public class OrganizationService
     private readonly IOrganizationLogoUploadService _organizationLogoUploadService;
     private readonly IImageConvertScaleService _imageConvertScaleService;
 
-    private const int MaxLogoWidth = 72;
-    private const int MaxLogoHeight = 72;
+    private const int MaxLogoWidth = 128;
+    private const int MaxLogoHeight = 128;
 
     public OrganizationService(IOrganizationRepository organizationRepository, IGeoResolveService geoResolveService,
         IOrganizationLogoUploadService organizationLogoUploadService, IImageConvertScaleService imageConvertScaleService)
