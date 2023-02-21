@@ -118,12 +118,9 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
           </Section>
           <div className="h-4" />
           <Section>
-            <h4 className="text-3xl font-medium">Flow</h4>
-            <Progress className="mt-5" />
-          </Section>
-          <div className="h-4" />
-          <Section>
-            <h4 className="text-3xl font-medium">{t("match_query.heading")}</h4>
+            <h2 id="matching" className="text-3xl font-medium">
+              {t("match_query.heading")}
+            </h2>
             <div className="h-4" />
             <ContactForm
               targetGroups={data || targetGroupsFallback}
