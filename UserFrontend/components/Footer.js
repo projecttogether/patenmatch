@@ -13,7 +13,7 @@ export const Footer = () => {
         <h3 className="text-2xl">Patenmatch.de</h3>
         <div className="flex flex-col pt-4 md:flex-row md:space-x-4 md:pt-0 rtl:md:space-x-reverse">
           <StaticI18nLink href="/organizations">
-            {t("footer.register_organization")}
+            {t("menu.register_organization")}
           </StaticI18nLink>
           <StaticI18nLink href="/privacy">
             {t("footer.privacy_policy")}

@@ -52,10 +52,22 @@ const OrganizationPage = ({ API_URL, HCAPTCHA_KEY }) => {
       <Container>
         <div className="mx-auto mt-4 max-w-4xl sm:px-6 lg:max-w-7xl lg:px-8">
           <Section>
-            <h2 className="text-3xl font-bold sm:text-4xl">
+            <h4 className=" text-3xl font-bold sm:text-4xl">
               {t("locals_matching.heading")}
-            </h2>
-            <div className="h-2" />
+            </h4>
+            <div className="h-4" />
+            <p className="text-base leading-8">
+              {t("locals_matching.description")}
+            </p>
+            <div className="h-8" />
+            <h4 className="text-3xl font-bold ">{t("how_works.heading")}</h4>
+            <div className="h-4" />
+            <ol className="list-outside list-decimal text-base leading-7 ltr:ml-4 rtl:mr-4">
+              <li>{t("locals_matching.how_works.1")}</li>
+              <li>{t("locals_matching.how_works.2")}</li>
+              <li>{t("locals_matching.how_works.3")}</li>
+            </ol>
+            <div className="h-6" />
             <OrganizationPageSearch
               onSubmit={(newSearchArgs) => {
                 setSearchArgs(newSearchArgs);

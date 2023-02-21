@@ -54,7 +54,7 @@ export const OrganizationCard = ({ org, ...props }) => {
               className="flex cursor-pointer flex-row items-center space-x-2 hover:text-slate-700"
             >
               <LinkIcon className="h-4 w-4" />
-              <a href={org.website_url}>Webseite</a>
+              <a href={org.website_url}>{t("locals_matching.card.website")}</a>
             </div>
             <div className="flex flex-row items-center space-x-2">
               <MapPinIcon className="h-4 w-4" />
