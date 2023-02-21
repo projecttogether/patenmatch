@@ -19,11 +19,11 @@ export const Navbar = () => {
   const navigation = [
     { name: t("menu.home"), href: "/", current: true },
     {
-      name: t("footer.register_organization"),
+      name: t("menu.register_organization"),
       href: "/organizations",
       current: false,
     },
-    { name: "Locals", href: "/locals", current: false },
+    { name: t("menu.become_local"), href: "/locals", current: false },
   ];
 
   const router = useRouter();
