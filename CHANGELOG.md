@@ -4,9 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0-rc3] - 2023-02-20
 ### Changed
 - (api) Assign organizations a logo UUID to bypass S3's eventual cache consistency
+- (api) Increase logo size to 128x128px
+- (api) Add two weeks max. to organization emails
 
 ## [2.0.0-rc2] - 2023-02-14
 ### Added
