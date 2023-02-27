@@ -29,7 +29,10 @@ export const Navbar = () => {
   const router = useRouter();
 
   return (
-    <Disclosure as="nav" className="bg-slate-200 relative z-10 drop-shadow-md">
+    <Disclosure
+      as="nav"
+      className="relative z-10 bg-white focus:bg-slate-200 focus:drop-shadow-md"
+    >
       {({ open }) => (
         <>
           <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
@@ -62,7 +65,7 @@ export const Navbar = () => {
                           isCurrentPath(router.pathname, item.href)
                             ? "text-slate-900"
                             : "text-slate-600"
-                        } rounded-md px-3 py-2 text-sm  hover:bg-slate-300`}
+                        } rounded-md px-3 py-2 text-sm font-semibold hover:bg-slate-200`}
                         aria-current={
                           isCurrentPath(router.pathname, item.href)
                             ? "page"
