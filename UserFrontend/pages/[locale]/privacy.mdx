@@ -1,11 +1,12 @@
-import { Container } from "../../components/Container"
-import { Section } from "../../components/Section"
-import { PrivacyOrganizationList } from "../../components/PrivacyOrganizationList"
+import { useTranslation } from "next-i18next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-import i18nextConfig from "../../next-i18next.config"
-import { useTranslation } from "next-i18next"
-import { serverSideTranslations } from "next-i18next/serverSideTranslations"
-import { getI18nPaths } from "../../getI18nPaths"
+import { Container } from "../../components/Container";
+import { PrivacyOrganizationList } from "../../components/PrivacyOrganizationList";
+import { Section } from "../../components/Section";
+import { getI18nPaths } from "../../getI18nPaths";
+import i18nextConfig from "../../next-i18next.config";
+import { OptOut } from "@/components/OptOutComponent";
 
 export const getStaticPaths = () => ({
   fallback: false,
@@ -31,7 +32,7 @@ API_URL,
 <Section>
 # Datenschutzerklärung
 
-Letzte Aktualisierung: 08.02.2023
+Letzte Aktualisierung: 27.02.2023
 
 Vielen Dank für den Besuch unserer Website. Der Schutz Ihrer Daten ist uns ein wichtiges Anliegen. Diese Datenschutzerklärung klärt Sie darüber auf, wie wir personenbezogenen Daten verarbeiten und welche Rechte Ihnen zustehen.
 
@@ -394,7 +395,9 @@ Die Datenverarbeitung basiert auf Art. 6(1)(f) der DSGVO: Der Website- oder App-
 
 ### Matomo Analytics
 
-Diese Website verwendet Matomo, eine Open-Source-Software, die selbst gehostet wird, um anonyme Nutzungsstatistiken für diese Website zu sammeln.
+Diese Website verwendet Matomo, eine Open-Source-Software, um anonyme Nutzungsstatistiken für diese Website zu sammeln. Die Matomo Instanz wird von InnoCraft gehostet. "InnoCraft Ltd" ist ein neuseeländisches Unternehmen (NZBN 6106769) mit Hauptsitz in: 7 Waterloo Quay PO625, 6140 Wellington, Neuseeland. Da InnoCraft seinen Sitz außerhalb der EU hat, hat das InnoCraft-Team einen Vertreter in der EU benannt.
+
+<OptOut />
 
 Die Daten werden verwendet, um das Verhalten der Website-Besucher zu analysieren, um mögliche Fallstricke wie nicht gefundene Seiten oder Probleme bei der Indexierung durch Suchmaschinen zu erkennen und um herauszufinden, welche Inhalte am meisten geschätzt werden. Sobald die Daten (Anzahl der Besucher, die eine nicht gefundene Seite erreichen, nur eine Seite ansehen...) verarbeitet sind, erstellt Matomo Berichte für die Website-Besitzer, um Maßnahmen zu ergreifen, z. B. das Layout der Seiten zu ändern, neue Inhalte zu veröffentlichen... usw.
 
