@@ -64,6 +64,16 @@ export const OrganizationContactModal = ({
     if (response.ok != isResponseOk) {
       setIsResponseOk(response.ok);
     }
+
+    _paq?.push([
+      "FormAnalytics::trackFormSubmit",
+      document.getElementById("locals-contact"),
+    ]);
+    _paq?.push([
+      "FormAnalytics::trackFormConversion",
+      document.getElementById("locals-contact"),
+    ]);
+    _paq.push(["trackGoal", 1]);
   };
 
   return (
@@ -129,7 +139,7 @@ export const OrganizationContactModal = ({
               <p className="text-lg font-semibold">
                 {t("locals_matching.sign_up")}
               </p>
-              <form onSubmit={handleSubmit(onSubmit)}>
+              <form id="locals-contact" onSubmit={handleSubmit(onSubmit)}>
                 <div className="grid grid-cols-2 gap-4 pt-4">
                   <div className="col-span-2 md:col-span-1">
                     <Input
