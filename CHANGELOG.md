@@ -4,9 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0-rc4] - 2023-02-28
 ### Changed
 - (api) Sort non-contacted list details view by the match stat date (in descending order)
+- (user-frontend) Add Matamo tracking
 
 ## [2.0.0-rc3] - 2023-02-20
 ### Changed
@@ -129,7 +130,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 First public release
 
 
-[Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc2...HEAD
+[Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc4...HEAD
+[2.0.0-rc4]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc3...v2.0.0-rc4
+[2.0.0-rc3]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc2...v2.0.0-rc3
 [2.0.0-rc2]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc1...v2.0.0-rc2
 [2.0.0-rc1]: https://github.com/projecttogether/patenmatch/compare/v1.4.1...v2.0.0-rc1
 [1.4.1]: https://github.com/projecttogether/patenmatch/compare/v1.4.0...v1.4.1
