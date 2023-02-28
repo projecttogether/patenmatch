@@ -54,6 +54,16 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
       result.ok === true
         ? setSubmissionState("success")
         : setSubmissionState("notsuccess");
+
+      _paq?.push([
+        "FormAnalytics::trackFormSubmit",
+        document.getElementById("newcomer-contact"),
+      ]);
+      _paq?.push([
+        "FormAnalytics::trackFormConversion",
+        document.getElementById("newcomer-contact"),
+      ]);
+      _paq.push(["trackGoal", 3]);
     }
   };
 
@@ -82,7 +92,7 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit}>
+      <form id="newcomer-contact" onSubmit={handleSubmit}>
         <div className="grid grid-cols-4 gap-6">
           <div className="col-span-4 md:col-span-2">
             <label

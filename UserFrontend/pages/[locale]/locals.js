@@ -71,6 +71,15 @@ const OrganizationPage = ({ API_URL, HCAPTCHA_KEY }) => {
             <OrganizationPageSearch
               onSubmit={(newSearchArgs) => {
                 setSearchArgs(newSearchArgs);
+                _paq?.push([
+                  "FormAnalytics::trackFormSubmit",
+                  document.getElementById("locals-search"),
+                ]);
+                _paq?.push([
+                  "FormAnalytics::trackFormConversion",
+                  document.getElementById("locals-search"),
+                ]);
+                _paq.push(["trackGoal", 2]);
               }}
               API_URL={API_URL}
             />
