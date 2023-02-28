@@ -71,6 +71,7 @@
   },
   "menu": {
     "home": "Home",
+    "find_local": "Find a local",
     "register_organization": "Register organization",
     "become_local": "Become a local"
   },

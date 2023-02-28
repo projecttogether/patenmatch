@@ -71,6 +71,7 @@
   },
   "menu": {
     "home": "Start",
+    "find_local": "Pat:in finden",
     "register_organization": "Organisation registrieren",
     "become_local": "Pat:in werden"
   },
