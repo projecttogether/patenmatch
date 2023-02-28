@@ -30,15 +30,17 @@ export const OrganizationCard = ({ org, ...props }) => {
       <div className="grid grid-cols-8 gap-1 lg:gap-8">
         <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1 relative z-0">
           {org.logo_url ? (
-            <img
+            <Image
               src={org.logo_url}
-              alt="Logo"
+              alt={`${org.name} Logo`}
               layout="responsive"
               className="h-full w-full object-contain object-left"
+              unoptimized
             />
           ) : (
             <Image
               src="/logo_patenmatch_text.png"
+              alt="Patenmatch Logo"
               layout="fill"
               objectFit="contain"
               unoptimized

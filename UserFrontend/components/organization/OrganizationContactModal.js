@@ -73,15 +73,17 @@ export const OrganizationContactModal = ({
           <div className="mt-4 grid grid-cols-12">
             <div className="col-span-8 h-20 w-20 p-1 md:col-span-2 relative">
               {org.logo_url ? (
-                <img
+                <Image
                   src={org.logo_url}
-                  alt="Logo"
+                  alt={`${org.name} Logo`}
                   layout="responsive"
                   className="h-full w-full object-contain object-left"
+                  unoptimized
                 />
               ) : (
                 <Image
                   src="/logo_patenmatch_text.png"
+                  alt="Patenmatch Logo"
                   layout="fill"
                   objectFit="contain"
                   unoptimized
