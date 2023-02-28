@@ -76,7 +76,8 @@ export const OrganizationContactModal = ({
                 <Image
                   src={org.logo_url}
                   alt={`${org.name} Logo`}
-                  layout="responsive"
+                  width={128}
+                  height={128}
                   className="h-full w-full object-contain object-left"
                   unoptimized
                 />

@@ -33,8 +33,9 @@ export const OrganizationCard = ({ org, ...props }) => {
             <Image
               src={org.logo_url}
               alt={`${org.name} Logo`}
-              layout="responsive"
               className="h-full w-full object-contain object-left"
+              width={128}
+              height={128}
               unoptimized
             />
           ) : (
