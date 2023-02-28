@@ -6,6 +6,7 @@ import { useTranslation } from "next-i18next";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { MenuLink } from "@/components/StaticI18nLink";
 import { BurgerMenuIcon, PatenmatchLogo, XIcon } from "@/ui/icon";
+import { SmallContainer } from "@/components/Container";
 
 const isCurrentPath = (routerPath, menuItemPath) => {
   return (
@@ -35,7 +36,7 @@ export const Navbar = () => {
     >
       {({ open }) => (
         <>
-          <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+          <SmallContainer>
             <div className="relative flex h-16 items-center justify-between rtl:flex-row-reverse">
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
                 {/* Mobile menu button*/}
@@ -82,7 +83,7 @@ export const Navbar = () => {
                 <LanguageMenu />
               </div>
             </div>
-          </div>
+          </SmallContainer>
 
           <Disclosure.Panel className="sm:hidden">
             <div className="space-y-1 px-2 pt-2 pb-3">

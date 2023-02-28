@@ -4,20 +4,21 @@ import { useTranslation } from "next-i18next";
 
 import { StaticI18nLink } from "@/components/StaticI18nLink";
 import { PatenmatchLogo } from "@/ui/logo";
+import { SmallContainer } from "@/components/Container";
 
 export const Footer = () => {
   const { t } = useTranslation("common");
 
   return (
     <footer className="mx-auto w-full max-w-7xl pb-16">
-      <div className="flex grow flex-col justify-between pb-8 md:flex-row">
-        <div className="flex items-center space-x-2 rounded-lg">
+      <SmallContainer className="flex w-full flex-col items-start justify-between py-4 lg:flex-row">
+        <div className="flex items-center space-x-2">
           <PatenmatchLogo className="h-5 w-5" />
           <h3 className="select-none text-2xl font-semibold text-slate-500">
             Patenmatch.de
           </h3>
         </div>
-        <div className="flex flex-col pt-4 font-medium md:flex-row md:space-x-8 md:pt-0 rtl:md:space-x-reverse">
+        <div className="flex flex-col pt-4 font-medium lg:flex-row lg:space-x-8 lg:pt-0 rtl:lg:space-x-reverse">
           <StaticI18nLink href="/organizations">
             {t("menu.register_organization")}
           </StaticI18nLink>
@@ -28,9 +29,9 @@ export const Footer = () => {
             {t("footer.legal_notice")}
           </Link>
         </div>
-      </div>
+      </SmallContainer>
       <hr />
-      <div className="pt-8 text-sm text-gray-600 md:max-w-md">
+      <SmallContainer className="py-4 text-sm text-gray-600 ">
         <p>
           {t("footer.provided_by1")}&nbsp;
           <Link href="https://projecttogether.org/">
@@ -40,7 +41,7 @@ export const Footer = () => {
           </Link>
           . {t("footer.provided_by2")}
         </p>
-      </div>
+      </SmallContainer>
     </footer>
   );
 };

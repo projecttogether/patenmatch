@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { clsx } from "clsx";
 
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -96,5 +97,14 @@ export const ContainerTest = ({
         <Footer />
       </div>
     </>
+  );
+};
+
+export const SmallContainer = ({ className, ...props }) => {
+  return (
+    <div
+      className={clsx("mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", className)}
+      {...props}
+    />
   );
 };

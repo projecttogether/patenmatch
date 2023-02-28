@@ -1,12 +1,14 @@
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-import { ContainerTest } from "@/components/Container";
-import { LogoGrid, NewLogoGrid } from "@/components/LogoGrid";
+import { ContainerTest, SmallContainer } from "@/components/Container";
+import { LogoGrid } from "@/components/LogoGrid";
 import { Steps } from "@/components/Steps";
 import { getI18nPaths } from "@/getI18nPaths";
 import i18nextConfig from "@/next-i18next.config";
 import { CheckIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
+import Image from "next/image";
+import backgroundImage from "@/public/background.jpg";
 
 const Test = () => {
   const { t, i18n } = useTranslation("common");
@@ -143,17 +145,17 @@ const Test = () => {
           <h2 className="text-lg font-semibold leading-8 text-slate-900">
             Trusted by the world’s most innovative teams
           </h2>
-          <NewLogoGrid
+          {/* <LogoGrid
             logoPaths={[
               "/orgs/1.webp",
               "/orgs/2.webp",
               "/orgs/3.webp",
-              "/orgs/4.jpg",
+              "/orgs/4.webp",
               "/orgs/5.webp",
               "/orgs/6.webp",
             ]}
             className="mx-24 mt-6"
-          />
+          /> */}
         </div>
         {/* EXPLANATION SECTION */}
         <div className="rounded-lg bg-sky-700 py-12">
@@ -328,6 +330,38 @@ const Test = () => {
 
         <div className="h-48" />
       </ContainerTest>
+      <section id="schedule" aria-label="Schedule" className="py-20 sm:py-32">
+        <SmallContainer className="relative z-10">
+          <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-4xl lg:pr-24">
+            <h2 className="font-display text-4xl font-medium tracking-tighter text-blue-600 sm:text-5xl">
+              Our three day schedule is jam-packed with brilliant, creative,
+              evil geniuses.
+            </h2>
+            <p className="font-display mt-4 text-2xl tracking-tight text-blue-900">
+              The worst people in our industry giving the best talks you’ve ever
+              seen. Nothing will be recorded and every attendee has to sign an
+              NDA to watch the talks.
+            </p>
+          </div>
+        </SmallContainer>
+        <div className="relative mt-14 sm:mt-24">
+          <div className="absolute inset-x-0 -top-40 -bottom-32 overflow-hidden bg-indigo-50">
+            <Image
+              className="absolute left-full top-0 -translate-x-1/2 sm:left-1/2 sm:translate-y-[-15%] sm:translate-x-[-20%] md:translate-x-0 lg:translate-x-[5%] lg:translate-y-[4%] xl:translate-y-[-8%] xl:translate-x-[27%]"
+              src={backgroundImage}
+              alt=""
+              width={918}
+              height={1495}
+              unoptimized
+            />
+            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white" />
+          </div>
+          <SmallContainer className="relative">
+            <div className="w-full">Test</div>
+          </SmallContainer>
+        </div>
+      </section>
     </main>
   );
 };

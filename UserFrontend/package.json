@@ -22,6 +22,7 @@
     "@next/mdx": "^12.3.1",
     "@tailwindcss/forms": "^0.5.3",
     "@tremor/react": "^1.6.1",
+    "clsx": "^1.2.1",
     "i18next": "^21.10.0",
     "i18next-browser-languagedetector": "^6.1.8",
     "next": "12.3.1",
