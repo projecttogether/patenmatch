@@ -26,7 +26,11 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
   });
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form
+      id="locals-search"
+      data-matomo-form-id="locals-search"
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <div className="grid grid-cols-12 gap-3">
         <div className="col-span-12 md:col-span-5">
           <Input
