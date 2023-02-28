@@ -50,7 +50,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
         setData(data);
         setLoading(false);
       });
-  }, [i18n.language]);
+  }, [i18n.language, API_URL]);
 
   let faq_list = {
     [t("faq_1.question")]: [
