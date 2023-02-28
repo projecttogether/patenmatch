@@ -3,11 +3,11 @@ using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.ApplicationServices.Tests.Mocks;
-using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.DomainServices.Services.Mentees;
-using BuddyBackendApi.DomainServices.Tests.Fixtures;
-using BuddyBackendApi.DomainServices.Tests.Mocks.Mentees;
+using Patenmatch.Domain.Model.Mentees;
+using Patenmatch.Domain.Services;
+using Patenmatch.Domain.Services.Mentees;
+using Patenmatch.Domain.Tests.Fixtures;
+using Patenmatch.Domain.Tests.Mocks.Mentees;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;

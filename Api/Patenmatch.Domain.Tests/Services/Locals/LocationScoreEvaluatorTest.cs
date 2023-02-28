@@ -1,0 +1,60 @@
+using System.Collections.Generic;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Model.Locals;
+using Patenmatch.Domain.Services.Locals;
+using Patenmatch.Domain.Tests.Fixtures;
+using Xunit;
+
+namespace BuddyBackendApi.DomainServices.Tests.Services.Locals;
+
+public class LocationScoreEvaluatorTest
+{
+    private static Organization NewOrganization(GeoPosition location)
+    {
+        var organization = OrganizationTestDataBuilder.Any();
+        organization.ChangeLocation(location, "00000",50);
+        return organization;
+    }
+
+    private static SearchQuery NewMatchQuery(GeoPosition location)
+    {
+        return new SearchQuery(location, new List<TargetGroup>() { TargetGroup.Families });
+    }
+
+    [Theory]
+    [InlineData(0, 0, 10, 10)]
+    [InlineData(-10, -10, 10, 10)]
+    [InlineData(-10, -10, 100, 100)]
+    [InlineData(-100, -100, 300, 300)]
+    public void ShouldEvaluateBetweenZeroAndOne(double lat1, double lon1, double lat2, double lon2)
+    {
+        var evaluator = new LocationScoreEvaluator(100);
+        var score = evaluator.Evaluate(NewMatchQuery(new GeoPosition(lat1, lon1)),
+            NewOrganization(new GeoPosition(lat2, lon2)));
+
+        Assert.True(score >= 0.0);
+        Assert.True(score <= 1.0);
+    }
+
+    [Fact]
+    public void ShouldEvaluateZeroForVeryHighDistance()
+    {
+        var evaluator = new LocationScoreEvaluator(100);
+        var score = evaluator.Evaluate(NewMatchQuery(new GeoPosition(10, 10)),
+            NewOrganization(new GeoPosition(200, 200)));
+
+        Assert.Equal(0.0, score);
+    }
+
+    [Fact]
+    public void ShouldEvaluateHigherScoreForLowerDistance()
+    {
+        var evaluator = new LocationScoreEvaluator(1000);
+        var scoreHigh = evaluator.Evaluate(NewMatchQuery(new GeoPosition(20, 20)),
+            NewOrganization(new GeoPosition(21, 21)));
+        var scoreLow = evaluator.Evaluate(NewMatchQuery(new GeoPosition(10, 10)),
+            NewOrganization(new GeoPosition(22, 22)));
+
+        Assert.True(scoreHigh > scoreLow);
+    }
+}

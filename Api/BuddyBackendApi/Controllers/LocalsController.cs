@@ -1,11 +1,11 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.ApplicationServices.Services.Locals;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Repositories;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Repositories;
 
 namespace BuddyBackendApi.Controllers;
 

@@ -1,5 +1,5 @@
-using BuddyBackendApi.DomainModel.Locals;
-using BuddyBackendApi.DomainServices.Repositories.Locals;
+using Patenmatch.Domain.Model.Locals;
+using Patenmatch.Domain.Repositories.Locals;
 
 namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories.Locals;
 

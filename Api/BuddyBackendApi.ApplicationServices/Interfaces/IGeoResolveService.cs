@@ -1,4 +1,4 @@
-using BuddyBackendApi.DomainModel;
+using Patenmatch.Domain.Model;
 
 namespace BuddyBackendApi.ApplicationServices.Interfaces;
 

@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Tests.Mocks;
 using BuddyBackendApi.Infrastructure.AWSStubs.Services;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Tests.Mocks;
 using Patenmatch.Infrastructure.ImageSharp;
 using Xunit;
 

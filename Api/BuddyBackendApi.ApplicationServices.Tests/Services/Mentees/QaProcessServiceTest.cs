@@ -4,12 +4,12 @@ using System.Threading.Tasks;
 using BuddyBackendApi.ApplicationServices.Services;
 using BuddyBackendApi.ApplicationServices.Services.Mentees;
 using BuddyBackendApi.ApplicationServices.Tests.Mocks;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Tests.Fixtures;
-using BuddyBackendApi.DomainServices.Tests.Mocks;
-using BuddyBackendApi.DomainServices.Tests.Mocks.Mentees;
 using Microsoft.Extensions.Logging;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Model.Mentees;
+using Patenmatch.Domain.Tests.Fixtures;
+using Patenmatch.Domain.Tests.Mocks;
+using Patenmatch.Domain.Tests.Mocks.Mentees;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;

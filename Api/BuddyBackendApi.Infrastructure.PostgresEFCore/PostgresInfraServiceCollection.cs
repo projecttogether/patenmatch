@@ -1,10 +1,11 @@
-using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.DomainServices.Repositories.Locals;
-using BuddyBackendApi.DomainServices.Repositories.Mentees;
 using BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories;
 using BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories.Locals;
+using BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories.Mentees;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Patenmatch.Domain.Repositories;
+using Patenmatch.Domain.Repositories.Locals;
+using Patenmatch.Domain.Repositories.Mentees;
 
 namespace BuddyBackendApi.Infrastructure.PostgresEFCore;
 

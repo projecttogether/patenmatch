@@ -1,13 +1,12 @@
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services.Locals;
 using BuddyBackendApi.ApplicationServices.Tests.Mocks;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Tests.Fixtures;
-using BuddyBackendApi.DomainServices.Tests.Mocks;
-using BuddyBackendApi.DomainServices.Tests.Mocks.Locals;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Tests.Fixtures;
+using Patenmatch.Domain.Tests.Mocks;
+using Patenmatch.Domain.Tests.Mocks.Locals;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services.Locals;

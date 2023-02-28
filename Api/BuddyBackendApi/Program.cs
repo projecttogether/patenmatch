@@ -3,9 +3,6 @@ using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services;
 using ApplicationServicesLocals = BuddyBackendApi.ApplicationServices.Services.Locals;
 using ApplicationServicesMentees = BuddyBackendApi.ApplicationServices.Services.Mentees;
-using BuddyBackendApi.DomainServices.Services;
-using DomainServicesMentees = BuddyBackendApi.DomainServices.Services.Mentees;
-using DomainServicesLocals = BuddyBackendApi.DomainServices.Services.Locals;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.AWSStubs.Services;
@@ -14,8 +11,13 @@ using BuddyBackendApi.Infrastructure.I18n.Services;
 using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
 using BuddyBackendApi.Infrastructure.PostgresEFCore;
 using BuddyBackendApi.Services;
+using DomainModelMentees = Patenmatch.Domain.Model.Mentees;
+using DomainModelLocals = Patenmatch.Domain.Model.Locals;
+using DomainServicesMentees = Patenmatch.Domain.Services.Mentees;
+using DomainServicesLocals = Patenmatch.Domain.Services.Locals;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Patenmatch.Domain.Services;
 using Patenmatch.Infrastructure.HCaptcha;
 using Patenmatch.Infrastructure.ImageSharp;
 
@@ -72,13 +74,13 @@ builder.Services.AddScoped<ApplicationServicesLocals.OrganizationContactService>
 
 // Add domain services
 // Setup score evaluators
-var menteeScoreEvaluatorService = new MatchScoreEvaluatorService<BuddyBackendApi.DomainModel.Mentees.MatchQuery>();
+var menteeScoreEvaluatorService = new MatchScoreEvaluatorService<DomainModelMentees.MatchQuery>();
 menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.CapacityScoreEvaluator(), 2);
 menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.LocationScoreEvaluator(40), 3.5);
 menteeScoreEvaluatorService.AddEvaluator(new DomainServicesMentees.RandomScoreEvaluator(), 5.5); // this is also dependent on the capacity, so this needs to be higher than the capacity
 builder.Services.AddSingleton(menteeScoreEvaluatorService);
 
-var localsScoreEvaluatorService = new MatchScoreEvaluatorService<BuddyBackendApi.DomainModel.Locals.SearchQuery>();
+var localsScoreEvaluatorService = new MatchScoreEvaluatorService<DomainModelLocals.SearchQuery>();
 localsScoreEvaluatorService.AddEvaluator(new DomainServicesLocals.LocationScoreEvaluator(100), 1);
 builder.Services.AddSingleton(localsScoreEvaluatorService);
 

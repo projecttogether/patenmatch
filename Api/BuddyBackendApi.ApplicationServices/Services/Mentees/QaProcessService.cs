@@ -1,8 +1,8 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.DomainServices.Repositories.Mentees;
 using Microsoft.Extensions.Logging;
+using Patenmatch.Domain.Model.Mentees;
+using Patenmatch.Domain.Repositories;
+using Patenmatch.Domain.Repositories.Mentees;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 

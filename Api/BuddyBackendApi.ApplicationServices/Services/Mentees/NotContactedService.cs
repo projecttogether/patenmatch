@@ -1,5 +1,5 @@
-using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Repositories.Mentees;
+using Patenmatch.Domain.Model.Mentees;
+using Patenmatch.Domain.Repositories.Mentees;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 

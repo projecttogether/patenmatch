@@ -1,8 +1,7 @@
 using System;
 using BuddyBackendApi.ApplicationServices.Services;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Tests.Fixtures;
+using Patenmatch.Domain.Model.Mentees;
+using Patenmatch.Domain.Tests.Fixtures;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services;

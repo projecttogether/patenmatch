@@ -8,7 +8,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj" />
-      <ProjectReference Include="..\BuddyBackendApi.DomainModel\BuddyBackendApi.DomainModel.csproj" />
     </ItemGroup>
 
     <ItemGroup>

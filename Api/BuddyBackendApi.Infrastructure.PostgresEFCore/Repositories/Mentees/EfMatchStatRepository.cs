@@ -1,7 +1,7 @@
-using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Repositories.Mentees;
+using Patenmatch.Domain.Model.Mentees;
+using Patenmatch.Domain.Repositories.Mentees;
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories;
+namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories.Mentees;
 
 public class EfMatchStatRepository : IMatchStatRepository
 {

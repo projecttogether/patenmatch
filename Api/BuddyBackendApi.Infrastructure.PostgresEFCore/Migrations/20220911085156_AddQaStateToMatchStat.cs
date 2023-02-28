@@ -1,5 +1,5 @@
-﻿using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Mentees;
+﻿using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Model.Mentees;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable

@@ -1,7 +1,7 @@
 using System.Web;
 using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Mentees;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Model.Mentees;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Mentees;
 

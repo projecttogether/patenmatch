@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using BuddyBackendApi.ApplicationServices.Services.Mentees;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Mentees;
-using BuddyBackendApi.DomainServices.Services;
-using BuddyBackendApi.DomainServices.Services.Mentees;
-using BuddyBackendApi.DomainServices.Tests.Fixtures;
-using BuddyBackendApi.DomainServices.Tests.Mocks;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Model.Mentees;
+using Patenmatch.Domain.Services;
+using Patenmatch.Domain.Services.Mentees;
+using Patenmatch.Domain.Tests.Fixtures;
+using Patenmatch.Domain.Tests.Mocks;
 using Xunit;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Services.Mentees;

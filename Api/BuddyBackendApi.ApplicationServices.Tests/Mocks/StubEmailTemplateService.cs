@@ -1,7 +1,7 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.ApplicationServices.Services.Locals;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Mentees;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Model.Mentees;
 
 namespace BuddyBackendApi.ApplicationServices.Tests.Mocks;
 

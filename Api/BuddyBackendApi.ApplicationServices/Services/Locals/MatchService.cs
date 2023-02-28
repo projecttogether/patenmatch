@@ -1,8 +1,8 @@
 using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainModel.Locals;
-using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.DomainServices.Services;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Model.Locals;
+using Patenmatch.Domain.Repositories;
+using Patenmatch.Domain.Services;
 
 namespace BuddyBackendApi.ApplicationServices.Services.Locals;
 

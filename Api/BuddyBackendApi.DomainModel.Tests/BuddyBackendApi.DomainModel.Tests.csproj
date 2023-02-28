@@ -20,8 +20,4 @@
         </PackageReference>
     </ItemGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\BuddyBackendApi.DomainModel\BuddyBackendApi.DomainModel.csproj" />
-    </ItemGroup>
-
 </Project>
