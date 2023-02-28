@@ -1,5 +1,5 @@
 using System.Text;
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 using BuddyBackendApi.Infrastructure.AWSStubs.Services;
 using Microsoft.AspNetCore.Mvc;
 using Patenmatch.Domain.Model;

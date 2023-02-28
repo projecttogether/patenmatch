@@ -1,5 +1,5 @@
-using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.ApplicationServices.Services.Locals;
+using Patenmatch.Application.Interfaces;
+using Patenmatch.Application.Services.Locals;
 using Patenmatch.Domain.Model;
 using Patenmatch.Domain.Model.Mentees;
 

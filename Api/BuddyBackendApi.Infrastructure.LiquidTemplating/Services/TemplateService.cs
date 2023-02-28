@@ -1,7 +1,7 @@
 using System.Dynamic;
 using System.Reflection;
 using System.Text.Encodings.Web;
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 using Fluid;
 using Fluid.Values;
 using Microsoft.AspNetCore.Razor.TagHelpers;

@@ -1,4 +1,4 @@
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 
 namespace BuddyBackendApi.Services;
 

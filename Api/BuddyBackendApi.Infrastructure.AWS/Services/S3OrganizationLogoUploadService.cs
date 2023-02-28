@@ -1,7 +1,7 @@
 using Amazon;
 using Amazon.S3;
 using Amazon.S3.Model;
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 
 namespace BuddyBackendApi.Infrastructure.AWS.Services;
 

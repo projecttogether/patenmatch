@@ -1,5 +1,5 @@
 using System.Reflection;
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 using I18Next.Net;
 using I18Next.Net.Backends;
 using I18Next.Net.Plugins;

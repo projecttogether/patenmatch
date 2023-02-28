@@ -7,7 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj" />
+      <ProjectReference Include="..\Patenmatch.Application\Patenmatch.Application.csproj" />
       <ProjectReference Include="..\Patenmatch.Domain\Patenmatch.Domain.csproj" />
     </ItemGroup>
 

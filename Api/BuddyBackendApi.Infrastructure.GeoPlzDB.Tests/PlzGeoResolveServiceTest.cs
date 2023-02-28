@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
-using BuddyBackendApi.ApplicationServices.Interfaces;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
+using Patenmatch.Application.Interfaces;
 using Xunit;
 
 namespace BuddyBackendApi.Infrastructure.GeoPlzDB.Tests;

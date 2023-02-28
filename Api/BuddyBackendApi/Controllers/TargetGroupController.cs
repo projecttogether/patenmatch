@@ -1,4 +1,4 @@
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Patenmatch.Domain.Model;

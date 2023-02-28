@@ -1,6 +1,6 @@
-using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.ApplicationServices.Services;
-using BuddyBackendApi.ApplicationServices.Services.Locals;
+using Patenmatch.Application.Interfaces;
+using Patenmatch.Application.Services;
+using Patenmatch.Application.Services.Locals;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;

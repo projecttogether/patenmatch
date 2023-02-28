@@ -1,8 +1,8 @@
 using BuddyBackendApi;
-using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.ApplicationServices.Services;
-using ApplicationServicesLocals = BuddyBackendApi.ApplicationServices.Services.Locals;
-using ApplicationServicesMentees = BuddyBackendApi.ApplicationServices.Services.Mentees;
+using Patenmatch.Application.Interfaces;
+using Patenmatch.Application.Services;
+using ApplicationServicesLocals = Patenmatch.Application.Services.Locals;
+using ApplicationServicesMentees = Patenmatch.Application.Services.Mentees;
 using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.AWSStubs.Services;

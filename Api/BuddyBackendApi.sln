@@ -16,9 +16,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastruct
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.LiquidTemplating", "BuddyBackendApi.Infrastructure.LiquidTemplating\BuddyBackendApi.Infrastructure.LiquidTemplating.csproj", "{3A2B6487-15DD-47E6-B3B4-5549C345A8AF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.ApplicationServices", "BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj", "{FF1D3938-FBE1-46B7-9D34-B10F2838A393}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Application", "Patenmatch.Application\Patenmatch.Application.csproj", "{FF1D3938-FBE1-46B7-9D34-B10F2838A393}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.ApplicationServices.Tests", "BuddyBackendApi.ApplicationServices.Tests\BuddyBackendApi.ApplicationServices.Tests.csproj", "{CB785541-DBFD-4CDB-AA3D-D7D2913B5596}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Application.Tests", "Patenmatch.Application.Tests\Patenmatch.Application.Tests.csproj", "{CB785541-DBFD-4CDB-AA3D-D7D2913B5596}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.I18n", "BuddyBackendApi.Infrastructure.I18n\BuddyBackendApi.Infrastructure.I18n.csproj", "{2A9AD9DA-0D9F-40FC-A66F-CA6D7DD2B051}"
 EndProject
