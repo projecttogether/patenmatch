@@ -15,6 +15,12 @@ import { Progress } from "@/components/Progress";
 import { Section } from "@/components/Section";
 import { getI18nPaths } from "@/getI18nPaths";
 import i18nextConfig from "@/next-i18next.config";
+import logoGridImage1 from "@/public/orgs/1.webp";
+import logoGridImage2 from "@/public/orgs/2.webp";
+import logoGridImage3 from "@/public/orgs/3.webp";
+import logoGridImage4 from "@/public/orgs/4.webp";
+import logoGridImage5 from "@/public/orgs/5.webp";
+import logoGridImage6 from "@/public/orgs/6.webp";
 
 const HeroImage = ({ children }) => {
   return (
@@ -45,16 +51,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
         setData(data);
         setLoading(false);
       });
-  }, [i18n.language]);
-
-  const logoPaths = [
-    "/orgs/1.webp",
-    "/orgs/2.webp",
-    "/orgs/3.webp",
-    "/orgs/4.jpg",
-    "/orgs/5.webp",
-    "/orgs/6.webp",
-  ];
+  }, [i18n.language, API_URL]);
 
   let faq_list = {
     [t("faq_1.question")]: [
@@ -143,7 +140,16 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
               {t("tandem_organizations_section.header")}
             </h4>
             <div className="h-4" />
-            <LogoGrid logoPaths={logoPaths} />
+            <LogoGrid
+              logoPaths={[
+                logoGridImage1,
+                logoGridImage2,
+                logoGridImage3,
+                logoGridImage4,
+                logoGridImage5,
+                logoGridImage6,
+              ]}
+            />
             <p className="text-base">
               {t("tandem_organizations_section.more")}
             </p>

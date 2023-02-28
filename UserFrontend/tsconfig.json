@@ -21,7 +21,8 @@
       "@/pages/*": ["pages/*"],
       "@/ui/*": ["ui/*"],
       "@/hooks/*": ["hooks/*"],
-      "@/styles/*": ["styles/*"]
+      "@/styles/*": ["styles/*"],
+      "@/public/*": ["public/*"]
     }
   },
   "include": [
