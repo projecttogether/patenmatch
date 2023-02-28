@@ -1,11 +1,12 @@
-import { Container } from "../../components/Container"
-import { Section } from "../../components/Section"
-import { PrivacyOrganizationList } from "../../components/PrivacyOrganizationList"
+import { useTranslation } from "next-i18next";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-import i18nextConfig from "../../next-i18next.config"
-import { useTranslation } from "next-i18next"
-import { serverSideTranslations } from "next-i18next/serverSideTranslations"
-import { getI18nPaths } from "../../getI18nPaths"
+import { Container } from "../../components/Container";
+import { PrivacyOrganizationList } from "../../components/PrivacyOrganizationList";
+import { Section } from "../../components/Section";
+import { getI18nPaths } from "../../getI18nPaths";
+import i18nextConfig from "../../next-i18next.config";
+import { OptOut } from "@/components/OptOut";
 
 export const getStaticPaths = () => ({
   fallback: false,
@@ -31,7 +32,7 @@ API_URL,
 <Section>
 # Datenschutzerklärung
 
-Letzte Aktualisierung: 08.02.2023
+Letzte Aktualisierung: 27.02.2023
 
 Vielen Dank für den Besuch unserer Website. Der Schutz Ihrer Daten ist uns ein wichtiges Anliegen. Diese Datenschutzerklärung klärt Sie darüber auf, wie wir personenbezogenen Daten verarbeiten und welche Rechte Ihnen zustehen.
 
@@ -391,6 +392,39 @@ Jede:r Nutzer:in kann jederzeit per Mail an info@projecttogether.org der Verarbe
 Wir nutzen den hCaptcha Anti-Bot-Service (im Folgenden "hCaptcha") auf unserer Website. Dieser Service wird von Intuition Machines, Inc., einer US-amerikanischen Corporation aus Delaware ("IMI") bereitgestellt. hCaptcha dient dazu, zu überprüfen, ob die auf unserer Website eingegebenen Daten (wie z.B. auf einer Anmeldeseite oder einem Kontaktformular) von einem Menschen oder von einem automatisierten Programm eingegeben wurden. Hierfür analysiert hCaptcha das Verhalten des Website- oder App-Besuchers anhand verschiedener Merkmale. Diese Analyse beginnt automatisch, sobald der Website- oder App-Besucher einen Teil der Website oder App mit hCaptcha aufruft. Hierbei werden verschiedene Informationen von hCaptcha bewertet (z.B. IP-Adresse, wie lange der Besucher auf der Website oder App ist, oder Mausbewegungen des Benutzers). Die während der Analyse gesammelten Daten werden an IMI weitergeleitet.
 
 Die Datenverarbeitung basiert auf Art. 6(1)(f) der DSGVO: Der Website- oder App-Betreiber hat ein berechtigtes Interesse daran, seine Website vor missbräuchlichem automatisierten Crawlen und Spam zu schützen. IMI agiert als "Datenverarbeiter" im Auftrag seiner Kunden gemäß DSGVO und als "Dienstleister" im Sinne des California Consumer Privacy Act (CCPA). Weitere Informationen zu hCaptcha und der Datenschutzrichtlinie und Nutzungsbedingungen von IMI finden Sie unter den folgenden Links: [https://www.hcaptcha.com/privacy](https://www.hcaptcha.com/privacy) und [https://www.hcaptcha.com/terms](https://www.hcaptcha.com/terms).
+
+### Matomo Analytics
+
+Diese Website verwendet Matomo, eine Open-Source-Software, um anonyme Nutzungsstatistiken für diese Website zu sammeln. Die Matomo Instanz wird von InnoCraft gehostet. "InnoCraft Ltd" ist ein neuseeländisches Unternehmen (NZBN 6106769) mit Hauptsitz in: 7 Waterloo Quay PO625, 6140 Wellington, Neuseeland. Da InnoCraft seinen Sitz außerhalb der EU hat, hat das InnoCraft-Team einen Vertreter in der EU benannt.
+
+<OptOut />
+
+Die Daten werden verwendet, um das Verhalten der Website-Besucher zu analysieren, um mögliche Fallstricke wie nicht gefundene Seiten oder Probleme bei der Indexierung durch Suchmaschinen zu erkennen und um herauszufinden, welche Inhalte am meisten geschätzt werden. Sobald die Daten (Anzahl der Besucher, die eine nicht gefundene Seite erreichen, nur eine Seite ansehen...) verarbeitet sind, erstellt Matomo Berichte für die Website-Besitzer, um Maßnahmen zu ergreifen, z. B. das Layout der Seiten zu ändern, neue Inhalte zu veröffentlichen... usw.
+
+Matomo verarbeitet die folgenden Daten:
+
+- Anonymisierte IP-Adresse durch Entfernen der letzten 2 Bytes (also 198.51.0.0 statt 198.51.100.54)
+- Pseudo-anonymisierter Standort des Nutzers (generiert aus der anonymisierten IP-Adresse)
+- Datum und Uhrzeit
+- Titel der aufgerufenen Seite
+- URL der aufgerufenen Seite
+- URL der Seite, die vor der aktuellen Seite aufgerufen wurde (falls die Seite dies zulässt)
+- Bildschirmauflösung
+- Zeit in der lokalen Zeitzone
+- Dateien, die angeklickt und heruntergeladen wurden
+- Link-Klicks zu einer externen Domain
+- Zeit der Seitengenerierung
+- Land, Region, Stadt (niedrige Auflösung auf Basis der IP-Adresse)
+- Hauptsprache des Browsers
+- User Agent des Browsers
+
+#### Die berechtigten Interessen
+
+Die Verarbeitung personenbezogener Daten erfolgt auf der Grundlage berechtigter Interessen.
+
+Die Verarbeitung Ihrer personenbezogenen Daten, wie z. B. URL der aufgerufenen Seite, hilft uns zu erkennen, was auf unserer Website funktioniert und was nicht. So können wir beispielsweise feststellen, ob die Art und Weise, wie wir kommunizieren, ansprechend ist oder nicht, und wie wir die Struktur der Website besser gestalten können. Unser Team profitiert von der Verarbeitung Ihrer personenbezogenen Daten und ist direkt auf der Website tätig. Durch die Verarbeitung Ihrer persönlichen Daten können Sie von einer immer besser werdenden Website profitieren.
+
+Ohne diese Daten wären wir nicht in der Lage, Ihnen den Service zu bieten, den wir Ihnen derzeit anbieten. Ihre Daten werden nur verwendet, um die Benutzererfahrung auf unserer Website zu verbessern und Ihnen zu helfen, die Informationen zu finden, die Sie suchen.
 
 ## 8. Kontakt
 
