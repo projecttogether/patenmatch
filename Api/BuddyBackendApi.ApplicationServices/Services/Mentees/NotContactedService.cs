@@ -24,14 +24,16 @@ public class NotContactedService
     }
 
     /// <summary>
-    /// Returns the non-contacted entries by their organization
+    /// Returns the non-contacted entries by their organization (sorted by the match state date in descending order)
     /// </summary>
     /// <param name="organizationId"></param>
     /// <returns></returns>
-    public Task<IEnumerable<MatchStat>> GetNotContactedEntriesByOrganization(Guid organizationId)
+    public async Task<IEnumerable<MatchStat>> GetNotContactedEntriesByOrganization(Guid organizationId)
     {
-        return _matchStatRepository.FindByCriteria(MatchStatQaState.NotContacted, -MaxShowNotContactedEntriesDays,
-            organizationId);
+        var matchStats = await _matchStatRepository.FindByCriteria(MatchStatQaState.NotContacted,
+            -MaxShowNotContactedEntriesDays, organizationId);
+
+        return matchStats.OrderByDescending(stat => stat.CreatedAt);
     }
 
     /// <summary>

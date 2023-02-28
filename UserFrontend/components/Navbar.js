@@ -17,13 +17,13 @@ const isCurrentPath = (routerPath, menuItemPath) => {
 export const Navbar = () => {
   const { t } = useTranslation("common");
   const navigation = [
-    { name: t("menu.home"), href: "/", current: true },
+    { name: t("menu.find_local"), href: "/", current: true },
+    { name: t("menu.become_local"), href: "/locals", current: false },
     {
-      name: t("footer.register_organization"),
+      name: t("menu.register_organization"),
       href: "/organizations",
       current: false,
     },
-    { name: "Locals", href: "/locals", current: false },
   ];
 
   const router = useRouter();

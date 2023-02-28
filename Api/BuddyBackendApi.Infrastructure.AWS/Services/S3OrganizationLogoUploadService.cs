@@ -21,19 +21,28 @@ public sealed class S3OrganizationLogoUploadService : IOrganizationLogoUploadSer
         _client.Dispose();
     }
 
-    public async Task UploadLogo(Guid organizationId, Stream data, string contentType)
+    public async Task<Guid> UploadLogo(Stream data, string contentType)
     {
+        var logoId = Guid.NewGuid();
+
         await _client.PutObjectAsync(new PutObjectRequest()
         {
             BucketName = _awsConfig.LogoUploadBucketName,
-            Key = organizationId.ToString(),
+            Key = logoId.ToString(),
             InputStream = data,
             ContentType = contentType,
         });
+
+        return logoId;
     }
 
-    public string GetLogoUrl(Guid organizationId)
+    public async Task DeleteLogo(Guid logoId)
     {
-        return $"{_awsConfig.LogoUploadBucketUrl}/{organizationId.ToString()}";
+        await _client.DeleteObjectAsync(_awsConfig.LogoUploadBucketName, logoId.ToString());
+    }
+
+    public string GetLogoUrl(Guid logoId)
+    {
+        return $"{_awsConfig.LogoUploadBucketUrl}/{logoId.ToString()}";
     }
 }

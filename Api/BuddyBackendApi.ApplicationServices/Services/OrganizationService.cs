@@ -11,8 +11,8 @@ public class OrganizationService
     private readonly IOrganizationLogoUploadService _organizationLogoUploadService;
     private readonly IImageConvertScaleService _imageConvertScaleService;
 
-    private const int MaxLogoWidth = 72;
-    private const int MaxLogoHeight = 72;
+    private const int MaxLogoWidth = 128;
+    private const int MaxLogoHeight = 128;
 
     public OrganizationService(IOrganizationRepository organizationRepository, IGeoResolveService geoResolveService,
         IOrganizationLogoUploadService organizationLogoUploadService, IImageConvertScaleService imageConvertScaleService)
@@ -117,19 +117,21 @@ public class OrganizationService
         // Convert logo to target format and scale
         var (convertedLogo, mimeType) = _imageConvertScaleService.ConvertAndScale(data, MaxLogoWidth, MaxLogoHeight);
 
-        // Upload logo to blob storage (e.g. S3)
-        await _organizationLogoUploadService.UploadLogo(organizationId, convertedLogo, mimeType);
+        // Delete logo if one exists already
+        if (organization.LogoId.HasValue)
+            await _organizationLogoUploadService.DeleteLogo(organization.LogoId.Value);
 
-        // Store that we have a logo (to be able to distinguish between available/not available logos)
-        organization.HasLogo = true;
+        // Upload logo to blob storage (e.g. S3)
+        organization.LogoId = await _organizationLogoUploadService.UploadLogo(convertedLogo, mimeType);
+
         await _organizationRepository.Update(organization);
     }
 
     public string? GetOrganizationLogo(Organization organization)
     {
-        if (!organization.HasLogo)
+        if (!organization.LogoId.HasValue)
             return null;
 
-        return _organizationLogoUploadService.GetLogoUrl(organization.Id);
+        return _organizationLogoUploadService.GetLogoUrl(organization.LogoId.Value);
     }
 }

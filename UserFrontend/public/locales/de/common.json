@@ -70,13 +70,15 @@
     "close_button": "Schließen"
   },
   "menu": {
-    "home": "Start"
+    "home": "Start",
+    "find_local": "Pat:in finden",
+    "register_organization": "Organisation registrieren",
+    "become_local": "Pat:in werden"
   },
   "meta": {
     "title": "patenmatch - Unterstützung für Geflüchtete in Deutschland"
   },
   "footer": {
-    "register_organization": "Organisation registrieren",
     "privacy_policy": "Datenschutzerklärung",
     "legal_notice": "Impressum",
     "provided_by1": "Patenmatch.de wird bereitgestellt durch",
@@ -89,16 +91,25 @@
     "email_validation": "Eine E-Mail Adresse ist erforderlich.",
     "last_name_validation": "Ein Nachname ist erforderlich.",
     "first_name_validation": "Ein Vorname ist erforderlich.",
-    "sign_up": "Jetzt anmelden!",
+    "sign_up": "Jetzt kontaktieren!",
     "languages_validation": "Bitte geben Sie eine Liste an Sprachen an (z.B. \"Deutsch, Englisch\").",
     "privacy_validation": "Bitte akzeptieren Sie die Datenschutzerklärung.",
     "request_success": "Deine Anfrage an die Organisation {{org}} wird bearbeitet.",
     "request_error": "Bei deiner Anfrage ist ein Fehler aufgetreten. Bitte versuche es später noch einmal.",
     "search_button": "Suche",
-    "heading": "Finde jetzt die passende Organisation für dich!",
+    "heading": "Für Paten und Patinnen",
     "no_results": "Leider existieren keine Organisationen mit diesen Kriterien.",
     "target_group": "Zielgruppe",
-    "target_group_notice": "Wähle eine oder mehrere aus"
+    "target_group_notice": "Wähle eine oder mehrere aus",
+    "description": "Du würdest gern ein Pate/eine Patin werden und andere bei ihrem Ankunftsprozess unterstützen? Suche hier nach einer passenden Partnerschaftsorganisation für dich und kontaktiere Sie direkt hier auf der Seite.",
+    "how_works": {
+      "1": "Suche hier nach einer passenden Organisation für dich, basierend auf deiner Region.",
+      "2": "Kontaktiere die Organisation direkt über das Kontaktformular auf der Seite.",
+      "3": "Die Patenschaftsorganisation meldet sich bei Dir zurück, sobald sie einen Neuankömmling für Dich haben."
+    },
+    "card": {
+      "website": "Webseite"
+    }
   },
   "website_label": "Webseite",
   "target_group": {
@@ -117,6 +128,14 @@
       "3": "Als Erwachsener suchst du eine Person, die dir bei den täglichen Herausforderungen des Ankommens in Deutschland helfen kann, aber auch um neue soziale Kontakte und Freundschaften aufzubauen.",
       "4": "Als jugendliche Person unterstützt dich dein Pate bzw. deine Patin dabei bestmöglich anzukommen und Freundschaften zu knüpfen.",
       "5": "Als Student:in wirst du im Studienalltag und dem Finden von Bekanntschaften und Freundschaft unterstützt, sodass die Zeit an der Uni mehr Spaß macht."
+    }
+  },
+  "partner_matching": {
+    "how_works": {
+      "1": "Fülle das Formular auf dieser Seite aus.",
+      "2": "Nach Deiner Anmeldung bekommst Du eine Bestätigung Deiner Anfrage per E-Mail.",
+      "3": "Nachdem Du die E-Mail bestätigt hast, suchen wir für Dich die passende Organisation in Deiner Stadt.",
+      "4": "Die Patenschaftsorganisation meldet sich bei Dir zurück, sobald sie einen Paten oder eine Patin für Dich haben."
     }
   }
 }

@@ -70,13 +70,15 @@
     "close_button": "Close"
   },
   "menu": {
-    "home": "Home"
+    "home": "Home",
+    "find_local": "Find a local",
+    "register_organization": "Register organization",
+    "become_local": "Become a local"
   },
   "meta": {
     "title": "patenmatch - Support for refugees in Germany"
   },
   "footer": {
-    "register_organization": "Register organization",
     "privacy_policy": "Privacy policy",
     "legal_notice": "Legal notice",
     "provided_by1": "Patenmatch.de is provided by",
@@ -95,10 +97,19 @@
     "request_success": "Your request to the organisation {{org}} is being processed.",
     "request_error": "An error has occurred with your request. Please try again later.",
     "search_button": "Search",
-    "heading": "Find the right organisation for you now!",
+    "heading": "For tandem partners",
     "no_results": "Unfortunately, there are no organisations that fulfill these criteria.",
     "target_group": "Target Group",
-    "target_group_notice": "Select one or more"
+    "target_group_notice": "Select one or more",
+    "description": "Would you like to become a tandem partner and support others in their arrival process? Search here for a suitable tandem partnership organisation for you and contact them directly here on the page.",
+    "how_works": {
+      "1": "Search here for a suitable organisation for you, based on your region.",
+      "2": "Contact the organisation directly via the contact form on the page.",
+      "3": "The sponsorship organisation will get back to you as soon as they have a new arrival for you."
+    },
+    "card": {
+      "website": "Website"
+    }
   },
   "website_label": "Website",
   "target_group": {
@@ -117,6 +128,14 @@
       "3": "As an adult, you are looking for a person who can help you with daily challenges within the arrival process in Germany but also to build new social contacts and friendships.",
       "4": "As an adolescent, your peer will help you arrive and make friends in the best way possible.",
       "5": "As a student, you will be supported in your daily studies and in making friends, so that your time at the university will be more fun."
+    }
+  },
+  "partner_matching": {
+    "how_works": {
+      "1": "Fill out the form on this page.",
+      "2": "After your registration you will receive a confirmation of your request by e-mail.",
+      "3": "After you have confirmed the email, we will look for the right organisation in your city.",
+      "4": "The tandem partnership organisation will get back to you as soon as they have a tandem partner for you."
     }
   }
 }

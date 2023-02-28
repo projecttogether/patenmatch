@@ -106,9 +106,9 @@ public class Organization
     public string InfoText { get; set; }
 
     /// <summary>
-    /// Whether the organization has a logo uploaded
+    /// Logo UUID
     /// </summary>
-    public bool HasLogo { get; set; } = false;
+    public Guid? LogoId { get; set; }
 
     /// <summary>
     /// Relocates the organization
