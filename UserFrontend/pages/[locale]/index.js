@@ -44,7 +44,7 @@ const Homepage = ({ targetGroupsFallback, API_URL }) => {
         setData(data);
         setLoading(false);
       });
-  }, [i18n.language]);
+  }, [i18n.language, API_URL]);
 
   const logoPaths = [
     "/orgs/1.webp",
