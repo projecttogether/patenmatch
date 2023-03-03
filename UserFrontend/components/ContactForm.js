@@ -5,8 +5,16 @@ import { Listbox } from "@headlessui/react";
 import { Modal } from "@/components/Modal";
 import { StaticI18nLink } from "@/components/StaticI18nLink";
 import { DownArrowIcon } from "@/ui/icon";
+import { useTargetGroups } from "@/hooks/useTargetGroups";
+import { useTranslation } from "next-i18next";
 
-export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
+import { InfoIcon } from "@/ui/icon";
+
+export const ContactForm = () => {
+  const {
+    t,
+    i18n: { language },
+  } = useTranslation("common");
   const INTEGRATION_NAME = "patenmatch.de";
 
   // Runs when component mounted, needed because 'window' is only defined when component finished mounting
@@ -18,6 +26,11 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
       redirect_url: window.location.href, // URL to redirect to after the email has been confirmed. Currently redirects back to the current page
     }));
   }, []);
+
+  const { data: targetGroups } = useTargetGroups(
+    language,
+    process.env.NEXT_PUBLIC_API_URL,
+  );
 
   const [submissionState, setSubmissionState] = useState(undefined);
 
@@ -33,6 +46,7 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
 
   const handleSubmit = async (event) => {
     event.preventDefault(); // Stop the form from submitting and refreshing the page.
+    const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
     if (formData.accept_privacy_policy == false) {
       setSubmissionState("acceptPrivacyPolicyNotice");
@@ -48,22 +62,23 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
         body: JSONdata,
       };
 
-      const response = await fetch(endpoint, options);
-      const result = await response;
+      const res = await fetch(endpoint, options);
 
-      result.ok === true
+      res.ok === true
         ? setSubmissionState("success")
         : setSubmissionState("notsuccess");
 
-      _paq?.push([
-        "FormAnalytics::trackFormSubmit",
-        document.getElementById("newcomer-contact"),
-      ]);
-      _paq?.push([
-        "FormAnalytics::trackFormConversion",
-        document.getElementById("newcomer-contact"),
-      ]);
-      _paq.push(["trackGoal", 3]);
+      if (process.env.NEXT_PUBLIC_ENABLE_TRACKING === "True") {
+        _paq?.push([
+          "FormAnalytics::trackFormSubmit",
+          document.getElementById("newcomer-contact"),
+        ]);
+        _paq?.push([
+          "FormAnalytics::trackFormConversion",
+          document.getElementById("newcomer-contact"),
+        ]);
+        _paq.push(["trackGoal", 3]);
+      }
     }
   };
 
@@ -76,13 +91,11 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
             email: submissionEmail,
           })}
           onClose={() => setSubmissionState(undefined)}
-          t={t}
         />
       ) : (
         <Modal
           title={t("match_query.error_input")}
           onClose={() => setSubmissionState(undefined)}
-          t={t}
         />
       );
     } else {
@@ -229,35 +242,39 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
                 </Listbox.Options>
               </div>
             </Listbox>
-            <div className="inline pt-2 text-base text-gray-500">
+            <div className="inline text-base text-gray-500">
               {targetGroups
                 .filter(
                   (targetGroup) => targetGroup.id === formData.target_group,
                 )
                 .map((targetGroup) => (
-                  <span key={targetGroup.id}>{targetGroup.description}</span>
+                  <div
+                    key={targetGroup.id}
+                    className="inline-flex items-start space-x-1 pt-2 sm:items-center"
+                  >
+                    <InfoIcon className="h-5 w-5 flex-none" />
+                    <span>{targetGroup.description}</span>
+                  </div>
                 ))}
             </div>
           </div>
           <fieldset className="col-span-4 md:col-span-4">
             <div className="space-y-4 ">
-              <div className="flex items-start">
-                <div className="flex h-5 items-center">
-                  <input
-                    id="accept_privacy_policy"
-                    name="accept_privacy_policy"
-                    type="checkbox"
-                    value={formData.accept_privacy_policy}
-                    onChange={() =>
-                      setFormData({
-                        ...formData,
-                        accept_privacy_policy: !formData.accept_privacy_policy,
-                      })
-                    }
-                    className="h-4 w-4 cursor-pointer rounded border-gray-300 text-slate-600 focus:ring-slate-500"
-                  />
-                </div>
-                <div className="text-base ltr:ml-3 rtl:mr-3">
+              <div className="flex items-start space-x-2 sm:space-x-1">
+                <input
+                  id="accept_privacy_policy"
+                  name="accept_privacy_policy"
+                  type="checkbox"
+                  value={formData.accept_privacy_policy}
+                  onChange={() =>
+                    setFormData({
+                      ...formData,
+                      accept_privacy_policy: !formData.accept_privacy_policy,
+                    })
+                  }
+                  className="mt-1 h-5 w-5 cursor-pointer rounded border-gray-300 text-slate-600 focus:ring-slate-500 sm:h-4 sm:w-4"
+                />
+                <div className="text-base">
                   <label
                     htmlFor="accept_privacy_policy"
                     className="cursor-pointer font-medium text-gray-700 underline decoration-dotted decoration-1 underline-offset-4"
@@ -274,7 +291,7 @@ export const ContactForm = ({ targetGroups, language, API_URL, t }) => {
         <div className="pt-6 text-center sm:text-right">
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 py-3 px-5 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto"
+            className="w-full rounded-md bg-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-700/80 hover:bg-slate-700 sm:w-auto"
           >
             {t("match_query.send")}
           </button>

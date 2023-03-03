@@ -1,23 +1,34 @@
-import { Fragment, useState } from "react"
+import { Fragment, useState } from "react";
 
-import { Dialog, Transition } from "@headlessui/react"
+import { Dialog, Transition } from "@headlessui/react";
 
-import { XIcon } from "@/ui/icon"
+import { XIcon } from "@/ui/icon";
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 export const Modal = ({ title, onClose = undefined, children }) => {
-  let [isOpen, setIsOpen] = useState(true)
+  let [isOpen, setIsOpen] = useState(true);
 
   function closeModal() {
-    setIsOpen(false)
-    onClose()
+    setIsOpen(false);
+    onClose();
   }
 
   function openModal() {
-    setIsOpen(true)
+    setIsOpen(true);
   }
   return (
     <>
-      <Transition appear show={isOpen} as={Fragment}>
+      <Transition
+        appear
+        show={isOpen}
+        as={Fragment}
+        className={`${inter.variable} font-sans`}
+      >
         <Dialog as="div" className="relative z-10" onClose={closeModal}>
           <Transition.Child
             as={Fragment}
@@ -56,7 +67,7 @@ export const Modal = ({ title, onClose = undefined, children }) => {
                     </div>
                     <Dialog.Title
                       as="h2"
-                      className="text-2xl font-medium leading-6 text-gray-900"
+                      className="text-2xl font-medium text-gray-900"
                     >
                       {title}
                     </Dialog.Title>
@@ -70,5 +81,5 @@ export const Modal = ({ title, onClose = undefined, children }) => {
         </Dialog>
       </Transition>
     </>
-  )
-}
+  );
+};

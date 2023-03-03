@@ -24,7 +24,7 @@ export const LanguageMenu = () => {
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="absolute right-0 z-20 mt-2 w-56 origin-top-right divide-y space-y-1 divide-gray-100 rounded-md bg-white p-1 shadow-lg">
+        <Menu.Items className="absolute right-0 z-20 mt-2 w-56 origin-top-right space-y-1 divide-y divide-gray-100 rounded-md bg-white p-1 shadow-lg ring-1 ring-gray-500/10">
           {i18nConfig.i18n.locales.map((lang, index) => {
             return (
               <Menu.Item key={index}>

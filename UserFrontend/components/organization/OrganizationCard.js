@@ -8,6 +8,8 @@ import { OrganizationContactModal } from "@/components/organization/Organization
 import { Section } from "@/components/Section";
 import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
 
+import PatenmatchLogoText from "@/public/logo_patenmatch_text.png";
+
 export const OrganizationCard = ({ org, ...props }) => {
   const { t, i18n } = useTranslation("common");
 
@@ -24,11 +26,12 @@ export const OrganizationCard = ({ org, ...props }) => {
       onClick={() => setSelected(!selected)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`${isHovered ? "bg-slate-50" : "bg-white"}
-          cursor-pointer text-left focus-visible:outline-none lg:duration-75 lg:ease-linear`}
+      className={`${
+        isHovered ? "bg-slate-50" : "bg-white"
+      } cursor-pointer text-left ring-1 ring-slate-900/10 focus-visible:outline-none lg:duration-75 lg:ease-linear`}
     >
       <div className="grid grid-cols-8 gap-1 lg:gap-8">
-        <div className="col-span-8 h-20 w-20 p-1 lg:col-span-1 relative z-0">
+        <div className="relative z-0 col-span-8 h-20 w-20 p-1 lg:col-span-1">
           {org.logo_url ? (
             <Image
               src={org.logo_url}
@@ -39,13 +42,7 @@ export const OrganizationCard = ({ org, ...props }) => {
               unoptimized
             />
           ) : (
-            <Image
-              src="/logo_patenmatch_text.png"
-              alt="Patenmatch Logo"
-              layout="fill"
-              objectFit="contain"
-              unoptimized
-            />
+            <Image src={PatenmatchLogoText} alt="Patenmatch Logo" unoptimized />
           )}
         </div>
         <div className="col-span-7">
@@ -56,15 +53,15 @@ export const OrganizationCard = ({ org, ...props }) => {
               onClick={(e) => handleChildElementClick(e)}
               className="flex cursor-pointer flex-row items-center space-x-2 hover:text-slate-700"
             >
-              <LinkIcon className="h-4 w-4" />
+              <LinkIcon className="h-4 w-4 flex-none" />
               <a href={org.website_url}>{t("locals_matching.card.website")}</a>
             </div>
             <div className="flex flex-row items-center space-x-2">
-              <MapPinIcon className="h-4 w-4" />
+              <MapPinIcon className="h-4 w-4 flex-none" />
               <p>{org.address}</p>
             </div>
             <div className="flex flex-row items-center space-x-2">
-              <TargetGroupIcon className="h-4 w-4" />
+              <TargetGroupIcon className="h-4 w-4 flex-none" />
               <p>
                 {org.target_groups
                   .map((target_group) =>

@@ -39,9 +39,7 @@ export const MenuLink = forwardRef((props, ref) => {
     const href = props.href || router.asPath;
     return (
       <Link {...props} href={href}>
-        <a ref={ref} {...rest}>
-          {children}
-        </a>
+        {children}
       </Link>
     );
   } else {
@@ -50,9 +48,7 @@ export const MenuLink = forwardRef((props, ref) => {
       : router.pathname.replace("[locale]", locale);
     return (
       <Link {...props} href={href} locale={undefined}>
-        <a ref={ref} {...rest}>
-          {children}
-        </a>
+        {children}
       </Link>
     );
   }

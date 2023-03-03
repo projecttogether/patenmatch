@@ -1,9 +1,9 @@
 import { SmallContainer } from "@/components/Container";
-import { CheckIcon } from "@/ui/icon";
+import { CheckCircleIcon } from "@/ui/icon";
 export const Features = () => {
   const tiers = [
     {
-      name: "Pat:in finden",
+      name: "Du bist Neuankömmling",
       id: "tier-hobby",
       href: "#",
       features: [
@@ -12,9 +12,10 @@ export const Features = () => {
         "Förderung der Sprachkenntnisse",
         "Neue Kontakte und Freundschaften",
       ],
+      cta_text: "Pat:in finden",
     },
     {
-      name: "Pat:in werden",
+      name: "Du möchtest dich engagieren",
       id: "tier-team",
       href: "#",
       features: [
@@ -22,6 +23,7 @@ export const Features = () => {
         "Eigenbeitrag für mehr Teilhabe in deiner Stadt",
         "Neue Bekanntschaften und Freundschaften",
       ],
+      cta_text: "Pat:in werden",
     },
   ];
 
@@ -29,22 +31,21 @@ export const Features = () => {
     <section
       id="features"
       aria-label="Features"
-      className="py-10 text-center text-slate-800 sm:py-16"
+      className="bg-slate-200 py-20 text-center text-slate-800 sm:py-28"
     >
       <SmallContainer>
         <p className="text-4xl font-bold tracking-tight sm:text-5xl">
-          The right price for you, <br className="hidden sm:inline lg:hidden" />
-          whoever you are
+          Wobei können wir dir helfen?
         </p>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8">
           Lorem ipsum dolor sit, amet consectetur adipisicing elit. Velit
           numquam eligendi quos odit doloribus molestiae voluptatum.
         </p>
-        <div className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-8 lg:max-w-4xl lg:grid-cols-2">
+        <div className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-8 lg:mt-10 lg:max-w-4xl lg:grid-cols-2">
           {tiers.map((tier) => (
             <div
               key={tier.id}
-              className="flex flex-col justify-between rounded-3xl bg-white p-8 shadow-xl ring-1 ring-gray-900/10 sm:p-10"
+              className="flex flex-col justify-between rounded-lg bg-white p-8 shadow-xl ring-1 ring-gray-900/10 sm:p-10"
             >
               <div>
                 <h3
@@ -62,7 +63,7 @@ export const Features = () => {
                 >
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex gap-x-3">
-                      <CheckIcon
+                      <CheckCircleIcon
                         className="h-6 w-5 flex-none text-slate-600"
                         aria-hidden="true"
                       />
@@ -74,9 +75,9 @@ export const Features = () => {
               <a
                 href={tier.href}
                 aria-describedby={tier.id}
-                className="mt-8 block rounded-md bg-slate-600 px-3.5 py-2 text-center text-sm font-semibold leading-6 text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600"
+                className="hover:bg-slate-5000 mt-8 block rounded-md bg-slate-600 px-3.5 py-2 text-center text-sm font-semibold leading-6 text-white shadow-sm"
               >
-                Get started today
+                {tier.cta_text}
               </a>
             </div>
           ))}

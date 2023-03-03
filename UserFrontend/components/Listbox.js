@@ -60,7 +60,6 @@ export const MultiselectUncontrolled = ({
         value={selectedValues}
         multiple
         onChange={(newValue) => {
-          console.log("Listbox onChange internal", newValue);
           onChange(newValue);
           if (ref.current) {
             ref.current.dispatchEvent(new Event("change", { bubbles: true }));

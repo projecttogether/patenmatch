@@ -100,10 +100,14 @@ export const ContainerTest = ({
   );
 };
 
-export const SmallContainer = ({ className, ...props }) => {
+export const SmallContainer = ({ className, markdown, ...props }) => {
   return (
     <div
-      className={clsx("mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", className)}
+      className={clsx(
+        "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8",
+        markdown && styles.post,
+        className,
+      )}
       {...props}
     />
   );

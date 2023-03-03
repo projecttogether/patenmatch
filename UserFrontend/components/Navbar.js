@@ -18,11 +18,11 @@ const isCurrentPath = (routerPath, menuItemPath) => {
 export const Navbar = () => {
   const { t } = useTranslation("common");
   const navigation = [
-    { name: t("menu.find_local"), href: "/", current: true },
-    { name: t("menu.become_local"), href: "/locals", current: false },
+    { name: t("menu.find_local"), href: "/find-local", current: false },
+    { name: t("menu.become_local"), href: "/become-local", current: false },
     {
       name: t("menu.register_organization"),
-      href: "/organizations",
+      href: "/register-organization",
       current: false,
     },
   ];
