@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { SmallContainer } from "@/components/Container";
-import backgroundImage from "@/public/3.jpg";
+import backgroundImage from "@/public/3.webp";
 
 export const Testimonial = () => {
   return (

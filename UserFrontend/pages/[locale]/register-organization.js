@@ -14,7 +14,7 @@ import i18nextConfig from "@/next-i18next.config";
 import { CheckIcon, GroupIcon, MailIcon, PenPaperIcon } from "@/ui/icon";
 
 import Image from "next/image";
-import Image1 from "@/public/2.jpg";
+import Image1 from "@/public/2.webp";
 
 const LocalsInfo = () => {
   const { t, i18n } = useTranslation("common");

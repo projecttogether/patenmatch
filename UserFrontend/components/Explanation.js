@@ -2,8 +2,8 @@ import Image from "next/image";
 
 import { SmallContainer } from "@/components/Container";
 
-import Image1 from "@/public/5.jpg";
-import Image2 from "@/public/6.jpg";
+import Image1 from "@/public/5.webp";
+import Image2 from "@/public/6.webp";
 
 export const Explanation = () => {
   return (

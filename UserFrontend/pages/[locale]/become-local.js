@@ -16,7 +16,7 @@ import i18nextConfig from "@/next-i18next.config";
 import { LoadingSpinner } from "@/ui/spinner";
 import Image from "next/image";
 
-import Image1 from "@/public/5.jpg";
+import Image1 from "@/public/5.webp";
 
 // This code fetches data from an API and displays it in a card format.
 // The user can search for organizations by zip code.

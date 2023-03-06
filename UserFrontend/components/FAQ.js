@@ -2,8 +2,6 @@ import { Disclosure, Transition } from "@headlessui/react";
 import { useTranslation } from "next-i18next";
 import { SmallContainer } from "@/components/Container";
 import clsx from "clsx";
-import backgroundImage from "@/public/background2.webp";
-import Image from "next/image";
 
 import { DownArrowIcon } from "@/ui/icon";
 

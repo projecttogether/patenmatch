@@ -10,8 +10,9 @@ import { Navbar } from "@/components/Navbar";
 import { SmallContainer } from "@/components/Container";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
+import { Modal } from "@/components/Modal";
 import Image from "next/image";
-import Image1 from "@/public/3.jpg";
+import Image1 from "@/public/3.webp";
 
 const FindPartnerPage = () => {
   return (

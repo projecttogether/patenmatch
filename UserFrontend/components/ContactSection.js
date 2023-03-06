@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { SmallContainer } from "@/components/Container";
-import backgroundImage from "@/public/4.jpg";
+import backgroundImage from "@/public/4.webp";
 
 export const ContactSection = () => {
   return (

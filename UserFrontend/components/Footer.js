@@ -10,7 +10,7 @@ export const Footer = () => {
   const { t } = useTranslation("common");
 
   return (
-    <footer className="mx-auto w-full max-w-7xl pb-16">
+    <footer className="mx-auto w-full max-w-7xl sm:pb-16">
       <SmallContainer className="flex w-full flex-col items-start justify-between py-4 lg:flex-row">
         <div className="flex items-center space-x-2">
           <PatenmatchLogo className="h-5 w-5" />
@@ -18,7 +18,7 @@ export const Footer = () => {
             Patenmatch.de
           </h3>
         </div>
-        <div className="flex flex-col pt-4 font-medium lg:flex-row lg:space-x-8 lg:pt-0 rtl:lg:space-x-reverse">
+        <div className="flex flex-col space-y-2 pt-6 font-medium lg:flex-row lg:space-y-0 lg:space-x-8 lg:pt-0 rtl:lg:space-x-reverse">
           <StaticI18nLink href="/organizations">
             {t("menu.register_organization")}
           </StaticI18nLink>

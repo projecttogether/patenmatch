@@ -6,7 +6,7 @@ const withMDX = require("@next/mdx")({
     remarkPlugins: [],
     rehypePlugins: [],
   },
-})
+});
 
 const nextConfig = withMDX({
   reactStrictMode: true,
@@ -16,6 +16,6 @@ const nextConfig = withMDX({
   },
   trailingSlash: true,
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
-})
+});
 
-module.exports = nextConfig
+module.exports = nextConfig;
