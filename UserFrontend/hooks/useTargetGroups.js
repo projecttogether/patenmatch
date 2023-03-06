@@ -3,7 +3,6 @@ import useSWR from "swr";
 
 export function useTargetGroups(language) {
   const [selectedTargetGroup, setSelectedTargetGroup] = useState({});
-  console.log("In useTargetGroups", process.env.NEXT_PUBLIC_API_URL);
   const { data } = useSWR(
     `${process.env.NEXT_PUBLIC_API_URL}/v1/target_group?language=${language}`,
     (...args) =>

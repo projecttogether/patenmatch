@@ -5,8 +5,8 @@ import backgroundImage from "@/public/4.jpg";
 export const ContactSection = () => {
   return (
     <section id="contact" aria-label="Contact" className="py-20 sm:py-28">
-      <SmallContainer className="relative overflow-hidden rounded-lg bg-slate-800 shadow-lg">
-        <div className="relative h-80 overflow-hidden bg-slate-600 md:absolute md:left-0 md:h-full md:w-1/3 lg:w-1/2">
+      <SmallContainer className="relative overflow-hidden bg-slate-800 shadow-lg sm:rounded-lg">
+        <div className="relative mt-4 h-80 overflow-hidden rounded-lg bg-slate-600 md:absolute md:left-0 md:mt-0 md:h-full md:w-1/3 md:rounded-none lg:w-1/2">
           <Image
             className="h-full w-full object-cover"
             src={backgroundImage}
@@ -20,10 +20,10 @@ export const ContactSection = () => {
               Melde dich bei uns!
             </p>
             <p className="mt-6 text-base leading-7 text-gray-300">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et,
-              egestas tempus tellus etiam sed. Quam a scelerisque amet
-              ullamcorper eu enim et fermentum, augue. Aliquet amet volutpat
-              quisque ut interdum tincidunt duis.
+              Möchtest Du als Organisation von den Vorteilen einer
+              Patenschaftsvermittlung profitieren oder hast du Fragen zu
+              patenmatch? Wir freuen uns von Dir zu hören und gemeinsam einen
+              Unterschied zu machen!
             </p>
             <div className="mt-8">
               <a

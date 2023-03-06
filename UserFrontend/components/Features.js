@@ -1,11 +1,13 @@
 import { SmallContainer } from "@/components/Container";
 import { CheckCircleIcon } from "@/ui/icon";
+import { StaticI18nLink } from "@/components/StaticI18nLink";
+
 export const Features = () => {
   const tiers = [
     {
       name: "Du bist Neuankömmling",
       id: "tier-hobby",
-      href: "#",
+      href: "/find-local",
       features: [
         "Unterstützung bei dem Start in Deutschland",
         "Betreuung und Austausch zu unterschiedlichen Themen (z.B. Sport, Kultur, Freizeit, Behördenbegleitung, etc.)",
@@ -17,7 +19,7 @@ export const Features = () => {
     {
       name: "Du möchtest dich engagieren",
       id: "tier-team",
-      href: "#",
+      href: "/become-local",
       features: [
         "Kultureller Austausch und Erweiterung des eigenen Horizonts",
         "Eigenbeitrag für mehr Teilhabe in deiner Stadt",
@@ -38,8 +40,9 @@ export const Features = () => {
           Wobei können wir dir helfen?
         </p>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Velit
-          numquam eligendi quos odit doloribus molestiae voluptatum.
+          Du suchst Unterstützung bei der Orientierung in Deutschland? Oder
+          möchtest du dich als freiwilliger Helfer engagieren? Patenmatch bringt
+          dich mit der passenden Patenschaftsorganisation zusammen.
         </p>
         <div className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-8 lg:mt-10 lg:max-w-4xl lg:grid-cols-2">
           {tiers.map((tier) => (
@@ -50,21 +53,21 @@ export const Features = () => {
               <div>
                 <h3
                   id={tier.id}
-                  className="text-3xl font-bold leading-7 tracking-tight text-slate-600"
+                  className="text-3xl font-bold leading-7 tracking-tight text-slate-800"
                 >
                   {tier.name}
                 </h3>
-                <p className="mt-6 text-base leading-7 text-gray-600">
+                <p className="mt-6 text-base leading-7 text-slate-700">
                   {tier.description}
                 </p>
                 <ul
                   role="list"
-                  className="mt-10 space-y-4 text-left text-sm leading-6 text-gray-600"
+                  className="mt-10 space-y-4 text-left text-sm leading-6 text-slate-700"
                 >
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex gap-x-3">
                       <CheckCircleIcon
-                        className="h-6 w-5 flex-none text-slate-600"
+                        className="h-6 w-5 flex-none text-slate-700"
                         aria-hidden="true"
                       />
                       {feature}
@@ -72,13 +75,13 @@ export const Features = () => {
                   ))}
                 </ul>
               </div>
-              <a
+              <StaticI18nLink
                 href={tier.href}
                 aria-describedby={tier.id}
-                className="hover:bg-slate-5000 mt-8 block rounded-md bg-slate-600 px-3.5 py-2 text-center text-sm font-semibold leading-6 text-white shadow-sm"
+                className="mt-12 block rounded-md bg-slate-700 px-3.5 py-2.5 text-center text-sm font-semibold leading-6 text-white shadow-sm hover:bg-slate-700/80"
               >
                 {tier.cta_text}
-              </a>
+              </StaticI18nLink>
             </div>
           ))}
         </div>

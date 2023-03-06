@@ -12,29 +12,28 @@ export const Hero = () => {
         className="relative bg-slate-200 pb-12"
       >
         <SmallContainer className="grid grid-cols-1 items-center justify-center gap-6 py-16 md:grid-cols-5">
-          <div className="px-6 pt-10 pb-24 sm:pb-32 md:col-span-3 lg:px-0 lg:pt-16 lg:pb-16">
+          <div className="px-6 pt-10 pb-12 sm:pb-32 md:col-span-3 lg:px-0 lg:pt-16 lg:pb-16">
             <div className="mx-auto lg:mx-0">
               <div className="hidden sm:mt-10 sm:flex">
-                <div className="relative rounded-full py-1 px-3 text-sm leading-6 text-slate-600 ring-1 ring-slate-900/20 hover:ring-gray-900/30">
+                <div className="relative rounded-full py-1 px-3 text-sm leading-6 text-slate-600 ring-1 ring-slate-900/20 hover:ring-slate-900/30">
                   Wie du deine Organisation registrieren kannst{" "}
                   <StaticI18nLink
                     href="/register-organization"
-                    className="whitespace-nowrap font-semibold text-slate-900"
+                    className="ml-1 whitespace-nowrap font-semibold text-slate-900"
                   >
                     <span className="absolute inset-0" aria-hidden="true" />
                     Mehr erfahren <span aria-hidden="true">&rarr;</span>
                   </StaticI18nLink>
                 </div>
               </div>
-              <h1 className="mt-24 text-4xl font-bold tracking-tight text-gray-900 sm:mt-10 sm:text-6xl">
-                Patenmatch Hero Title text
+              <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:mt-10 sm:text-6xl">
+                Gemeinsam mehr erreichen
               </h1>
-              <p className="mt-6 text-lg leading-8 text-gray-600">
-                Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui
-                lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat
-                fugiat aliqua.
+              <p className="mt-6 text-lg leading-8 text-slate-600">
+                Entdecke Patenschaftsprogramme und finde Unterstützung in deiner
+                Region, Patenmatch vermittelt dich weiter.
               </p>
-              <div className="mt-10 flex items-center gap-x-6">
+              <div className="mt-10 flex flex-col items-start gap-y-4 sm:flex-row sm:items-center sm:gap-x-6">
                 <StaticI18nLink
                   href="/find-local"
                   className="rounded-md bg-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-700/80"
@@ -49,9 +48,9 @@ export const Hero = () => {
                 </StaticI18nLink>
                 <StaticI18nLink
                   href="/#explanation"
-                  className="text-sm font-semibold leading-6 text-gray-900"
+                  className="text-sm font-semibold leading-6 text-slate-900"
                 >
-                  Learn more <span aria-hidden="true">→</span>
+                  Mehr erfahren <span aria-hidden="true">→</span>
                 </StaticI18nLink>
               </div>
             </div>
@@ -65,13 +64,6 @@ export const Hero = () => {
               priority
             />
           </div>
-          {/* <div className="relative lg:col-span-4 lg:-mr-8 xl:absolute xl:inset-0 xl:left-2/3 xl:mr-0">
-            <Image
-              className="w-full bg-gray-50 object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
-              src={backgroundImage}
-              alt=""
-            />
-          </div> */}
         </SmallContainer>
       </section>
     </>

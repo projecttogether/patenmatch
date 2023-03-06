@@ -34,7 +34,7 @@ export const FAQ = () => {
     >
       <SmallContainer className="relative max-w-md divide-y divide-white/20 lg:max-w-4xl">
         <h2 className="pb-4 text-3xl font-bold leading-10 tracking-tight text-white sm:text-4xl">
-          Frequently asked questions
+          Häufig gestellte Fragen
         </h2>
         <div className="mt-6 divide-y divide-white/20">
           {Object.entries(faq_list).map(([question, answer_parts], index) => {
