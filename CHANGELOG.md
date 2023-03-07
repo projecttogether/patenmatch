@@ -5,45 +5,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [2.0.0] - 2023-03-06
-No additional changes.
-
-## [2.0.0-rc4] - 2023-02-28
-### Changed
-- (api) Sort non-contacted list details view by the match stat date (in descending order)
-- (user-frontend) Add Matamo tracking
-
-## [2.0.0-rc3] - 2023-02-20
-### Changed
-- (api) Assign organizations a logo UUID to bypass S3's eventual cache consistency
-- (api) Increase logo size to 128x128px
-- (api) Add two weeks max. to organization emails
-
-## [2.0.0-rc2] - 2023-02-14
 ### Added
-- (api) Scale organization logo during upload and convert it to webp
 - (user-frontend) Add hCaptcha section to privacy policy
-- (admin-frontend) Add logo preview
-
-### Changed
-- (api) (user-frontend) (admin-frontend) Update dependencies
-- (api) Fix ordering of non-contacted QA stats
-
-### Removed
-- (docs) Remove public api spec and integration example (we no longer maintain it, because integration is not a goal anymore)
-
-## [2.0.0-rc1] - 2023-02-07
-### Added
 - (user-frontend) (api) Add hCaptcha to contact organization form (locals)
 - (user-frontend) Add custom 404 page
-- (api) Store stats when contacting an organization
+- (api) Store stats when contacting an organization via locals matching
 - (api-integration-tests) Add API integration tests for the locals endpoint and workflow
 - (admin-frontend) (api) Add new locals organization properties
-- (admin-frontend) (api) Implement logo upload
-- (user-frontend) Implement locals page with search/filter bar with mock data
-- (user-frontend) Implement locals contact organization popup with mock data
+- (admin-frontend) (api) Implement logo upload (incl. scaling and conversion to webp)
+- (user-frontend) Implement locals page with search/filter bar
+- (user-frontend) Implement locals contact organization popup
 - (api) Implement locals match search algorithm and associated API endpoints
 - (api) Add endpoint to contact organization after a successful search
 - (api) Send a confirmation email to the user when contacting the organization
+- (user-frontend) Add Matamo tracking
+
+### Changed
+- (api) Sort non-contacted list details view by the match stat date (in descending order)
+- (api) Add two weeks max. to organization emails
+- (api) (user-frontend) (admin-frontend) Update dependencies
+
+### Removed
+- (docs) Remove public api spec and integration example (we no longer maintain it, because integration is not a goal anymore)
 
 ## [1.4.1] - 2023-01-14
 ### Added
@@ -134,11 +117,7 @@ First public release
 
 
 [Unreleased]: https://github.com/projecttogether/patenmatch/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc4...v2.0.0
-[2.0.0-rc4]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc3...v2.0.0-rc4
-[2.0.0-rc3]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc2...v2.0.0-rc3
-[2.0.0-rc2]: https://github.com/projecttogether/patenmatch/compare/v2.0.0-rc1...v2.0.0-rc2
-[2.0.0-rc1]: https://github.com/projecttogether/patenmatch/compare/v1.4.1...v2.0.0-rc1
+[2.0.0]: https://github.com/projecttogether/patenmatch/compare/v1.4.1...v2.0.0
 [1.4.1]: https://github.com/projecttogether/patenmatch/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/projecttogether/patenmatch/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/projecttogether/patenmatch/compare/v1.2.1...v1.3.0
