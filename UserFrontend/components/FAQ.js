@@ -32,7 +32,7 @@ export const FAQ = () => {
     >
       <SmallContainer className="relative max-w-md divide-y divide-white/20 lg:max-w-4xl">
         <h2 className="pb-4 text-3xl font-bold leading-10 tracking-tight text-white sm:text-4xl">
-          Häufig gestellte Fragen
+          {t("index.faq.title")}
         </h2>
         <div className="mt-6 divide-y divide-white/20">
           {Object.entries(faq_list).map(([question, answer_parts], index) => {
@@ -65,7 +65,7 @@ export const FAQ = () => {
                       >
                         {answer_parts.map((answer_part, index) => (
                           <p
-                            className="text-base leading-7 text-gray-300"
+                            className="mb-2 text-base leading-7 text-gray-300"
                             key={index}
                           >
                             {answer_part}

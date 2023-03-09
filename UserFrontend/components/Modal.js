@@ -15,7 +15,9 @@ export const Modal = ({ title, onClose = undefined, children }) => {
 
   function closeModal() {
     setIsOpen(false);
-    onClose();
+    if (typeof onClose === "function") {
+      onClose();
+    }
   }
 
   function openModal() {
@@ -65,10 +67,7 @@ export const Modal = ({ title, onClose = undefined, children }) => {
                         <XIcon className="h-6 w-6" aria-hidden="true" />
                       </button>
                     </div>
-                    <Dialog.Title
-                      as="h2"
-                      className="text-2xl font-medium text-gray-900"
-                    >
+                    <Dialog.Title as="h2" className="font-medium text-gray-900">
                       {title}
                     </Dialog.Title>
                   </div>

@@ -269,7 +269,7 @@ export const OrganizationContactModal = ({
                   <div className="col-span-2">
                     <button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300"
+                      className="inline-flex w-full items-center justify-center rounded-md bg-slate-700 px-3.5 py-2.5 font-semibold text-white shadow-sm hover:bg-slate-700/80"
                     >
                       {isSubmitted && (
                         <LoadingSpinner className="mr-2 h-4 w-4 text-slate-600" />

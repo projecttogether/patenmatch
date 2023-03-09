@@ -1,31 +1,33 @@
 import { SmallContainer } from "@/components/Container";
 import { CheckCircleIcon } from "@/ui/icon";
 import { StaticI18nLink } from "@/components/StaticI18nLink";
+import { useTranslation } from "next-i18next";
 
 export const Features = () => {
-  const tiers = [
+  const { t } = useTranslation("common");
+  const user_flows = [
     {
-      name: "Du bist Neuankömmling",
-      id: "tier-hobby",
+      title: t("index.features.find_tandem.title"),
+      id: "user_find_local",
       href: "/find-local",
       features: [
-        "Unterstützung bei dem Start in Deutschland",
-        "Betreuung und Austausch zu unterschiedlichen Themen (z.B. Sport, Kultur, Freizeit, Behördenbegleitung, etc.)",
-        "Förderung der Sprachkenntnisse",
-        "Neue Kontakte und Freundschaften",
+        t("index.features.find_tandem.features.1"),
+        t("index.features.find_tandem.features.2"),
+        t("index.features.find_tandem.features.3"),
+        t("index.features.find_tandem.features.4"),
       ],
-      cta_text: "Pat:in finden",
+      cta_text: t("find_tandem_partner"),
     },
     {
-      name: "Du möchtest dich engagieren",
-      id: "tier-team",
+      title: t("index.features.become_tandem.title"),
+      id: "user_become_local",
       href: "/become-local",
       features: [
-        "Kultureller Austausch und Erweiterung des eigenen Horizonts",
-        "Eigenbeitrag für mehr Teilhabe in deiner Stadt",
-        "Neue Bekanntschaften und Freundschaften",
+        t("index.features.become_tandem.features.1"),
+        t("index.features.become_tandem.features.2"),
+        t("index.features.become_tandem.features.3"),
       ],
-      cta_text: "Pat:in werden",
+      cta_text: t("become_tandem_partner"),
     },
   ];
 
@@ -37,15 +39,13 @@ export const Features = () => {
     >
       <SmallContainer>
         <p className="text-4xl font-bold tracking-tight sm:text-5xl">
-          Wobei können wir dir helfen?
+          {t("index.features.title")}
         </p>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8">
-          Du suchst Unterstützung bei der Orientierung in Deutschland? Oder
-          möchtest du dich als freiwilliger Helfer engagieren? Patenmatch bringt
-          dich mit der passenden Patenschaftsorganisation zusammen.
+          {t("index.features.description")}
         </p>
         <div className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-8 lg:mt-10 lg:max-w-4xl lg:grid-cols-2">
-          {tiers.map((tier) => (
+          {user_flows.map((tier) => (
             <div
               key={tier.id}
               className="flex flex-col justify-between rounded-lg bg-white p-8 shadow-xl ring-1 ring-gray-900/10 sm:p-10"
@@ -53,9 +53,9 @@ export const Features = () => {
               <div>
                 <h3
                   id={tier.id}
-                  className="text-3xl font-bold leading-7 tracking-tight text-slate-800"
+                  className="text-3xl font-bold tracking-tight text-slate-800"
                 >
-                  {tier.name}
+                  {tier.title}
                 </h3>
                 <p className="mt-6 text-base leading-7 text-slate-700">
                   {tier.description}

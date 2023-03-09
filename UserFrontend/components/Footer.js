@@ -19,7 +19,7 @@ export const Footer = () => {
           </h3>
         </div>
         <div className="flex flex-col space-y-2 pt-6 font-medium lg:flex-row lg:space-y-0 lg:space-x-8 lg:pt-0 rtl:lg:space-x-reverse">
-          <StaticI18nLink href="/organizations">
+          <StaticI18nLink href="/register-organization">
             {t("menu.register_organization")}
           </StaticI18nLink>
           <StaticI18nLink href="/privacy">

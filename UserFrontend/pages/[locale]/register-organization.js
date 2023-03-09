@@ -8,7 +8,7 @@ import { SmallContainer } from "@/components/Container";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { Testimonial } from "@/components/Testimonial";
-import { FAQ } from "@/components/FAQ";
+import { StaticI18nLink } from "@/components/StaticI18nLink";
 import { getI18nPaths } from "@/getI18nPaths";
 import i18nextConfig from "@/next-i18next.config";
 import { CheckIcon, GroupIcon, MailIcon, PenPaperIcon } from "@/ui/icon";
@@ -38,12 +38,13 @@ const LocalsInfo = () => {
 };
 
 const Hero = () => {
+  const { t } = useTranslation("common");
   return (
     <section id="hero" aria-label="Hero" className="bg-slate-200 ">
       <SmallContainer>
         <div className="grid grid-cols-1 items-center justify-center gap-6 py-16 md:grid-cols-5">
           <div className="col-span-1 max-w-xl md:col-span-3">
-            <h4 className="text-3xl font-bold sm:text-4xl">
+            <h4 className="break-words text-3xl font-bold sm:text-4xl">
               Werde Teil des deutschlandweiten Patenschaftsnetzwerks
             </h4>
 
@@ -63,12 +64,12 @@ const Hero = () => {
               >
                 Organisation registrieren
               </a>
-              <a
-                href="#"
+              <StaticI18nLink
+                href="/register-organization/#features"
                 className="text-sm font-semibold leading-6 text-gray-900"
               >
-                Learn more <span aria-hidden="true">→</span>
-              </a>
+                Mehr erfahren <span aria-hidden="true">→</span>
+              </StaticI18nLink>
             </div>
           </div>
           <div className="col-span-1 md:col-span-2">
@@ -131,7 +132,7 @@ const Features = () => {
                     {feature.name}
                   </p>
                 </dt>
-                <dd className="mt-2 ml-10 text-base leading-7 text-gray-600">
+                <dd className="mt-2 ml-10 break-words text-base leading-7 text-gray-600">
                   {feature.description}
                 </dd>
               </div>

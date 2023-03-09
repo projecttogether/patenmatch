@@ -112,6 +112,139 @@
     }
   },
   "website_label": "Website",
+  "partner_matching": {
+    "how_works": {
+      "1": "Fill out the form on this page.",
+      "2": "After your registration you will receive a confirmation of your request by e-mail.",
+      "3": "After you have confirmed the email, we will look for the right organisation in your city.",
+      "4": "The tandem partnership organisation will get back to you as soon as they have a tandem partner for you."
+    }
+  },
+  "index": {
+    "hero": {
+      "register_organization": "How to register your organisation",
+      "title_text": "Achieving more together",
+      "description_text": "Discover tandem programmes and find support in your region, Patenmatch will connect you."
+    },
+    "explanation": {
+      "which_problem": {
+        "title": "What problem does Patenmatch solve?",
+        "text": "Finding your way in a new country is often a challenge. The new beginning is full of unanswered questions and can quickly become overwhelming. It is often helpful to have a contact person who can meet you on a personal level and guide you through the first steps. A tandem partnership can serve as an effective solution to help newcomers find their way around."
+      },
+      "what_is": {
+        "title": "What is a tandem partnership?",
+        "text": "Tandem programmes connect newcomers who have recently arrived in Germany with people who are familiar with the city and have been living in Germany for a long time. Tandem partnerships promote intercultural exchange and encourage new contacts. This helps people get off to a good start and increases their well-being."
+      }
+    },
+    "features": {
+      "find_tandem": {
+        "title": "You are a newcomer",
+        "features": {
+          "1": "Support with the start in Germany",
+          "2": "Support and exchange on various issues (e.g. sports, culture, leisure, support with administrative procedures, etc.)",
+          "3": "Improvement of language skills",
+          "4": "New contacts and friendships"
+        }
+      },
+      "become_tandem": {
+        "title": "You would like to get engaged",
+        "features": {
+          "1": "Cultural exchange and expansion of own horizons",
+          "2": "Your contribution for more participation in your city",
+          "3": "New encounters and friendships"
+        }
+      },
+      "title": "How can we help you?",
+      "description": "Are you looking for support in navigating your way around Germany? Or would you like to engage as a volunteer? Patenmatch connects you with the right tandem partnership organisation."
+    },
+    "process": {
+      "find_tandem": {
+        "title": "Newcomer",
+        "heading": "Arriving together",
+        "text": "Starting out in a new country can be challenging. But no worries - Patenmatch connects you with tandem partnetship organisations that help you find your way around Germany. Find the right tandem here and find people who have been living in Germany for a long time and who can give you tips and support.",
+        "cta_text": "Find a tandem partner now!",
+        "steps": {
+          "1": {
+            "name": "Fill out the contact form",
+            "description": "Select your location"
+          },
+          "2": {
+            "name": "Confirm your e-mail address",
+            "description": "We will send you an email. Confirm the email address to continue."
+          },
+          "3": {
+            "name": "We find the organisation that's right for you",
+            "description": "From our database of a wide range of organisations throughout Germany, we will find the right one for you."
+          },
+          "4": {
+            "name": "Contact from the organisation",
+            "description": "The suitable organisation will contact you by email as soon as possible."
+          }
+        }
+      },
+      "become_tandem": {
+        "title": "Tandem partner",
+        "heading": "Achieving more together",
+        "text": "Would you like to volunteer and contribute to a good cause? Patenmatch brings you together with non-profit tandem partnership organisations that need your help. Here you can find projects where you can work for a common good and gain new experience.",
+        "cta_text": "Become a tandem partner now!",
+        "steps": {
+          "1": {
+            "name": "Search for an organisation",
+            "description": "You can use the search form to find an organisation that fits your needs."
+          },
+          "2": {
+            "name": "Contact the organisation",
+            "description": "Fill out the contact form and approach the selected organisation directly"
+          },
+          "3": {
+            "name": "Feedback from the organisation",
+            "description": "The organisation you have selected will contact you by email as soon as possible."
+          }
+        }
+      },
+      "organization": {
+        "title": "Organisation",
+        "heading": "Helping refugees together",
+        "text": "You run a non-profit tandep partnership organisation and are looking for enthusiastic volunteers who want to help you? With Patenmatch you can showcase your organisation and find volunteers to support your work. Let's make a difference together and help newcomers with their orientation in Germany.",
+        "cta_text": "Register your organisation now!",
+        "steps": {
+          "1": {
+            "name": "Registration",
+            "description": "Complete the application form for your organisation"
+          },
+          "2": {
+            "name": "Select fitting options",
+            "description": "Choose whether you want to receive applications exclusively from newcomers or also from volunteers to your organisation."
+          },
+          "3": {
+            "name": "We will get back to you",
+            "description": "We will check your registration and get back to you."
+          }
+        }
+      }
+    },
+    "logo_grid": {
+      "title": "These organisations are already on board"
+    },
+    "testimonial": {
+      "quote": "Patenmatch.de is a useful additional channel through which refugees can send us requests. The platform makes it easy for us to get in touch with refugees who are looking for a tandem partner in our city."
+    },
+    "faq": {
+      "title": "FAQ"
+    },
+    "contact": {
+      "title": "Get in touch with us!",
+      "text": "Do you want to benefit from the advantages of Patenmatch as an organisation or do you have more questions? We look forward to hearing from you and making a difference together!",
+      "cta": "Write us an email"
+    }
+  },
+  "learn_more": "Learn more",
+  "find_tandem_partner": "Find tandem partner",
+  "become_tandem_partner": "Become tandem partner",
+  "find_local": {
+    "title": "For newcomers",
+    "description": "Are you looking for someone to help you get started in Germany? Tandep partnership programmes can offer you support and orientation. Find a suitable tandep partnership organisation here and get to know people who want to support you on the journey."
+  },
   "target_group": {
     "title": {
       "0": "Family",
@@ -128,14 +261,6 @@
       "3": "As an adult, you are looking for a person who can help you with daily challenges within the arrival process in Germany but also to build new social contacts and friendships.",
       "4": "As an adolescent, your peer will help you arrive and make friends in the best way possible.",
       "5": "As a student, you will be supported in your daily studies and in making friends, so that your time at the university will be more fun."
-    }
-  },
-  "partner_matching": {
-    "how_works": {
-      "1": "Fill out the form on this page.",
-      "2": "After your registration you will receive a confirmation of your request by e-mail.",
-      "3": "After you have confirmed the email, we will look for the right organisation in your city.",
-      "4": "The tandem partnership organisation will get back to you as soon as they have a tandem partner for you."
     }
   }
 }

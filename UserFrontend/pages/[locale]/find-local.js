@@ -39,12 +39,10 @@ const Hero = () => {
         <div className="grid grid-cols-1 items-center justify-center gap-6 py-16 md:grid-cols-5">
           <div className="col-span-1 max-w-xl md:col-span-3">
             <h4 className="break-words text-5xl font-bold sm:text-6xl">
-              Für Neuankömmlinge
+              {t("find_local.title")}
             </h4>
 
-            <p className="pt-12 text-base ">
-              {t("locals_matching.description")}
-            </p>
+            <p className="pt-12 text-base ">{t("find_local.description")}</p>
           </div>
           <div className="col-span-1 md:col-span-2">
             <Image

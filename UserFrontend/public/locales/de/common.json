@@ -112,6 +112,139 @@
     }
   },
   "website_label": "Webseite",
+  "partner_matching": {
+    "how_works": {
+      "1": "Fülle das Formular auf dieser Seite aus.",
+      "2": "Nach Deiner Anmeldung bekommst Du eine Bestätigung Deiner Anfrage per E-Mail.",
+      "3": "Nachdem Du die E-Mail bestätigt hast, suchen wir für Dich die passende Organisation in Deiner Stadt.",
+      "4": "Die Patenschaftsorganisation meldet sich bei Dir zurück, sobald sie einen Paten oder eine Patin für Dich haben."
+    }
+  },
+  "index": {
+    "hero": {
+      "register_organization": "Wie du deine Organisation registrieren kannst",
+      "title_text": "Gemeinsam mehr erreichen",
+      "description_text": "Entdecke Patenschaftsprogramme und finde Unterstützung in deiner Region, Patenmatch vermittelt dich weiter."
+    },
+    "explanation": {
+      "which_problem": {
+        "title": "Welches Problem löst Patenmatch?",
+        "text": "Sich in einem neuen Land zurechtzufinden, ist oft mit einigen Herausforderungen verbunden. Der Neuanfang ist mit vielen offenen Fragen verbunden und kann einen schnell überfordern. Oft wünscht man sich eine Ansprechperson, die einen auf menschlicher Ebene abholt und bei den ersten Schritten begleitet. Eine Patenschaft kann als wirksame Lösung dienen, um Neuankömmlinge bei der Orientierung zu unterstützen."
+      },
+      "what_is": {
+        "title": "Was ist eine Patenschaft?",
+        "text": "Patenschaftsprogramme verbinden kürzlich in Deutschland angekommene Geflüchtete mit Menschen, die über Ortskenntnis verfügen und schon länger in Deutschland wohnen. Eine Patenschaft fördert den interkulturellen Austausch und schafft neue Begegnungen. Das hilft den Menschen, einen guten Start zu haben und steigert das Wohlbefinden."
+      }
+    },
+    "features": {
+      "find_tandem": {
+        "title": "Du bist Neuankömmling",
+        "features": {
+          "1": "Unterstützung bei dem Start in Deutschland",
+          "2": "Betreuung und Austausch zu unterschiedlichen Themen (z.B. Sport, Kultur, Freizeit, Behördenbegleitung, etc.)",
+          "3": "Förderung der Sprachkenntnisse",
+          "4": "Neue Kontakte und Freundschaften"
+        }
+      },
+      "become_tandem": {
+        "title": "Du möchtest dich engagieren",
+        "features": {
+          "1": "Kultureller Austausch und Erweiterung des eigenen Horizonts",
+          "2": "Eigenbeitrag für mehr Teilhabe in deiner Stadt",
+          "3": "Neue Bekanntschaften und Freundschaften"
+        }
+      },
+      "title": "Wobei können wir dir helfen?",
+      "description": "Du suchst Unterstützung bei der Orientierung in Deutschland? Oder möchtest du dich als freiwilliger Helfer engagieren? Patenmatch bringt dich mit der passenden Patenschaftsorganisation zusammen."
+    },
+    "process": {
+      "find_tandem": {
+        "title": "Neuankömmling",
+        "heading": "Gemeinsam ankommen",
+        "text": "Der Start in einem neuen Land kann herausfordernd sein. Aber keine Sorge - Patenmatch verbindet Dich mit Patenschaftsorganisationen, die Dir bei der Orientierung in Deutschland helfen. Finde hier Deine passende Patenschaft und lass Dich von Menschen begleiten, die schon länger in Deutschland wohnen und Dir mit Rat und Tat zur Seite stehen.",
+        "cta_text": "Jetzt Patenschaft finden!",
+        "steps": {
+          "1": {
+            "name": "Fülle das Kontaktformular aus",
+            "description": "Gib an, wo du nach einer Organisation suchst"
+          },
+          "2": {
+            "name": "Bestätige deine E-Mail-Adresse",
+            "description": "Wir schicken dir eine E-Mail. Bestätige die E-Mail Adresse, um fortzufahren."
+          },
+          "3": {
+            "name": "Wir finden die passende Organisation für dich",
+            "description": "Aus unserer Datenbank verschiedenster Organisationen in ganz Deutschland suchen wir die passende für dich."
+          },
+          "4": {
+            "name": "Kontaktaufnahme von der Organisation",
+            "description": "Die für dich passende Organisation wird sich schnellstmöglich per E-Mail bei dir melden."
+          }
+        }
+      },
+      "become_tandem": {
+        "title": "Pat:in",
+        "heading": "Gemeinsam mehr bewirken",
+        "text": "Möchtest Du Dich ehrenamtlich engagieren und etwas Gutes tun? Patenmatch bringt Dich mit gemeinnützigen Patenschaftsorganisationen zusammen, die Deine Hilfe benötigen. Hier findest Du Projekte, bei denen Du Dich für eine gute Sache einsetzen und neue Erfahrungen sammeln kannst.",
+        "cta_text": "Jetzt Pat:in werden!",
+        "steps": {
+          "1": {
+            "name": "Suche nach einer Organisation",
+            "description": "Über das Suchformular kannst du nach einer Organisation suchen, die zu deinen Bedürfnissen passt."
+          },
+          "2": {
+            "name": "Kontaktaufnahme mit der Organisation",
+            "description": "Fülle das Kontaktformular aus und kontaktiere die ausgewählte Organisation direkt"
+          },
+          "3": {
+            "name": "Rückmeldung der Organisation",
+            "description": "Die von dir ausgewählte Organisation wird sich schnellstmöglich per E-Mail bei dir melden."
+          }
+        }
+      },
+      "organization": {
+        "title": "Organisation",
+        "heading": "Gemeinsam Geflüchteten helfen",
+        "text": "Ihr leitet eine gemeinnützige Patenschaftsorganisation und sucht nach engagierten Menschen, die Euch helfen wollen? Mit Patenmatch könnt Ihr Eure Organisation präsentieren und freiwillige Helfer finden, die Eure Arbeit unterstützen. Lasst uns gemeinsam etwas bewegen und Neuankömmlinge bei der Integration in Deutschland helfen.",
+        "cta_text": "Jetzt Organisation registrieren!",
+        "steps": {
+          "1": {
+            "name": "Registrierung",
+            "description": "Fülle das Formular zur Organisationsregistrierung aus"
+          },
+          "2": {
+            "name": "Passende Optionen wählen",
+            "description": "Gib an, ob du nur Neuankömmlinge oder auch Freiwillige zu Deiner Organisation vermittelt bekommen möchtest."
+          },
+          "3": {
+            "name": "Wir melden uns",
+            "description": "Wir prüfen deine Registrierung und melden uns bei dir."
+          }
+        }
+      }
+    },
+    "logo_grid": {
+      "title": "Diese Organisationen sind schon dabei"
+    },
+    "testimonial": {
+      "quote": "Patenmatch.de ist ein nützlicher zusätzlicher Kanal, über den Geflüchtete Gesuche an uns senden können. Die Plattform macht es uns leicht, Kontakt mit Geflüchteten, die in unserer Stadt eine Pat:innenschaft suchen, aufzunehmen."
+    },
+    "faq": {
+      "title": "Häufig gestellte Fragen"
+    },
+    "contact": {
+      "title": "Melde dich bei uns!",
+      "text": "Möchtest Du als Organisation von den Vorteilen einer Patenschaftsvermittlung profitieren oder hast du Fragen zu patenmatch? Wir freuen uns von Dir zu hören und gemeinsam einen Unterschied zu machen!",
+      "cta": "Schreib uns eine Mail"
+    }
+  },
+  "learn_more": "Mehr erfahren",
+  "find_tandem_partner": "Pat:in finden",
+  "become_tandem_partner": "Pat:in werden",
+  "find_local": {
+    "title": "Für Neuankömmlinge",
+    "description": "Suchst du nach einer Person, die dir bei deinem Start in Deutschland hilft? Patenschaftsprogramme dir Unterstützung und Orientierung geben. Finde hier eine passende Patenschaftsorganisation und lerne Menschen kennen, die dich auf deinem Weg begleiten möchten."
+  },
   "target_group": {
     "title": {
       "0": "Familie",
@@ -128,14 +261,6 @@
       "3": "Als Erwachsener suchst du eine Person, die dir bei den täglichen Herausforderungen des Ankommens in Deutschland helfen kann, aber auch um neue soziale Kontakte und Freundschaften aufzubauen.",
       "4": "Als jugendliche Person unterstützt dich dein Pate bzw. deine Patin dabei bestmöglich anzukommen und Freundschaften zu knüpfen.",
       "5": "Als Student:in wirst du im Studienalltag und dem Finden von Bekanntschaften und Freundschaft unterstützt, sodass die Zeit an der Uni mehr Spaß macht."
-    }
-  },
-  "partner_matching": {
-    "how_works": {
-      "1": "Fülle das Formular auf dieser Seite aus.",
-      "2": "Nach Deiner Anmeldung bekommst Du eine Bestätigung Deiner Anfrage per E-Mail.",
-      "3": "Nachdem Du die E-Mail bestätigt hast, suchen wir für Dich die passende Organisation in Deiner Stadt.",
-      "4": "Die Patenschaftsorganisation meldet sich bei Dir zurück, sobald sie einen Paten oder eine Patin für Dich haben."
     }
   }
 }

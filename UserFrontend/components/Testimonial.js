@@ -1,9 +1,11 @@
 import Image from "next/image";
 
+import { useTranslation } from "next-i18next";
 import { SmallContainer } from "@/components/Container";
 import backgroundImage from "@/public/3.webp";
 
 export const Testimonial = () => {
+  const { t } = useTranslation("common");
   return (
     <section
       id="testimonial"
@@ -21,12 +23,7 @@ export const Testimonial = () => {
         <div className="relative mx-auto max-w-2xl lg:mx-0">
           <figure>
             <blockquote className="text-lg font-semibold text-white sm:text-xl sm:leading-8">
-              <p>
-                “Patenmatch.de ist ein nützlicher zusätzlicher Kanal, über den
-                Geflüchtete Gesuche an uns senden können. Die Plattform macht es
-                uns leicht, Kontakt mit Geflüchteten, die in unserer Stadt eine
-                Pat:innenschaft suchen, aufzunehmen.”
-              </p>
+              <p>“{t("index.testimonial.quote")}”</p>
             </blockquote>
             <figcaption className="mt-6 text-base text-white">
               <div className="font-semibold">Willma Freiwilligenagentur</div>
