@@ -59,7 +59,7 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
       address: new FormControl(''),
       maxDistance: new FormControl(0.0),
       capacity: new FormControl(1, [Validators.required]),
-      infoText: new FormControl(''),
+      infoText: new FormControl('', [Validators.maxLength(700)]),
     });
   }
 
@@ -144,14 +144,14 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
         address, maxDistance, this.form.value.capacity, this.form.value.infoText, logoBlob).subscribe(() => {
         this.router.navigateByUrl('/organizations');
         this.loading = false;
-      });
+      }, err => alert(JSON.stringify(err)));
     } else {
       this.organizationService.update(this.changedOrganizationId, this.form.value.enabledNewcomer,
         this.form.value.enabledLocals, this.form.value.name, this.form.value.email, this.form.value.websiteUrl,
         targetGroups, address, maxDistance, this.form.value.capacity, this.form.value.infoText, logoBlob).subscribe(() => {
         this.router.navigateByUrl('/organizations');
         this.loading = false;
-      });
+      }, err => alert(JSON.stringify(err)));
     }
   }
 

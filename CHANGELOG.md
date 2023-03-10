@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - (admin-frontend) Add loading spinner to organzation page save button
+- (admin-frontend) Add very basic error handling to organization edit page
 
 ## [2.0.0] - 2023-03-06
 ### Added
