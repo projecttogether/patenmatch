@@ -78,5 +78,5 @@
     <textarea class="textarea" rows="7" placeholder="Text, der die Organisation beschreibt und beim Locals-Matching angezeigt wird" formControlName="infoText"></textarea>
   </div>
 
-  <button class="btn btn-primary mt-3 w-full" (click)="save()"><i class="fa-solid fa-save mr-1"></i>Speichern</button>
+  <button class="btn btn-primary mt-3 w-full" [class.loading]="loading" [class.btn-disabled]="loading" (click)="save()"><i class="fa-solid fa-save mr-1"></i>Speichern</button>
 </form>

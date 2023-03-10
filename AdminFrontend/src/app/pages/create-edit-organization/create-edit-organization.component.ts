@@ -32,6 +32,7 @@ export class PurposeCheckboxDirective {
 })
 export class CreateEditOrganizationComponent implements AfterViewInit {
   form: FormGroup;
+  loading = false;
 
   targetGroups?: TargetGroup[];
 
@@ -136,17 +137,20 @@ export class CreateEditOrganizationComponent implements AfterViewInit {
 
     const logoBlob = this.logoUploadElement.nativeElement.files?.item(0) ?? undefined;
 
+    this.loading = true;
     if (this.changedOrganizationId === undefined) {
       this.organizationService.create(this.form.value.enabledNewcomer, this.form.value.enabledLocals,
         this.form.value.name, this.form.value.email, this.form.value.websiteUrl, targetGroups,
         address, maxDistance, this.form.value.capacity, this.form.value.infoText, logoBlob).subscribe(() => {
         this.router.navigateByUrl('/organizations');
+        this.loading = false;
       });
     } else {
       this.organizationService.update(this.changedOrganizationId, this.form.value.enabledNewcomer,
         this.form.value.enabledLocals, this.form.value.name, this.form.value.email, this.form.value.websiteUrl,
         targetGroups, address, maxDistance, this.form.value.capacity, this.form.value.infoText, logoBlob).subscribe(() => {
         this.router.navigateByUrl('/organizations');
+        this.loading = false;
       });
     }
   }
