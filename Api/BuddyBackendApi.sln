@@ -20,9 +20,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Application", "P
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Application.Tests", "Patenmatch.Application.Tests\Patenmatch.Application.Tests.csproj", "{CB785541-DBFD-4CDB-AA3D-D7D2913B5596}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.I18n", "BuddyBackendApi.Infrastructure.I18n\BuddyBackendApi.Infrastructure.I18n.csproj", "{2A9AD9DA-0D9F-40FC-A66F-CA6D7DD2B051}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.I18n", "Patenmatch.Infrastructure.I18n\Patenmatch.Infrastructure.I18n.csproj", "{2A9AD9DA-0D9F-40FC-A66F-CA6D7DD2B051}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.I18n.Tests", "BuddyBackendApi.Infrastructure.I18n.Tests\BuddyBackendApi.Infrastructure.I18n.Tests.csproj", "{199B4184-ADD5-4FDE-B9FC-AE8663087A49}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.I18n.Tests", "Patenmatch.Infrastructure.I18n.Tests\Patenmatch.Infrastructure.I18n.Tests.csproj", "{199B4184-ADD5-4FDE-B9FC-AE8663087A49}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.AWSStubs", "BuddyBackendApi.Infrastructure.AWSStubs\BuddyBackendApi.Infrastructure.AWSStubs.csproj", "{8575126B-CD96-4FA8-850E-7C7ADE13AE17}"
 EndProject

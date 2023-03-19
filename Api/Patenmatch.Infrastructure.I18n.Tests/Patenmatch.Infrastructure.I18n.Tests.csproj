@@ -21,7 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BuddyBackendApi.Infrastructure.I18n\BuddyBackendApi.Infrastructure.I18n.csproj" />
+      <ProjectReference Include="..\Patenmatch.Infrastructure.I18n\Patenmatch.Infrastructure.I18n.csproj" />
     </ItemGroup>
 
 </Project>

@@ -5,7 +5,7 @@ using I18Next.Net.Backends;
 using I18Next.Net.Plugins;
 using Patenmatch.Domain.Model;
 
-namespace BuddyBackendApi.Infrastructure.I18n.Services;
+namespace Patenmatch.Infrastructure.I18n.Services;
 
 /// <summary>
 /// Translates strings based on i18next translation system

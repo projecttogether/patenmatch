@@ -7,7 +7,7 @@ using BuddyBackendApi.Infrastructure.AWS;
 using BuddyBackendApi.Infrastructure.AWS.Services;
 using BuddyBackendApi.Infrastructure.AWSStubs.Services;
 using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
-using BuddyBackendApi.Infrastructure.I18n.Services;
+using Patenmatch.Infrastructure.I18n.Services;
 using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
 using BuddyBackendApi.Infrastructure.PostgresEFCore;
 using BuddyBackendApi.Services;
