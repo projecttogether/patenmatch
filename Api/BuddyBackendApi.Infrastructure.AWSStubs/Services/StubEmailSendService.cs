@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 
 namespace BuddyBackendApi.Infrastructure.AWSStubs.Services;
 

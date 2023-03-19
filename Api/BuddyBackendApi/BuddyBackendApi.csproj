@@ -13,8 +13,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BuddyBackendApi.ApplicationServices\BuddyBackendApi.ApplicationServices.csproj" />
-      <ProjectReference Include="..\BuddyBackendApi.DomainServices\BuddyBackendApi.DomainServices.csproj" />
+      <ProjectReference Include="..\Patenmatch.Application\Patenmatch.Application.csproj" />
+      <ProjectReference Include="..\Patenmatch.Domain\Patenmatch.Domain.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.AWSStubs\BuddyBackendApi.Infrastructure.AWSStubs.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.AWS\BuddyBackendApi.Infrastructure.AWS.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.I18n\BuddyBackendApi.Infrastructure.I18n.csproj" />

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using BuddyBackendApi.DomainModel;
+using Patenmatch.Domain.Model;
 using Microsoft.EntityFrameworkCore.Migrations;
 using NpgsqlTypes;
 

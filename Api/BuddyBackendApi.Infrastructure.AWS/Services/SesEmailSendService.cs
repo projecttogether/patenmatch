@@ -1,7 +1,7 @@
 using Amazon;
 using Amazon.SimpleEmail;
 using Amazon.SimpleEmail.Model;
-using BuddyBackendApi.ApplicationServices.Interfaces;
+using Patenmatch.Application.Interfaces;
 
 namespace BuddyBackendApi.Infrastructure.AWS.Services;
 

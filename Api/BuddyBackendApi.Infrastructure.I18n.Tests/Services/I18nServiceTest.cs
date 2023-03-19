@@ -1,5 +1,5 @@
-using BuddyBackendApi.DomainModel;
 using BuddyBackendApi.Infrastructure.I18n.Services;
+using Patenmatch.Domain.Model;
 using Xunit;
 
 namespace BuddyBackendApi.Infrastructure.I18n.Tests.Services;

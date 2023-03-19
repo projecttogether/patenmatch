@@ -1,12 +1,12 @@
 using System.Dynamic;
 using System.Reflection;
 using System.Text.Encodings.Web;
-using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.DomainModel;
+using Patenmatch.Application.Interfaces;
 using Fluid;
 using Fluid.Values;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.FileProviders;
+using Patenmatch.Domain.Model;
 
 namespace BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
 

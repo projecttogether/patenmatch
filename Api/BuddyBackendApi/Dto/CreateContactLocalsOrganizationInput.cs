@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using BuddyBackendApi.DomainModel;
+using Patenmatch.Domain.Model;
 
 namespace BuddyBackendApi.Dto;
 

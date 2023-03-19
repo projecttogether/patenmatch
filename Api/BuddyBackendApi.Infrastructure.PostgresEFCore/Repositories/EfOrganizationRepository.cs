@@ -1,5 +1,6 @@
-using BuddyBackendApi.DomainModel;
-using BuddyBackendApi.DomainServices.Repositories;
+using Patenmatch.Domain;
+using Patenmatch.Domain.Model;
+using Patenmatch.Domain.Repositories;
 
 namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories;
 

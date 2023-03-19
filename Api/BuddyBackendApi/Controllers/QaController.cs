@@ -1,10 +1,9 @@
-using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.ApplicationServices.Services;
-using BuddyBackendApi.ApplicationServices.Services.Mentees;
-using BuddyBackendApi.DomainServices.Repositories;
-using BuddyBackendApi.DomainServices.Services;
+using Patenmatch.Application.Interfaces;
+using Patenmatch.Application.Services;
+using Patenmatch.Application.Services.Mentees;
 using BuddyBackendApi.Dto;
 using Microsoft.AspNetCore.Mvc;
+using Patenmatch.Domain.Repositories;
 
 namespace BuddyBackendApi.Controllers;
 

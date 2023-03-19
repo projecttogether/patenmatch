@@ -1,9 +1,9 @@
 using System.Reflection;
-using BuddyBackendApi.ApplicationServices.Interfaces;
-using BuddyBackendApi.DomainModel;
+using Patenmatch.Application.Interfaces;
 using I18Next.Net;
 using I18Next.Net.Backends;
 using I18Next.Net.Plugins;
+using Patenmatch.Domain.Model;
 
 namespace BuddyBackendApi.Infrastructure.I18n.Services;
 
