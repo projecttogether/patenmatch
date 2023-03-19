@@ -5,7 +5,7 @@ using CsvHelper;
 using CsvHelper.Configuration.Attributes;
 using Patenmatch.Domain.Model;
 
-namespace BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
+namespace Patenmatch.Infrastructure.GeoPlzDB.Services;
 
 /// <summary>
 /// A resolve service that resolves a postal code (PLZ) into geo coordinates
@@ -30,7 +30,7 @@ public class PlzGeoResolveService : IGeoResolveService
     {
         // Read file from embedded resource to avoid any path issues
         using var stream = Assembly.GetExecutingAssembly()
-            .GetManifestResourceStream("BuddyBackendApi.Infrastructure.GeoPlzDB.plz_geocoord.csv");
+            .GetManifestResourceStream("Patenmatch.Infrastructure.GeoPlzDB.plz_geocoord.csv");
         using var reader = new StreamReader(stream!);
         using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
 

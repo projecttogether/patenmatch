@@ -6,7 +6,7 @@ using ApplicationServicesMentees = Patenmatch.Application.Services.Mentees;
 using Patenmatch.Infrastructure.AWS;
 using Patenmatch.Infrastructure.AWS.Services;
 using Patenmatch.Infrastructure.AWSStubs.Services;
-using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
+using Patenmatch.Infrastructure.GeoPlzDB.Services;
 using Patenmatch.Infrastructure.I18n.Services;
 using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
 using BuddyBackendApi.Infrastructure.PostgresEFCore;

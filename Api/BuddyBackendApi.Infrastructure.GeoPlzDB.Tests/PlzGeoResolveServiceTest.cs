@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using BuddyBackendApi.Infrastructure.GeoPlzDB.Services;
+using Patenmatch.Infrastructure.GeoPlzDB.Services;
 using Patenmatch.Application.Interfaces;
 using Xunit;
 

@@ -21,7 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BuddyBackendApi.Infrastructure.GeoPlzDB\BuddyBackendApi.Infrastructure.GeoPlzDB.csproj" />
+      <ProjectReference Include="..\Patenmatch.Infrastructure.GeoPlzDB\Patenmatch.Infrastructure.GeoPlzDB.csproj" />
     </ItemGroup>
 
 </Project>
