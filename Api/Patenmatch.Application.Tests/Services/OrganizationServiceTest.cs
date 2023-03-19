@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Patenmatch.Application.Interfaces;
 using Patenmatch.Application.Services;
-using BuddyBackendApi.Infrastructure.AWSStubs.Services;
+using Patenmatch.Infrastructure.AWSStubs.Services;
 using Patenmatch.Domain.Model;
 using Patenmatch.Domain.Tests.Mocks;
 using Patenmatch.Infrastructure.ImageSharp;

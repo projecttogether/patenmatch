@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using Patenmatch.Application.Interfaces;
 
-namespace BuddyBackendApi.Infrastructure.AWSStubs.Services;
+namespace Patenmatch.Infrastructure.AWSStubs.Services;
 
 public class StubEmailSendService : IEmailSendService
 {

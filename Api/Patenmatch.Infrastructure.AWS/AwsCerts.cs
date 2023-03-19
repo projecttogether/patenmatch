@@ -1,6 +1,6 @@
 using System.Security.Cryptography.X509Certificates;
 
-namespace BuddyBackendApi.Infrastructure.AWS;
+namespace Patenmatch.Infrastructure.AWS;
 
 public static class AwsCerts
 {

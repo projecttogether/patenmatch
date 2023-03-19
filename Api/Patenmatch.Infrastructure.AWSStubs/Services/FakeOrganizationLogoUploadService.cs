@@ -1,6 +1,6 @@
 using Patenmatch.Application.Interfaces;
 
-namespace BuddyBackendApi.Infrastructure.AWSStubs.Services;
+namespace Patenmatch.Infrastructure.AWSStubs.Services;
 
 public class FakeOrganizationLogoUploadService : IOrganizationLogoUploadService
 {

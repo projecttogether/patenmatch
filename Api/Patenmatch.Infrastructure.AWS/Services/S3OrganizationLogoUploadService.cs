@@ -3,7 +3,7 @@ using Amazon.S3;
 using Amazon.S3.Model;
 using Patenmatch.Application.Interfaces;
 
-namespace BuddyBackendApi.Infrastructure.AWS.Services;
+namespace Patenmatch.Infrastructure.AWS.Services;
 
 public sealed class S3OrganizationLogoUploadService : IOrganizationLogoUploadService, IDisposable
 {

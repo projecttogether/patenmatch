@@ -3,7 +3,7 @@ using Amazon.SimpleEmail;
 using Amazon.SimpleEmail.Model;
 using Patenmatch.Application.Interfaces;
 
-namespace BuddyBackendApi.Infrastructure.AWS.Services;
+namespace Patenmatch.Infrastructure.AWS.Services;
 
 public sealed class SesEmailSendService : IEmailSendService, IDisposable
 {

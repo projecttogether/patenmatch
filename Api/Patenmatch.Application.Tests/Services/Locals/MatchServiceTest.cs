@@ -3,7 +3,7 @@ using System.Linq;
 using Patenmatch.Application.Interfaces;
 using Patenmatch.Application.Services;
 using Patenmatch.Application.Services.Locals;
-using BuddyBackendApi.Infrastructure.AWSStubs.Services;
+using Patenmatch.Infrastructure.AWSStubs.Services;
 using Patenmatch.Domain.Model;
 using Patenmatch.Domain.Model.Locals;
 using Patenmatch.Domain.Repositories;

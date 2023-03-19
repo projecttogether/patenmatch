@@ -1,4 +1,4 @@
-namespace BuddyBackendApi.Infrastructure.AWS;
+namespace Patenmatch.Infrastructure.AWS;
 
 /// <summary>
 /// AWS configuration

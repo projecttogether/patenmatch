@@ -10,7 +10,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastruct
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.GeoPlzDB.Tests", "BuddyBackendApi.Infrastructure.GeoPlzDB.Tests\BuddyBackendApi.Infrastructure.GeoPlzDB.Tests.csproj", "{8D1D0DF1-8BD5-40B5-A3D4-A4F9253BAF80}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.AWS", "BuddyBackendApi.Infrastructure.AWS\BuddyBackendApi.Infrastructure.AWS.csproj", "{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.AWS", "Patenmatch.Infrastructure.AWS\Patenmatch.Infrastructure.AWS.csproj", "{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.PostgresEFCore", "BuddyBackendApi.Infrastructure.PostgresEFCore\BuddyBackendApi.Infrastructure.PostgresEFCore.csproj", "{775EC7E8-1D85-4144-A703-1D4CE2AA3EB8}"
 EndProject
@@ -24,7 +24,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.I
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.I18n.Tests", "Patenmatch.Infrastructure.I18n.Tests\Patenmatch.Infrastructure.I18n.Tests.csproj", "{199B4184-ADD5-4FDE-B9FC-AE8663087A49}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.AWSStubs", "BuddyBackendApi.Infrastructure.AWSStubs\BuddyBackendApi.Infrastructure.AWSStubs.csproj", "{8575126B-CD96-4FA8-850E-7C7ADE13AE17}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.AWSStubs", "Patenmatch.Infrastructure.AWSStubs\Patenmatch.Infrastructure.AWSStubs.csproj", "{8575126B-CD96-4FA8-850E-7C7ADE13AE17}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.HCaptcha", "Patenmatch.Infrastructure.HCaptcha\Patenmatch.Infrastructure.HCaptcha.csproj", "{2A6A4CA6-5EC3-4DF1-830E-459BEEC7A1AD}"
 EndProject
