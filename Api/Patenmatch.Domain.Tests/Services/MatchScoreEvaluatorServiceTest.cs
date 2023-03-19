@@ -5,7 +5,7 @@ using Patenmatch.Domain.Services;
 using Patenmatch.Domain.Services.Mentees;
 using Xunit;
 
-namespace BuddyBackendApi.DomainServices.Tests.Services;
+namespace Patenmatch.Domain.Tests.Services;
 
 public class OverallScoreEvaluatorTest
 {

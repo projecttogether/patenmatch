@@ -32,16 +32,15 @@ Da der Umfang noch überschaubar ist, werden daher manuelle Tests in der Staging
 
 **Test-Komponenten-Matrix**
 
-| Komponente                                     | Unit Tests | API Integrationstests | Manuelle Tests |
-|------------------------------------------------|------------|-----------------------|----------------|
-| BuddyBackendApi (Web API Infrastructure)       |            | X                     |                |
-| BuddyBackendApi.ApplicationServices            | X          | X                     |                |
-| BuddyBackendApi.DomainModel                    | X          | X                     |                |
-| BuddyBackendApi.DomainServices                 | X          | X                     |                |
-| BuddyBackendApi.Infrastructure.AWS             |            |                       | X              |
-| BuddyBackendApi.Infrastructure.EmailTemplating |            | X                     | X              |
-| BuddyBackendApi.Infrastructure.GeoPlzDB        | X          | X                     |                |
-| BuddyBackendApi.Infrastructure.PostgresEFCore  |            | X                     |                |
+| Komponente                                 | Unit Tests | API Integrationstests | Manuelle Tests |
+|--------------------------------------------|------------|-----------------------|----------------|
+| Patenmatch.WebApi (Web API Infrastructure) |            | X                     |                |
+| Patenmatch.Application                     | X          | X                     |                |
+| Patenmatch.Domain                          | X          | X                     |                |
+| Patenmatch.Infrastructure.AWS              |            |                       | X              |
+| Patenmatch.Infrastructure.EmailTemplating  |            | X                     | X              |
+| Patenmatch.Infrastructure.GeoPlzDB         | X          | X                     |                |
+| Patenmatch.Infrastructure.PostgresEFCore   |            | X                     |                |
 
 ## Authentifizierung
 Einige API-Endpunkte benötigen einen Zugriffsschutz (z.B. Ändern vorhandener Organisationen). Da Mehrbenutzerfähigkeit zurzeit kein Anwendungsfall ist, wird daher nur ein konfigurierbarer _API Key_ verwendet, der sowohl zur Authentifizierung von API-Anfragen verwendet wird als auch zum Login in das Admin-Frontend.

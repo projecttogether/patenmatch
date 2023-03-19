@@ -28,13 +28,13 @@ Geeignete IDEs sind:
 Sofern nicht Visual Studio genutzt wird, muss möglicherweise separat das .NET SDK installiert werden. Siehe dazu [Download .NET](https://dotnet.microsoft.com/en-us/download)
 
 ### Variante 1: Öffnen der Projektmappe
-Die Projektmappe `BuddyBackendApi.sln` unter `Api` mit einer der oben genannten IDEs öffnen.
+Die Projektmappe `Patenmatch.sln` unter `Api` mit einer der oben genannten IDEs öffnen.
 
 ### Variante 2: Über die Cli
 Alternativ (insbesondere bei Nutzung von VS Code) bietet sich die Nutzung über die Cli an:
 
 ```shell
-cd Api/BuddyBackendApi
+cd Api/Patenmatch.WebApi
 dotnet run
 ```
 

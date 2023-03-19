@@ -5,7 +5,7 @@ using Patenmatch.Domain.Services.Locals;
 using Patenmatch.Domain.Tests.Fixtures;
 using Xunit;
 
-namespace BuddyBackendApi.DomainServices.Tests.Services.Locals;
+namespace Patenmatch.Domain.Tests.Services.Locals;
 
 public class LocationScoreEvaluatorTest
 {

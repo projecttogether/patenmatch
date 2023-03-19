@@ -15,7 +15,7 @@ dotnet run
 In case you added a property to the domain model, you have to generate the appropriate database migrations for EF Core.
 
 ```
-cd BuddyBackendApi.Infrastructure.PostgresEFCore
+cd Patenmatch.Infrastructure.PostgresEFCore
 dotnet-ef migrations add <migration-name>
 ```
 

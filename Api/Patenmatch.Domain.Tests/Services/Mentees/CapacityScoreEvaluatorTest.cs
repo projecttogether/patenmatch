@@ -4,7 +4,7 @@ using Patenmatch.Domain.Services.Mentees;
 using Patenmatch.Domain.Tests.Fixtures;
 using Xunit;
 
-namespace BuddyBackendApi.DomainServices.Tests.Services.Mentees;
+namespace Patenmatch.Domain.Tests.Services.Mentees;
 
 public class CapacityScoreEvaluatorTest
 {

@@ -1,7 +1,7 @@
 # Hinzufügen neuer E-Mail/Web Templates
 E-Mail und Web-Templates werden in [Liquid-Syntax](https://shopify.github.io/liquid/) erstellt.
 
-Alle in dieser Anleitung benutzten Pfade beziehen sich auf einen Pfad unterhalb von `Api/BuddyBackendApi.Infrastructure.LiquidTemplating`.
+Alle in dieser Anleitung benutzten Pfade beziehen sich auf einen Pfad unterhalb von `Api/Patenmatch.Infrastructure.LiquidTemplating`.
 
 ## Anlegen der Template-Dateien
 ### E-Mail
