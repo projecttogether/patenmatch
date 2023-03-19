@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.FileProviders;
 using Patenmatch.Domain.Model;
 
-namespace BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
+namespace Patenmatch.Infrastructure.LiquidTemplating.Services;
 
 public class TemplateService : ITemplateService
 {

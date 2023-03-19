@@ -8,7 +8,7 @@ using Patenmatch.Infrastructure.AWS.Services;
 using Patenmatch.Infrastructure.AWSStubs.Services;
 using Patenmatch.Infrastructure.GeoPlzDB.Services;
 using Patenmatch.Infrastructure.I18n.Services;
-using BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
+using Patenmatch.Infrastructure.LiquidTemplating.Services;
 using BuddyBackendApi.Infrastructure.PostgresEFCore;
 using BuddyBackendApi.Services;
 using DomainModelMentees = Patenmatch.Domain.Model.Mentees;

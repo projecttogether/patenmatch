@@ -3,7 +3,7 @@ using Patenmatch.Application.Services.Locals;
 using Patenmatch.Domain.Model;
 using Patenmatch.Domain.Model.Mentees;
 
-namespace BuddyBackendApi.Infrastructure.LiquidTemplating.Services;
+namespace Patenmatch.Infrastructure.LiquidTemplating.Services;
 
 public class EmailTemplateService : IEmailTemplateService
 {

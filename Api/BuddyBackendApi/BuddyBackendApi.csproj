@@ -18,7 +18,7 @@
       <ProjectReference Include="..\Patenmatch.Infrastructure.AWSStubs\Patenmatch.Infrastructure.AWSStubs.csproj" />
       <ProjectReference Include="..\Patenmatch.Infrastructure.AWS\Patenmatch.Infrastructure.AWS.csproj" />
       <ProjectReference Include="..\Patenmatch.Infrastructure.I18n\Patenmatch.Infrastructure.I18n.csproj" />
-      <ProjectReference Include="..\BuddyBackendApi.Infrastructure.LiquidTemplating\BuddyBackendApi.Infrastructure.LiquidTemplating.csproj" />
+      <ProjectReference Include="..\Patenmatch.Infrastructure.LiquidTemplating\Patenmatch.Infrastructure.LiquidTemplating.csproj" />
       <ProjectReference Include="..\Patenmatch.Infrastructure.GeoPlzDB\Patenmatch.Infrastructure.GeoPlzDB.csproj" />
       <ProjectReference Include="..\BuddyBackendApi.Infrastructure.PostgresEFCore\BuddyBackendApi.Infrastructure.PostgresEFCore.csproj" />
       <ProjectReference Include="..\Patenmatch.Infrastructure.HCaptcha\Patenmatch.Infrastructure.HCaptcha.csproj" />
