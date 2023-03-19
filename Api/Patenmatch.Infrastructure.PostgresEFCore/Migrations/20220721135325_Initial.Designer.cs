@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using Patenmatch.Domain.Model;
-using BuddyBackendApi.Infrastructure.PostgresEFCore;
+using Patenmatch.Infrastructure.PostgresEFCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -12,7 +12,7 @@ using NpgsqlTypes;
 
 #nullable disable
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
+namespace Patenmatch.Infrastructure.PostgresEFCore.Migrations
 {
     [DbContext(typeof(EfContext))]
     [Migration("20220721135325_Initial")]

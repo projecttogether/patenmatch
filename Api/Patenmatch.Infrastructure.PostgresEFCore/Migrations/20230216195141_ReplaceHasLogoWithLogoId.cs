@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
+namespace Patenmatch.Infrastructure.PostgresEFCore.Migrations
 {
     public partial class ReplaceHasLogoWithLogoId : Migration
     {

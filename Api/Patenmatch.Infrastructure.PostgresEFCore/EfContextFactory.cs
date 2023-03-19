@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore;
+namespace Patenmatch.Infrastructure.PostgresEFCore;
 
 /**
  * This class is used only at design-time for creating the migrations via `dotnet-ef migrations add <name>`.

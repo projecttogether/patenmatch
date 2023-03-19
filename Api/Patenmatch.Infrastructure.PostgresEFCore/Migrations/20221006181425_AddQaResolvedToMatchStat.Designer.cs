@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using Patenmatch.Domain.Model;
-using BuddyBackendApi.Infrastructure.PostgresEFCore;
+using Patenmatch.Infrastructure.PostgresEFCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -12,17 +12,17 @@ using NpgsqlTypes;
 
 #nullable disable
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
+namespace Patenmatch.Infrastructure.PostgresEFCore.Migrations
 {
     [DbContext(typeof(EfContext))]
-    [Migration("20220911085156_AddQaStateToMatchStat")]
-    partial class AddQaStateToMatchStat
+    [Migration("20221006181425_AddQaResolvedToMatchStat")]
+    partial class AddQaResolvedToMatchStat
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.7")
+                .HasAnnotation("ProductVersion", "6.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -64,6 +64,9 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
 
                     b.Property<Guid?>("MatchedOrganizationId")
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("QaResolved")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("QaState")
                         .HasColumnType("integer");

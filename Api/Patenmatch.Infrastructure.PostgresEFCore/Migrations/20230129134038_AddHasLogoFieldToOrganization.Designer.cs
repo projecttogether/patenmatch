@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using Patenmatch.Domain.Model;
-using BuddyBackendApi.Infrastructure.PostgresEFCore;
+using Patenmatch.Infrastructure.PostgresEFCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -12,11 +12,11 @@ using NpgsqlTypes;
 
 #nullable disable
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
+namespace Patenmatch.Infrastructure.PostgresEFCore.Migrations
 {
     [DbContext(typeof(EfContext))]
-    [Migration("20230203193521_AddContactOrganizationStat")]
-    partial class AddContactOrganizationStat
+    [Migration("20230129134038_AddHasLogoFieldToOrganization")]
+    partial class AddHasLogoFieldToOrganization
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -26,30 +26,6 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-            modelBuilder.Entity("Patenmatch.Domain.Model.Locals.ContactOrganizationStat", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<NpgsqlPoint>("Location")
-                        .HasColumnType("point");
-
-                    b.Property<Guid>("OrganizationId")
-                        .HasColumnType("uuid");
-
-                    b.Property<IEnumerable<TargetGroup>>("TargetGroups")
-                        .IsRequired()
-                        .HasColumnType("json");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("LocalsContactOrganizationStats");
-                });
 
             modelBuilder.Entity("Patenmatch.Domain.Model.Mentees.MatchStat", b =>
                 {

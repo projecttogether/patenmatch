@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using Patenmatch.Domain.Model;
-using BuddyBackendApi.Infrastructure.PostgresEFCore;
+using Patenmatch.Infrastructure.PostgresEFCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -12,22 +12,22 @@ using NpgsqlTypes;
 
 #nullable disable
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
+namespace Patenmatch.Infrastructure.PostgresEFCore.Migrations
 {
     [DbContext(typeof(EfContext))]
-    [Migration("20220910090709_AddEnabledToOrganization")]
-    partial class AddEnabledToOrganization
+    [Migration("20230122150310_AddAndRenameLocalsFields")]
+    partial class AddAndRenameLocalsFields
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.7")
+                .HasAnnotation("ProductVersion", "6.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Patenmatch.Domain.Model.MatchStat", b =>
+            modelBuilder.Entity("Patenmatch.Domain.Model.Mentees.MatchStat", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -65,6 +65,12 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                     b.Property<Guid?>("MatchedOrganizationId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("QaResolved")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("QaState")
+                        .HasColumnType("integer");
+
                     b.Property<int>("TargetGroup")
                         .HasColumnType("integer");
 
@@ -96,8 +102,15 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<bool>("Enabled")
+                    b.Property<bool>("EnabledLocals")
                         .HasColumnType("boolean");
+
+                    b.Property<bool>("EnabledNewcomer")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("InfoText")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<NpgsqlPoint>("Location")
                         .HasColumnType("point");
@@ -115,6 +128,10 @@ namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("WebsiteUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 

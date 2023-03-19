@@ -3,7 +3,7 @@ using Patenmatch.Domain.Model;
 using Patenmatch.Domain.Model.Locals;
 using Patenmatch.Domain.Model.Mentees;
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore;
+namespace Patenmatch.Infrastructure.PostgresEFCore;
 
 public class EfContext : DbContext
 {

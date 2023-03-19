@@ -4,8 +4,7 @@
         <TargetFramework>net6.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <AssemblyName>BuddyBackendApi.Infrastructure.PostgresEFCore</AssemblyName>
-        <RootNamespace>BuddyBackendApi.Infrastructure.PostgresEFCore</RootNamespace>
+        <PackageId>Patenmatch.Infrastructure.PostgresEFCore</PackageId>
     </PropertyGroup>
 
     <ItemGroup>

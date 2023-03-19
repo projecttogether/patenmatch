@@ -12,7 +12,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.G
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.AWS", "Patenmatch.Infrastructure.AWS\Patenmatch.Infrastructure.AWS.csproj", "{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.PostgresEFCore", "BuddyBackendApi.Infrastructure.PostgresEFCore\BuddyBackendApi.Infrastructure.PostgresEFCore.csproj", "{775EC7E8-1D85-4144-A703-1D4CE2AA3EB8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.PostgresEFCore", "Patenmatch.Infrastructure.PostgresEFCore\Patenmatch.Infrastructure.PostgresEFCore.csproj", "{775EC7E8-1D85-4144-A703-1D4CE2AA3EB8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.LiquidTemplating", "Patenmatch.Infrastructure.LiquidTemplating\Patenmatch.Infrastructure.LiquidTemplating.csproj", "{3A2B6487-15DD-47E6-B3B4-5549C345A8AF}"
 EndProject

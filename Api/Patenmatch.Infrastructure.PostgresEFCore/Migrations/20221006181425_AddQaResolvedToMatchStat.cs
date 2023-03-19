@@ -2,25 +2,25 @@
 
 #nullable disable
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
+namespace Patenmatch.Infrastructure.PostgresEFCore.Migrations
 {
-    public partial class AddEnabledToOrganization : Migration
+    public partial class AddQaResolvedToMatchStat : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<bool>(
-                name: "Enabled",
-                table: "Organizations",
+                name: "QaResolved",
+                table: "MatchStats",
                 type: "boolean",
                 nullable: false,
-                defaultValue: true);
+                defaultValue: false);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "Enabled",
-                table: "Organizations");
+                name: "QaResolved",
+                table: "MatchStats");
         }
     }
 }

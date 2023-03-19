@@ -2,7 +2,7 @@ using Patenmatch.Domain;
 using Patenmatch.Domain.Model;
 using Patenmatch.Domain.Repositories;
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories;
+namespace Patenmatch.Infrastructure.PostgresEFCore.Repositories;
 
 public class EfOrganizationRepository : IOrganizationRepository
 {

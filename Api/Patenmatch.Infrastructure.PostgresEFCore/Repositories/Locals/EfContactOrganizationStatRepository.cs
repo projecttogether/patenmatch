@@ -1,7 +1,7 @@
 using Patenmatch.Domain.Model.Locals;
 using Patenmatch.Domain.Repositories.Locals;
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Repositories.Locals;
+namespace Patenmatch.Infrastructure.PostgresEFCore.Repositories.Locals;
 
 public class EfContactOrganizationStatRepository : IContactOrganizationStatRepository
 {

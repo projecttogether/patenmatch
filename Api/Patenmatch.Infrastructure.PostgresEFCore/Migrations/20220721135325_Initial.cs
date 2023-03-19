@@ -6,7 +6,7 @@ using NpgsqlTypes;
 
 #nullable disable
 
-namespace BuddyBackendApi.Infrastructure.PostgresEFCore.Migrations
+namespace Patenmatch.Infrastructure.PostgresEFCore.Migrations
 {
     public partial class Initial : Migration
     {
