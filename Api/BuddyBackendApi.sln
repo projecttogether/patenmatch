@@ -8,7 +8,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Domain.Tests", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.GeoPlzDB", "Patenmatch.Infrastructure.GeoPlzDB\Patenmatch.Infrastructure.GeoPlzDB.csproj", "{6EF2F4EE-7028-41C4-A51F-32F265F4DD07}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuddyBackendApi.Infrastructure.GeoPlzDB.Tests", "BuddyBackendApi.Infrastructure.GeoPlzDB.Tests\BuddyBackendApi.Infrastructure.GeoPlzDB.Tests.csproj", "{8D1D0DF1-8BD5-40B5-A3D4-A4F9253BAF80}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.GeoPlzDB.Tests", "Patenmatch.Infrastructure.GeoPlzDB.Tests\Patenmatch.Infrastructure.GeoPlzDB.Tests.csproj", "{8D1D0DF1-8BD5-40B5-A3D4-A4F9253BAF80}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Patenmatch.Infrastructure.AWS", "Patenmatch.Infrastructure.AWS\Patenmatch.Infrastructure.AWS.csproj", "{5BEBB81D-436F-4A66-AA4D-6FB9095FBCB1}"
 EndProject

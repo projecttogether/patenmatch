@@ -3,7 +3,7 @@ using Patenmatch.Infrastructure.GeoPlzDB.Services;
 using Patenmatch.Application.Interfaces;
 using Xunit;
 
-namespace BuddyBackendApi.Infrastructure.GeoPlzDB.Tests;
+namespace Patenmatch.Infrastructure.GeoPlzDB.Tests;
 
 public class PlzGeoResolveServiceTest
 {
