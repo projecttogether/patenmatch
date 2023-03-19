@@ -1,0 +1,23 @@
+name: Publish to AWS
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      releaseType:
+        description: Release target environment (staging/production)
+        required: true
+        default: staging
+
+jobs:
+  staging:
+    name: Deploy to staging
+    environment:
+      name: staging
+      url: https://api.staging.patenmatch.de
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update task definition
+        run:
+          - echo Hello
