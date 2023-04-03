@@ -14,6 +14,8 @@ import { StaticI18nLink } from "@/components/StaticI18nLink";
 import { LinkIcon, MapPinIcon, TargetGroupIcon } from "@/ui/icon";
 import { LoadingSpinner } from "@/ui/spinner";
 
+import PatenmatchLogoText from "@/public/logo_patenmatch_text.png";
+
 export const OrganizationContactModal = ({
   org,
   API_URL,
@@ -49,7 +51,7 @@ export const OrganizationContactModal = ({
       captcha_token: token,
       target_groups: searchTargetGroups,
     });
-    const endpoint = `${API_URL}/v1/locals/contact`;
+    const endpoint = `${process.env.NEXT_PUBLIC_API_URL}/v1/locals/contact`;
     const options = {
       method: "POST",
       headers: {
@@ -65,15 +67,17 @@ export const OrganizationContactModal = ({
       setIsResponseOk(response.ok);
     }
 
-    _paq?.push([
-      "FormAnalytics::trackFormSubmit",
-      document.getElementById("locals-contact"),
-    ]);
-    _paq?.push([
-      "FormAnalytics::trackFormConversion",
-      document.getElementById("locals-contact"),
-    ]);
-    _paq.push(["trackGoal", 1]);
+    if (process.env.NEXT_PUBLIC_ENABLE_TRACKING === "True") {
+      _paq?.push([
+        "FormAnalytics::trackFormSubmit",
+        document.getElementById("locals-contact"),
+      ]);
+      _paq?.push([
+        "FormAnalytics::trackFormConversion",
+        document.getElementById("locals-contact"),
+      ]);
+      _paq.push(["trackGoal", 1]);
+    }
   };
 
   return (
@@ -81,7 +85,7 @@ export const OrganizationContactModal = ({
       <div className="divide-y-2">
         <div className="pb-6">
           <div className="mt-4 grid grid-cols-12">
-            <div className="col-span-8 h-20 w-20 p-1 md:col-span-2 relative">
+            <div className="relative col-span-8 h-20 w-20 p-1 md:col-span-2">
               {org.logo_url ? (
                 <Image
                   src={org.logo_url}
@@ -93,10 +97,8 @@ export const OrganizationContactModal = ({
                 />
               ) : (
                 <Image
-                  src="/logo_patenmatch_text.png"
+                  src={PatenmatchLogoText}
                   alt="Patenmatch Logo"
-                  layout="fill"
-                  objectFit="contain"
                   unoptimized
                 />
               )}
@@ -109,15 +111,15 @@ export const OrganizationContactModal = ({
                   onClick={(e) => handleChildElementClick(e)}
                   className="flex cursor-pointer flex-row items-start space-x-2 hover:text-slate-700 md:items-center"
                 >
-                  <LinkIcon className="h-4 w-4" />
+                  <LinkIcon className="h-4 w-4 flex-none" />
                   <a href={org.website_url}>{t("website_label")}</a>
                 </div>
                 <div className="flex flex-row items-start space-x-2 md:items-center">
-                  <MapPinIcon className="h-4 w-4" />
+                  <MapPinIcon className="h-4 w-4 flex-none" />
                   <p>{org.address}</p>
                 </div>
                 <div className="flex flex-row items-start space-x-2 md:items-center">
-                  <TargetGroupIcon className="h-4 w-4" />
+                  <TargetGroupIcon className="h-4 w-4 flex-none" />
                   <p>
                     {org.target_groups
                       .map((target_group) =>
@@ -242,9 +244,9 @@ export const OrganizationContactModal = ({
                       </StaticI18nLink>
                     </Checkbox>
                   </div>
-                  <div className="col-span-2 flex flex-col items-center my-3">
+                  <div className="col-span-2 my-3 flex flex-col items-center">
                     <HCaptcha
-                      sitekey={HCAPTCHA_KEY}
+                      sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_KEY}
                       languageOverride={i18n.language}
                       onVerify={(token) => {
                         setToken(token);
@@ -267,10 +269,10 @@ export const OrganizationContactModal = ({
                   <div className="col-span-2">
                     <button
                       type="submit"
-                      className="inline-flex justify-center items-center rounded-md bg-slate-200 px-4 py-2 font-medium text-slate-900 hover:bg-slate-300 w-full"
+                      className="inline-flex w-full items-center justify-center rounded-md bg-slate-700 px-3.5 py-2.5 font-semibold text-white shadow-sm hover:bg-slate-700/80"
                     >
                       {isSubmitted && (
-                        <LoadingSpinner className="text-slate-600 h-4 w-4 mr-2" />
+                        <LoadingSpinner className="mr-2 h-4 w-4 text-slate-600" />
                       )}
                       {t("match_query.send")}
                     </button>

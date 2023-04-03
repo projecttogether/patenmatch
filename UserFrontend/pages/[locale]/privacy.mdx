@@ -1,7 +1,9 @@
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
-import { Container } from "../../components/Container";
+import { SmallContainer } from "../../components/Container";
+import { Footer } from "../../components/Footer";
+import { Navbar } from "../../components/Navbar";
 import { PrivacyOrganizationList } from "../../components/PrivacyOrganizationList";
 import { Section } from "../../components/Section";
 import { getI18nPaths } from "../../getI18nPaths";
@@ -28,8 +30,9 @@ API_URL,
 }
 }
 
-<Container markdown={true}>
-<Section>
+<Navbar />
+<SmallContainer markdown={true}>
+
 # Datenschutzerklärung
 
 Letzte Aktualisierung: 27.02.2023
@@ -440,5 +443,5 @@ Bitte beachten Sie auch die allgemeine Datenschutzerklärung der ProjectTogether
 
 <PrivacyOrganizationList API_URL={props.API_URL} />
 
-</Section>
-</Container>
+</SmallContainer>
+<Footer />

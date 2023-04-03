@@ -6,6 +6,7 @@ import { useTranslation } from "next-i18next";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { MenuLink } from "@/components/StaticI18nLink";
 import { BurgerMenuIcon, PatenmatchLogo, XIcon } from "@/ui/icon";
+import { SmallContainer } from "@/components/Container";
 
 const isCurrentPath = (routerPath, menuItemPath) => {
   return (
@@ -17,11 +18,11 @@ const isCurrentPath = (routerPath, menuItemPath) => {
 export const Navbar = () => {
   const { t } = useTranslation("common");
   const navigation = [
-    { name: t("menu.find_local"), href: "/", current: true },
-    { name: t("menu.become_local"), href: "/locals", current: false },
+    { name: t("menu.find_local"), href: "/find-local", current: false },
+    { name: t("menu.become_local"), href: "/become-local", current: false },
     {
       name: t("menu.register_organization"),
-      href: "/organizations",
+      href: "/register-organization",
       current: false,
     },
   ];
@@ -29,10 +30,13 @@ export const Navbar = () => {
   const router = useRouter();
 
   return (
-    <Disclosure as="nav" className="bg-slate-200 relative z-10 drop-shadow-md">
+    <Disclosure
+      as="nav"
+      className="relative z-10 bg-white focus:bg-slate-200 focus:drop-shadow-md"
+    >
       {({ open }) => (
         <>
-          <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+          <SmallContainer>
             <div className="relative flex h-16 items-center justify-between rtl:flex-row-reverse">
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
                 {/* Mobile menu button*/}
@@ -62,7 +66,7 @@ export const Navbar = () => {
                           isCurrentPath(router.pathname, item.href)
                             ? "text-slate-900"
                             : "text-slate-600"
-                        } rounded-md px-3 py-2 text-sm  hover:bg-slate-300`}
+                        } rounded-md px-3 py-2 text-sm font-semibold hover:bg-slate-200`}
                         aria-current={
                           isCurrentPath(router.pathname, item.href)
                             ? "page"
@@ -79,7 +83,7 @@ export const Navbar = () => {
                 <LanguageMenu />
               </div>
             </div>
-          </div>
+          </SmallContainer>
 
           <Disclosure.Panel className="sm:hidden">
             <div className="space-y-1 px-2 pt-2 pb-3">

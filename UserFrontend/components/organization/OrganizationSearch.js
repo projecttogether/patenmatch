@@ -11,7 +11,10 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
     i18n: { language },
   } = useTranslation("common");
 
-  const { data: targetGroups } = useTargetGroups(language, API_URL);
+  const { data: targetGroups } = useTargetGroups(
+    language,
+    process.env.NEXT_PUBLIC_API_URL,
+  );
 
   const defaultValues = { zip_code: "10179", multiSelectTargetGroup: [] };
 
@@ -69,7 +72,7 @@ export const OrganizationPageSearch = ({ onSubmit, API_URL }) => {
         <div className="col-span-12 md:col-span-2 md:mt-5 md:items-stretch">
           <button
             type="submit"
-            className="w-full rounded-md border border-transparent bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-300"
+            className="w-full rounded-md bg-slate-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-700/80"
           >
             {t("locals_matching.search_button")}
           </button>

@@ -1,16 +1,16 @@
-import { useState } from "react"
-import useSWR from "swr"
+import { useState } from "react";
+import useSWR from "swr";
 
-export function useTargetGroups(language, API_URL) {
-  const [selectedTargetGroup, setSelectedTargetGroup] = useState({})
+export function useTargetGroups(language) {
+  const [selectedTargetGroup, setSelectedTargetGroup] = useState({});
   const { data } = useSWR(
-    `${API_URL}/v1/target_group?language=${language}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/v1/target_group?language=${language}`,
     (...args) =>
       fetch(...args)
         .then((res) => res.json())
         .then((data) => {
-          setSelectedTargetGroup(data[0])
-          return data
+          setSelectedTargetGroup(data[0]);
+          return data;
         }),
     {
       revalidateOnFocus: false,
@@ -54,7 +54,7 @@ export function useTargetGroups(language, API_URL) {
       ],
     },
     [language],
-  )
+  );
 
-  return { data, selectedTargetGroup, setSelectedTargetGroup }
+  return { data, selectedTargetGroup, setSelectedTargetGroup };
 }
