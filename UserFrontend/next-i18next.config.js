@@ -5,7 +5,7 @@ module.exports = {
     localeLabels: [
       "Deutsch",
       "English",
-      "українська",
+      "Українська",
       "Русский",
       // "عربي (Arabic)",
       // "فارسی/دری (Persisch)",
