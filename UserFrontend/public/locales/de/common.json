@@ -37,7 +37,7 @@
   },
   "faq_1": {
     "question": "Was sind Pat:innenschaften und was macht Patenmatch.de?",
-    "answer_1": "Du bist neu in Deutschland und suchst Unterstützung, um richtig anzukommen? Möchtest Du Anschluss und neue Freunde finden? Pat:innenschaftsprogramme bringen Neuankömmlinge mit Personen in Deutschland zusammen, die helfen und neue Freundschaften knüpfen wollen. Gemeinsam mit Deinem Paten oder Deiner Patin kannst Du Dich zum Beispiel in der Stadt zurechtfinden, neue Leute kennen lernen oder eine neue Sprache lernen.",
+    "answer_1": "Du bist neu in Deutschland und suchst Unterstützung, um richtig anzukommen? Möchtest Du Anschluss und neue Freunde finden? Pat:innenschaftsprogramme bringen Geflüchtete mit Personen in Deutschland zusammen, die helfen und neue Freundschaften knüpfen wollen. Gemeinsam mit Deinem Paten oder Deiner Patin kannst Du Dich zum Beispiel in der Stadt zurechtfinden, neue Leute kennen lernen oder eine neue Sprache lernen.",
     "answer_2": "In ganz Deutschland gibt es viele Pat:innenschaftsorganisationen in verschiedenen Städten und mit unterschiedlichen Angeboten (z.B. für Familien, Studierende, Senior:innen). Patenmatch.de nimmt Dir die Suche ab und leitet Deine Anfrage direkt an eine passende Organisation in Deiner Nähe und für Deinen Bedarf weiter.",
     "answer_3": "Die Teilnahme an einem Pat:innenschaftsprogramm ist dabei vollständig kostenlos für Dich.",
     "answer_4": "Die Vision von Patenmatch.de ist es, allen Menschen mit Fluchterfahrung in Deutschland dabei zu helfen einen passenden Paten / eine passende Paten für sich zu finden, um so einfacher und schneller in Deutschland anzukommen."
@@ -105,7 +105,7 @@
     "how_works": {
       "1": "Suche hier nach einer passenden Organisation für dich, basierend auf deiner Region.",
       "2": "Kontaktiere die Organisation direkt über das Kontaktformular auf der Seite.",
-      "3": "Die Patenschaftsorganisation meldet sich bei Dir zurück, sobald sie einen Neuankömmling für Dich haben."
+      "3": "Die Patenschaftsorganisation meldet sich bei Dir zurück, sobald sie eine:n Geflüchtete:n für Dich haben."
     },
     "card": {
       "website": "Webseite"
@@ -129,7 +129,7 @@
     "explanation": {
       "which_problem": {
         "title": "Welches Problem löst Patenmatch?",
-        "text": "Sich in einem neuen Land zurechtzufinden, ist oft mit einigen Herausforderungen verbunden. Der Neuanfang ist mit vielen offenen Fragen verbunden und kann einen schnell überfordern. Oft wünscht man sich eine Ansprechperson, die einen auf menschlicher Ebene abholt und bei den ersten Schritten begleitet. Eine Patenschaft kann als wirksame Lösung dienen, um Neuankömmlinge bei der Orientierung zu unterstützen."
+        "text": "Sich in einem neuen Land zurechtzufinden, ist oft mit einigen Herausforderungen verbunden. Der Neuanfang ist mit vielen offenen Fragen verbunden und kann einen schnell überfordern. Oft wünscht man sich eine Ansprechperson, die einen auf menschlicher Ebene abholt und bei den ersten Schritten begleitet. Eine Patenschaft kann als wirksame Lösung dienen, um Geflüchtete bei der Orientierung zu unterstützen."
       },
       "what_is": {
         "title": "Was ist eine Patenschaft?",
@@ -138,7 +138,7 @@
     },
     "features": {
       "find_tandem": {
-        "title": "Du bist Neuankömmling",
+        "title": "Du bist Geflüchtete:r",
         "features": {
           "1": "Unterstützung bei dem Start in Deutschland",
           "2": "Betreuung und Austausch zu unterschiedlichen Themen (z.B. Sport, Kultur, Freizeit, Behördenbegleitung, etc.)",
@@ -159,7 +159,7 @@
     },
     "process": {
       "find_tandem": {
-        "title": "Neuankömmling",
+        "title": "Geflüchtete:r",
         "heading": "Gemeinsam ankommen",
         "text": "Der Start in einem neuen Land kann herausfordernd sein. Aber keine Sorge - Patenmatch verbindet Dich mit Patenschaftsorganisationen, die Dir bei der Orientierung in Deutschland helfen. Finde hier Deine passende Patenschaft und lass Dich von Menschen begleiten, die schon länger in Deutschland wohnen und Dir mit Rat und Tat zur Seite stehen.",
         "cta_text": "Jetzt Patenschaft finden!",
@@ -205,7 +205,7 @@
       "organization": {
         "title": "Organisation",
         "heading": "Gemeinsam Geflüchteten helfen",
-        "text": "Ihr leitet eine gemeinnützige Patenschaftsorganisation und sucht nach engagierten Menschen, die Euch helfen wollen? Mit Patenmatch könnt Ihr Eure Organisation präsentieren und freiwillige Helfer finden, die Eure Arbeit unterstützen. Lasst uns gemeinsam etwas bewegen und Neuankömmlinge bei der Integration in Deutschland helfen.",
+        "text": "Ihr leitet eine gemeinnützige Patenschaftsorganisation und sucht nach engagierten Menschen, die Euch helfen wollen? Mit Patenmatch könnt Ihr Eure Organisation präsentieren und freiwillige Helfer finden, die Eure Arbeit unterstützen. Lasst uns gemeinsam etwas bewegen und Geflüchtete bei der Integration in Deutschland helfen.",
         "cta_text": "Jetzt Organisation registrieren!",
         "steps": {
           "1": {
@@ -214,7 +214,7 @@
           },
           "2": {
             "name": "Passende Optionen wählen",
-            "description": "Gib an, ob du nur Neuankömmlinge oder auch Freiwillige zu Deiner Organisation vermittelt bekommen möchtest."
+            "description": "Gib an, ob du nur Geflüchtete oder auch Freiwillige zu Deiner Organisation vermittelt bekommen möchtest."
           },
           "3": {
             "name": "Wir melden uns",
@@ -242,7 +242,7 @@
   "find_tandem_partner": "Pat:in finden",
   "become_tandem_partner": "Pat:in werden",
   "find_local": {
-    "title": "Für Neuankömmlinge",
+    "title": "Für Geflüchtete",
     "description": "Suchst du nach einer Person, die dir bei deinem Start in Deutschland hilft? Patenschaftsprogramme dir Unterstützung und Orientierung geben. Finde hier eine passende Patenschaftsorganisation und lerne Menschen kennen, die dich auf deinem Weg begleiten möchten."
   },
   "target_group": {
